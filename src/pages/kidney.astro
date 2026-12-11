@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, bookingLabel } from '../config/site';
+import { rich } from '../lib/rich';
+import kidney from '../content/diseases/kidney.json';
 
 // Source: content/kidney.md, design-reference/kidney.html and Site-Content-Inventory.md.
 // Changes from the source text, per the inventory and CLAUDE.md rules:
@@ -8,22 +10,7 @@ import { site, bookingLabel } from '../config/site';
 // - removed the comparison with allopathy and the transplant-risk section (unsourced figures, comparative claims)
 // - removed the dead #ref-* citation links and the dead #appointment links (now WhatsApp)
 // The owner should review the removed material; see the handoff notes.
-const approach = [
-  {
-    title: 'शरीर का स्व-नियमन',
-    text: 'शरीर लगातार तापमान, हार्मोन, ब्लड शुगर और सूजन को संतुलित रखने की कोशिश करता है। हमारा दृष्टिकोण इसी प्राकृतिक संतुलन को सहारा देने पर आधारित है।',
-  },
-  {
-    title: 'मूल कारण पर ध्यान',
-    text: 'केवल लक्षण दबाने के बजाय हम उन कारकों को पहचानते हैं जो किडनी पर दबाव बढ़ाते हैं, जैसे आहार, नींद की कमी, निष्क्रियता, तनाव और इंसुलिन रेजिस्टेंस।',
-  },
-  {
-    title: 'जीवनशैली आधारित देखभाल',
-    text: 'आहार सुधार, नियमित व्यायाम, पर्याप्त नींद और तनाव नियंत्रण को उपचार योजना का मुख्य हिस्सा माना जाता है।',
-  },
-];
-
-const monitored = ['क्रिएटिनिन', 'यूरिया', 'इलेक्ट्रोलाइट्स (जैसे पोटैशियम और सोडियम)', 'ब्लड प्रेशर'];
+const d = kidney;
 ---
 
 <BaseLayout
@@ -34,12 +21,12 @@ const monitored = ['क्रिएटिनिन', 'यूरिया', 'इ�
     <!-- Hero -->
     <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
       <div>
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक मेटाबॉलिक उपचार</p>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">{d.eyebrow}</p>
         <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">
-          किडनी फेलियर में मेटाबॉलिक और प्राकृतिक देखभाल
+          {d.title}
         </h1>
         <p class="mb-6 text-[15px] leading-relaxed text-body">
-          किडनी फेलियर में metabolic treatment का उद्देश्य सिर्फ किडनी को सपोर्ट करना नहीं, बल्कि पूरे शरीर के मेटाबॉलिज्म को सुधारना है, ताकि किडनी पर पड़ने वाला दबाव कम हो सके। इस पद्धति में प्लांट-बेस्ड डाइट, नियंत्रित प्रोटीन, नमक और पोटैशियम का संतुलन रखा जाता है।
+          {d.intro}
         </p>
         <a
           href={site.whatsappUrl}
@@ -48,36 +35,36 @@ const monitored = ['क्रिएटिनिन', 'यूरिया', 'इ�
           {bookingLabel}
         </a>
       </div>
-      <img src="/images/clinical-report-review.webp" alt="किडनी जांच की रिपोर्ट की समीक्षा" width="1600" height="1068" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+      <img src={d.image.src} alt={d.image.alt} width="1600" height="1068" class="h-72 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
     <!-- What the treatment includes -->
     <section id="monitoring" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">उपचार में क्या शामिल है</h2>
+      <h2 class="mb-3 text-xl font-extrabold text-navy">{d.monitoring.heading}</h2>
       <p class="mb-4 text-[15px] leading-relaxed text-body">
-        इस देखभाल में शरीर के मेटाबॉलिज्म को सुधारने वाली सपोर्टिव थेरेपी और जीवनशैली में बदलाव शामिल हैं। किडनी पर असर को समझने के लिए नियमित जांच रिपोर्ट्स की निगरानी की जाती है:
+        {d.monitoring.intro}
       </p>
       <ul class="mb-4 flex flex-wrap gap-2">
         {
-          monitored.map((m) => (
+          d.monitoring.items.map((m) => (
             <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{m}</li>
           ))
         }
       </ul>
       <p class="text-[15px] leading-relaxed text-body">
-        रिपोर्ट्स की तुलना करके डाइट और प्लान में ज़रूरी बदलाव किए जाते हैं। हर मरीज की स्थिति अलग होती है, इसलिए योजना व्यक्तिगत रूप से तय की जाती है।
+        {d.monitoring.outro}
       </p>
     </section>
 
     <!-- Approach -->
     <section id="approach" class="mb-10">
-      <h2 class="mb-2 text-2xl font-extrabold text-title">नेचुरोपैथी का दृष्टिकोण</h2>
+      <h2 class="mb-2 text-2xl font-extrabold text-title">{d.approach.heading}</h2>
       <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
-        नेचुरोपैथी को केवल परंपरा नहीं, बल्कि वैज्ञानिक नज़र से समझना: आहार सुधार, व्यायाम, धूप, पानी और तनाव नियंत्रण शरीर पर कैसे असर डालते हैं, और उनका असर ब्लड प्रेशर, शुगर, वजन और नींद जैसे मापने योग्य परिणामों में कैसे दिखता है।
+        {d.approach.intro}
       </p>
       <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
         {
-          approach.map((a) => (
+          d.approach.items.map((a) => (
             <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
               <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
               <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
@@ -90,25 +77,25 @@ const monitored = ['क्रिएटिनिन', 'यूरिया', 'इ�
     <!-- Lifestyle -->
     <section id="lifestyle" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
       <div>
-        <h2 class="mb-4 text-2xl font-extrabold text-title">प्राकृतिक उपाय और विज्ञान</h2>
+        <h2 class="mb-4 text-2xl font-extrabold text-title">{d.lifestyle.heading}</h2>
         <p class="mb-4 text-[15px] leading-relaxed text-body">
-          नेचुरोपैथी में आम तौर पर आहार सुधार, नियंत्रित डाइट प्लान, जल-चिकित्सा, धूप का संपर्क, नियमित व्यायाम और तनाव नियंत्रण जैसे उपाय शामिल होते हैं।
+          {d.lifestyle.p1}
         </p>
         <p class="mb-4 text-[15px] leading-relaxed text-body">
-          <strong class="text-title">व्यायाम और नींद:</strong> नियमित शारीरिक गतिविधि और पर्याप्त नींद कार्डियोमेटाबॉलिक स्वास्थ्य से जुड़े कई जैविक रास्तों को प्रभावित करती हैं।
+          <Fragment set:html={rich(d.lifestyle.p2)} />
         </p>
         <p class="text-[15px] leading-relaxed text-body">
-          <strong class="text-title">तनाव प्रबंधन:</strong> स्ट्रेस कम करने वाली तकनीकें हार्मोनल स्ट्रेस-रिस्पॉन्स को नियंत्रित करने में मदद कर सकती हैं, जिसका असर ब्लड प्रेशर और शुगर पर पड़ता है।
+          <Fragment set:html={rich(d.lifestyle.p3)} />
         </p>
       </div>
-      <img src="/images/healthy-food-bowl.webp" alt="ताज़ी सब्ज़ियों से बनी संतुलित थाली" width="1600" height="1067" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
+      <img src={d.lifestyle.image.src} alt={d.lifestyle.image.alt} width="1600" height="1067" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
     <!-- Consultation -->
     <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold">विशेषज्ञ किडनी परामर्श के लिए अपॉइंटमेंट बुक करें</h2>
+      <h2 class="mb-3 text-xl font-extrabold">{d.consultation.heading}</h2>
       <p class="mb-5 text-[15px] leading-relaxed text-white/95">
-        अनुभवी विशेषज्ञों से किडनी रोग की सही और वैज्ञानिक सलाह प्राप्त करें। व्यक्तिगत जांच और मार्गदर्शन के लिए आज ही अपना अपॉइंटमेंट बुक करें।
+        {d.consultation.intro}
       </p>
       <div class="flex flex-wrap gap-3">
         <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, bookingLabel } from '../config/site';
+import { rich } from '../lib/rich';
+import neurology from '../content/diseases/neurology.json';
 
 // Source: content/neurology.md and Site-Content-Inventory.md.
 // Changes from the source text, per the inventory and CLAUDE.md rules:
@@ -13,29 +15,7 @@ import { site, bookingLabel } from '../config/site';
 // - added the note that anti-seizure, migraine and other neurological medicines must not be stopped
 //   without a neurologist
 // The owner should review the removed material; see the handoff notes.
-const redFlags = [
-  'अचानक तेज़ सिरदर्द, जो पहले कभी नहीं हुआ',
-  'चेहरे, हाथ या पैर में अचानक कमज़ोरी या सुन्नपन, एक तरफ',
-  'बोलने में अचानक दिक्कत या बोली लड़खड़ाना',
-  'दौरा (झटके), बेहोशी या अचानक भ्रम',
-  'अचानक एक या दोनों आँखों से कम दिखना',
-];
-
-const symptoms = [
-  'बार-बार सिरदर्द या माइग्रेन',
-  'चक्कर आना',
-  'नसों में झनझनाहट या कमज़ोरी',
-  'याददाश्त में कमी',
-  'कंपन या नींद की समस्या',
-];
-
-const lifestyle = [
-  'नियमित नींद का समय और पर्याप्त नींद',
-  'संतुलित आहार और पर्याप्त पानी',
-  'नियमित हल्का व्यायाम',
-  'तनाव प्रबंधन (ध्यान, योग, प्राणायाम)',
-  'सिरदर्द या लक्षणों की डायरी, ताकि डॉक्टर को पैटर्न समझ आए',
-];
+const d = neurology;
 ---
 
 <BaseLayout
@@ -45,10 +25,10 @@ const lifestyle = [
   <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
     <!-- Red flags -->
     <section id="red-flags" class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
-      <p class="font-bold">इनमें से कोई लक्षण हो तो तुरंत आपातकालीन सेवा या नज़दीकी अस्पताल जाएं। इसमें देर न करें।</p>
+      <p class="font-bold">{d.redFlags.title}</p>
       <ul class="mt-2 flex flex-wrap gap-2">
         {
-          redFlags.map((r) => (
+          d.redFlags.items.map((r) => (
             <li class="rounded-full bg-white px-3 py-1 text-sm font-semibold text-red-900">{r}</li>
           ))
         }
@@ -58,12 +38,12 @@ const lifestyle = [
     <!-- Hero -->
     <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
       <div>
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक सहायक देखभाल</p>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">{d.eyebrow}</p>
         <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">
-          ब्रेन और नसों से जुड़ी समस्याएँ: जीवनशैली और पोषण का सहारा
+          {d.title}
         </h1>
         <p class="mb-6 text-[15px] leading-relaxed text-body">
-          सिरदर्द, चक्कर, याददाश्त या नसों की कमज़ोरी जैसी समस्याओं का कारण अलग-अलग हो सकता है। इनकी सही जाँच और इलाज न्यूरोलॉजिस्ट करते हैं। हम नींद, पोषण, तनाव और जीवनशैली में सुधार के ज़रिये इस देखभाल को सहारा देने का काम करते हैं।
+          {d.intro}
         </p>
         <a
           href={site.whatsappUrl}
@@ -73,8 +53,8 @@ const lifestyle = [
         </a>
       </div>
       <img
-        src="/images/clinician-explains-a-brain-model.webp"
-        alt="डॉक्टर ब्रेन मॉडल की मदद से समझाते हुए"
+        src={d.image.src}
+        alt={d.image.alt}
         width="1600"
         height="900"
         class="h-72 w-full rounded-xl object-cover shadow-sm"
@@ -83,21 +63,21 @@ const lifestyle = [
 
     <!-- Medicines note -->
     <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
-      <p class="font-bold">मिर्गी, माइग्रेन या अन्य न्यूरोलॉजिकल दवाएं अपने न्यूरोलॉजिस्ट की सलाह के बिना बंद न करें।</p>
+      <p class="font-bold">{d.medicines.title}</p>
       <p class="mt-1 text-[14.5px] leading-relaxed">
-        अचानक दवा बंद करने से दौरे या लक्षण बढ़ सकते हैं। यहाँ बताई गई देखभाल आपकी मौजूदा दवाओं का विकल्प नहीं है।
+        {d.medicines.text}
       </p>
     </section>
 
     <!-- Symptoms -->
     <section id="symptoms" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">जिन लक्षणों पर जाँच ज़रूरी है</h2>
+      <h2 class="mb-3 text-xl font-extrabold text-navy">{d.symptoms.heading}</h2>
       <p class="mb-4 text-[15px] leading-relaxed text-body">
-        ये लक्षण कई कारणों से हो सकते हैं, इसलिए इनके लिए न्यूरोलॉजिस्ट से जाँच कराना ज़रूरी है:
+        {d.symptoms.intro}
       </p>
       <ul class="flex flex-wrap gap-2">
         {
-          symptoms.map((s) => (
+          d.symptoms.items.map((s) => (
             <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{s}</li>
           ))
         }
@@ -107,13 +87,13 @@ const lifestyle = [
     <!-- Lifestyle -->
     <section id="lifestyle" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
       <div>
-        <h2 class="mb-4 text-2xl font-extrabold text-title">जीवनशैली में सहायक बदलाव</h2>
+        <h2 class="mb-4 text-2xl font-extrabold text-title">{d.lifestyle.heading}</h2>
         <p class="mb-4 text-[15px] leading-relaxed text-body">
-          ये बदलाव आपके डॉक्टर की देखभाल के साथ अपनाए जा सकते हैं:
+          {d.lifestyle.intro}
         </p>
         <ul class="space-y-3 text-[15px] leading-relaxed text-body">
           {
-            lifestyle.map((l) => (
+            d.lifestyle.items.map((l) => (
               <li class="flex gap-3">
                 <span class="mt-2 size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
                 <span>{l}</span>
@@ -123,8 +103,8 @@ const lifestyle = [
         </ul>
       </div>
       <img
-        src="/images/holistic-brain-health-wellness-scene.webp"
-        alt="ब्रेन स्वास्थ्य के लिए संतुलित जीवनशैली"
+        src={d.lifestyle.image.src}
+        alt={d.lifestyle.image.alt}
         width="1600"
         height="900"
         loading="lazy"
@@ -134,9 +114,9 @@ const lifestyle = [
 
     <!-- Consultation -->
     <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold">दिमाग से जुड़ी समस्याओं के लिए परामर्श लें</h2>
+      <h2 class="mb-3 text-xl font-extrabold">{d.consultation.heading}</h2>
       <p class="mb-5 text-[15px] leading-relaxed text-white/95">
-        अनुभवी विशेषज्ञ से भरोसेमंद मार्गदर्शन लें। आज ही अपॉइंटमेंट बुक करें।
+        {d.consultation.intro}
       </p>
       <div class="flex flex-wrap gap-3">
         <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">

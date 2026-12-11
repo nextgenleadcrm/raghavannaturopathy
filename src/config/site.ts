@@ -1,26 +1,31 @@
 // Shared site data: contact details, navigation and footer links.
 // Single source for header, footer and (later) pages. Keep URLs as in the live WordPress site.
+// Contact, footer and booking values live in src/content/settings.json so the CMS
+// (/cms/) can edit them.
+import settings from '../content/settings.json';
 
 export const site = {
   name: 'Raghavan Naturopathy',
   brandName: 'RAGHAVAN NATUROPATHY',
   domain: 'https://raghavannaturopathy.com',
   // Primary phone/WhatsApp (CLAUDE.md: Contact page uses ...484, to confirm)
-  phoneTel: '+919231421482',
-  phoneDisplay: '9231421482',
-  whatsappUrl: 'https://wa.me/919231421482',
+  phoneTel: settings.phoneTel,
+  phoneDisplay: settings.phoneDisplay,
+  whatsappUrl: settings.whatsappUrl,
   // Shown in the footer address block
-  phoneNumbers: ['9231421482', '9231421483', '9231421484'],
-  patnaAddress:
-    'Raghavan Naturopathy, Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad, Patna – 800002',
+  phoneNumbers: settings.footerPhones
+    .split('\n')
+    .map((n) => n.trim())
+    .filter(Boolean),
+  patnaAddress: settings.patnaAddress,
   // Short footer description. The old aboutText promised to help patients "avoid or
   // delay dialysis and organ transplants" and named team members not listed elsewhere;
-  // both removed pending owner review (TODO.md).
-  footerTagline: 'पटना, बिहार में मेटाबॉलिक और प्राकृतिक देखभाल केंद्र।',
-  copyright: '© 2026 Raghavan Naturopathy. All rights reserved.',
+  // both removed pending owner review (docs/plan/migration-plan.md).
+  footerTagline: settings.footerTagline,
+  copyright: settings.copyright,
 } as const;
 
-export const bookingLabel = 'अपॉइंटमेंट बुक करें';
+export const bookingLabel = settings.bookingLabel;
 
 export interface NavLink {
   label: string;

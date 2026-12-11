@@ -1,0 +1,363 @@
+# Decap CMS configuration for /cms.
+# Editing a field commits the change to the GitHub repo; Cloudflare Pages then rebuilds the site.
+# Login needs a GitHub OAuth app and an auth endpoint (see docs/plan/migration-plan.md, Phase 4).
+# Until then, set base_url to the deployed site and auth_endpoint to the OAuth route.
+
+backend:
+  name: github
+  repo: nextgenleadcrm/raghavannaturopathy
+  branch: main
+  base_url: https://raghavannaturopathy.com
+  auth_endpoint: api/auth
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: home
+    label: "Home page"
+    label_singular: "Home page"
+    description: "Text and lists on the Home page. In paragraphs, wrap text in **double asterisks** for bold, ~~tildes~~ for the navy-title colour, and __double underscores__ for plain bold."
+    files:
+      - name: home
+        label: "Home page lists"
+        file: src/content/home.json
+        fields:
+          - label: "Problems we help with (cards)"
+            name: diseases
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Link", name: href, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - { label: "Photo", name: image, widget: image, required: false }
+          - label: "Scientific protocol table"
+            name: protocolRows
+            widget: list
+            summary: "{{step}}"
+            fields:
+              - { label: "Step", name: step, widget: string }
+              - { label: "What is done", name: what, widget: text }
+              - { label: "Aim", name: aim, widget: text }
+          - label: "Why choose us"
+            name: whyUs
+            widget: list
+            summary: "{{label}}"
+            fields:
+              - { label: "Heading", name: label, widget: string }
+              - { label: "Text", name: text, widget: text }
+          - label: "Expertise points"
+            name: expertise
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Sub-text", name: sub, widget: text }
+          - label: "Online support points"
+            name: onlineSupport
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Sub-text", name: sub, widget: text }
+          - label: "Inspirations"
+            name: inspirations
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - { label: "Photo", name: image, widget: image }
+          - label: "Home text"
+            name: text
+            widget: object
+            collapsed: false
+            fields:
+              - label: "Hero"
+                name: hero
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Body", name: body, widget: text }
+              - label: "Scientific protocol"
+                name: protocol
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Intro", name: intro, widget: text }
+              - { label: "Why choose us heading", name: whyHeading, widget: string }
+              - label: "Modern naturopathy"
+                name: modern
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Intro", name: intro, widget: text }
+              - label: "Online support"
+                name: support
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Intro", name: intro, widget: text }
+              - label: "Inspirations"
+                name: inspirations
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Intro", name: intro, widget: text }
+              - { label: "Problems we help with heading", name: diseasesHeading, widget: string }
+              - label: "Our team"
+                name: team
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Ratnesh bio", name: ratnesh, widget: text }
+                  - { label: "Vijay Raghavan bio", name: vijay, widget: text }
+              - label: "Our centre"
+                name: centre
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Paragraph 1", name: p1, widget: text }
+                  - { label: "Paragraph 2", name: p2, widget: text }
+              - label: "New life"
+                name: newLife
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: text }
+                  - { label: "Paragraph 1", name: p1, widget: text }
+                  - { label: "Paragraph 2", name: p2, widget: text }
+                  - { label: "Paragraph 3", name: p3, widget: text }
+              - label: "Why our treatment is different"
+                name: approach
+                widget: object
+                fields:
+                  - { label: "Heading", name: heading, widget: string }
+                  - { label: "Intro", name: p1, widget: text }
+                  - { label: "Trust heading", name: trustHeading, widget: string }
+                  - { label: "Trust paragraph 1", name: trust1, widget: text }
+                  - { label: "Trust paragraph 2", name: trust2, widget: text }
+                  - { label: "Promise heading", name: vowHeading, widget: string }
+                  - { label: "Promise text", name: vow, widget: text }
+          - label: "Short labels"
+            name: labels
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Protocol badge", name: protocolBadge, widget: string }
+              - { label: "Table headers (3)", name: tableHeaders, widget: list, value_field: "*" }
+              - { label: "Feature box heading", name: featureHeading, widget: string }
+              - { label: "Feature box points (4)", name: features, widget: list, value_field: "*" }
+              - { label: "Expertise heading", name: expertiseHeading, widget: string }
+              - { label: "Pills (3)", name: pills, widget: list, value_field: "*" }
+              - { label: "Approach points (5)", name: approachPoints, widget: list, value_field: "*" }
+              - { label: "Read more link text", name: readMore, widget: string }
+              - { label: "Call button text", name: callLabel, widget: string }
+
+  - name: settings
+    label: "Site settings"
+    label_singular: "Site settings"
+    description: "Phone numbers, WhatsApp link, clinic address and footer text. Changes appear on every page."
+    files:
+      - name: contact
+        label: "Contact and footer"
+        file: src/content/settings.json
+        fields:
+          - { label: "Primary phone (for tel: link, with +91)", name: phoneTel, widget: string }
+          - { label: "Primary phone (display)", name: phoneDisplay, widget: string }
+          - { label: "WhatsApp link", name: whatsappUrl, widget: string, hint: "https://wa.me/91 followed by the number" }
+          - { label: "Footer phone numbers (one per line, no +91)", name: footerPhones, widget: text }
+          - { label: "Patna clinic address", name: patnaAddress, widget: text }
+          - { label: "Footer tagline", name: footerTagline, widget: text }
+          - { label: "Copyright line", name: copyright, widget: string }
+          - { label: "Booking button label", name: bookingLabel, widget: string }
+
+  - name: diseases
+    label: "Disease pages"
+    label_singular: "Disease page"
+    description: "Text for the seven disease pages. Each file is one page. Lists of points are saved as plain text lines."
+    files:
+      - name: kidney
+        label: "Kidney care"
+        file: src/content/diseases/kidney.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Monitoring", name: monitoring, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Tests (one per item)", name: items, widget: list, value_field: "*" }, { label: "Closing text", name: outro, widget: text } ] }
+          - { label: "Approach", name: approach, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Lifestyle", name: lifestyle, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Paragraph 1", name: p1, widget: text }, { label: "Paragraph 2 (use ~~label~~ for bold label)", name: p2, widget: text }, { label: "Paragraph 3 (use ~~label~~ for bold label)", name: p3, widget: text }, { label: "Image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+      - name: diabetes
+        label: "Diabetes care"
+        file: src/content/diseases/diabetes.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Medicines notice", name: medicines, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Approach", name: approach, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Lifestyle", name: lifestyle, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Insulin safety", name: insulin, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Points (use __label__ for bold label)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+      - name: cancer
+        label: "Cancer care"
+        file: src/content/diseases/cancer.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Treatment notice (red box)", name: notice, widget: text }
+          - { label: "Emergency signs", name: emergency, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Signs (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Supportive care", name: support, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Prevention", name: prevention, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Points", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Expectations", name: expectations, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Text", name: text, widget: text }, { label: "Image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+      - name: liver
+        label: "Liver care"
+        file: src/content/diseases/liver.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Emergency signs", name: emergency, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Signs (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Medicines notice", name: medicines, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Approach", name: approach, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Monitoring", name: monitoring, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Tests (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Cirrhosis", name: cirrhosis, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Paragraph 1", name: p1, widget: text }, { label: "Paragraph 2", name: p2, widget: text }, { label: "Image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+      - name: heart-diseases
+        label: "Heart care"
+        file: src/content/diseases/heart-diseases.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Emergency signs", name: emergency, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Signs (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Medicines notice", name: medicines, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Risk factors", name: risk, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Factors (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Approach", name: approach, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Care with doctor", name: withDoctor, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+      - name: autoimmune-diseases
+        label: "Autoimmune care"
+        file: src/content/diseases/autoimmune-diseases.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Medicines notice", name: medicines, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Common symptoms", name: symptoms, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Symptoms (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Approach", name: approach, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] } ] }
+          - { label: "Lifestyle", name: lifestyle, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Points (one per item)", name: items, widget: list, value_field: "*" }, { label: "Image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+      - name: neurology
+        label: "Neurology care"
+        file: src/content/diseases/neurology.json
+        fields:
+          - { label: "Eyebrow", name: eyebrow, widget: string }
+          - { label: "Red flags", name: redFlags, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Signs (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Hero image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] }
+          - { label: "Medicines notice", name: medicines, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Symptoms to check", name: symptoms, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Symptoms (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Lifestyle", name: lifestyle, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text }, { label: "Points (one per item)", name: items, widget: list, value_field: "*" }, { label: "Image", name: image, widget: object, fields: [ { label: "Image", name: src, widget: image }, { label: "Alt text", name: alt, widget: string } ] } ] }
+          - { label: "Consultation", name: consultation, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Intro", name: intro, widget: text } ] }
+
+  - name: pages
+    label: "Other pages"
+    label_singular: "Page"
+    description: "Text for About, Contact, Privacy Policy and Medical Disclaimer. In paragraphs, use **bold** for the title colour, ~~tildes~~ for title colour, __double underscores__ for plain bold, and {{double braces}} for a grey italic placeholder the owner still needs to fill in."
+    files:
+      - name: about
+        label: "About page"
+        file: src/content/pages/about.json
+        fields:
+          - { label: "Heading", name: title, widget: text }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Approach", name: approach, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Services", name: services, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Cards", name: items, widget: list, summary: "{{title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text }, { label: "Link", name: href, widget: string } ] } ] }
+          - { label: "Team", name: team, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Names (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Facilities", name: facilities, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Items (one per item)", name: items, widget: list, value_field: "*" } ] }
+          - { label: "Purpose", name: purpose, widget: object, fields: [ { label: "Heading", name: heading, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - { label: "Welcome line", name: welcome, widget: text }
+
+      - name: contact
+        label: "Contact page"
+        file: src/content/pages/contact.json
+        fields:
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Intro", name: intro, widget: text }
+          - { label: "Section heading", name: heading, widget: string }
+          - { label: "WhatsApp button text", name: whatsappLabel, widget: string }
+          - { label: "WhatsApp link", name: whatsappUrl, widget: string }
+          - { label: "Branches", name: branches, widget: list, summary: "{{name}}", fields: [ { label: "Name", name: name, widget: string }, { label: "Doctor (leave empty if none)", name: doctor, widget: string, required: false }, { label: "Address", name: address, widget: text } ] }
+          - { label: "Phone heading", name: phoneHeading, widget: string }
+          - { label: "Call label", name: callLabel, widget: string }
+          - { label: "Phone (for tel: link, with +91)", name: phoneTel, widget: string }
+          - { label: "Phone (display)", name: phoneDisplay, widget: string }
+          - { label: "Map heading", name: mapHeading, widget: string }
+          - { label: "Map embed link", name: mapSrc, widget: string }
+
+      - name: privacy
+        label: "Privacy Policy"
+        file: src/content/pages/privacy.json
+        fields:
+          - { label: "Draft notice (leave empty once final)", name: draft, widget: text, required: false }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Last updated label", name: lastUpdatedLabel, widget: string }
+          - { label: "Last updated date", name: lastUpdated, widget: string }
+          - label: "Sections"
+            name: sections
+            widget: list
+            summary: "{{heading}}"
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Paragraphs before the list", name: before, widget: list, value_field: "*", required: false }
+              - { label: "List items", name: bullets, widget: list, value_field: "*", required: false }
+              - { label: "Paragraphs after the list", name: after, widget: list, value_field: "*", required: false }
+          - label: "Contact section"
+            name: contact
+            widget: object
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Phone label", name: phoneLabel, widget: string }
+              - { label: "Phone number", name: phone, widget: string }
+              - { label: "Address line", name: address, widget: text }
+
+      - name: disclaimer
+        label: "Medical Disclaimer"
+        file: src/content/pages/disclaimer.json
+        fields:
+          - { label: "Draft notice (leave empty once final)", name: draft, widget: text, required: false }
+          - { label: "Heading", name: title, widget: string }
+          - { label: "Last updated label", name: lastUpdatedLabel, widget: string }
+          - { label: "Last updated date", name: lastUpdated, widget: string }
+          - { label: "Emergency box", name: emergency, widget: object, fields: [ { label: "Title", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+          - label: "Sections"
+            name: sections
+            widget: list
+            summary: "{{heading}}"
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Paragraphs", name: before, widget: list, value_field: "*" }
+          - label: "Questions section"
+            name: questions
+            widget: object
+            fields:
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Text before phone number", name: text, widget: text }
+              - { label: "Phone number", name: phone, widget: string }

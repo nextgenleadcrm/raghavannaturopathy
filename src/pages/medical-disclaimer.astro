@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
+import { rich } from '../lib/rich';
+import disclaimer from '../content/pages/disclaimer.json';
 
+// Text comes from src/content/pages/disclaimer.json (editable in /cms/).
 // DRAFT. No disclaimer text existed in the handoff files, so this is drafted from the
 // rules in CLAUDE.md (no diagnosis, no medical advice, never advise stopping treatment,
 // emergencies go to a doctor or hospital, treatment claims are not promises).
 // Owner and a medical/legal reviewer must confirm it before go-live.
-const lastUpdated = '11 December 2026';
+// TODO(owner): if patient stories are published, state in section 6 that they describe individual experiences and are not typical results.
 ---
 
 <BaseLayout
@@ -15,75 +18,35 @@ const lastUpdated = '11 December 2026';
 >
   <article class="mx-auto w-full max-w-[820px] px-6 py-10 max-md:px-4 max-md:py-7 text-[15px] leading-relaxed text-body">
     <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-      <strong>Draft for owner review.</strong> This disclaimer is not final. It must be confirmed by the clinic and a medical reviewer before the site goes live.
+      <Fragment set:html={rich(disclaimer.draft)} />
     </div>
 
-    <h1 class="mb-2 text-[30px] font-extrabold leading-tight text-navy max-md:text-2xl">Medical Disclaimer</h1>
-    <p class="mb-8 text-sm text-gray-500">Last updated: {lastUpdated}</p>
+    <h1 class="mb-2 text-[30px] font-extrabold leading-tight text-navy max-md:text-2xl">{disclaimer.title}</h1>
+    <p class="mb-8 text-sm text-gray-500">{disclaimer.lastUpdatedLabel} {disclaimer.lastUpdated}</p>
 
     <div class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
-      <p class="mb-2 font-bold">If this is a medical emergency, do not wait.</p>
-      <p>Call your local emergency number or go to the nearest hospital straight away.</p>
+      <p class="mb-2 font-bold">{disclaimer.emergency.title}</p>
+      <p>{disclaimer.emergency.text}</p>
     </div>
 
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">1. General information only</h2>
-      <p>
-        The information on this website, including our pages, articles and any chat replies, is general information about natural and metabolic health approaches. It is not medical advice, diagnosis or treatment, and it cannot replace a consultation with a qualified doctor who knows your health history.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">2. Do not stop your medical treatment</h2>
-      <p>
-        Do not stop, reduce or change any medicine, dialysis, insulin, chemotherapy or other treatment prescribed by your doctor because of anything you read here. Talk to your doctor first. Any change to your treatment should be made with the doctor who prescribed it.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">3. Results are not guaranteed</h2>
-      <p>
-        Descriptions of our approach, including statements about helping people manage or delay conditions such as kidney failure, diabetes, liver disease, autoimmune disorders, cancer and heart or neurological problems, describe what we aim to do. They are not promises or guarantees. Results differ from person to person and depend on the condition, its stage, other health factors and how closely a plan is followed.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">4. Consult a doctor for your own condition</h2>
-      <p class="mb-3">
-        Before you start any diet, supplement, detox, therapy or other programme, talk to a qualified doctor, especially if you are pregnant, breastfeeding, taking medicines, or have a serious or chronic illness.
-      </p>
-      <p>
-        We recommend a consultation so that a plan can be based on your own medical reports and history.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">5. Chat and online messages</h2>
-      <p>
-        Any automated or written reply from us is general guidance only. It does not create a doctor–patient relationship and cannot assess symptoms. If you describe symptoms that worry you, contact a doctor or hospital right away.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">6. Testimonials and case stories</h2>
-      <p>
-        <!-- TODO(owner): if patient stories are published, state here that they describe individual experiences and are not typical results. -->
-        Any patient experience shared on this site is an individual account and is not a promise of the same outcome for you.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">7. Limitation of responsibility</h2>
-      <p>
-        To the extent permitted by law, we are not responsible for any loss or harm that results from relying on general information on this website without consulting a qualified doctor.
-      </p>
-    </section>
+    {
+      disclaimer.sections.map((s) => (
+        <section class="mb-8">
+          <h2 class="mb-3 text-xl font-extrabold text-navy">{s.heading}</h2>
+          {s.before?.map((p) => (
+            <p class="mb-3">
+              <Fragment set:html={rich(p)} />
+            </p>
+          ))}
+        </section>
+      ))
+    }
 
     <section class="mb-2">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">8. Questions</h2>
+      <h2 class="mb-3 text-xl font-extrabold text-navy">{disclaimer.questions.heading}</h2>
       <p>
-        If you have questions about this disclaimer, call or WhatsApp us at
-        <a href={site.whatsappUrl} class="font-semibold text-navy underline underline-offset-4">+91 92314 21482</a>.
+        {disclaimer.questions.text}
+        <a href={site.whatsappUrl} class="font-semibold text-navy underline underline-offset-4">{disclaimer.questions.phone}</a>.
       </p>
     </section>
   </article>

@@ -1,0 +1,48 @@
+{
+  "draft": "__Draft for owner review.__ This disclaimer is not final. It must be confirmed by the clinic and a medical reviewer before the site goes live.",
+  "title": "Medical Disclaimer",
+  "lastUpdatedLabel": "Last updated:",
+  "lastUpdated": "11 December 2026",
+  "emergency": {
+    "title": "If this is a medical emergency, do not wait.",
+    "text": "Call your local emergency number or go to the nearest hospital straight away."
+  },
+  "sections": [
+    {
+      "heading": "1. General information only",
+      "before": ["The information on this website, including our pages, articles and any chat replies, is general information about natural and metabolic health approaches. It is not medical advice, diagnosis or treatment, and it cannot replace a consultation with a qualified doctor who knows your health history."]
+    },
+    {
+      "heading": "2. Do not stop your medical treatment",
+      "before": ["Do not stop, reduce or change any medicine, dialysis, insulin, chemotherapy or other treatment prescribed by your doctor because of anything you read here. Talk to your doctor first. Any change to your treatment should be made with the doctor who prescribed it."]
+    },
+    {
+      "heading": "3. Results are not guaranteed",
+      "before": ["Descriptions of our approach, including statements about helping people manage or delay conditions such as kidney failure, diabetes, liver disease, autoimmune disorders, cancer and heart or neurological problems, describe what we aim to do. They are not promises or guarantees. Results differ from person to person and depend on the condition, its stage, other health factors and how closely a plan is followed."]
+    },
+    {
+      "heading": "4. Consult a doctor for your own condition",
+      "before": [
+        "Before you start any diet, supplement, detox, therapy or other programme, talk to a qualified doctor, especially if you are pregnant, breastfeeding, taking medicines, or have a serious or chronic illness.",
+        "We recommend a consultation so that a plan can be based on your own medical reports and history."
+      ]
+    },
+    {
+      "heading": "5. Chat and online messages",
+      "before": ["Any automated or written reply from us is general guidance only. It does not create a doctor–patient relationship and cannot assess symptoms. If you describe symptoms that worry you, contact a doctor or hospital right away."]
+    },
+    {
+      "heading": "6. Testimonials and case stories",
+      "before": ["Any patient experience shared on this site is an individual account and is not a promise of the same outcome for you."]
+    },
+    {
+      "heading": "7. Limitation of responsibility",
+      "before": ["To the extent permitted by law, we are not responsible for any loss or harm that results from relying on general information on this website without consulting a qualified doctor."]
+    }
+  ],
+  "questions": {
+    "heading": "8. Questions",
+    "text": "If you have questions about this disclaimer, call or WhatsApp us at ",
+    "phone": "+91 92314 21482"
+  }
+}

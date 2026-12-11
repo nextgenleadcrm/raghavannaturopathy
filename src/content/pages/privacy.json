@@ -1,0 +1,79 @@
+{
+  "draft": "__Draft for owner review.__ This policy is not final. It must be confirmed by the clinic and checked before the site goes live.",
+  "title": "Privacy Policy",
+  "lastUpdatedLabel": "Last updated:",
+  "lastUpdated": "11 December 2026",
+  "sections": [
+    {
+      "heading": "1. Who we are",
+      "before": [
+        "This website is run by ~~Raghavan Naturopathy~~, a natural health centre at Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad, Patna – 800002, Bihar.",
+        "Data controller: {{[to be confirmed by the owner]}}."
+      ]
+    },
+    {
+      "heading": "2. Information we collect",
+      "before": ["We collect information only when you choose to share it with us. Today that happens in these ways:"],
+      "bullets": [
+        "~~Phone, WhatsApp or in person.~~ When you call or message us to ask about a treatment or book an appointment, we receive the details you give us, such as your name, phone number and the reason for contacting us.",
+        "~~Website links.~~ The site has no contact or booking forms. Tapping a call or WhatsApp button opens your phone or WhatsApp app; what happens after that is governed by those services.",
+        "~~Map.~~ The Contact page shows a Google Maps embed. Google may collect data when it loads; see Google's privacy policy."
+      ],
+      "after": ["We do not currently run website analytics or advertising trackers."]
+    },
+    {
+      "heading": "3. Health information",
+      "before": ["When you share health details with us, we treat them as sensitive. We use them only to respond to your question or to plan your care. Please share only what is needed. The information on this website is general and does not replace a consultation with a doctor. For a medical emergency, contact your nearest hospital or emergency number straight away."]
+    },
+    {
+      "heading": "4. How we use your information",
+      "bullets": [
+        "To answer your questions and arrange appointments.",
+        "To follow up on enquiries you have asked us to follow up.",
+        "To keep our records accurate and meet legal obligations."
+      ]
+    },
+    {
+      "heading": "5. Who we share information with",
+      "before": ["We do not sell your personal information. We share it only with service providers that help us run this website and our communications, and only as needed:"],
+      "bullets": [
+        "WhatsApp (Meta), when you message us.",
+        "Google, for the map embed on the Contact page.",
+        "Cloudflare, which hosts this website."
+      ]
+    },
+    {
+      "heading": "6. Cookies",
+      "before": ["This website does not set its own cookies. Google Maps and WhatsApp may set cookies when you use their services."]
+    },
+    {
+      "heading": "7. How long we keep information",
+      "before": ["{{[retention periods to be confirmed by the owner]}}"]
+    },
+    {
+      "heading": "8. Your rights",
+      "before": ["Under the Digital Personal Data Protection Act, 2023, you can ask us to:"],
+      "bullets": [
+        "confirm what personal data we hold about you and get a copy;",
+        "correct inaccurate or incomplete data;",
+        "delete data we no longer need, or withdraw consent you have given;",
+        "raise a complaint with us about how we handle your data."
+      ],
+      "after": ["To use these rights, contact us at the phone number or WhatsApp number below."]
+    },
+    {
+      "heading": "9. Security",
+      "before": ["We take reasonable steps to protect your information. No method of sending information over the internet or storing it is completely secure, so please share only what is needed."]
+    },
+    {
+      "heading": "10. Changes to this policy",
+      "before": ["We may update this policy. The date at the top shows when it last changed."]
+    }
+  ],
+  "contact": {
+    "heading": "11. Contact us",
+    "phoneLabel": "Phone or WhatsApp:",
+    "phone": "+91 92314 21482",
+    "address": "Address: Raghavan Naturopathy, Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad, Patna – 800002"
+  }
+}

@@ -1,27 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import contact from '../content/pages/contact.json';
 
+// Text and phone numbers come from src/content/pages/contact.json (editable in /cms/).
 // Source: content/contact.md and design-reference/contact.html.
 // The Contact page uses ...484 for calls and WhatsApp; the rest of the site uses ...482 as primary.
 // TODO(owner): confirm the contact number (CLAUDE.md) and whether the Purnia clinic is active.
-const contactPhone = '+919231421484';
-const contactWhatsapp = 'https://wa.me/919231421484';
-
-const branches = [
-  {
-    name: 'Patna Hospital',
-    doctor: 'Naturopath Vijay Raghavan',
-    address: 'Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad, Patna – 800002',
-  },
-  {
-    name: 'Purnia Hospital',
-    doctor: null,
-    address: 'Raghavan Naturopathy, Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302',
-  },
-];
-
-const mapSrc =
-  'https://maps.google.com/maps?q=Vedant%20Hospital,%20New%20Harni%20Chak,%20Anisabad,%20Patna%20-800002&t=&z=14&ie=UTF8&iwloc=&output=embed';
 ---
 
 <BaseLayout
@@ -30,31 +14,31 @@ const mapSrc =
 >
   <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
     <header class="mb-8">
-      <h1 class="mb-2 text-[30px] font-extrabold text-navy max-md:text-2xl">Contact Us</h1>
+      <h1 class="mb-2 text-[30px] font-extrabold text-navy max-md:text-2xl">{contact.title}</h1>
       <p class="text-[15px] leading-relaxed text-body">
-        किसी भी प्रश्न, अपॉइंटमेंट या सलाह के लिए नीचे दिए गए नंबर या व्हाट्सएप पर सीधे संपर्क करें।
+        {contact.intro}
       </p>
     </header>
 
     <div class="grid grid-cols-2 items-start gap-6 max-md:grid-cols-1">
       <!-- Branches and phone -->
       <section id="contact-details" class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-        <h2 class="mb-5 text-xl font-extrabold text-navy">हमसे संपर्क करें</h2>
+        <h2 class="mb-5 text-xl font-extrabold text-navy">{contact.heading}</h2>
 
         <div class="flex flex-col gap-6">
           {
-            branches.map((b) => (
+            contact.branches.map((b) => (
               <div class="rounded-lg border border-sky-200 bg-sky-50/50 p-4">
                 <h3 class="mb-1 text-[15px] font-bold text-title">{b.name}</h3>
                 {b.doctor && <p class="mb-2 text-sm font-semibold text-navy">{b.doctor}</p>}
                 <address class="mb-3 text-[14px] leading-relaxed text-body not-italic">{b.address}</address>
                 <a
-                  href={contactWhatsapp}
+                  href={contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 rounded bg-footer-orange px-4 py-2 text-sm font-bold text-white no-underline hover:bg-footer-orange-hover hover:text-white"
                 >
-                  WhatsApp
+                  {contact.whatsappLabel}
                 </a>
               </div>
             ))
@@ -62,21 +46,21 @@ const mapSrc =
         </div>
 
         <div class="mt-6 border-t border-gray-200 pt-5">
-          <h3 class="mb-2 text-[15px] font-bold text-title">Phone</h3>
+          <h3 class="mb-2 text-[15px] font-bold text-title">{contact.phoneHeading}</h3>
           <a
-            href={`tel:${contactPhone}`}
+            href={`tel:${contact.phoneTel}`}
             class="inline-flex items-center gap-2 rounded bg-footer-green px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-footer-green-hover hover:text-white"
           >
-            Call us: +91 9231421484
+            {contact.callLabel} {contact.phoneDisplay}
           </a>
         </div>
       </section>
 
       <!-- Map -->
       <section id="location" class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-        <h2 class="mb-3 px-2 text-xl font-extrabold text-navy">Location Map</h2>
+        <h2 class="mb-3 px-2 text-xl font-extrabold text-navy">{contact.mapHeading}</h2>
         <iframe
-          src={mapSrc}
+          src={contact.mapSrc}
           title="Raghavan Naturopathy, Vedant Hospital, Patna on Google Maps"
           class="h-[420px] w-full rounded-lg border-0 max-md:h-[320px]"
           loading="lazy"

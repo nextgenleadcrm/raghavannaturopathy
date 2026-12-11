@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, bookingLabel } from '../config/site';
+
+// Source: content/liver.md, design-reference (liver) and Site-Content-Inventory.md.
+// Changes from the source text, per the inventory and CLAUDE.md rules:
+// - the title "transplant is less safe than naturopathy" is removed. Transplant is a medical decision
+//   for a hepatologist; the page no longer compares it with naturopathy
+// - "defeat cirrhosis" is replaced. The source itself says scar tissue cannot be removed
+// - removed the allopathy comparison table, "better than allopathy" claims, "free from disease" claims
+//   and the dead #ref-* links
+// - removed the fasting and "drug-less" advice. Fasting and herbal detox can be unsafe in liver disease
+// - herbal supplements are now described as something to use only after the hepatologist agrees,
+//   because some can harm the liver
+// - the source's hepatic-encephalopathy and ascites statements are kept as information only,
+//   with a clear emergency warning
+// The owner should review the removed material; see the handoff notes.
+const emergencySigns = [
+  'पीलापन (जॉन्डिस) या आँखों का पीला होना',
+  'उल्टी में खून या काला मल',
+  'पेट में तेज़ दर्द या पेट में पानी भरना',
+  'भ्रम, ज़्यादा नींद आना या बेहोशी',
+  'बुखार के साथ पेट दर्द',
+];
+
+const approach = [
+  {
+    title: 'संतुलित आहार',
+    text: 'कम शुगर, कम प्रोसेस्ड फूड, पर्याप्त प्रोटीन, हरी सब्ज़ियाँ, फल और साबुत अनाज। लिवर के मरीज़ों के लिए प्रोटीन और कैलोरी की मात्रा डॉक्टर या डाइटीशियन के साथ तय की जाती है।',
+  },
+  {
+    title: 'वज़न और मेटाबॉलिज़्म',
+    text: 'फैटी लिवर, इंसुलिन रेजिस्टेंस, डायबिटीज़ और हाई कोलेस्ट्रॉल लिवर पर दबाव बढ़ाते हैं। इनकी जाँच और नियंत्रण से लिवर का बोझ कम करने का लक्ष्य रखा जाता है।',
+  },
+  {
+    title: 'जीवनशैली',
+    text: 'नियमित हल्का व्यायाम, पर्याप्त नींद, तनाव प्रबंधन और शराब से पूरी तरह परहेज़। हेपेटाइटिस जैसे संक्रमणों का समय पर इलाज ज़रूरी है।',
+  },
+];
+
+const monitoring = [
+  'लिवर फंक्शन टेस्ट (LFT)',
+  'ब्लड शुगर और लिपिड प्रोफाइल',
+  'विटामिन D, B12 और अन्य पोषक तत्व',
+  'नियमित मेडिकल चेकअप',
+];
+---
+
+<BaseLayout
+  title="Liver Health"
+  description="Liver care at Raghavan Naturopathy, Patna: a nutrition and lifestyle approach for fatty liver, cirrhosis and hepatitis, working alongside your hepatologist. Book a consultation."
+>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <!-- Emergency warning -->
+    <section id="emergency" class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
+      <p class="font-bold">इनमें से कोई लक्षण दिखे तो तुरंत अस्पताल जाएं या डॉक्टर से संपर्क करें।</p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {
+          emergencySigns.map((s) => (
+            <li class="rounded-full bg-white px-3 py-1 text-sm font-semibold text-red-900">{s}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Hero -->
+    <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक मेटाबॉलिक उपचार</p>
+        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">
+          लिवर की बीमारी में सहायक मेटाबॉलिक देखभाल
+        </h1>
+        <p class="mb-6 text-[15px] leading-relaxed text-body">
+          लिवर डिटॉक्सिफिकेशन, प्रोटीन निर्माण और मेटाबॉलिज़्म में अहम भूमिका निभाता है। फैटी लिवर, सिरोसिस और हेपेटाइटिस में मेटाबॉलिक देखभाल का उद्देश्य पोषण और जीवनशैली सुधारकर लिवर पर बोझ कम करना और जटिलताओं को रोकने में मदद करना है।
+        </p>
+        <a
+          href={site.whatsappUrl}
+          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold text-white no-underline shadow-[0_0_0_2px_#0a1f5c] hover:bg-navy-hover hover:text-white"
+        >
+          {bookingLabel}
+        </a>
+      </div>
+      <img src="/images/lab-sample-analysis.webp" alt="लैब में सैंपल का विश्लेषण" width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Medicines note -->
+    <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
+      <p class="font-bold">लिवर की दवाएं बंद करने या कोई हर्बल सप्लीमेंट शुरू करने से पहले हेपेटोलॉजिस्ट से बात करें।</p>
+      <p class="mt-1 text-[14.5px] leading-relaxed">
+        कुछ हर्बल उत्पाद और सप्लीमेंट लिवर पर असर डाल सकते हैं या दवाओं के साथ प्रतिक्रिया कर सकते हैं। यहाँ बताई गई देखभाल आपकी मौजूदा दवाओं का विकल्प नहीं है।
+      </p>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="mb-10">
+      <h2 class="mb-2 text-2xl font-extrabold text-title">पोषण और जीवनशैली की भूमिका</h2>
+      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
+        नेचुरोपैथी के तरीके जैसे आहार सुधार, व्यायाम, नींद और तनाव नियंत्रण शरीर पर कैसे असर डालते हैं, इसे विज्ञान की नज़र से समझाया जाता है। ब्लड रिपोर्ट के आधार पर इनका असर मापा जाता है।
+      </p>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        {
+          approach.map((a) => (
+            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
+              <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
+              <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Monitoring -->
+    <section id="monitoring" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold text-navy">नियमित जाँच</h2>
+      <p class="mb-4 text-[15px] leading-relaxed text-body">
+        लिवर की स्थिति समझने और योजना बदलने के लिए ये जाँचें नियमित रूप से की जाती हैं:
+      </p>
+      <ul class="flex flex-wrap gap-2">
+        {
+          monitoring.map((m) => (
+            <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{m}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Cirrhosis / honest expectations -->
+    <section id="cirrhosis" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
+      <div>
+        <h2 class="mb-4 text-2xl font-extrabold text-title">सिरोसिस में क्या संभव है</h2>
+        <p class="mb-4 text-[15px] leading-relaxed text-body">
+          सिरोसिस में बने स्कार टिश्यू को पूरी तरह हटाया नहीं जा सकता। लेकिन सही समय पर देखभाल, जीवनशैली में सुधार और नियमित डॉक्टर की निगरानी से बीमारी की प्रगति धीमी करने और जटिलताओं का जोखिम कम करने का लक्ष्य रखा जाता है।
+        </p>
+        <p class="text-[15px] leading-relaxed text-body">
+          गंभीर लिवर फेलियर में ट्रांसप्लांट जैसे फैसले हेपेटोलॉजिस्ट की जाँच और रिपोर्ट के आधार पर ही लिए जाते हैं।
+        </p>
+      </div>
+      <img src="/images/clinical-report-review.webp" alt="लिवर की जांच रिपोर्ट की समीक्षा" width="1600" height="1068" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Consultation -->
+    <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold">लिवर से जुड़ी बीमारियों के लिए विशेषज्ञ से परामर्श लें</h2>
+      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
+        अनुभवी विशेषज्ञों से लिवर रोग की सही सलाह लें। आज ही अपना अपॉइंटमेंट बुक करें।
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">
+          {bookingLabel}
+        </a>
+        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+          कॉल करें
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-8 text-sm text-gray-600">
+      यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
+      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+    </p>
+  </div>
+</BaseLayout>

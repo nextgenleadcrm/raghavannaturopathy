@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, bookingLabel } from '../config/site';
+
+// Source: content/diabetes.md, design-reference/diabetes.html and Site-Content-Inventory.md.
+// Changes from the source text, per the inventory and CLAUDE.md rules:
+// - "outcome" sentences (HbA1c improvement, lower complication risk) are rewritten as aims
+// - removed the two comparison tables with allopathy (unsourced, comparative) and the dead #ref-* links
+// - removed "better than allopathy" claims
+// - the insulin section is rewritten as safety guidance: it no longer frames insulin as something to avoid,
+//   and it says clearly that prescribed medicine must not be changed or stopped without the doctor
+// The owner should review the removed material; see the handoff notes.
+const approach = [
+  {
+    title: 'शरीर का संतुलन',
+    text: 'शरीर लगातार ब्लड शुगर, इंसुलिन, हार्मोन और सूजन को संतुलित रखने की कोशिश करता है। हमारा दृष्टिकोण इसी प्राकृतिक संतुलन को सहारा देने पर आधारित है।',
+  },
+  {
+    title: 'मूल कारणों पर काम',
+    text: 'केवल शुगर के आंकड़े देखने के बजाय हम उन कारणों को पहचानते हैं जो इंसुलिन रेजिस्टेंस बढ़ाते हैं, जैसे गलत आहार, नींद की कमी, निष्क्रियता और तनाव।',
+  },
+  {
+    title: 'जीवनशैली आधारित योजना',
+    text: 'आहार, नियमित व्यायाम, नींद और तनाव प्रबंधन को योजना का मुख्य हिस्सा माना जाता है। प्रगति को ब्लड शुगर और अन्य रिपोर्ट्स से नियमित रूप से जांचा जाता है।',
+  },
+];
+
+const lifestyle = [
+  {
+    title: 'आहार',
+    text: 'कम ग्लाइसेमिक इंडेक्स वाला, पौष्टिक और फाइबर-युक्त आहार अपनाने का लक्ष्य रखा जाता है। यह ब्लड शुगर, वजन और लिपिड स्तर को संतुलित रखने में सहायक हो सकता है।',
+  },
+  {
+    title: 'व्यायाम और नींद',
+    text: 'नियमित शारीरिक गतिविधि और पर्याप्त नींद कार्डियोमेटाबॉलिक स्वास्थ्य से जुड़ी हैं और डायबिटीज़ के नियंत्रण में सहायक हो सकती हैं।',
+  },
+  {
+    title: 'तनाव प्रबंधन',
+    text: 'मेडिटेशन, योग और अन्य तनाव-नियंत्रण तकनीकें हार्मोनल स्ट्रेस-रिस्पॉन्स को प्रभावित कर सकती हैं, जिसका असर ब्लड प्रेशर और ब्लड शुगर पर पड़ता है।',
+  },
+];
+
+const insulinSafety = [
+  '<strong>लो ब्लड शुगर (हाइपोग्लाइसीमिया):</strong> पसीना, हाथ कांपना, तेज़ धड़कन, धुंधला दिखना या भ्रम होना इसके लक्षण हो सकते हैं। ऐसा होने पर तुरंत मीठा लें और अपने डॉक्टर से संपर्क करें। गंभीर स्थिति में अस्पताल जाएं।',
+  '<strong>इंजेक्शन की जगह बदलें:</strong> एक ही जगह बार-बार इंजेक्शन लगाने से त्वचा में गाँठ या सख़्ती बन सकती है, जिससे दवा का असर अनियमित हो सकता है। जगह बदलते रहें।',
+  '<strong>खुराक खुद न बदलें:</strong> इंसुलिन की खुराक, समय या मॉनिटरिंग में बदलाव केवल डॉक्टर की सलाह से करें।',
+];
+---
+
+<BaseLayout
+  title="Diabetes Care"
+  description="Diabetes care at Raghavan Naturopathy, Patna: a metabolic, lifestyle-based approach focused on blood sugar, insulin balance and regular monitoring. Book a consultation."
+>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <!-- Hero -->
+    <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक मेटाबॉलिक उपचार</p>
+        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">
+          शुगर मरीज़ों के लिए समग्र इलाज की नई दिशा
+        </h1>
+        <p class="mb-6 text-[15px] leading-relaxed text-body">
+          डायबिटीज का मेटाबॉलिक उपचार शरीर के पूरे मेटाबॉलिज़्म को सुधारकर ब्लड शुगर और इंसुलिन संतुलन को स्थिर करने पर केंद्रित होता है। इसका उद्देश्य सिर्फ शुगर कम करना नहीं, बल्कि इंसुलिन रेजिस्टेंस, सूजन, ऑक्सीडेटिव स्ट्रेस और हार्मोन असंतुलन जैसे मूल कारणों पर काम करना है।
+        </p>
+        <a
+          href={site.whatsappUrl}
+          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold text-white no-underline shadow-[0_0_0_2px_#0a1f5c] hover:bg-navy-hover hover:text-white"
+        >
+          {bookingLabel}
+        </a>
+      </div>
+      <img src="/images/doctor-consultation.webp" alt="डॉक्टर के साथ परामर्श" width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Important: keep prescribed medicines -->
+    <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
+      <p class="font-bold">अपनी दवाएं बंद या बदलने से पहले डॉक्टर से बात करें।</p>
+      <p class="mt-1 text-[14.5px] leading-relaxed">
+        यहाँ बताई गई जीवनशैली और देखभाल आपकी मौजूदा दवाओं या इंसुलिन की जगह नहीं लेती। कोई भी बदलाव अपने डॉक्टर की सलाह से ही करें।
+      </p>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="mb-10">
+      <h2 class="mb-2 text-2xl font-extrabold text-title">नेचुरोपैथी का दृष्टिकोण</h2>
+      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
+        नेचुरोपैथी को विज्ञान और प्रमाण की नज़र से समझना: शरीर कैसे काम करता है, प्रतिरक्षा और सूजन की भूमिका क्या है, और जीवनशैली का असर ब्लड शुगर, लिपिड प्रोफाइल, वजन, नींद और दर्द जैसे मापने योग्य परिणामों पर कैसे दिखता है।
+      </p>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        {
+          approach.map((a) => (
+            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
+              <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
+              <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Lifestyle -->
+    <section id="lifestyle" class="mb-10">
+      <h2 class="mb-2 text-2xl font-extrabold text-title">आहार, व्यायाम और तनाव प्रबंधन</h2>
+      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
+        डायबिटीज़ के लिए आम तौर पर आहार-चिकित्सा, व्यायाम, नींद सुधार और तनाव प्रबंधन जैसे उपाय अपनाए जाते हैं।
+      </p>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        {
+          lifestyle.map((l) => (
+            <article class="rounded-xl border border-sky-200 bg-sky-50/60 p-5">
+              <h3 class="mb-2 text-[16px] font-bold text-title">{l.title}</h3>
+              <p class="text-[14px] leading-relaxed text-body">{l.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Insulin safety -->
+    <section id="insulin-safety" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-2 text-xl font-extrabold text-navy">अगर आप इंसुलिन लेते हैं: ज़रूरी सावधानियाँ</h2>
+      <p class="mb-4 text-[15px] leading-relaxed text-body">
+        इंसुलिन सुरक्षित तरीके से लेने के लिए ये बातें ध्यान रखें:
+      </p>
+      <ul class="space-y-3 text-[15px] leading-relaxed text-body">
+        {
+          insulinSafety.map((s) => (
+            <li class="flex gap-3">
+              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+              <span set:html={s} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Consultation -->
+    <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold">अपने ब्लड शुगर को नियंत्रित करने के लिए डायबिटीज एक्सपर्ट से मिलें</h2>
+      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
+        अनुभवी विशेषज्ञों से डायबिटीज की सही और वैज्ञानिक सलाह प्राप्त करें। व्यक्तिगत जांच और मार्गदर्शन के लिए आज ही अपना अपॉइंटमेंट बुक करें।
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">
+          {bookingLabel}
+        </a>
+        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+          कॉल करें
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-8 text-sm text-gray-600">
+      यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
+      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+    </p>
+  </div>
+</BaseLayout>

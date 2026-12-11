@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Brand tokens from design-reference (CLAUDE.md "Site facts") */
+@theme {
+  --color-navy: #0a1f5c;
+  --color-navy-hover: #132f82;
+  --color-sky: #cdebf7;
+  --color-title: #111827;
+  --color-body: #1f2937;
+
+  --color-footer-navy: #041b7a;
+  --color-footer-navy-deep: #021257;
+  --color-footer-text: #071b75;
+  --color-footer-green: #16c75a;
+  --color-footer-green-hover: #11ad4c;
+  --color-footer-orange: #eb4d17;
+  --color-footer-orange-hover: #cc3e0e;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-body);
+  background: #fff;
+}

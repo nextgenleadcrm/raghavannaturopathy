@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, bookingLabel } from '../config/site';
+
+// Source: content/heart-diseases.md, design-reference/heart-diseases.html and Site-Content-Inventory.md.
+// Changes from the source text, per the inventory and CLAUDE.md rules:
+// - removed "cures heart disease at the root" and "freedom from machine dependence" style claims
+// - removed the comparison table and "better than allopathy" claims, and the dead #ref-* links
+// - removed the surgery-risk sections (alarmist, unsourced, and they set surgery against naturopathy).
+//   Heart surgery and stents are decided with a cardiologist, not avoided because of this site.
+// - added the emergency warning signs and the "do not stop heart medicines" note
+// The owner should review the removed material; see the handoff notes.
+const risks = [
+  'उच्च रक्तचाप (ब्लड प्रेशर)',
+  'बढ़ा हुआ कोलेस्ट्रॉल',
+  'मोटापा',
+  'मधुमेह (डायबिटीज़)',
+  'तनाव और नींद की कमी',
+];
+
+const approach = [
+  {
+    title: 'रक्त संचार और धमनियाँ',
+    text: 'संतुलित आहार, नियमित व्यायाम और तनाव नियंत्रण से रक्त संचार को सहारा देने और सूजन कम करने का लक्ष्य रखा जाता है।',
+  },
+  {
+    title: 'मेटाबॉलिज़्म पर काम',
+    text: 'व्यक्तिगत स्वास्थ्य मूल्यांकन के आधार पर डाइट प्लान, जीवनशैली सुधार और नियमित मॉनिटरिंग से हृदय पर पड़ने वाला अतिरिक्त दबाव कम करने की कोशिश की जाती है।',
+  },
+  {
+    title: 'सहायक गतिविधियाँ',
+    text: 'योग, प्राणायाम, ध्यान और हाइड्रोथेरेपी जैसी गतिविधियाँ तनाव और शरीर की ऊर्जा के स्तर पर सहायक हो सकती हैं।',
+  },
+];
+
+const emergencySigns = [
+  'सीने में दर्द, दबाव या जकड़न',
+  'सांस फूलना',
+  'बाएँ हाथ, जबड़े या पीठ में दर्द',
+  'अचानक पसीना आना या चक्कर आना',
+  'बेहोशी',
+];
+---
+
+<BaseLayout
+  title="Heart Diseases"
+  description="Heart care at Raghavan Naturopathy, Patna: a lifestyle and metabolic approach to blood pressure, cholesterol and other heart risk factors, alongside your cardiologist's care. Book a consultation."
+>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <!-- Emergency warning -->
+    <section id="emergency" class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
+      <p class="font-bold">सीने में दर्द या सांस फूलना हो तो तुरंत अस्पताल जाएं या आपातकालीन नंबर पर कॉल करें।</p>
+      <p class="mt-2 text-[14.5px] leading-relaxed">
+        नीचे दिए गए लक्षणों में से कोई भी दिखे तो इंतज़ार न करें:
+      </p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {
+          emergencySigns.map((s) => (
+            <li class="rounded-full bg-white px-3 py-1 text-sm font-semibold text-red-900">{s}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Hero -->
+    <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक मेटाबॉलिक उपचार</p>
+        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">स्वस्थ हृदय, सुरक्षित जीवन</h1>
+        <p class="mb-6 text-[15px] leading-relaxed text-body">
+          Raghavan Naturopathy में मेटाबॉलिक ट्रीटमेंट का उद्देश्य हृदय से जुड़े जोखिम कारकों पर काम करना है। उच्च रक्तचाप, बढ़ा हुआ कोलेस्ट्रॉल, मोटापा, मधुमेह और तनाव हृदय स्वास्थ्य पर असर डालने वाले प्रमुख कारण हैं, और इन्हें नियंत्रित करने के लिए प्राकृतिक और समग्र उपाय अपनाए जाते हैं।
+        </p>
+        <a
+          href={site.whatsappUrl}
+          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold text-white no-underline shadow-[0_0_0_2px_#0a1f5c] hover:bg-navy-hover hover:text-white"
+        >
+          {bookingLabel}
+        </a>
+      </div>
+      <img
+        src="/images/stethoscope-and-botanical-wellness-still-life.webp"
+        alt="स्टेथोस्कोप और प्राकृतिक जड़ी-बूटियाँ"
+        width="1600"
+        height="900"
+        class="h-72 w-full rounded-xl object-cover shadow-sm"
+      />
+    </section>
+
+    <!-- Medicines note -->
+    <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
+      <p class="font-bold">अपनी हृदय की दवाएं बंद या बदलने से पहले अपने डॉक्टर से बात करें।</p>
+      <p class="mt-1 text-[14.5px] leading-relaxed">
+        ब्लड प्रेशर, कोलेस्ट्रॉल या खून पतला करने की दवाएं अचानक बंद करना खतरनाक हो सकता है। यहाँ बताई गई जीवनशैली और देखभाल आपकी मौजूदा दवाओं की जगह नहीं लेती।
+      </p>
+    </section>
+
+    <!-- Risk factors -->
+    <section id="risk-factors" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold text-navy">हृदय रोग के मुख्य जोखिम कारक</h2>
+      <ul class="flex flex-wrap gap-2">
+        {
+          risks.map((r) => (
+            <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{r}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="mb-10">
+      <h2 class="mb-2 text-2xl font-extrabold text-title">नेचुरोपैथी का दृष्टिकोण</h2>
+      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
+        हमारा उद्देश्य शरीर की आंतरिक कार्यप्रणाली को संतुलित रखना और जीवनशैली में ऐसे बदलाव लाना है जो हृदय के लिए सहायक हों।
+      </p>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        {
+          approach.map((a) => (
+            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
+              <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
+              <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Care alongside doctor -->
+    <section id="with-doctor" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold text-navy">डॉक्टर के साथ मिलकर</h2>
+      <p class="text-[15px] leading-relaxed text-body">
+        हृदय की बीमारी में सर्जरी, स्टेंट या बायपास जैसे फैसले कार्डियोलॉजिस्ट के साथ मिलकर, आपकी रिपोर्ट्स देखकर लिए जाने चाहिए। हम सलाह देते हैं कि आप अपने डॉक्टर के निर्देश का पालन करें और नियमित फॉलो-अप जारी रखें।
+      </p>
+    </section>
+
+    <!-- Consultation -->
+    <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold">हृदय से जुड़े परामर्श के लिए अपॉइंटमेंट बुक करें</h2>
+      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
+        व्यक्तिगत जांच और मार्गदर्शन के लिए अनुभवी विशेषज्ञों से परामर्श लें।
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">
+          {bookingLabel}
+        </a>
+        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+          कॉल करें
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-8 text-sm text-gray-600">
+      यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
+      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+    </p>
+  </div>
+</BaseLayout>

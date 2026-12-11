@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, bookingLabel } from '../config/site';
+
+// Source: content/cancer.md and Site-Content-Inventory.md (line 100: do not repeat disease-page claims as promises).
+// Changes from the source text, per the inventory and CLAUDE.md rules:
+// - removed claims that the treatment is "safe and effective", "cures cancer at the root",
+//   "shrinks tumours", "improves tolerance to chemotherapy", or is better than surgery, chemotherapy or radiation
+// - removed the comparison table with allopathy and the "better than allopathy" sentence
+// - removed the passage that describes chemotherapy and radiation mainly as harmful. It was one-sided;
+//   the page now says those treatments are decided with the oncologist
+// - kept the prevention advice (tobacco, HPV and hepatitis B vaccination, regular checks), which is standard
+// - added a strong note: never skip or stop surgery, chemotherapy, radiation or other cancer treatment
+// - added emergency warning signs that patients on chemotherapy need to know (fever, bleeding, breathlessness)
+// The owner should review the removed material; see the handoff notes.
+const emergencySigns = [
+  'कीमोथेरेपी के दौरान 38°C (100.4°F) या उससे ज़्यादा बुखार या कंपकंपी',
+  'सांस लेने में तकलीफ़ या सीने में दर्द',
+  'खून बहना, काला मल या खून की उल्टी',
+  'लगातार उल्टी या दस्त, जिससे शरीर में पानी की कमी हो',
+  'भ्रम, बेहोशी या अचानक कमज़ोरी',
+];
+
+const support = [
+  {
+    title: 'पोषण',
+    text: 'संतुलित और पौध-आधारित आहार, पर्याप्त प्रोटीन और पानी। भूख और वज़न में बदलाव को डाइटीशियन और ऑन्कोलॉजिस्ट के साथ देखा जाता है।',
+  },
+  {
+    title: 'नींद और थकान',
+    text: 'नींद की समस्या और लगातार थकान मरीज़ की ताकत और मन पर असर डालती हैं। हल्के व्यायाम, नींद के नियमित समय और तनाव प्रबंधन से इन्हें सहारा दिया जा सकता है।',
+  },
+  {
+    title: 'मानसिक सहारा',
+    text: 'योग, प्राणायाम और ध्यान से तनाव और चिंता में राहत महसूस हो सकती है। यह मरीज़ और परिवार दोनों के लिए सहायक हो सकता है।',
+  },
+];
+
+const prevention = [
+  'तंबाकू और धूम्रपान से पूरी तरह दूरी',
+  'HPV और हेपेटाइटिस B का टीकाकरण (जहाँ लागू हो)',
+  'ऑन्कोलॉजिस्ट या डॉक्टर द्वारा बताई गई नियमित जाँच',
+];
+---
+
+<BaseLayout
+  title="Cancer Care"
+  description="Supportive care for cancer patients at Raghavan Naturopathy, Patna: nutrition, sleep, fatigue and stress support, always alongside the oncologist's treatment. Book a consultation."
+>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <!-- Strong notice -->
+    <section id="treatment-notice" class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
+      <p class="font-bold">कैंसर की सर्जरी, कीमोथेरेपी, रेडिएशन या दूसरे इलाज को रोकें या छोड़ें नहीं। कोई भी सहायक देखभाल केवल आपके ऑन्कोलॉजिस्ट की जानकारी और सलाह से ही अपनाएं।</p>
+    </section>
+
+    <!-- Emergency warning -->
+    <section id="emergency" class="mb-10 rounded-lg border border-red-200 bg-white px-5 py-4 text-red-900">
+      <p class="font-bold">इनमें से कोई लक्षण दिखे तो तुरंत अपने डॉक्टर से संपर्क करें या अस्पताल जाएं।</p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {
+          emergencySigns.map((s) => (
+            <li class="rounded-full bg-red-50 px-3 py-1 text-sm font-semibold text-red-900">{s}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Hero -->
+    <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक मेटाबॉलिक सहायक देखभाल</p>
+        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">
+          कैंसर मरीज़ों के लिए सहायक मेटाबॉलिक देखभाल
+        </h1>
+        <p class="mb-6 text-[15px] leading-relaxed text-body">
+          यह देखभाल आपके चल रहे कैंसर इलाज के साथ सहायक के रूप में दी जाती है। इसका उद्देश्य पोषण, नींद, थकान और तनाव में सुधार लाकर मरीज़ की जीवन-गुणवत्ता को सहारा देना है। यह कैंसर के इलाज का विकल्प नहीं है।
+        </p>
+        <a
+          href={site.whatsappUrl}
+          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold text-white no-underline shadow-[0_0_0_2px_#0a1f5c] hover:bg-navy-hover hover:text-white"
+        >
+          {bookingLabel}
+        </a>
+      </div>
+      <img src="/images/supportive-care-hands.webp" alt="सहारा और सहानुभूति का प्रतीक" width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Supportive care -->
+    <section id="support" class="mb-10">
+      <h2 class="mb-2 text-2xl font-extrabold text-title">सहायक देखभाल के क्षेत्र</h2>
+      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
+        नेचुरोपैथी के तरीके जैसे आहार, व्यायाम, नींद और तनाव प्रबंधन शरीर पर कैसे असर डालते हैं, यह समझाया जाता है। किसी भी बदलाव से पहले ऑन्कोलॉजिस्ट की राय ली जाती है।
+      </p>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        {
+          support.map((s) => (
+            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
+              <h3 class="mb-2 text-[16px] font-bold text-title">{s.title}</h3>
+              <p class="text-[14px] leading-relaxed text-body">{s.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Prevention -->
+    <section id="prevention" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold text-navy">रोकथाम और जाँच</h2>
+      <p class="mb-4 text-[15px] leading-relaxed text-body">
+        कैंसर के जोखिम को कम करने के लिए ये कदम अहम हैं:
+      </p>
+      <ul class="space-y-3 text-[15px] leading-relaxed text-body">
+        {
+          prevention.map((p) => (
+            <li class="flex gap-3">
+              <span class="mt-2 size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+              <span>{p}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Honest expectations -->
+    <section id="expectations" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
+      <div>
+        <h2 class="mb-4 text-2xl font-extrabold text-title">हर मरीज़ की स्थिति अलग है</h2>
+        <p class="text-[15px] leading-relaxed text-body">
+          कैंसर का प्रकार, स्टेज और इलाज की योजना हर मरीज़ में अलग होती है। सहायक देखभाल से हर मरीज़ को समान परिणाम मिलेगा, यह कोई वादा नहीं है। इसलिए इसे हमेशा ऑन्कोलॉजिस्ट और नियमित जाँच के आधार पर ही अपनाएं।
+        </p>
+      </div>
+      <img src="/images/doctor-consultation.webp" alt="डॉक्टर के साथ व्यक्तिगत परामर्श" width="1600" height="1067" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Consultation -->
+    <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold">कैंसर सहायक देखभाल के लिए परामर्श लें</h2>
+      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
+        अपने ऑन्कोलॉजिस्ट की सलाह के साथ अनुभवी विशेषज्ञों से मार्गदर्शन लें। आज ही अपना अपॉइंटमेंट बुक करें।
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">
+          {bookingLabel}
+        </a>
+        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+          कॉल करें
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-8 text-sm text-gray-600">
+      यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
+      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+    </p>
+  </div>
+</BaseLayout>

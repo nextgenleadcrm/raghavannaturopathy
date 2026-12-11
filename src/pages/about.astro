@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { bookingLabel } from '../config/site';
+
+// Source: content/about.md and design-reference/about.html.
+// TODO(team): team names differ between this page and the home page / footer
+// (home: Ratnesh, Vijay Raghavan; footer: Vaishali Choudhary, Sarita Kumari). Owner to confirm.
+
+const services = [
+  { title: 'कैंसर', text: 'आयुर्वेदिक चिकित्सा, इम्युनोमॉड्यूलेशन और इंटीग्रेटिव तकनीकों के माध्यम से।', href: '/cancer/' },
+  { title: 'हृदय रोग', text: 'हृदय स्वास्थ्य को बनाए रखने के लिए नैचुरोपैथी पद्धति।', href: '/heart-diseases/' },
+  { title: 'ऑटोइम्यून रोग', text: 'होलिस्टिक और वैज्ञानिक दृष्टिकोण से उपचार।', href: '/autoimmune-diseases/' },
+  { title: 'न्यूरोलॉजिकल समस्याएँ', text: 'तनाव, चिंता, माइग्रेन और नींद की समस्याओं का समाधान।', href: '/neurology/' },
+  { title: 'किडनी फेल्योर', text: 'गुर्दे की कार्यक्षमता सुधारने के लिए उपचार।', href: '/kidney/' },
+  { title: 'मधुमेह', text: 'रक्त शर्करा नियंत्रित करने के लिए आयुर्वेदिक और वैज्ञानिक दृष्टिकोण।', href: '/diabetes/' },
+];
+
+const team = [
+  'नैचुरोपैथ विजय राघवन',
+  'नैचुरोपैथ वैशाली चौधरी',
+  'नैचुरोपैथ सरिता',
+  'नैचुरोपैथ रूपेश कुमार',
+];
+
+const facilities = ['निशुल्क रहने की सुविधा', 'ट्रेनिंग और रिसर्च सेंटर', 'करियर और जॉब अवसर'];
+
+---
+
+<BaseLayout
+  title="About"
+  description="About Raghavan Naturopathy, Patna: led by Naturopath Vijay Raghavan (MBBS, MD), an integrative centre for chronic diseases, with a team focused on root-cause care."
+>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <!-- Hero -->
+    <section class="mb-6 rounded-2xl bg-gradient-to-br from-sky to-white px-8 py-10 shadow-sm max-md:px-5 max-md:py-7">
+      <h1 class="mb-4 text-[30px] leading-tight font-extrabold text-navy max-md:text-[22px]">
+        राघवन नैचुरोपैथी: स्वास्थ्य का एक नया दृष्टिकोण
+      </h1>
+      <p class="max-w-[820px] text-[15px] leading-relaxed text-body">
+        राघवन नैचुरोपैथी, नैचुरोपैथ विजय राघवन (एम.बी.बी.एस., एम.डी.) के नेतृत्व में, आयुर्वेद और नैचुरोपैथी के क्षेत्र में एक अग्रणी संस्थान है। हमारा उद्देश्य है – आपको स्वस्थ जीवन की ओर वापस ले जाना।
+      </p>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="mb-6 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-2 text-xl font-extrabold text-navy">हमारा दृष्टिकोण</h2>
+      <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
+      <p class="text-[14.5px] leading-relaxed text-body">
+        हमारा मानना है कि हर बीमारी का इलाज केवल दवाओं से नहीं, बल्कि जीवनशैली में सकारात्मक बदलाव, मानसिक संतुलन और आंतरिक विश्वास से भी संभव है। हमारी टीम आधुनिक विज्ञान और पारंपरिक चिकित्सा पद्धतियों का सम्मिलित उपयोग करके रोगियों को समग्र उपचार प्रदान करती है।
+      </p>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="mb-6">
+      <h2 class="mb-2 text-xl font-extrabold text-navy">हमारी सेवाएँ</h2>
+      <div class="mb-5 h-1 w-14 rounded bg-navy"></div>
+      <div class="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
+        {
+          services.map((s) => (
+            <a
+              href={s.href}
+              class="group flex items-start gap-3 rounded-xl border border-gray-200 border-l-4 border-l-navy bg-white p-5 no-underline shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <span class="mt-0.5 shrink-0 text-navy">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </span>
+              <span class="text-[14px] leading-relaxed text-body">
+                <strong class="block text-[15px] text-title group-hover:text-navy">{s.title}</strong>
+                {s.text}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Team + facilities -->
+    <section class="mb-6 grid grid-cols-2 gap-6 max-md:grid-cols-1">
+      <div id="team" class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+        <h2 class="mb-2 text-xl font-extrabold text-navy">हमारी टीम</h2>
+        <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
+        <ul class="flex flex-col gap-3">
+          {
+            team.map((name) => (
+              <li class="flex items-center gap-3 text-[14.5px] text-body">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky text-navy">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                {name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div id="facilities" class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+        <h2 class="mb-2 text-xl font-extrabold text-navy">हमारी सुविधाएँ</h2>
+        <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
+        <ul class="flex flex-col gap-3">
+          {
+            facilities.map((name) => (
+              <li class="flex items-center gap-3 text-[14.5px] text-body">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky text-navy">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                {name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Purpose -->
+    <section id="purpose" class="mb-6 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-2 text-xl font-extrabold text-navy">हमारा उद्देश्य</h2>
+      <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
+      <p class="text-[14.5px] leading-relaxed text-body">
+        हमारा उद्देश्य है रोगियों को केवल शारीरिक उपचार नहीं, बल्कि आत्मबल, आत्मविश्वास और जीवन के प्रति सकारात्मक दृष्टिकोण प्रदान करना। हम चाहते हैं कि हर रोगी स्वस्थ जीवन की ओर अग्रसर हो और एक सुखी, संतुलित और आत्मविश्वास से भरा जीवन जी सके।
+      </p>
+    </section>
+
+    <!-- Welcome strip -->
+    <section class="rounded-xl bg-navy px-7 py-6 text-center text-white max-md:px-5">
+      <p class="mb-4 text-[16px] font-semibold leading-relaxed">
+        राघवन नैचुरोपैथी में आपका स्वागत है, जहाँ आपका स्वास्थ्य हमारी प्राथमिकता है।
+      </p>
+      <a
+        href={`https://wa.me/919231421482`}
+        class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky"
+      >
+        {bookingLabel}
+      </a>
+    </section>
+  </div>
+</BaseLayout>

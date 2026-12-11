@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, bookingLabel } from '../config/site';
+
+// Source: content/autoimmune-diseases.md, design-reference/autoimmune-diseases.html and Site-Content-Inventory.md.
+// Changes from the source text, per the inventory and CLAUDE.md rules:
+// - removed claims that autoimmune disease, asthma, arthritis, gas and constipation are "fully cured"
+//   or that patients become free of medicines
+// - removed the "stop or avoid inhalers and gas tablets" warnings. They could lead a patient to stop
+//   medicine that is needed. Now: never stop prescribed medicine without a doctor.
+// - removed the comparison table with allopathy, the "better than allopathy" claims and dead #ref-* links
+// - removed the knee-plate and knee-replacement sections: they belong to a different condition
+//   (fracture and joint surgery), not to autoimmune disease
+// The owner should review the removed material; see the handoff notes.
+const what = [
+  'लगातार थकान और कमज़ोरी',
+  'जोड़ों में दर्द और सूजन',
+  'शरीर में दर्द',
+  'पेट से जुड़ी परेशानियाँ, जैसे गैस, कब्ज़ और अपच',
+  'सांस या थायरॉयड से जुड़ी समस्याएँ',
+];
+
+const approach = [
+  {
+    title: 'सूजन पर नियंत्रण',
+    text: 'ऑटोइम्यून रोगों में सूजन एक बड़ा कारक है। संतुलित और सूजन-विरोधी आहार, नींद और तनाव नियंत्रण से शरीर को सहारा देने का लक्ष्य रखा जाता है।',
+  },
+  {
+    title: 'मेटाबॉलिज़्म की जाँच',
+    text: 'पोषण की स्थिति (जैसे विटामिन D, B12) और हार्मोनल संतुलन की जाँच से योजना तय की जाती है, ताकि जीवनशैली सुधार व्यक्तिगत हो।',
+  },
+  {
+    title: 'डॉक्टर के साथ तालमेल',
+    text: 'नेचुरोपैथी की देखभाल आपके डॉक्टर के इलाज के साथ चलती है। जांच रिपोर्ट और दवाओं के बारे में फैसले डॉक्टर के परामर्श से ही लिए जाते हैं।',
+  },
+];
+
+const lifestyle = [
+  'संतुलित और पौष्टिक आहार',
+  'हल्का व्यायाम और योग',
+  'पर्याप्त नींद',
+  'तनाव प्रबंधन (ध्यान और श्वास अभ्यास)',
+  'नियमित डॉक्टर फॉलो-अप',
+];
+---
+
+<BaseLayout
+  title="Autoimmune Diseases"
+  description="Autoimmune care at Raghavan Naturopathy, Patna: a lifestyle and metabolic approach that works alongside your doctor's treatment. Book a consultation."
+>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <!-- Hero -->
+    <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">नेचुरोपैथिक मेटाबॉलिक उपचार</p>
+        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">ऑटोइम्यून रोग क्या है?</h1>
+        <p class="mb-6 text-[15px] leading-relaxed text-body">
+          ऑटोइम्यून रोग में शरीर की इम्यून सिस्टम गलती से अपनी ही स्वस्थ कोशिकाओं और अंगों पर हमला करने लगती है। इससे शरीर में लंबे समय तक सूजन रह सकती है। इसके लक्षण हर व्यक्ति में अलग हो सकते हैं।
+        </p>
+        <a
+          href={site.whatsappUrl}
+          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold text-white no-underline shadow-[0_0_0_2px_#0a1f5c] hover:bg-navy-hover hover:text-white"
+        >
+          {bookingLabel}
+        </a>
+      </div>
+      <img src="/images/doctor-report-laptop.webp" alt="डॉक्टर रिपोर्ट की समीक्षा करते हुए" width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Medicines note -->
+    <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
+      <p class="font-bold">अपनी दवाएं, इनहेलर या गैस की दवाएं बंद करने से पहले डॉक्टर से बात करें।</p>
+      <p class="mt-1 text-[14.5px] leading-relaxed">
+        अचानक दवा बंद करने से बीमारी बढ़ सकती है। यहाँ बताई गई देखभाल आपकी मौजूदा दवाओं का विकल्प नहीं है।
+      </p>
+    </section>
+
+    <!-- What it is / symptoms -->
+    <section id="symptoms" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold text-navy">आम लक्षण</h2>
+      <p class="mb-4 text-[15px] leading-relaxed text-body">
+        ऑटोइम्यून रोगों में ये लक्षण देखे जा सकते हैं। इनमें से कुछ लक्षण दूसरी बीमारियों में भी हो सकते हैं, इसलिए सही जांच ज़रूरी है:
+      </p>
+      <ul class="flex flex-wrap gap-2">
+        {
+          what.map((w) => (
+            <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{w}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="mb-10">
+      <h2 class="mb-2 text-2xl font-extrabold text-title">नेचुरोपैथी का दृष्टिकोण</h2>
+      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
+        हमारा उद्देश्य सूजन को कम करने और जीवनशैली को सहारा देने पर है। यह दृष्टिकोण डॉक्टर के इलाज की जगह नहीं लेता।
+      </p>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        {
+          approach.map((a) => (
+            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
+              <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
+              <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Lifestyle -->
+    <section id="lifestyle" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
+      <div>
+        <h2 class="mb-4 text-2xl font-extrabold text-title">जीवनशैली में सुधार</h2>
+        <ul class="space-y-3 text-[15px] leading-relaxed text-body">
+          {
+            lifestyle.map((l) => (
+              <li class="flex gap-3">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                <span>{l}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <img src="/images/yoga-outdoor-stretch.webp" alt="बाहर योग अभ्यास" width="1600" height="1009" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
+    </section>
+
+    <!-- Consultation -->
+    <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
+      <h2 class="mb-3 text-xl font-extrabold">ऑटोइम्यून समस्याओं के लिए विशेषज्ञ से परामर्श लें</h2>
+      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
+        विशेष ऑटोइम्यून देखभाल के लिए अपॉइंटमेंट बुक करें।
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">
+          {bookingLabel}
+        </a>
+        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+          कॉल करें
+        </a>
+      </div>
+    </section>
+
+    <p class="mt-8 text-sm text-gray-600">
+      यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
+      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+    </p>
+  </div>
+</BaseLayout>

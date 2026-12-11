@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import { site, bookingLabel } from '../config/site';
+
+// Diseases section cards. "Read More" points to the real disease pages (the old #kidney-care style anchors were dead).
+const diseases = [
+  {
+    title: 'Kidney',
+    href: '/kidney/',
+    text: 'Raghavan Naturopathy में किडनी फेल्योर और Kidney से जुड़ी बीमारियों का इलाज Metabolic, आयुर्वेदिक और वैज्ञानिक दृष्टिकोण से किया जाता है। यहाँ उपचार का उद्देश्य केवल बीमारी को नियंत्रित करना नहीं, बल्कि Kidneys की कार्यक्षमता को बेहतर बनाना और मरीज की जीवन गुणवत्ता को धीरे-धीरे सुधारना होता है, ताकि वह एक स्वस्थ और संतुलित जीवन जी सके।',
+    image: null,
+  },
+  {
+    title: 'Diabetes',
+    href: '/diabetes/',
+    text: 'Raghavan Naturopathy में Diabetes का इलाज पूरी तरह holistic और आयुर्वेदिक तरीके से किया जाता है, साथ ही वैज्ञानिक दृष्टिकोण भी अपनाया जाता है। हमारा उद्देश्य सिर्फ रक्त शर्करा को नियंत्रित करना नहीं है, बल्कि आपके दैनिक जीवन और जीवनशैली को सुधारकर आपको लंबे समय तक स्वस्थ और खुशहाल बनाए रखना है। मरीजों के साथ हमारा व्यवहार हमेशा समझदारी, ध्यान और भरोसे के साथ होता है।',
+    image: null,
+  },
+  {
+    title: 'Cancer',
+    href: '/cancer/',
+    text: 'हम Raghavan Naturopathy में कैंसर रोगियों को पूरी तरह holistic और सुरक्षित तरीके से इलाज प्रदान करते हैं। इसमें आयुर्वेदिक चिकित्सा, इम्यूनोमॉड्यूलेशन और दुनिया भर के इंटीग्रेटिव इलाज के तरीके शामिल हैं। हमारा उद्देश्य सिर्फ बीमारी को नियंत्रित करना नहीं, बल्कि रोगी की शक्ति, सहनशीलता और जीवन की गुणवत्ता को बढ़ाना है, ताकि वे मानसिक और शारीरिक रूप से मजबूत महसूस कर सकें।',
+    image: null,
+  },
+  {
+    title: 'Heart Diseases',
+    href: '/heart-diseases/',
+    text: 'हमारी Naturopathy पद्धति हृदय को स्वस्थ रखने में मदद करती है। यह केवल लक्षणों को नहीं बल्कि समस्या के मूल कारणों पर काम करती है, स्वस्थ आदतों को अपनाने में मार्गदर्शन देती है और दवाओं पर निर्भरता कम करने में मदद बनती है। हमारा उद्देश्य है कि मरीज लंबे समय तक अपने दिल और शरीर को मजबूत और तंदुरुस्त महसूस करें।',
+    image: null,
+  },
+  {
+    title: 'Neurology',
+    href: '/neurology/',
+    text: 'Raghavan Naturopathy में हम न्यूरोलॉजिकल और मानसिक स्वास्थ्य की समस्याओं का इलाज पूरी तरह holistic और वैज्ञानिक तरीके से करते हैं। हमारा लक्ष्य सिर्फ लक्षणों को कम करना नहीं, बल्कि मानसिक संतुलन और तंदुरुस्ती लौटाना है। इससे तनाव, चिंता, माइग्रेन और नींद की समस्याओं में राहत मिलती है।',
+    image: '/images/brain-health-and-neurological-symptoms.webp',
+  },
+  {
+    title: 'Autoimmune Diseases',
+    href: '/autoimmune-diseases/',
+    text: 'Raghavan Naturopathy में हम ऑटोइम्यून रोगों का इलाज पूरी तरह holistic और सुरक्षित तरीके से करते हैं। हमारे उपचार वैश्विक इंटीग्रेटिव और उन्नत तकनीकों से प्रेरित हैं। यह विशेष रूप से आर्थराइटिस (arthritis), अस्थमा (asthma), गैस जैसी पाचन समस्याओं और अन्य ऑटोइम्यून रोगों में लाभकारी है।',
+    image: null,
+  },
+];
+
+const protocolRows = [
+  ['विस्तृत मूल्यांकन', 'मेडिकल रिपोर्ट, लैब टेस्ट, स्कैनिंग और पूर्व उपचार इतिहास का विश्लेषण', 'रोग की वास्तविक स्थिति और गंभीरता समझना'],
+  ['जीवनशैली विश्लेषण', 'खान-पान, दिनचर्या, तनाव स्तर, नींद और शारीरिक गतिविधि का अध्ययन', 'रोग के मूल कारण (Root Cause) की पहचान'],
+  ['शारीरिक प्रकृति आकलन', 'बॉडी टाइप, मेटाबॉलिज्म, इम्यून रिस्पॉन्स और अंगों की कार्यक्षमता का परीक्षण', 'व्यक्तिगत उपचार दिशा तय करना'],
+  ['वैज्ञानिक प्रोटोकॉल डिज़ाइन', 'शोध-आधारित पोषण, डिटॉक्स, मेटाबॉलिक थेरेपी व प्राकृतिक उपचार संयोजन', 'सुरक्षित और प्रभावी उपचार योजना बनाना'],
+  ['निरंतर मॉनिटरिंग', 'नियमित फॉलोअप, रिपोर्ट तुलना और आवश्यक संशोधन', 'उपचार की सटीकता और परिणाम सुनिश्चित करना'],
+  ['परिणाम आधारित सुधार', 'शरीर की प्रतिक्रिया के अनुसार प्रोटोकॉल में सुधार', 'तेज और स्थायी रिकवरी सुनिश्चित करना'],
+];
+
+const whyUs = [
+  ['केवल लक्षण नहीं, मूल कारण पर फोकस :', 'हम उपचार की शुरुआत बीमारी की जड़ (Root Cause) को पहचानकर करते हैं, ताकि परिणाम स्थायी और प्रभावी हों।'],
+  ['विस्तृत केस स्टडी और रिपोर्ट विश्लेषण :', 'आपकी पूरी मेडिकल हिस्ट्री और जांच रिपोर्ट्स की गहन समीक्षा के बाद एक व्यक्तिगत उपचार योजना तैयार की जाती है।'],
+  ['चरणबद्ध और व्यवस्थित प्रोग्राम :', 'डाइट प्लान, लाइफस्टाइल सुधार, प्राकृतिक थेरेपी और नियमित फॉलो-अप को एक संरचित क्रम में लागू किया जाता है।'],
+  ['निरंतर मॉनिटरिंग और अपडेट :', 'आपकी प्रगति को नियमित रूप से ट्रैक किया जाता है और ज़रूरत पड़ने पर प्लान में आवश्यक बदलाव किए जाते हैं।'],
+];
+
+const expertise = [
+  ['क्लिनिकल अनुभव और गहन विश्लेषण', 'हर केस को विस्तार से समझकर सटीक दिशा तय की जाती है।'],
+  ['डेटा-आधारित डिजिटल कंसल्टेशन', 'रिपोर्ट्स और स्वास्थ्य डेटा के आधार पर वैज्ञानिक सलाह दी जाती है।'],
+  ['स्पष्ट लक्ष्य के साथ संरचित प्रोग्राम', 'डाइट प्लान, दैनिक दिनचर्या और निर्धारित हेल्थ गोल्स के साथ व्यवस्थित उपचार।'],
+  ['सुरक्षित और सरल नेचुरल रूटीन', 'ऐसा प्रोटोकॉल जिसे आप आसानी से घर से फॉलो कर सकें।'],
+];
+
+const onlineSupport = [
+  ['वीडियो और ऑडियो कंसल्टेशन', 'घर बैठे विशेषज्ञ से सीधा मार्गदर्शन।'],
+  ['नियमित फॉलो-अप कॉल सपोर्ट', 'प्रगति की समीक्षा और आवश्यक संशोधन।'],
+  ['व्हाट्सएप/कॉल पर त्वरित सहायता', 'डाइट या रूटीन से जुड़े सवालों का तुरंत समाधान।'],
+  ['लगातार मॉनिटरिंग और चेक-इन', 'ताकि सुधार की प्रक्रिया स्थिर और प्रभावी बनी रहे।'],
+];
+
+const inspirations = [
+  ['Max Gerson', 'जर्मन मूल के चिकित्सक, जिन्होंने Gerson Therapy विकसित की। उनका मानना था कि डिटॉक्सिफिकेशन और पोषण-संतुलन से शरीर की स्व-चिकित्सा क्षमता को सक्रिय किया जा सकता है।'],
+  ['Joel Wallach', 'नेचुरोपैथ और शोधकर्ता, जिन्होंने पोषक तत्वों की कमी को कई रोगों की जड़ माना। उनकी पुस्तक Dead Doctors Don\'t Lie ने वैश्विक स्तर पर पोषण-चर्चा को प्रभावित किया।'],
+  ['Thomas N. Seyfried', 'बायोलॉजी प्रोफेसर और शोधकर्ता, जो कैंसर को एक मेटाबॉलिक बीमारी के रूप में देखते हैं। उनकी पुस्तक Cancer as a Metabolic Disease में माइटोकॉन्ड्रियल कार्य और कीटोजेनिक डाइट के महत्व पर प्रकाश डाला गया है।'],
+  ['Joseph Mercola', 'प्राकृतिक स्वास्थ्य के प्रबल समर्थक और लेखक। उनकी पुस्तक The No-Grain Diet तथा समग्र स्वास्थ्य दृष्टिकोण ने वैकल्पिक चिकित्सा में नई चर्चा को जन्म दिया।'],
+];
+
+// Topical photos for cards that have no image of their own. Inspiration cards
+// use topical photos instead of the named people's portraits (not ours to use).
+const diseaseImages: Record<string, string> = {
+  Kidney: '/images/clinical-report-review.webp',
+  Diabetes: '/images/lab-sample-analysis.webp',
+  'Heart Diseases': '/images/stethoscope-and-botanical-wellness-still-life.webp',
+  Cancer: '/images/supportive-care-hands.webp',
+  'Autoimmune Diseases': '/images/yoga-outdoor-stretch.webp',
+};
+// Portraits cut from the photo supplied from the existing site (self-hosted copies).
+const inspirationImages = [
+  '/images/inspiration-max-gerson.webp',
+  '/images/inspiration-joel-wallach.webp',
+  '/images/inspiration-thomas-seyfried.webp',
+  '/images/inspiration-joseph-mercola.webp',
+];
+
+const bookingHref = site.whatsappUrl;
+---
+
+<BaseLayout
+  title="Home"
+  description="Raghavan Naturopathy, Patna: metabolic and natural treatment for kidney, diabetes, liver, autoimmune and other chronic diseases. Book an appointment."
+>
+  <!-- Hero -->
+  <section
+    id="home"
+    class="relative flex min-h-[460px] items-center bg-sky bg-cover bg-right bg-no-repeat px-6 py-12 max-md:min-h-0 max-md:px-4 max-md:py-9"
+    style="background-image: linear-gradient(90deg, rgba(232,247,253,0.86) 0%, rgba(218,242,251,0.72) 52%, rgba(205,235,247,0.12) 78%, rgba(205,235,247,0) 100%), url('/images/hand-holding-a-blue-stethoscope.webp');"
+  >
+    <div class="mx-auto w-full max-w-[1060px] pl-12 max-lg:pl-4 max-md:pl-0">
+      <div class="max-w-[660px]">
+        <h1 class="mb-4 text-2xl leading-[1.38] font-extrabold text-title max-lg:text-[21px] max-md:text-[18.5px] max-md:leading-[1.42]">
+          हमारा एक ही उद्देश्य है – आपको फिर से एक स्वस्थ, खुशहाल और सक्रिय जीवन की ओर लौटाना।!
+        </h1>
+        <p class="mb-6 text-[13.5px] leading-[1.68] text-body max-md:text-[13px]">
+          अगर आप किसी भी बीमारी से परेशान हैं और लंबे समय से असरदार इलाज की तलाश में हैं, तो <strong class="font-bold text-title">RAGHAVAN NATUROPATHY PATNA</strong> आपके लिए एक भरोसेमंद विकल्प है। यहाँ इलाज सिर्फ लक्षणों पर नहीं, बल्कि बीमारी की जड़ पर किया जाता है। हम <strong class="font-bold text-title">SCIENTIFIC रूप से प्रमाणित METABOLIC</strong> उपचार के माध्यम से शरीर के प्राकृतिक संतुलन को सुधारते हैं, ताकि रोग का समाधान <strong class="font-bold text-title">स्थायी और सुरक्षित</strong> तरीके से हो सके। हमारा मानना है कि सही मार्गदर्शन और प्राकृतिक उपचार से शरीर खुद को ठीक करने की क्षमता रखता है।
+        </p>
+        <a
+          href={bookingHref}
+          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold leading-tight text-white shadow-[0_0_0_2px_#0a1f5c] transition hover:-translate-y-px hover:bg-navy-hover hover:text-white"
+        >
+          {bookingLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scientific protocol -->
+  <section id="scientific-protocol" class="mx-auto my-5 w-full max-w-[1200px] rounded-2xl border border-[#e3edf6] bg-gradient-to-b from-white to-[#f8fbfe] px-6 py-9 shadow-[0_12px_32px_rgba(13,71,122,0.06)] max-md:px-3.5 max-md:py-6">
+    <div class="mb-6 max-w-[740px]">
+      <span class="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#e6f1fa] px-3 py-1 text-xs font-bold text-[#0d477a]">
+        वैज्ञानिक और सुरक्षित उपचार प्रणाली
+      </span>
+      <h2 class="mb-3 text-[28px] leading-tight font-extrabold text-[#0d477a] max-md:text-xl">
+        वैज्ञानिक शोध पर आधारित प्रोटोकॉल से सुरक्षित और प्रभावी इलाज
+      </h2>
+      <p class="text-sm leading-relaxed text-[#4b5563]">
+        हम “वन-साइज-फिट्स-ऑल” पद्धति नहीं अपनाते। हर मरीज की मेडिकल रिपोर्ट, जीवनशैली, शारीरिक प्रकृति और रोग की स्थिति को गहराई से समझकर एक व्यक्तिगत और वैज्ञानिक रूप से संरचित प्रोटोकॉल तैयार किया जाता है, ताकि उपचार सटीक और प्रभावी हो।
+      </p>
+    </div>
+
+    <div class="grid grid-cols-[1.2fr_0.8fr] items-start gap-7 max-[980px]:grid-cols-1">
+      <div class="overflow-x-auto rounded-[10px] border border-[#c5d6e6] bg-white shadow-[0_6px_18px_rgba(13,71,122,0.05)]">
+        <table class="w-full border-collapse text-[12.8px] leading-relaxed">
+          <thead>
+            <tr class="bg-[#d7e8f5] text-[#0d477a]">
+              <th class="border-b-2 border-r border-[#b5cce0] px-3 py-3 font-bold">चरण</th>
+              <th class="border-b-2 border-r border-[#b5cce0] px-3 py-3 font-bold">क्या किया जाता है</th>
+              <th class="border-b-2 border-[#b5cce0] px-3 py-3 font-bold">उद्देश्य</th>
+            </tr>
+          </thead>
+          <tbody>
+            {protocolRows.map(([step, what, aim], i) => (
+              <tr class={i % 2 === 1 ? 'bg-[#f4f9fd]' : ''}>
+                <td class="w-[23%] border-b border-r border-[#c5d6e6] px-3 py-2.5 text-center font-bold text-[#0d477a]">{step}</td>
+                <td class="w-[44%] border-b border-r border-[#c5d6e6] px-3 py-2.5 text-[#1f2937]">{what}</td>
+                <td class="w-[33%] border-b border-[#c5d6e6] px-3 py-2.5 font-medium text-[#1f2937]">{aim}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-3.5">
+          <img src="/images/clinical-report-review.webp" alt="क्लिनिकल रिपोर्ट की समीक्षा" width="1600" height="1068" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+          <img src="/images/lab-sample-analysis.webp" alt="लैब में सैंपल का विश्लेषण" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+        </div>
+        <div class="grid grid-cols-[1.25fr_0.75fr] items-center gap-3.5">
+          <img src="/images/lab-microscope-research.webp" alt="प्रयोगशाला में माइक्रोस्कोप से शोध" width="1067" height="1600" loading="lazy" class="h-[178px] w-full rounded-xl object-cover" />
+          <img src="/images/healthy-food-bowl.webp" alt="ताज़ी सब्ज़ियों और फलों की थाली" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+        </div>
+        <div class="rounded-[10px] border border-[#d6e4f0] border-l-4 border-l-[#1665a8] bg-white p-4.5 shadow-[0_6px_18px_rgba(13,71,122,0.05)]">
+          <h3 class="mb-3 flex items-center gap-2 text-xl font-extrabold text-[#1665a8]">
+            <svg class="size-5.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>हमारी विशेषता</span>
+          </h3>
+          <ul class="space-y-1.5 text-[13px] font-semibold leading-normal text-[#1f2937]">
+            <li>1. “वन-साइज-फिट्स-ऑल” पद्धति नहीं</li>
+            <li>2. हर मरीज के लिए अलग और वैज्ञानिक दृष्टिकोण</li>
+            <li>3. सुरक्षित, नियंत्रित और मॉनिटर किया गया उपचार</li>
+            <li>4. जड़ से सुधार पर फोकस</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section id="why-choose-us" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
+    <div class="grid grid-cols-[1.08fr_0.92fr] items-center gap-8 max-[900px]:grid-cols-1">
+      <div>
+        <h2 class="mb-5 text-[28px] leading-tight font-extrabold text-[#1d368a] max-md:text-xl">क्यों चुनें हमें?</h2>
+        <ul class="flex flex-col gap-3.5">
+          {whyUs.map(([label, text], i) => (
+            <li class="flex items-start gap-2.5 rounded-lg border border-gray-200 border-l-[3px] border-l-[#1d368a] bg-[#fafbff] px-3.5 py-3 text-[13.8px] leading-relaxed text-body">
+              <span class="font-bold text-[#1d368a]">{i + 1}.</span>
+              <svg class="mt-0.5 size-4 shrink-0 text-[#1d368a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><span class="font-bold text-title">{label}</span> {text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="overflow-hidden rounded-[10px] border border-gray-200 shadow-[0_10px_24px_rgba(17,24,39,0.08)]">
+          <img src="/images/doctor-report-laptop.webp" alt="डॉक्टर रिपोर्ट की समीक्षा करते हुए" width="1600" height="1067" loading="lazy" class="h-[290px] w-full rounded-none border-0 object-cover max-[900px]:h-60 max-[560px]:h-[200px]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modern naturopathy -->
+  <section id="modern-naturopathy" class="mx-auto my-6 w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
+    <div class="mx-auto mb-7 max-w-[820px] text-center">
+      <h2 class="mb-2.5 text-[27px] leading-snug font-extrabold text-[#0c2876] max-md:text-xl">
+        मॉडर्न नेचुरोपैथी – परंपरा और टेक्नोलॉजी का संतुलित संगम
+      </h2>
+      <p class="text-[13px] leading-relaxed text-[#4b5563]">
+        हम प्राकृतिक चिकित्सा की गहराई को आधुनिक तकनीक के साथ जोड़ते हैं, ताकि जटिल और लंबे समय से चली आ रही समस्याओं पर भी व्यवस्थित, चरणबद्ध और प्रभावी तरीके से काम किया जा सके। हमारी संपूर्ण व्यवस्था इस प्रकार डिज़ाइन की गई है कि हर मरीज को संरचित और परिणाम-उन्मुख देखभाल मिल सके।
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 items-start gap-7 max-md:grid-cols-1">
+      <div class="flex flex-col gap-5">
+        <div class="rounded-xl border border-[#dce6f7] bg-gradient-to-b from-white to-[#f6f9ff] p-5.5 shadow-[0_8px_24px_rgba(12,40,118,0.05)]">
+          <h3 class="mb-3.5 text-xl font-extrabold text-[#1342b8]">विशेषज्ञता जिस पर आप भरोसा कर सकते हैं</h3>
+          <ul class="flex flex-col gap-3">
+            {expertise.map(([title, sub]) => (
+              <li class="flex items-start gap-2 text-[13px] leading-normal text-body">
+                <svg class="mt-0.5 size-3.5 shrink-0 text-[#1342b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <div>
+                  <span class="block font-bold text-title">{title}</span>
+                  <span class="block text-[12.2px] text-[#4b5563]">{sub}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <img src="/images/doctor-consultation.webp" alt="डॉक्टर के साथ परामर्श" width="1600" height="1067" loading="lazy" class="h-[245px] w-full rounded-xl object-cover max-md:h-[220px]" />
+      </div>
+
+      <div class="flex flex-col gap-5">
+        <img
+          src="/images/stethoscope-and-botanical-wellness-still-life.webp"
+          alt="स्टेथोस्कोप और प्राकृतिक जड़ी-बूटियों के साथ वेलनेस"
+          width="800"
+          height="600"
+          loading="lazy"
+          class="h-[245px] w-full rounded-xl border border-[#dce6f7] object-cover shadow-[0_10px_24px_rgba(12,40,118,0.08)] max-md:h-[220px]"
+        />
+        <div class="rounded-xl border border-[#dce6f7] bg-gradient-to-b from-white to-[#f6f9ff] p-5.5 shadow-[0_8px_24px_rgba(12,40,118,0.05)]">
+          <h3 class="mb-3 text-xl font-extrabold text-[#1b6ec2]">निरंतर ऑनलाइन सपोर्ट सिस्टम</h3>
+          <p class="mb-3.5 text-[12.8px] leading-relaxed text-[#4b5563]">
+            हमारी देखभाल केवल परामर्श तक सीमित नहीं रहती, बल्कि पूरे उपचार काल में आपका साथ निभाती है।
+          </p>
+          <ul class="flex flex-col gap-3">
+            {onlineSupport.map(([title, sub]) => (
+              <li class="flex items-start gap-2 text-[13px] leading-normal text-body">
+                <svg class="mt-0.5 size-3.5 shrink-0 text-[#1b6ec2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <div>
+                  <span class="block font-bold text-title">{title}</span>
+                  <span class="block text-[12.2px] text-[#4b5563]">{sub}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inspirations -->
+  <section id="inspirations" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5">
+    <h2 class="mb-2.5 text-2xl font-extrabold text-title">Our Inspirations – हमारी प्रेरणाएँ</h2>
+    <p class="mb-6 max-w-[820px] text-[13.5px] leading-relaxed text-[#4b5563]">
+      हमारी उपचार पद्धति उन अग्रणी विचारकों और शोधकर्ताओं से प्रेरित है जिन्होंने आधुनिक स्वास्थ्य विज्ञान को नई दिशा दी। उनका कार्य हमें बीमारी को केवल लक्षणों से नहीं, बल्कि उसकी जड़ और मेटाबॉलिक आधार से समझने की प्रेरणा देता है।
+    </p>
+    <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
+      {inspirations.map(([name, text], i) => (
+        <article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <img src={inspirationImages[i]} alt={name} width="470" height="376" loading="lazy" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
+          <h3 class="mb-1.5 text-[15px] font-bold text-title">0{i + 1}. {name}</h3>
+          <p class="text-[12.8px] leading-relaxed text-body">{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Problems we help with -->
+  <section id="diseases" class="w-full bg-sky/40 px-6 py-12 max-md:px-4">
+    <div class="mx-auto max-w-[1180px]">
+      <h2 class="mb-6 text-2xl font-extrabold text-title">किन-किन समस्याओं में हम मदद करते हैं</h2>
+      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
+        {diseases.map((d) => (
+          <article class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            {(d.image ?? diseaseImages[d.title]) ? (
+              <img src={d.image ?? diseaseImages[d.title]} alt={d.title} width="1600" height="1067" loading="lazy" class="h-44 w-full object-cover" />
+            ) : (
+              <ImagePlaceholder label={d.title} class="h-44 rounded-none border-0 border-b" />
+            )}
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="mb-2 text-lg font-bold text-navy">{d.title}</h3>
+              <p class="mb-4 flex-1 text-[13px] leading-relaxed text-body">{d.text}</p>
+              <a href={d.href} class="self-start text-sm font-semibold text-navy hover:text-navy-hover hover:underline">Read More →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
+    <h2 class="mb-6 text-2xl font-extrabold text-title">Raghavan Naturopathy, पटना में हमारे विशेषज्ञ नेचुरोपैथ</h2>
+    <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
+      <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
+        <ImagePlaceholder label="Naturopath Ratnesh" class="h-44 w-40 shrink-0 max-md:w-full" />
+        <div>
+          <h3 class="mb-2 text-lg font-bold text-navy">Naturopath Ratnesh</h3>
+          <p class="text-[13px] leading-relaxed text-body">
+            <strong>Naturopath Ratnesh</strong> एक वैज्ञानिक शोध-आधारित (Scientific Research Based) नेचुरोपैथ हैं, जिन्हें Metabolic चिकित्सा के क्षेत्र में 15 वर्षों का गहरा अनुभव प्राप्त है। वे Naturopath विजय राघवन के साथ मिलकर Under-working Research और Chronic Studies पर निरंतर कार्य कर रहे हैं।
+          </p>
+        </div>
+      </article>
+      <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
+        <ImagePlaceholder label="Naturopath Vijay Raghavan" class="h-44 w-40 shrink-0 max-md:w-full" />
+        <div>
+          <h3 class="mb-2 text-lg font-bold text-navy">Naturopath Vijay Raghavan</h3>
+          <p class="text-[13px] leading-relaxed text-body">
+            Naturopath विजय राघवन (MBBS, MD) एक अनुभवी और संवेदनशील चिकित्सक हैं, जो हर मरीज को परिवार के सदस्य की तरह समझते और उसका इलाज करते हैं। उनका मानना है कि बीमारी को केवल दवाओं से दबाने के बजाय, उसके कारण को समझकर सही और Metabolic इलाज करना चाहिए।
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Centre + why it's different -->
+  <section id="about-centre" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
+    <div class="grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
+      <div>
+        <h2 class="mb-4 text-2xl leading-snug font-extrabold text-title">Raghavan Naturopathy Patna, जहाँ हर मरीज को परिवार की तरह समझा जाता है।</h2>
+        <p class="mb-4 text-[13.5px] leading-relaxed text-body">
+          Raghavan Naturopathy Patna में हम अपने हर मरीज को सिर्फ मरीज नहीं, बल्कि परिवार का हिस्सा मानकर देखभाल करते हैं। हर इलाज में ध्यान, संवेदनशीलता और भरोसा शामिल होता है, ताकि मरीज सुरक्षित और आत्मविश्वास के साथ स्वस्थ जीवन की ओर बढ़ सकें।
+        </p>
+        <p class="text-[13.5px] leading-relaxed text-body">
+          Naturopath विजय राघवन (एम.बी.बी.एस., एम.डी.) के नेतृत्व में, <strong class="text-title">राघवन नैचुरोपैथी</strong> आयुर्वेद और नैचुरोपैथी में देश के अग्रणी मेटाबॉलिक और नैचुरोपैथी अस्पतालों में से एक है। हम आधुनिक शोध, लगातार डॉक्टर ट्रेनिंग, समग्र उपचार और प्रत्येक मरीज के लिए व्यक्तिगत समाधान के माध्यम से हेल्थकेयर में नई क्रांति ला रहे हैं।
+        </p>
+      </div>
+      <ImagePlaceholder label="Raghavan Naturopathy Patna सेशन" class="h-72" />
+    </div>
+  </section>
+
+  <!-- New life section -->
+  <section id="new-life" class="mx-auto w-full max-w-[1180px] px-6 pb-4 max-md:px-3.5">
+    <h2 class="mb-4 text-2xl font-extrabold text-title">राघवन नैचुरोपैथी – सिर्फ़ इलाज नहीं, बल्कि नए जीवन की शुरुआत।</h2>
+    <p class="mb-4 text-[13.5px] leading-relaxed text-body">
+      राघवन नैचुरोपैथी केवल एक इलाज का केंद्र नहीं है, बल्कि रोगियों के लिए <strong class="text-title">एक नया जीवन अनुभव</strong> भी प्रदान करता है। देश और विदेश से आने वाले मरीजों की बेहतर देखभाल के लिए यहाँ <strong class="text-title">निःशुल्क रहने की सुविधा</strong> उपलब्ध है, जिससे वे पूरी तरह निश्चिंत होकर अपना इलाज करवा सकें।
+    </p>
+    <p class="mb-4 text-[13.5px] leading-relaxed text-body">
+      यहाँ केवल शारीरिक उपचार नहीं किया जाता, बल्कि हर व्यक्ति को <strong class="text-title">आत्मबल, आत्मविश्वास और जीवन के प्रति सकारात्मक दृष्टिकोण</strong> भी दिया जाता है। हम रोगियों को यह महसूस कराते हैं कि स्वस्थ जीवन केवल दवाओं पर निर्भर नहीं, बल्कि अपने अंदर के विश्वास और जीवनशैली में सकारात्मक बदलाव से भी संभव है।
+    </p>
+    <p class="mb-6 text-[13.5px] leading-relaxed text-body">
+      राघवन नैचुरोपैथी का उद्देश्य है रोगियों को ऐसी राह दिखाना, जिससे वे न केवल आज <strong class="text-title">स्वस्थ</strong> हों, बल्कि आने वाले कल में भी <strong class="text-title">सुखी, संतुलित और आत्मविश्वास से भरा जीवन</strong> जी सकें।
+    </p>
+    <div class="flex flex-wrap gap-2.5 text-sm font-semibold text-navy">
+      <span class="rounded-full bg-sky px-4 py-1.5">इलाज नहीं, बदलाव की शुरुआत</span>
+      <span class="rounded-full bg-sky px-4 py-1.5">सकारात्मक जीवनशैली, बेहतर कल</span>
+      <span class="rounded-full bg-sky px-4 py-1.5">आपकी सेहत, हमारी प्राथमिकता</span>
+    </div>
+  </section>
+
+  <!-- Why our treatment is different -->
+  <section id="our-approach" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
+    <h2 class="mb-4 text-2xl font-extrabold text-title">हमारा उपचार अलग क्यों है?</h2>
+    <ul class="mb-5 grid grid-cols-2 gap-3 text-[14px] font-semibold text-navy max-md:grid-cols-1">
+      <li class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5">रूट-कॉज़ आधारित उपचार</li>
+      <li class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5">व्यक्तिगत उपचार प्रोटोकॉल</li>
+      <li class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5">एडवांस मेटाबॉलिक अप्रोच</li>
+      <li class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5">नियमित मॉनिटरिंग और सुधार</li>
+      <li class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5">पारदर्शिता और नैतिक चिकित्सा</li>
+    </ul>
+    <p class="mb-8 text-[13.5px] leading-relaxed text-body">
+      राघवन नैचुरोपैथी में हमारा उपचार केवल लक्षणों को दबाने तक सीमित नहीं है। हम बीमारी की जड़ (Root Cause) को पहचानकर वैज्ञानिक और संरचित प्राकृतिक चिकित्सा के माध्यम से उपचार करते हैं। यही हमारी सबसे बड़ी विशेषता है।
+    </p>
+
+    <h2 class="mb-4 text-2xl font-extrabold text-title">मरीज हम पर विश्वास क्यों करते हैं?</h2>
+    <p class="mb-4 text-[13.5px] leading-relaxed text-body">
+      राघवन नैचुरोपैथी में मरीजों का विश्वास हमारी सबसे बड़ी पूंजी है। हमारा उपचार केवल लक्षणों को दबाने तक सीमित नहीं रहता, बल्कि हम बीमारी के मूल कारण की गहराई से जांच करते हैं। हर मरीज की मेडिकल रिपोर्ट, जीवनशैली, शारीरिक स्थिति और रोग की अवस्था को ध्यान में रखकर वैज्ञानिक और व्यक्तिगत उपचार योजना तैयार की जाती है।
+    </p>
+    <p class="mb-8 text-[13.5px] leading-relaxed text-body">
+      हम पारदर्शिता में विश्वास रखते हैं — मरीज को उसकी स्थिति, संभावित सुधार और उपचार की प्रक्रिया के बारे में स्पष्ट जानकारी दी जाती है। उपचार के दौरान नियमित मॉनिटरिंग, रिपोर्ट की समीक्षा और आवश्यक संशोधन किए जाते हैं, जिससे परिणाम स्थिर और सुरक्षित रहें।
+    </p>
+
+    <div class="rounded-xl bg-navy p-7 text-white">
+      <h2 class="mb-3 text-xl font-extrabold">हमारा वादा</h2>
+      <p class="mb-5 text-[13.5px] leading-relaxed text-white/95">
+        Raghavan Naturopathy में हमारा उद्देश्य केवल उपचार देना नहीं, बल्कि हर मरीज के साथ विश्वास और जिम्मेदारी का रिश्ता बनाना है। हम विज्ञान-आधारित प्राकृतिक चिकित्सा पद्धति के माध्यम से किडनी फेलियर, डायबिटीज और अन्य क्रॉनिक रोगों पर व्यवस्थित एवं जड़ से काम करते हैं।
+      </p>
+      <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">कॉल करें</a>
+    </div>
+  </section>
+</BaseLayout>

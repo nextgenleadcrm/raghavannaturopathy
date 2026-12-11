@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, bookingLabel } from '../config/site';
 import { rich } from '../lib/rich';
@@ -37,7 +38,7 @@ const d = autoimmuneDiseases;
           {bookingLabel}
         </a>
       </div>
-      <img src={d.image.src} alt={d.image.alt} width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+      <img src={url(d.image.src)} alt={d.image.alt} width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
     <!-- Medicines note -->
@@ -96,7 +97,7 @@ const d = autoimmuneDiseases;
           }
         </ul>
       </div>
-      <img src={d.lifestyle.image.src} alt={d.lifestyle.image.alt} width="1600" height="1009" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
+      <img src={url(d.lifestyle.image.src)} alt={d.lifestyle.image.alt} width="1600" height="1009" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
     <!-- Consultation -->
@@ -117,7 +118,7 @@ const d = autoimmuneDiseases;
 
     <p class="mt-8 text-sm text-gray-600">
       यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
-      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+      <a href={url("/medical-disclaimer/")} class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
     </p>
   </div>
 </BaseLayout>

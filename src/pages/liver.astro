@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, bookingLabel } from '../config/site';
 import { rich } from '../lib/rich';
@@ -54,7 +55,7 @@ const d = liver;
           {bookingLabel}
         </a>
       </div>
-      <img src={d.image.src} alt={d.image.alt} width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
+      <img src={url(d.image.src)} alt={d.image.alt} width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
     <!-- Medicines note -->
@@ -109,7 +110,7 @@ const d = liver;
           {d.cirrhosis.p2}
         </p>
       </div>
-      <img src={d.cirrhosis.image.src} alt={d.cirrhosis.image.alt} width="1600" height="1068" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
+      <img src={url(d.cirrhosis.image.src)} alt={d.cirrhosis.image.alt} width="1600" height="1068" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
     <!-- Consultation -->
@@ -130,7 +131,7 @@ const d = liver;
 
     <p class="mt-8 text-sm text-gray-600">
       यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
-      <a href="/medical-disclaimer/" class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
+      <a href={url("/medical-disclaimer/")} class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
     </p>
   </div>
 </BaseLayout>

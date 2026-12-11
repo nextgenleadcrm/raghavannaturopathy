@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import { site, bookingLabel } from '../config/site';
@@ -22,7 +23,7 @@ const bookingHref = site.whatsappUrl;
   <section
     id="home"
     class="relative flex min-h-[460px] items-center bg-sky bg-cover bg-right bg-no-repeat px-6 py-12 max-md:min-h-0 max-md:px-4 max-md:py-9"
-    style="background-image: linear-gradient(90deg, rgba(232,247,253,0.86) 0%, rgba(218,242,251,0.72) 52%, rgba(205,235,247,0.12) 78%, rgba(205,235,247,0) 100%), url('/images/hand-holding-a-blue-stethoscope.webp');"
+    style={`background-image: linear-gradient(90deg, rgba(232,247,253,0.86) 0%, rgba(218,242,251,0.72) 52%, rgba(205,235,247,0.12) 78%, rgba(205,235,247,0) 100%), url('${url("/images/hand-holding-a-blue-stethoscope.webp")}');`}
   >
     <div class="mx-auto w-full max-w-[1060px] pl-12 max-lg:pl-4 max-md:pl-0">
       <div class="max-w-[660px]">
@@ -80,12 +81,12 @@ const bookingHref = site.whatsappUrl;
 
       <div class="flex flex-col gap-4">
         <div class="grid grid-cols-2 gap-3.5">
-          <img src="/images/clinical-report-review.webp" alt="क्लिनिकल रिपोर्ट की समीक्षा" width="1600" height="1068" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
-          <img src="/images/lab-sample-analysis.webp" alt="लैब में सैंपल का विश्लेषण" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+          <img src={url("/images/clinical-report-review.webp")} alt="क्लिनिकल रिपोर्ट की समीक्षा" width="1600" height="1068" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+          <img src={url("/images/lab-sample-analysis.webp")} alt="लैब में सैंपल का विश्लेषण" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
         </div>
         <div class="grid grid-cols-[1.25fr_0.75fr] items-center gap-3.5">
-          <img src="/images/lab-microscope-research.webp" alt="प्रयोगशाला में माइक्रोस्कोप से शोध" width="1067" height="1600" loading="lazy" class="h-[178px] w-full rounded-xl object-cover" />
-          <img src="/images/healthy-food-bowl.webp" alt="ताज़ी सब्ज़ियों और फलों की थाली" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+          <img src={url("/images/lab-microscope-research.webp")} alt="प्रयोगशाला में माइक्रोस्कोप से शोध" width="1067" height="1600" loading="lazy" class="h-[178px] w-full rounded-xl object-cover" />
+          <img src={url("/images/healthy-food-bowl.webp")} alt="ताज़ी सब्ज़ियों और फलों की थाली" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
         </div>
         <div class="rounded-[10px] border border-[#d6e4f0] border-l-4 border-l-[#1665a8] bg-white p-4.5 shadow-[0_6px_18px_rgba(13,71,122,0.05)]">
           <h3 class="mb-3 flex items-center gap-2 text-xl font-extrabold text-[#1665a8]">
@@ -117,7 +118,7 @@ const bookingHref = site.whatsappUrl;
       </div>
       <div>
         <div class="overflow-hidden rounded-[10px] border border-gray-200 shadow-[0_10px_24px_rgba(17,24,39,0.08)]">
-          <img src="/images/doctor-report-laptop.webp" alt="डॉक्टर रिपोर्ट की समीक्षा करते हुए" width="1600" height="1067" loading="lazy" class="h-[290px] w-full rounded-none border-0 object-cover max-[900px]:h-60 max-[560px]:h-[200px]" />
+          <img src={url("/images/doctor-report-laptop.webp")} alt="डॉक्टर रिपोर्ट की समीक्षा करते हुए" width="1600" height="1067" loading="lazy" class="h-[290px] w-full rounded-none border-0 object-cover max-[900px]:h-60 max-[560px]:h-[200px]" />
         </div>
       </div>
     </div>
@@ -150,12 +151,12 @@ const bookingHref = site.whatsappUrl;
             ))}
           </ul>
         </div>
-        <img src="/images/doctor-consultation.webp" alt="डॉक्टर के साथ परामर्श" width="1600" height="1067" loading="lazy" class="h-[245px] w-full rounded-xl object-cover max-md:h-[220px]" />
+        <img src={url("/images/doctor-consultation.webp")} alt="डॉक्टर के साथ परामर्श" width="1600" height="1067" loading="lazy" class="h-[245px] w-full rounded-xl object-cover max-md:h-[220px]" />
       </div>
 
       <div class="flex flex-col gap-5">
         <img
-          src="/images/stethoscope-and-botanical-wellness-still-life.webp"
+          src={url("/images/stethoscope-and-botanical-wellness-still-life.webp")}
           alt="स्टेथोस्कोप और प्राकृतिक जड़ी-बूटियों के साथ वेलनेस"
           width="800"
           height="600"
@@ -192,7 +193,7 @@ const bookingHref = site.whatsappUrl;
     <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
       {inspirations.map(({ name, text, image }, i) => (
         <article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <img src={image} alt={name} width="470" height="376" loading="lazy" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
+          <img src={url(image)} alt={name} width="470" height="376" loading="lazy" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
           <h3 class="mb-1.5 text-[15px] font-bold text-title">0{i + 1}. {name}</h3>
           <p class="text-[12.8px] leading-relaxed text-body">{text}</p>
         </article>
@@ -208,14 +209,14 @@ const bookingHref = site.whatsappUrl;
         {diseases.map((d) => (
           <article class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             {d.image ? (
-              <img src={d.image} alt={d.title} width="1600" height="1067" loading="lazy" class="h-44 w-full object-cover" />
+              <img src={url(d.image)} alt={d.title} width="1600" height="1067" loading="lazy" class="h-44 w-full object-cover" />
             ) : (
               <ImagePlaceholder label={d.title} class="h-44 rounded-none border-0 border-b" />
             )}
             <div class="flex flex-1 flex-col p-5">
               <h3 class="mb-2 text-lg font-bold text-navy">{d.title}</h3>
               <p class="mb-4 flex-1 text-[13px] leading-relaxed text-body">{d.text}</p>
-              <a href={d.href} class="self-start text-sm font-semibold text-navy hover:text-navy-hover hover:underline">{L.readMore}</a>
+              <a href={url(d.href)} class="self-start text-sm font-semibold text-navy hover:text-navy-hover hover:underline">{L.readMore}</a>
             </div>
           </article>
         ))}

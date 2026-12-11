@@ -1,3 +1,4 @@
+import { url } from '../lib/url';
 import { useEffect, useRef, useState } from 'react';
 import { site, diseaseNav, mainNav, bookingLabel } from '../config/site';
 
@@ -34,7 +35,7 @@ export default function Header() {
     };
   }, []);
 
-  const isActive = (href: string) => path === href;
+  const isActive = (href: string) => path === url(href);
   const diseaseActive = diseaseNav.some((d) => isActive(d.href));
 
   const linkClass = (active: boolean) =>
@@ -52,9 +53,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#e5ebf3] bg-white">
       <div className="relative mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-2 md:px-6">
-        <a href="/" aria-label={site.brandName} className="inline-flex shrink-0 items-center no-underline">
+        <a href={url("/")} aria-label={site.brandName} className="inline-flex shrink-0 items-center no-underline">
           <img
-            src="/images/logo.png"
+            src={url("/images/logo.png")}
             alt="RAGHAVAN NATUROPATHY"
             width="1410"
             height="723"
@@ -89,7 +90,7 @@ export default function Header() {
           aria-label="Main Navigation"
           className={`${mobileOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col gap-1 border-t border-[#e5ebf3] bg-white px-4 pt-3 pb-5 shadow-[0_12px_24px_rgba(10,31,92,0.08)] md:static md:flex md:flex-1 md:flex-row md:items-center md:justify-end md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
         >
-          <a href={mainNav[0].href} aria-current={isActive(mainNav[0].href) ? 'page' : undefined} className={`${linkClass(isActive(mainNav[0].href))} py-2.5 md:py-1`}>
+          <a href={url(mainNav[0].href)} aria-current={isActive(mainNav[0].href) ? 'page' : undefined} className={`${linkClass(isActive(mainNav[0].href))} py-2.5 md:py-1`}>
             {mainNav[0].label}
           </a>
 
@@ -126,7 +127,7 @@ export default function Header() {
               {diseaseNav.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={url(item.href)}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`block whitespace-nowrap px-3.5 py-2 text-sm no-underline hover:bg-sky/60 ${
                     isActive(item.href) ? 'font-semibold text-navy' : 'text-body'
@@ -141,7 +142,7 @@ export default function Header() {
           {mainNav.slice(1).map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={url(item.href)}
               aria-current={isActive(item.href) ? 'page' : undefined}
               className={`${linkClass(isActive(item.href))} py-2.5 md:py-1`}
             >

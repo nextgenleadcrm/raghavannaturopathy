@@ -70,12 +70,7 @@
         "src": "/images/healthy-food-bowl.webp",
         "alt": "ताज़ी सब्ज़ियों से बनी संतुलित थाली"
       },
-      "figures": [
-        {
-          "alt": "डॉक्टर परामर्श और मेटाबॉलिक जांच",
-          "src": "/images/doctor-consultation.webp"
-        }
-      ]
+      "figures": []
     },
     {
       "id": "comparison",

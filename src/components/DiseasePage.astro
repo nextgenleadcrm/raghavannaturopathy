@@ -94,7 +94,7 @@ const itemHtml = (i: string | Item) =>
         )}
       </div>
       {s.table && s.tableStyle === 'live' && (
-        <div class="mb-4 overflow-x-auto rounded-xl border border-[#dce6f2]">
+        <div class="mt-8 mb-4 overflow-x-auto rounded-xl border border-[#dce6f2]">
           <table class="w-full border-collapse text-left text-[15px] text-body">
             <thead>
               <tr class="bg-[#eef4fc]">
@@ -114,7 +114,7 @@ const itemHtml = (i: string | Item) =>
         </div>
       )}
       {s.table && s.tableStyle !== 'live' && (
-        <div class="mb-4 overflow-x-auto">
+        <div class="mt-8 mb-4 overflow-x-auto">
           <table class="w-full border-collapse text-left t-body text-body">
             <thead>
               <tr class="border-b border-gray-200">
@@ -136,21 +136,17 @@ const itemHtml = (i: string | Item) =>
   })}
 
   <!-- Consultation -->
-  <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
-    <h2 class="t-h2 mb-3">{d.consultation.heading}</h2>
-    <p class="t-body mb-5 text-white/95">{d.consultation.intro}</p>
+  <section id="consultation" class="rounded-xl border border-gray-200 bg-white p-7 text-navy shadow-sm max-md:p-5">
+    <h2 class="t-h2 mb-3 text-navy">{d.consultation.heading}</h2>
+    <p class="t-body mb-5 text-navy">{d.consultation.intro}</p>
     <div class="flex flex-wrap gap-3">
-      <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky" target="_blank" rel="noopener noreferrer">
+      <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-navy px-4 py-2 text-sm font-bold text-white no-underline hover:bg-navy-hover" target="_blank" rel="noopener noreferrer">
         {bookingLabel}
       </a>
-      <a href="#patna-clinic" class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+      <a href="#patna-clinic" class="inline-flex items-center rounded border border-navy px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-navy/5">
         कॉल करें
       </a>
     </div>
   </section>
 
-  <p class="mt-8 text-sm text-gray-600">
-    यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है। किसी भी दवा या उपचार को बदलने से पहले अपने डॉक्टर से बात करें।
-    <a href={url("/medical-disclaimer/")} class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
-  </p>
 </div>

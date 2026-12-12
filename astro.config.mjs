@@ -3,11 +3,14 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
+// The dev server runs at the root (http://localhost:4321/). Builds keep the
+// GitHub Pages project path, https://nextgenleadcrm.github.io/raghavannaturopathy/.
+const isDev = process.argv.includes('dev');
+
 // https://astro.build/config
 export default defineConfig({
-  // Live at https://nextgenleadcrm.github.io/raghavannaturopathy/ (GitHub Pages project site).
   site: 'https://nextgenleadcrm.github.io',
-  base: '/raghavannaturopathy',
+  base: isDev ? '/' : '/raghavannaturopathy',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

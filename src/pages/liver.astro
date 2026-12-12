@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, bookingLabel } from '../config/site';
 import { rich } from '../lib/rich';
 import liver from '../content/diseases/liver.json';
+import Figures from '../components/Figures.astro';
 
 // Source: content/liver.md, design-reference (liver) and Site-Content-Inventory.md.
 // Changes from the source text, per the inventory and CLAUDE.md rules:
@@ -18,6 +19,10 @@ import liver from '../content/diseases/liver.json';
 // - the source's hepatic-encephalopathy and ascites statements are kept as information only,
 //   with a clear emergency warning
 // The owner should review the removed material; see the handoff notes.
+// Latest change: content restored to match the live page wording (comparison table, "better than
+// allopathy", cirrhosis cure-style heading, herbal/detox bullet, fasting line). The approach and
+// monitoring sections, which the live page does not show, were removed. Layout and styling are unchanged.
+// Owner and medical review is needed; these claims are kept as the owner asked, to be reviewed later.
 const d = liver;
 ---
 
@@ -42,10 +47,10 @@ const d = liver;
     <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
       <div>
         <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">{d.eyebrow}</p>
-        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">
+        <h1 class="t-h1 mb-4 text-title">
           {d.title}
         </h1>
-        <p class="mb-6 text-[15px] leading-relaxed text-body">
+        <p class="t-body mb-6 text-body">
           {d.intro}
         </p>
         <a
@@ -61,69 +66,136 @@ const d = liver;
     <!-- Medicines note -->
     <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
       <p class="font-bold">{d.medicines.title}</p>
-      <p class="mt-1 text-[14.5px] leading-relaxed">
+      <p class="t-body mt-1">
         {d.medicines.text}
       </p>
     </section>
 
-    <!-- Approach -->
-    <section id="approach" class="mb-10">
-      <h2 class="mb-2 text-2xl font-extrabold text-title">{d.approach.heading}</h2>
-      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
-        {d.approach.intro}
-      </p>
-      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
-        {
-          d.approach.items.map((a) => (
-            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
-              <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
-              <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
-            </article>
-          ))
-        }
+    <!-- Liver failure -->
+    <section id="failure" class="mb-10">
+      <h2 class="t-h2 mb-4 text-title">{d.failure.heading}</h2>
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <div>
+          {
+            d.failure.paragraphs.map((p) => (
+              <p class="t-body mb-4 text-body">{p}</p>
+            ))
+          }
+        </div>
+        <Figures items={d.failure.figures} stack />
       </div>
     </section>
 
-    <!-- Monitoring -->
-    <section id="monitoring" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">{d.monitoring.heading}</h2>
-      <p class="mb-4 text-[15px] leading-relaxed text-body">
-        {d.monitoring.intro}
-      </p>
-      <ul class="flex flex-wrap gap-2">
-        {
-          d.monitoring.items.map((m) => (
-            <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{m}</li>
-          ))
-        }
-      </ul>
+    <!-- Naturopathy: scientific view -->
+    <section id="science" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+      <h2 class="t-h2 mb-3 text-navy">{d.science.heading}</h2>
+      <p class="t-body mb-5 text-body">{d.science.intro}</p>
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <div>
+          <h3 class="t-h3 mb-2 text-title">{d.science.principlesHeading}</h3>
+          <ul class="mb-5 list-disc space-y-2 pl-6 text-[15px] leading-relaxed text-body">
+            {d.science.principles.map((p) => <li>{p}</li>)}
+          </ul>
+          <h3 class="t-h3 mb-2 text-title">{d.science.howHeading}</h3>
+          <p class="t-body mb-3 text-body">{d.science.how}</p>
+          <ul class="list-disc space-y-2 pl-6 text-[15px] leading-relaxed text-body">
+            {d.science.items.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+        <Figures items={d.science.figures} stack />
+      </div>
     </section>
 
-    <!-- Cirrhosis / honest expectations -->
+    <!-- Naturopathy vs allopathy -->
+    <section id="comparison" class="mb-10">
+      <h2 class="t-h2 mb-3 text-title">{d.comparison.heading}</h2>
+      <p class="t-body mb-5 text-body">{d.comparison.intro}</p>
+      <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+        <table class="w-full border-collapse text-left text-[15px]">
+          <thead class="bg-sky text-navy">
+            <tr>
+              {d.comparison.table.headers.map((h) => <th class="px-4 py-3 font-bold">{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              d.comparison.table.rows.map((row) => (
+                <tr class="border-t border-gray-200">
+                  {row.map((cell) => <td class="px-4 py-3 text-body">{cell}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fatty liver -->
+    <section id="fatty-liver" class="mb-10">
+      <h2 class="t-h2 mb-4 text-title">{d.fattyLiver.heading}</h2>
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <div>
+          {
+            d.fattyLiver.paragraphs.map((p) => (
+              <p class="t-body mb-4 text-body">{p}</p>
+            ))
+          }
+        </div>
+        <Figures items={d.fattyLiver.figures} stack />
+      </div>
+    </section>
+
+    <!-- Cirrhosis -->
     <section id="cirrhosis" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
       <div>
-        <h2 class="mb-4 text-2xl font-extrabold text-title">{d.cirrhosis.heading}</h2>
-        <p class="mb-4 text-[15px] leading-relaxed text-body">
-          {d.cirrhosis.p1}
-        </p>
-        <p class="text-[15px] leading-relaxed text-body">
-          {d.cirrhosis.p2}
-        </p>
+        <h2 class="t-h2 mb-4 text-title">{d.cirrhosis.heading}</h2>
+        {
+          d.cirrhosis.paragraphs.map((p) => (
+            <p class="t-body mb-4 text-body">{p}</p>
+          ))
+        }
       </div>
       <img src={url(d.cirrhosis.image.src)} alt={d.cirrhosis.image.alt} width="1600" height="1068" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
     </section>
 
+    <!-- Hepatitis -->
+    <section id="hepatitis" class="mb-10">
+      <h2 class="t-h2 mb-4 text-title">{d.hepatitis.heading}</h2>
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <div>
+          {
+            d.hepatitis.paragraphs.map((p) => (
+              <p class="t-body mb-4 text-body">{p}</p>
+            ))
+          }
+        </div>
+        <Figures items={d.hepatitis.figures} stack />
+      </div>
+      <h3 class="t-h3 mb-3 text-title">{d.hepatitis.subheading}</h3>
+      {
+        d.hepatitis.subparagraphs.map((p) => (
+          <p class="t-body mb-4 text-body">{p}</p>
+        ))
+      }
+      <div class="mb-4"><Figures items={d.hepatitis.subFigures} /></div>
+      <p class="t-body mb-3 text-body">{d.hepatitis.intro}</p>
+      <ul class="mb-4 list-disc space-y-2 pl-6 text-[15px] leading-relaxed text-body">
+        {d.hepatitis.items.map((i) => <li><strong>{i.title}:</strong> {i.text}</li>)}
+      </ul>
+      <p class="t-body text-body">{d.hepatitis.closing}</p>
+    </section>
+
     <!-- Consultation -->
     <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold">{d.consultation.heading}</h2>
-      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
+      <h2 class="t-h2 mb-3">{d.consultation.heading}</h2>
+      <p class="t-body mb-5 text-white/95">
         {d.consultation.intro}
       </p>
       <div class="flex flex-wrap gap-3">
         <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky" target="_blank" rel="noopener noreferrer">
           {bookingLabel}
         </a>
-        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
+        <a href="#patna-clinic" class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
           कॉल करें
         </a>
       </div>

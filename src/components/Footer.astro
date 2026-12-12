@@ -2,7 +2,7 @@
 import { url } from '../lib/url';
 // Site footer (static, no JS): contact band, four columns (brand, diseases,
 // Patna clinic, links) and a bottom bar with copyright and a short disclaimer.
-import { site, footerDiseases, socialLinks } from '../config/site';
+import { site, diseaseNav, socialLinks } from '../config/site';
 
 // Each social icon uses its platform's brand colour on a white tile.
 const socialColor: Record<string, string> = {
@@ -23,7 +23,7 @@ const footerLinks = [
 const formatPhone = (n: string) => `${n.slice(0, 5)} ${n.slice(5)}`;
 
 const headingClass =
-  'mb-4 inline-block border-b-2 border-sky pb-1 text-[15px] font-bold tracking-wide text-white';
+  'mb-4 inline-block border-b-2 border-sky pb-1 t-h3 text-white';
 const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:underline underline-offset-4';
 ---
 
@@ -105,14 +105,14 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
     <nav aria-label="Diseases">
       <h3 class={headingClass}>रोग</h3>
       <ul class="space-y-1.5">
-        {footerDiseases.map((item) => (
+        {diseaseNav.map((item) => (
           <li><a href={url(item.href)} class={linkClass}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <!-- Patna clinic -->
-    <div class="max-sm:order-last max-sm:col-span-2">
+    <div id="patna-clinic" class="scroll-mt-24 max-sm:order-last max-sm:col-span-2">
       <h3 class={headingClass}>पटना क्लिनिक</h3>
       <address class="flex gap-2.5 text-sky/90 not-italic">
         <svg class="mt-1 size-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -149,8 +149,7 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
     <div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-2 px-6 py-4 text-xs text-sky/80 max-md:px-4">
       <p>{site.copyright}</p>
       <p>
-        यह जानकारी डॉक्टर की सलाह का विकल्प नहीं है।{' '}
-        <a href={url("/medical-disclaimer/")} class="text-sky underline underline-offset-4 hover:text-white">Medical Disclaimer</a>
+        यह जानकारी डॉक्टर की सलाह का विकल्प नहीं है।
       </p>
     </div>
   </div>

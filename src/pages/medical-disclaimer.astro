@@ -21,7 +21,7 @@ import disclaimer from '../content/pages/disclaimer.json';
       <Fragment set:html={rich(disclaimer.draft)} />
     </div>
 
-    <h1 class="mb-2 text-[30px] font-extrabold leading-tight text-navy max-md:text-2xl">{disclaimer.title}</h1>
+    <h1 class="t-h1 mb-2 text-navy">{disclaimer.title}</h1>
     <p class="mb-8 text-sm text-gray-500">{disclaimer.lastUpdatedLabel} {disclaimer.lastUpdated}</p>
 
     <div class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
@@ -32,7 +32,7 @@ import disclaimer from '../content/pages/disclaimer.json';
     {
       disclaimer.sections.map((s) => (
         <section class="mb-8">
-          <h2 class="mb-3 text-xl font-extrabold text-navy">{s.heading}</h2>
+          <h2 class="t-h2 mb-3 text-navy">{s.heading}</h2>
           {s.before?.map((p) => (
             <p class="mb-3">
               <Fragment set:html={rich(p)} />
@@ -43,7 +43,7 @@ import disclaimer from '../content/pages/disclaimer.json';
     }
 
     <section class="mb-2">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">{disclaimer.questions.heading}</h2>
+      <h2 class="t-h2 mb-3 text-navy">{disclaimer.questions.heading}</h2>
       <p>
         {disclaimer.questions.text}
         <a href={site.whatsappUrl} class="font-semibold text-navy underline underline-offset-4" target="_blank" rel="noopener noreferrer">{disclaimer.questions.phone}</a>.

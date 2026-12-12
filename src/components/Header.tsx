@@ -122,8 +122,10 @@ export default function Header() {
             </button>
             <div
               id="diseases-menu"
-              className={`${diseasesOpen ? 'block' : 'hidden'} w-full pl-3 md:absolute md:left-0 md:top-full md:mt-2 md:w-auto md:min-w-[210px] md:rounded-md md:border md:border-[#dce6f2] md:bg-white md:py-1.5 md:pl-0 md:shadow-[0_12px_28px_rgba(10,31,92,0.14)] md:group-hover:block`}
+              className={`${diseasesOpen ? 'block' : 'hidden'} w-full pl-3 md:absolute md:left-0 md:top-full md:w-auto md:pt-2 md:pl-0 md:group-hover:block`}
             >
+              {/* The top padding above keeps the hover area connected to the button, so the menu stays open while the pointer moves down. */}
+              <div className="md:min-w-[210px] md:rounded-md md:border md:border-[#dce6f2] md:bg-white md:py-1.5 md:shadow-[0_12px_28px_rgba(10,31,92,0.14)]">
               {diseaseNav.map((item) => (
                 <a
                   key={item.href}
@@ -136,6 +138,7 @@ export default function Header() {
                   {item.label}
                 </a>
               ))}
+              </div>
             </div>
           </div>
 

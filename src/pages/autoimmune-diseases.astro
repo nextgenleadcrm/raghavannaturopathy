@@ -1,124 +1,17 @@
 ---
-import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, bookingLabel } from '../config/site';
-import { rich } from '../lib/rich';
+import DiseasePage from '../components/DiseasePage.astro';
 import autoimmuneDiseases from '../content/diseases/autoimmune-diseases.json';
-
-// Source: content/autoimmune-diseases.md, design-reference/autoimmune-diseases.html and Site-Content-Inventory.md.
-// Changes from the source text, per the inventory and CLAUDE.md rules:
-// - removed claims that autoimmune disease, asthma, arthritis, gas and constipation are "fully cured"
-//   or that patients become free of medicines
-// - removed the "stop or avoid inhalers and gas tablets" warnings. They could lead a patient to stop
-//   medicine that is needed. Now: never stop prescribed medicine without a doctor.
-// - removed the comparison table with allopathy, the "better than allopathy" claims and dead #ref-* links
-// - removed the knee-plate and knee-replacement sections: they belong to a different condition
-//   (fracture and joint surgery), not to autoimmune disease
-// The owner should review the removed material; see the handoff notes.
-const d = autoimmuneDiseases;
+// Wording follows the live autoimmune page. Omitted per CLAUDE.md: the claim that
+// symptoms are "fully cured" without medicines, the inhaler and gas-medicine harm
+// lists (they advise stopping medicines), the knee-plate and knee-replacement
+// sections (off-topic here, and they claim metabolic treatment improves surgery
+// recovery), the arthritis "long-term relief" claim, and the allopathy comparison.
 ---
 
 <BaseLayout
   title="Autoimmune Diseases"
   description="Autoimmune care at Raghavan Naturopathy, Patna: a lifestyle and metabolic approach that works alongside your doctor's treatment. Book a consultation."
 >
-  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
-    <!-- Hero -->
-    <section class="mb-10 grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
-      <div>
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-navy">{d.eyebrow}</p>
-        <h1 class="mb-4 text-[30px] leading-snug font-extrabold text-title max-md:text-2xl">{d.title}</h1>
-        <p class="mb-6 text-[15px] leading-relaxed text-body">
-          {d.intro}
-        </p>
-        <a
-          href={site.whatsappUrl}
-          class="inline-block rounded-[2px] bg-navy px-[18px] py-2.5 text-xs font-semibold text-white no-underline shadow-[0_0_0_2px_#0a1f5c] hover:bg-navy-hover hover:text-white"
-         target="_blank" rel="noopener noreferrer">
-          {bookingLabel}
-        </a>
-      </div>
-      <img src={url(d.image.src)} alt={d.image.alt} width="1600" height="1067" class="h-72 w-full rounded-xl object-cover shadow-sm" />
-    </section>
-
-    <!-- Medicines note -->
-    <section id="medicines" class="mb-10 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
-      <p class="font-bold">{d.medicines.title}</p>
-      <p class="mt-1 text-[14.5px] leading-relaxed">
-        {d.medicines.text}
-      </p>
-    </section>
-
-    <!-- What it is / symptoms -->
-    <section id="symptoms" class="mb-10 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">{d.symptoms.heading}</h2>
-      <p class="mb-4 text-[15px] leading-relaxed text-body">
-        {d.symptoms.intro}
-      </p>
-      <ul class="flex flex-wrap gap-2">
-        {
-          d.symptoms.items.map((w) => (
-            <li class="rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-navy">{w}</li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <!-- Approach -->
-    <section id="approach" class="mb-10">
-      <h2 class="mb-2 text-2xl font-extrabold text-title">{d.approach.heading}</h2>
-      <p class="mb-6 max-w-[820px] text-[15px] leading-relaxed text-body">
-        {d.approach.intro}
-      </p>
-      <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
-        {
-          d.approach.items.map((a) => (
-            <article class="rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-5 shadow-sm">
-              <h3 class="mb-2 text-[16px] font-bold text-title">{a.title}</h3>
-              <p class="text-[14px] leading-relaxed text-body">{a.text}</p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Lifestyle -->
-    <section id="lifestyle" class="mb-10 grid grid-cols-2 items-start gap-8 max-md:grid-cols-1">
-      <div>
-        <h2 class="mb-4 text-2xl font-extrabold text-title">{d.lifestyle.heading}</h2>
-        <ul class="space-y-3 text-[15px] leading-relaxed text-body">
-          {
-            d.lifestyle.items.map((l) => (
-              <li class="flex gap-3">
-                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
-                <span>{l}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <img src={url(d.lifestyle.image.src)} alt={d.lifestyle.image.alt} width="1600" height="1009" loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />
-    </section>
-
-    <!-- Consultation -->
-    <section id="consultation" class="rounded-xl bg-navy p-7 text-white max-md:p-5">
-      <h2 class="mb-3 text-xl font-extrabold">{d.consultation.heading}</h2>
-      <p class="mb-5 text-[15px] leading-relaxed text-white/95">
-        {d.consultation.intro}
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href={site.whatsappUrl} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky" target="_blank" rel="noopener noreferrer">
-          {bookingLabel}
-        </a>
-        <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded border border-white/60 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-white/10">
-          कॉल करें
-        </a>
-      </div>
-    </section>
-
-    <p class="mt-8 text-sm text-gray-600">
-      यह जानकारी सामान्य है और डॉक्टर से परामर्श का विकल्प नहीं है।
-      <a href={url("/medical-disclaimer/")} class="font-semibold text-navy underline underline-offset-4">मेडिकल डिस्क्लेमर</a>
-    </p>
-  </div>
+  <DiseasePage data={autoimmuneDiseases} />
 </BaseLayout>

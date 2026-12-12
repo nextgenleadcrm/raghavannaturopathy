@@ -24,13 +24,13 @@ import privacy from '../content/pages/privacy.json';
       <Fragment set:html={rich(privacy.draft)} />
     </div>
 
-    <h1 class="mb-2 text-[30px] font-extrabold leading-tight text-navy max-md:text-2xl">{privacy.title}</h1>
+    <h1 class="t-h1 mb-2 text-navy">{privacy.title}</h1>
     <p class="mb-8 text-sm text-gray-500">{privacy.lastUpdatedLabel} {privacy.lastUpdated}</p>
 
     {
       privacy.sections.map((s) => (
         <section class="mb-8">
-          <h2 class="mb-3 text-xl font-extrabold text-navy">{s.heading}</h2>
+          <h2 class="t-h2 mb-3 text-navy">{s.heading}</h2>
           {s.before?.map((p) => (
             <p class="mb-3">
               <Fragment set:html={rich(p)} />
@@ -55,7 +55,7 @@ import privacy from '../content/pages/privacy.json';
     }
 
     <section class="mb-2">
-      <h2 class="mb-3 text-xl font-extrabold text-navy">{privacy.contact.heading}</h2>
+      <h2 class="t-h2 mb-3 text-navy">{privacy.contact.heading}</h2>
       <p class="mb-2">
         {privacy.contact.phoneLabel}{' '}
         <a href={site.whatsappUrl} class="font-semibold text-navy underline underline-offset-4" target="_blank" rel="noopener noreferrer">{privacy.contact.phone}</a>

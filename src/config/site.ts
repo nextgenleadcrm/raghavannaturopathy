@@ -49,16 +49,6 @@ export const mainNav: NavLink[] = [
   { label: 'About', href: '/about/' },
 ];
 
-// Footer "रोग" (diseases) list
-export const footerDiseases: NavLink[] = [
-  { label: 'Kidney', href: '/kidney/' },
-  { label: 'Diabetes', href: '/diabetes/' },
-  { label: 'Liver', href: '/liver/' },
-  { label: 'Heart', href: '/heart-diseases/' },
-  { label: 'Cancer', href: '/cancer/' },
-  { label: 'Autoimmune', href: '/autoimmune-diseases/' },
-  { label: 'Neurology', href: '/neurology/' },
-];
 
 export const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/raghavannaturopathy/' },

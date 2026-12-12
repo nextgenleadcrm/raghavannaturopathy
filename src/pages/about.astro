@@ -17,26 +17,26 @@ import about from '../content/pages/about.json';
   <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
     <!-- Hero -->
     <section class="mb-6 rounded-2xl bg-gradient-to-br from-sky to-white px-8 py-10 shadow-sm max-md:px-5 max-md:py-7">
-      <h1 class="mb-4 text-[30px] leading-tight font-extrabold text-navy max-md:text-[22px]">
+      <h1 class="t-h1 mb-4 text-navy">
         {about.title}
       </h1>
-      <p class="max-w-[820px] text-[15px] leading-relaxed text-body">
+      <p class="t-body max-w-[820px] text-body">
         {about.intro}
       </p>
     </section>
 
     <!-- Approach -->
     <section id="approach" class="mb-6 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-      <h2 class="mb-2 text-xl font-extrabold text-navy">{about.approach.heading}</h2>
+      <h2 class="t-h2 mb-2 text-navy">{about.approach.heading}</h2>
       <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
-      <p class="text-[14.5px] leading-relaxed text-body">
+      <p class="t-body text-body">
         {about.approach.text}
       </p>
     </section>
 
     <!-- Services -->
     <section id="services" class="mb-6">
-      <h2 class="mb-2 text-xl font-extrabold text-navy">{about.services.heading}</h2>
+      <h2 class="t-h2 mb-2 text-navy">{about.services.heading}</h2>
       <div class="mb-5 h-1 w-14 rounded bg-navy"></div>
       <div class="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
         {
@@ -64,7 +64,7 @@ import about from '../content/pages/about.json';
     <!-- Team + facilities -->
     <section class="mb-6 grid grid-cols-2 gap-6 max-md:grid-cols-1">
       <div id="team" class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-        <h2 class="mb-2 text-xl font-extrabold text-navy">{about.team.heading}</h2>
+        <h2 class="t-h2 mb-2 text-navy">{about.team.heading}</h2>
         <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
         <ul class="flex flex-col gap-3">
           {
@@ -84,7 +84,7 @@ import about from '../content/pages/about.json';
       </div>
 
       <div id="facilities" class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-        <h2 class="mb-2 text-xl font-extrabold text-navy">{about.facilities.heading}</h2>
+        <h2 class="t-h2 mb-2 text-navy">{about.facilities.heading}</h2>
         <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
         <ul class="flex flex-col gap-3">
           {
@@ -105,9 +105,9 @@ import about from '../content/pages/about.json';
 
     <!-- Purpose -->
     <section id="purpose" class="mb-6 rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
-      <h2 class="mb-2 text-xl font-extrabold text-navy">{about.purpose.heading}</h2>
+      <h2 class="t-h2 mb-2 text-navy">{about.purpose.heading}</h2>
       <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
-      <p class="text-[14.5px] leading-relaxed text-body">
+      <p class="t-body text-body">
         {about.purpose.text}
       </p>
     </section>

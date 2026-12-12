@@ -27,10 +27,10 @@ const bookingHref = site.whatsappUrl;
   >
     <div class="mx-auto w-full max-w-[1060px] pl-12 max-lg:pl-4 max-md:pl-0">
       <div class="max-w-[660px]">
-        <h1 class="mb-4 text-2xl leading-[1.38] font-extrabold text-title max-lg:text-[21px] max-md:text-[18.5px] max-md:leading-[1.42]">
+        <h1 class="t-h1 mb-4 text-title">
           {t.hero.heading}
         </h1>
-        <p class="mb-6 text-[13.5px] leading-[1.68] text-body max-md:text-[13px]">
+        <p class="t-body mb-6 text-body max-md:text-[13px]">
           <Fragment set:html={rich(t.hero.body)} />
         </p>
         <a
@@ -49,7 +49,7 @@ const bookingHref = site.whatsappUrl;
       <span class="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#e6f1fa] px-3 py-1 text-xs font-bold text-[#0d477a]">
         {L.protocolBadge}
       </span>
-      <h2 class="mb-3 text-[28px] leading-tight font-extrabold text-[#0d477a] max-md:text-xl">
+      <h2 class="t-h2 mb-3 text-[#0d477a]">
         {t.protocol.heading}
       </h2>
       <p class="text-sm leading-relaxed text-[#4b5563]">
@@ -89,7 +89,7 @@ const bookingHref = site.whatsappUrl;
           <img src={url("/images/healthy-food-bowl.webp")} alt="ताज़ी सब्ज़ियों और फलों की थाली" width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
         </div>
         <div class="rounded-[10px] border border-[#d6e4f0] border-l-4 border-l-[#1665a8] bg-white p-4.5 shadow-[0_6px_18px_rgba(13,71,122,0.05)]">
-          <h3 class="mb-3 flex items-center gap-2 text-xl font-extrabold text-[#1665a8]">
+          <h3 class="t-h3 mb-3 flex items-center gap-2 text-[#1665a8]">
             <svg class="size-5.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <span>{L.featureHeading}</span>
           </h3>
@@ -105,7 +105,7 @@ const bookingHref = site.whatsappUrl;
   <section id="why-choose-us" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
     <div class="grid grid-cols-[1.08fr_0.92fr] items-center gap-8 max-[900px]:grid-cols-1">
       <div>
-        <h2 class="mb-5 text-[28px] leading-tight font-extrabold text-[#1d368a] max-md:text-xl">{t.whyHeading}</h2>
+        <h2 class="t-h2 mb-5 text-[#1d368a]">{t.whyHeading}</h2>
         <ul class="flex flex-col gap-3.5">
           {whyUs.map(({ label, text }, i) => (
             <li class="flex items-start gap-2.5 rounded-lg border border-gray-200 border-l-[3px] border-l-[#1d368a] bg-[#fafbff] px-3.5 py-3 text-[13.8px] leading-relaxed text-body">
@@ -127,7 +127,7 @@ const bookingHref = site.whatsappUrl;
   <!-- Modern naturopathy -->
   <section id="modern-naturopathy" class="mx-auto my-6 w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
     <div class="mx-auto mb-7 max-w-[820px] text-center">
-      <h2 class="mb-2.5 text-[27px] leading-snug font-extrabold text-[#0c2876] max-md:text-xl">
+      <h2 class="t-h2 mb-2.5 text-[#0c2876]">
         {t.modern.heading}
       </h2>
       <p class="text-[13px] leading-relaxed text-[#4b5563]">
@@ -138,7 +138,7 @@ const bookingHref = site.whatsappUrl;
     <div class="grid grid-cols-2 items-start gap-7 max-md:grid-cols-1">
       <div class="flex flex-col gap-5">
         <div class="rounded-xl border border-[#dce6f7] bg-gradient-to-b from-white to-[#f6f9ff] p-5.5 shadow-[0_8px_24px_rgba(12,40,118,0.05)]">
-          <h3 class="mb-3.5 text-xl font-extrabold text-[#1342b8]">{L.expertiseHeading}</h3>
+          <h3 class="t-h3 mb-3.5 text-[#1342b8]">{L.expertiseHeading}</h3>
           <ul class="flex flex-col gap-3">
             {expertise.map(({ title, sub }) => (
               <li class="flex items-start gap-2 text-[13px] leading-normal text-body">
@@ -164,7 +164,7 @@ const bookingHref = site.whatsappUrl;
           class="h-[245px] w-full rounded-xl border border-[#dce6f7] object-cover shadow-[0_10px_24px_rgba(12,40,118,0.08)] max-md:h-[220px]"
         />
         <div class="rounded-xl border border-[#dce6f7] bg-gradient-to-b from-white to-[#f6f9ff] p-5.5 shadow-[0_8px_24px_rgba(12,40,118,0.05)]">
-          <h3 class="mb-3 text-xl font-extrabold text-[#1b6ec2]">{t.support.heading}</h3>
+          <h3 class="t-h3 mb-3 text-[#1b6ec2]">{t.support.heading}</h3>
           <p class="mb-3.5 text-[12.8px] leading-relaxed text-[#4b5563]">
             {t.support.intro}
           </p>
@@ -186,15 +186,15 @@ const bookingHref = site.whatsappUrl;
 
   <!-- Inspirations -->
   <section id="inspirations" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5">
-    <h2 class="mb-2.5 text-2xl font-extrabold text-title">{t.inspirations.heading}</h2>
-    <p class="mb-6 max-w-[820px] text-[13.5px] leading-relaxed text-[#4b5563]">
+    <h2 class="t-h2 mb-2.5 text-title">{t.inspirations.heading}</h2>
+    <p class="t-body mb-6 max-w-[820px] text-[#4b5563]">
       {t.inspirations.intro}
     </p>
     <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
       {inspirations.map(({ name, text, image }, i) => (
         <article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <img src={url(image)} alt={name} width="470" height="376" loading="lazy" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
-          <h3 class="mb-1.5 text-[15px] font-bold text-title">0{i + 1}. {name}</h3>
+          <h3 class="t-h3 mb-1.5 text-title">0{i + 1}. {name}</h3>
           <p class="text-[12.8px] leading-relaxed text-body">{text}</p>
         </article>
       ))}
@@ -204,7 +204,7 @@ const bookingHref = site.whatsappUrl;
   <!-- Problems we help with -->
   <section id="diseases" class="w-full bg-sky/40 px-6 py-12 max-md:px-4">
     <div class="mx-auto max-w-[1180px]">
-      <h2 class="mb-6 text-2xl font-extrabold text-title">{t.diseasesHeading}</h2>
+      <h2 class="t-h2 mb-6 text-title">{t.diseasesHeading}</h2>
       <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
         {diseases.map((d) => (
           <article class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
@@ -214,7 +214,7 @@ const bookingHref = site.whatsappUrl;
               <ImagePlaceholder label={d.title} class="h-44 rounded-none border-0 border-b" />
             )}
             <div class="flex flex-1 flex-col p-5">
-              <h3 class="mb-2 text-lg font-bold text-navy">{d.title}</h3>
+              <h3 class="t-h3 mb-2 text-navy">{d.title}</h3>
               <p class="mb-4 flex-1 text-[13px] leading-relaxed text-body">{d.text}</p>
               <a href={url(d.href)} class="self-start text-sm font-semibold text-navy hover:text-navy-hover hover:underline">{L.readMore}</a>
             </div>
@@ -226,12 +226,12 @@ const bookingHref = site.whatsappUrl;
 
   <!-- Team -->
   <section id="team" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
-    <h2 class="mb-6 text-2xl font-extrabold text-title">{t.team.heading}</h2>
+    <h2 class="t-h2 mb-6 text-title">{t.team.heading}</h2>
     <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
       <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
         <ImagePlaceholder label="Naturopath Ratnesh" class="h-44 w-40 shrink-0 max-md:w-full" />
         <div>
-          <h3 class="mb-2 text-lg font-bold text-navy">Naturopath Ratnesh</h3>
+          <h3 class="t-h3 mb-2 text-navy">Naturopath Ratnesh</h3>
           <p class="text-[13px] leading-relaxed text-body">
             <Fragment set:html={rich(t.team.ratnesh)} />
           </p>
@@ -240,7 +240,7 @@ const bookingHref = site.whatsappUrl;
       <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
         <ImagePlaceholder label="Naturopath Vijay Raghavan" class="h-44 w-40 shrink-0 max-md:w-full" />
         <div>
-          <h3 class="mb-2 text-lg font-bold text-navy">Naturopath Vijay Raghavan</h3>
+          <h3 class="t-h3 mb-2 text-navy">Naturopath Vijay Raghavan</h3>
           <p class="text-[13px] leading-relaxed text-body">
             {t.team.vijay}
           </p>
@@ -253,11 +253,11 @@ const bookingHref = site.whatsappUrl;
   <section id="about-centre" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
     <div class="grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
       <div>
-        <h2 class="mb-4 text-2xl leading-snug font-extrabold text-title">{t.centre.heading}</h2>
-        <p class="mb-4 text-[13.5px] leading-relaxed text-body">
+        <h2 class="t-h2 mb-4 text-title">{t.centre.heading}</h2>
+        <p class="t-body mb-4 text-body">
           {t.centre.p1}
         </p>
-        <p class="text-[13.5px] leading-relaxed text-body">
+        <p class="t-body text-body">
           <Fragment set:html={rich(t.centre.p2)} />
         </p>
       </div>
@@ -267,45 +267,62 @@ const bookingHref = site.whatsappUrl;
 
   <!-- New life section -->
   <section id="new-life" class="mx-auto w-full max-w-[1180px] px-6 pb-4 max-md:px-3.5">
-    <h2 class="mb-4 text-2xl font-extrabold text-title">{t.newLife.heading}</h2>
-    <p class="mb-4 text-[13.5px] leading-relaxed text-body">
-      <Fragment set:html={rich(t.newLife.p1)} />
-    </p>
-    <p class="mb-4 text-[13.5px] leading-relaxed text-body">
-      <Fragment set:html={rich(t.newLife.p2)} />
-    </p>
-    <p class="mb-6 text-[13.5px] leading-relaxed text-body">
-      <Fragment set:html={rich(t.newLife.p3)} />
-    </p>
-    <div class="flex flex-wrap gap-2.5 text-sm font-semibold text-navy">
-      {L.pills.map((p) => <span class="rounded-full bg-sky px-4 py-1.5">{p}</span>)}
+    <div class="rounded-2xl border border-[#dce6f2] bg-white p-8 shadow-sm max-md:p-5">
+      <h2 class="t-h2 mb-5 text-center text-navy">{t.newLife.heading}</h2>
+      <p class="t-body mx-auto mb-4 max-w-[900px] text-center text-body">
+        <Fragment set:html={rich(t.newLife.p1)} />
+      </p>
+      <p class="t-body mx-auto mb-4 max-w-[900px] text-center text-body">
+        <Fragment set:html={rich(t.newLife.p2)} />
+      </p>
+      <p class="t-body mx-auto max-w-[900px] text-center text-body">
+        <Fragment set:html={rich(t.newLife.p3)} />
+      </p>
+      <div class="mx-auto my-6 h-[3px] w-16 rounded bg-blue-500"></div>
+      <div class="grid grid-cols-3 gap-4 max-md:grid-cols-1">
+        {L.pills.map((p) => <div class="t-h3 rounded-lg border border-[#dce6f2] bg-[#f5f9ff] px-5 py-4 text-center text-navy">{p}</div>)}
+      </div>
+      <div class="mt-8 grid grid-cols-2 gap-5 max-md:grid-cols-1">
+        <div class="rounded-xl border border-[#dce6f2] bg-[#f5f9ff] p-7">
+          <h3 class="t-h3 mb-5 text-navy">{t.approach.heading}</h3>
+          <ul class="t-body space-y-3 text-body">
+            {L.approachPoints.map((p) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-2 size-2 shrink-0 rounded-full bg-navy" aria-hidden="true"></span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-xl border border-[#dce6f2] border-t-4 border-t-cyan-300 bg-[#f5f9ff] p-7">
+          <p class="t-h3 mb-3 flex items-center gap-2 text-navy">
+            <span aria-hidden="true">✓</span>
+            {L.rootCauseHeading}
+          </p>
+          <p class="t-body text-body">{t.approach.p1}</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Why our treatment is different -->
   <section id="our-approach" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
-    <h2 class="mb-4 text-2xl font-extrabold text-title">{t.approach.heading}</h2>
-    <ul class="mb-5 grid grid-cols-2 gap-3 text-[14px] font-semibold text-navy max-md:grid-cols-1">
-      {L.approachPoints.map((p) => <li class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5">{p}</li>)}
-    </ul>
-    <p class="mb-8 text-[13.5px] leading-relaxed text-body">
-      {t.approach.p1}
-    </p>
-
-    <h2 class="mb-4 text-2xl font-extrabold text-title">{t.approach.trustHeading}</h2>
-    <p class="mb-4 text-[13.5px] leading-relaxed text-body">
-      {t.approach.trust1}
-    </p>
-    <p class="mb-8 text-[13.5px] leading-relaxed text-body">
-      {t.approach.trust2}
-    </p>
+    <div class="mb-8 rounded-2xl border border-[#dce6f2] bg-white p-8 shadow-sm max-md:p-5">
+      <h2 class="t-h2 mb-4 text-title">{t.approach.trustHeading}</h2>
+      <p class="t-body mb-4 text-body">
+        {t.approach.trust1}
+      </p>
+      <p class="t-body text-body">
+        {t.approach.trust2}
+      </p>
+    </div>
 
     <div class="rounded-xl bg-navy p-7 text-white">
-      <h2 class="mb-3 text-xl font-extrabold">{t.approach.vowHeading}</h2>
-      <p class="mb-5 text-[13.5px] leading-relaxed text-white/95">
+      <h2 class="t-h2 mb-3">{t.approach.vowHeading}</h2>
+      <p class="t-body mb-5 text-white/95">
         {t.approach.vow}
       </p>
-      <a href={`tel:${site.phoneTel}`} class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">{L.callLabel}</a>
+      <a href="#patna-clinic" class="inline-flex items-center rounded bg-white px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-sky">{L.callLabel}</a>
     </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,36 @@
+---
+// Mobile-only sticky bar with call and WhatsApp buttons. It slides away while the
+// consultation card is on screen, so it never covers the card's own buttons.
+import { callLink, waLink } from '../lib/contact';
+
+interface Props {
+  message?: string;
+}
+const { message } = Astro.props;
+---
+
+<div
+  id="contact-bar"
+  class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-gray-200 bg-white p-3 shadow-[0_-4px_12px_rgba(10,31,92,0.08)] transition-transform duration-200 md:hidden"
+>
+  <a href={callLink} class="flex flex-1 items-center justify-center rounded-md border border-navy px-3 py-3 text-sm font-bold text-navy no-underline">
+    कॉल करें
+  </a>
+  <a href={waLink(message)} target="_blank" rel="noopener noreferrer" class="flex flex-1 items-center justify-center rounded-md bg-[#25d366] px-3 py-3 text-sm font-bold text-[#04342c] no-underline">
+    WhatsApp
+  </a>
+</div>
+<!-- Keeps the last lines of the page clear of the fixed bar on mobile -->
+<div class="h-20 md:hidden" aria-hidden="true"></div>
+
+<script>
+  const bar = document.getElementById('contact-bar');
+  const card = document.getElementById('consultation');
+  if (bar && card) {
+    const observer = new IntersectionObserver(
+      ([entry]) => bar.classList.toggle('translate-y-full', entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+    observer.observe(card);
+  }
+</script>

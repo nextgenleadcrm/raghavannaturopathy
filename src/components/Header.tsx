@@ -158,16 +158,16 @@ export default function Header() {
             <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className={bookButtonClass}>
               {bookingLabel}
             </a>
-            <a href={`tel:${site.phoneTel}`} className={callButtonClass}>
-              Call Now
+            <a href="#patna-clinic" className={callButtonClass}>
+              कॉल करें
             </a>
           </div>
         </nav>
 
         {/* Desktop: both actions always visible in the top bar */}
         <div className="hidden shrink-0 items-center gap-2.5 md:flex">
-          <a href={`tel:${site.phoneTel}`} className={callButtonClass}>
-            Call Now
+          <a href="#patna-clinic" className={callButtonClass}>
+            कॉल करें
           </a>
           <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className={bookButtonClass}>
             {bookingLabel}

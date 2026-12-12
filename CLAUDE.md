@@ -17,7 +17,7 @@ Static Astro site for Raghavan Naturopathy, a naturopathy clinic in Patna, Bihar
 - `src/components/`: `Header.tsx` (sticky header, React, with the Diseases dropdown and mobile menu), `Footer.astro`, `ImagePlaceholder.astro`.
 - `src/config/site.ts`: shared values. Phone numbers, WhatsApp URL, navigation, footer disease list, social links, and the booking button label.
 - `public/images/`: self-hosted images (WebP, max 1600 px) and `logo.png`.
-- `docs/plan/migration-plan.md`: the migration plan and the open checklist (the old `TODO.md` was merged into it). Keep it current when items change.
+- `docs/plan/01-migration-plan.md`: the migration plan and the open checklist (the old `TODO.md` was merged into it). Keep it current when items change.
 - `docs/plan/`: the migration plan. Git-ignored, not published.
 - `dist/`, `node_modules/`, `.astro/`: build output and dependencies, git-ignored.
 
@@ -28,11 +28,11 @@ Static Astro site for Raghavan Naturopathy, a naturopathy clinic in Patna, Bihar
 - Keep these URLs (trailing slashes): `/`, `/about/`, `/contact/`, `/kidney/`, `/diabetes/`, `/liver/`, `/heart-diseases/`, `/autoimmune-diseases/`, `/neurology/`, `/cancer/`, `/privacy-policy/`, `/medical-disclaimer/`.
 
 ## Rules
-- **Images:** do not hotlink third-party images (gstatic, Wikimedia, abmgood, Unsplash). Download the file, self-host it in `public/images/`, and get the user's permission before downloading. Use `ImagePlaceholder` for images still missing, and flag them in `docs/plan/migration-plan.md`.
-- **Medical content:** no diagnoses, no treatment promises, and no advice to stop medical treatment. Remove or reword unsupported claims. Items under "Remove unsupported claims" in `docs/plan/migration-plan.md` are still open.
+- **Images:** do not hotlink third-party images (gstatic, Wikimedia, abmgood, Unsplash). Download the file, self-host it in `public/images/`, and get the user's permission before downloading. Use `ImagePlaceholder` for images still missing, and flag them in `docs/plan/01-migration-plan.md`.
+- **Medical content:** no diagnoses, no treatment promises, and no advice to stop medical treatment. Remove or reword unsupported claims. Items under "Remove unsupported claims" in `docs/plan/01-migration-plan.md` are still open.
 - **Chat (planned):** must reply in Hindi and English, point emergencies to a doctor or hospital, and show a consent note before collecting contact details.
 - **Secrets:** keep webhook URLs and API keys in environment variables, never in code or in the repo.
-- **Owner-only decisions:** logo file, phone number, team names, Purnia status, final menu (Blog or not), clinic hours, real photos. Do not invent these. See "Owner inputs" in `docs/plan/migration-plan.md`.
+- **Owner-only decisions:** logo file, phone number, team names, Purnia status, final menu (Blog or not), clinic hours, real photos. Do not invent these. See "Owner inputs" in `docs/plan/01-migration-plan.md`.
 - **Personal details:** do not put the user's email or other personal details in external requests.
 
 ## Git

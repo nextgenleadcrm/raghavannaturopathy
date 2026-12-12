@@ -20,7 +20,7 @@ export const site = {
   patnaAddress: settings.patnaAddress,
   // Short footer description. The old aboutText promised to help patients "avoid or
   // delay dialysis and organ transplants" and named team members not listed elsewhere;
-  // both removed pending owner review (docs/plan/migration-plan.md).
+  // both removed pending owner review (docs/plan/01-migration-plan.md).
   footerTagline: settings.footerTagline,
   copyright: settings.copyright,
 } as const;

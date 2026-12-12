@@ -1,6 +1,6 @@
 # Decap CMS configuration for /cms.
 # Editing a field commits the change to the GitHub repo; Cloudflare Pages then rebuilds the site.
-# Login needs a GitHub OAuth app and an auth endpoint (see docs/plan/migration-plan.md, Phase 4).
+# Login needs a GitHub OAuth app and an auth endpoint (see docs/plan/01-migration-plan.md, Phase 4).
 # Until then, set base_url to the deployed site and auth_endpoint to the OAuth route.
 
 backend:

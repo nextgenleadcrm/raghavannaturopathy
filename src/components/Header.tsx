@@ -5,7 +5,7 @@ import { site, diseaseNav, mainNav, bookingLabel } from '../config/site';
 // Sticky top header. Interactive parts (mobile menu, Diseases dropdown and the
 // current-page marker) are React; the rest is static markup.
 // Logo: public/images/logo.png, taken from the existing site. The owner's own
-// logo file (SVG or PNG) should replace it when supplied (see docs/plan/migration-plan.md).
+// logo file (SVG or PNG) should replace it when supplied (see docs/plan/01-migration-plan.md).
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [diseasesOpen, setDiseasesOpen] = useState(false);

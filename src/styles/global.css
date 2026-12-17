@@ -110,3 +110,54 @@ body {
     font-size: 15px;
   }
 }
+
+/* Fade-and-rise reveal for the Home page sections (see HomeView.astro). Content stays visible
+   when JavaScript is off: the hidden state applies only once the page adds the `js` class. */
+html.js [data-rise] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+html.js [data-rise].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-rise] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Research division cards on the Home page: lift on mouse or trackpad hover only. */
+.division-card {
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .division-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(17, 51, 28, 0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .division-card {
+    transition: none;
+  }
+}
+
+/* Clinical-interest cards on the Home page: lift on mouse or trackpad hover only. */
+.feature-card {
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(46, 49, 146, 0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card {
+    transition: none;
+  }
+}

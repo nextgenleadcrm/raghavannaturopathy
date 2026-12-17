@@ -30,7 +30,7 @@ const bookingHref = site.whatsappUrl;
   {home.areas ? <HomeResearch lang={lang} home={home} /> : (
   <Fragment>
   <!-- Hero -->
-  <section
+  <section data-rise
     id="home"
     class="relative flex min-h-[460px] items-center bg-sky bg-cover bg-right bg-no-repeat px-6 py-12 max-md:min-h-0 max-md:px-4 max-md:py-9"
     style={`background-image: linear-gradient(90deg, rgba(242,243,247,0.86) 0%, rgba(234,235,245,0.72) 52%, rgba(221,223,241,0.12) 78%, rgba(221,223,241,0) 100%), url('${url("/images/hand-holding-a-blue-stethoscope.webp")}');`}
@@ -54,7 +54,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Scientific protocol -->
-  <section id="scientific-protocol" class="mx-auto my-5 w-full max-w-[1200px] rounded-2xl border border-line bg-gradient-to-b from-white to-mist px-6 py-9 shadow-[0_12px_32px_rgba(46,49,146,0.06)] max-md:px-3.5 max-md:py-6">
+  <section data-rise id="scientific-protocol" class="mx-auto my-5 w-full max-w-[1200px] rounded-2xl border border-line bg-gradient-to-b from-white to-mist px-6 py-9 shadow-[0_12px_32px_rgba(46,49,146,0.06)] max-md:px-3.5 max-md:py-6">
     <div class="mb-6 max-w-[740px]">
       <span class="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-navy">
         {L.protocolBadge}
@@ -112,7 +112,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Why choose us -->
-  <section id="why-choose-us" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
+  <section data-rise id="why-choose-us" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
     <div class="grid grid-cols-[1.08fr_0.92fr] items-center gap-8 max-[900px]:grid-cols-1">
       <div>
         <h2 class="t-h2 mb-5 text-navy">{homeText.whyHeading}</h2>
@@ -135,7 +135,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Modern naturopathy -->
-  <section id="modern-naturopathy" class="mx-auto my-6 w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
+  <section data-rise id="modern-naturopathy" class="mx-auto my-6 w-full max-w-[1180px] px-6 py-9 max-md:px-3.5 max-md:py-6">
     <div class="mx-auto mb-7 max-w-[820px] text-center">
       <h2 class="t-h2 mb-2.5 text-navy">
         {homeText.modern.heading}
@@ -195,7 +195,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Inspirations -->
-  <section id="inspirations" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5">
+  <section data-rise id="inspirations" class="mx-auto w-full max-w-[1180px] px-6 py-9 max-md:px-3.5">
     <h2 class="t-h2 mb-2.5 text-title">{homeText.inspirations.heading}</h2>
     <p class="t-body mb-6 max-w-[820px] text-muted">
       {homeText.inspirations.intro}
@@ -212,7 +212,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Problems we help with -->
-  <section id="diseases" class="w-full bg-sky/40 px-6 py-12 max-md:px-4">
+  <section data-rise id="diseases" class="w-full bg-sky/40 px-6 py-12 max-md:px-4">
     <div class="mx-auto max-w-[1180px]">
       <h2 class="t-h2 mb-6 text-title">{homeText.diseasesHeading}</h2>
       <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
@@ -235,7 +235,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Team -->
-  <section id="team" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
+  <section data-rise id="team" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
     <h2 class="t-h2 mb-6 text-title">{homeText.team.heading}</h2>
     <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
       <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
@@ -260,7 +260,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Centre + why it's different -->
-  <section id="about-centre" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
+  <section data-rise id="about-centre" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
     <div class="grid grid-cols-2 items-center gap-8 max-md:grid-cols-1">
       <div>
         <h2 class="t-h2 mb-4 text-title">{homeText.centre.heading}</h2>
@@ -276,7 +276,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- New life section -->
-  <section id="new-life" class="mx-auto w-full max-w-[1180px] px-6 pb-4 max-md:px-3.5">
+  <section data-rise id="new-life" class="mx-auto w-full max-w-[1180px] px-6 pb-4 max-md:px-3.5">
     <div class="rounded-2xl border border-line bg-white p-8 shadow-sm max-md:p-5">
       <h2 class="t-h2 mb-5 text-center text-navy">{homeText.newLife.heading}</h2>
       <p class="t-body mx-auto mb-4 max-w-[900px] text-center text-body">
@@ -316,7 +316,7 @@ const bookingHref = site.whatsappUrl;
   </section>
 
   <!-- Why our treatment is different -->
-  <section id="our-approach" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
+  <section data-rise id="our-approach" class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-3.5">
     <div class="mb-8 rounded-2xl border border-line bg-white p-8 shadow-sm max-md:p-5">
       <h2 class="t-h2 mb-4 text-title">{homeText.approach.trustHeading}</h2>
       <p class="t-body mb-4 text-body">
@@ -337,4 +337,24 @@ const bookingHref = site.whatsappUrl;
   </section>
   </Fragment>
   )}
+<script>
+  // Adds the 'js' class so the reveal styles apply, then fades each [data-rise] block in as it scrolls into view.
+  document.documentElement.classList.add('js');
+  const items = document.querySelectorAll('[data-rise]');
+  const show = (el) => el.classList.add('is-in');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          show(e.target);
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+    );
+    items.forEach((el) => observer.observe(el));
+  } else {
+    items.forEach(show);
+  }
+</script>
 </BaseLayout>

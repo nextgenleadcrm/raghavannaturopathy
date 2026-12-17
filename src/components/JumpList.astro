@@ -1,13 +1,17 @@
 ---
-// "इस पेज पर" list: jump links to the sections of the page. Section ids come from the page content.
+// "On this page" list: jump links to the sections of the page. Section ids come from the page content.
+import { t, type Lang } from '../i18n';
+
 interface Props {
+  lang: Lang;
   items: { id: string; label: string }[];
 }
-const { items } = Astro.props;
+const { lang, items } = Astro.props;
+const heading = t(lang, 'jumpList.heading');
 ---
 
-<nav aria-label="इस पेज पर" class="mb-10 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-  <p class="mb-3 text-sm font-bold uppercase tracking-wide text-navy">इस पेज पर</p>
+<nav aria-label={heading} class="mb-10 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+  <p class="mb-3 text-sm font-bold uppercase tracking-wide text-navy">{heading}</p>
   <ul class="flex flex-wrap gap-2">
     {
       items.map((i) => (

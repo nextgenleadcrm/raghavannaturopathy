@@ -2,9 +2,11 @@
 // A titled block inside a disease section: optional heading, paragraphs, list and figures.
 import Figures from './Figures.astro';
 import { rich } from '../lib/rich';
+import type { Lang } from '../i18n';
 
 interface Item { title?: string; text?: string }
 interface Props {
+  lang: Lang;
   sub: {
     heading?: string;
     paragraphs?: string[];
@@ -12,7 +14,7 @@ interface Props {
     figures?: { src?: string; alt: string }[];
   };
 }
-const { sub } = Astro.props;
+const { lang, sub } = Astro.props;
 
 const itemHtml = (i: string | Item) =>
   typeof i === 'string' ? rich(i) : i.title ? rich(`**${i.title}:** ${i.text ?? ''}`) : rich(i.text ?? '');
@@ -33,5 +35,5 @@ const itemHtml = (i: string | Item) =>
       ))}
     </ul>
   )}
-  {sub.figures && <Figures items={sub.figures} />}
+  {sub.figures && <Figures lang={lang} items={sub.figures} />}
 </div>

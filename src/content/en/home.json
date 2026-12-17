@@ -1,0 +1,169 @@
+{
+  "_translation": {
+    "status": "draft",
+    "origin": "own",
+    "source": "ref/RAGHAVAN NATUROPATHY website content.docx",
+    "reviewed": ""
+  },
+  "meta": {
+    "title": "Naturopathic Medicine Through Research & Scientific Validation",
+    "description": "Raghavan Naturopathy, Patna: advancing naturopathic medicine through scientific research, natural product discovery, molecular biology and clinical validation."
+  },
+  "hero": {
+    "eyebrow": "Raghavan Naturopathy",
+    "heading": "Strengthening Naturopathic Medicine Through Research & Scientific Validation",
+    "text": "At Raghavan Naturopathy, we’re committed to advancing traditional naturopathic knowledge through modern scientific research, molecular biology, and clinical investigation. We explore naturally derived bioactive compounds, deepen our understanding of disease mechanisms, and work to develop scientifically validated approaches to chronic disease management, preserving organ function, supporting healthy ageing, and promoting longevity.",
+    "image": "/images/lab-sample-analysis.webp"
+  },
+  "vision": {
+    "heading": "Our Vision",
+    "text": "To advance naturopathic medicine through scientific research, innovation, and clinical validation, thereby promoting disease prevention, organ health, healthy ageing, and longevity."
+  },
+  "mission": {
+    "heading": "Our Mission",
+    "text": "Our mission is to advance the scientific evolution of naturopathic medicine by exploring nature's therapeutic potential through advanced research, natural product discovery, molecular science, regenerative biology, and clinical investigation. We strive to translate scientific discoveries into safe, evidence-based applications that address complex health challenges, support organ function, and promote healthier, longer lives."
+  },
+  "areas": {
+    "heading": "Our Areas of Clinical Interest",
+    "linkLabel": "Learn more",
+    "items": [
+      {
+        "title": "Oncology",
+        "icon": "target",
+        "href": "/cancer/",
+        "text": "Exploring cancer biology, molecular mechanisms, metabolism, nutrition, and emerging basic research to improve quality of life and well-being for people living with cancer."
+      },
+      {
+        "title": "Nephrology",
+        "icon": "droplet",
+        "href": "/kidney/",
+        "text": "Exploring kidney physiology, renal health, metabolic dysfunction, and nutrition, including dialysis and transplantation challenges and outcomes. Investigating evidence-informed naturopathic strategies to protect kidney health, address metabolic factors, improve quality of life, and support long-term outcomes."
+      },
+      {
+        "title": "Endocrinology & Metabolic Health",
+        "icon": "activity",
+        "href": "/diabetes/",
+        "text": "Evidence-based naturopathic support for diabetes management and prevention, reducing complications, protecting kidney function, and promoting metabolic health, healthy ageing, longevity, and quality of life through research-backed nutrition and naturopathic care."
+      },
+      {
+        "title": "Sexology & Reproductive Health",
+        "icon": "users",
+        "href": "",
+        "text": "Focusing on the scientific investigation and evidence-based naturopathic management of sexual health and reproductive disorders, including erectile dysfunction, premature ejaculation, male and female infertility, hormonal imbalances, diminished libido, and other sexual dysfunctions. Emphasis is placed on reproductive physiology, hormonal regulation, sexual function, fertility health, and evaluating scientifically supported naturopathic approaches to improve reproductive health and overall quality of life."
+      },
+      {
+        "title": "Rheumatology",
+        "icon": "flame",
+        "href": "/autoimmune-diseases/",
+        "text": "Exploring autoimmune and inflammatory processes, joint health, medication risks, and evidence-based complementary approaches to support musculoskeletal health and quality of life."
+      },
+      {
+        "title": "Cardiology & Cardiovascular Health",
+        "icon": "heart",
+        "href": "/heart-diseases/",
+        "text": "An evidence-informed naturopathic approach supporting healthy lipid metabolism, blood pressure, endothelial and vascular health, and optimal cardiac function through nutrition and research-backed natural therapies."
+      },
+      {
+        "title": "Neurology & Neurodegenerative Disorders",
+        "icon": "zap",
+        "href": "/neurology/",
+        "text": "A research-backed naturopathic approach to supporting people living with Parkinson’s disease, Alzheimer’s disease, brain haemorrhage, brain tumours, and paralysis. The focus is on supporting neurological function, neuroprotection, and functional recovery; addressing neuroinflammation; and improving quality of life through the thoughtful, evidence-informed use of naturopathic medicines."
+      },
+      {
+        "title": "Gastroenterology & Digestive Health",
+        "icon": "leaf",
+        "href": "/liver/",
+        "text": "A research-backed naturopathic approach to managing ulcerative colitis, Crohn’s disease, irritable bowel syndrome (IBS), gastric disorders, fatty liver disease, and other gastrointestinal conditions. We focus on supporting gut microbiome balance, reducing intestinal inflammation, improving digestive function and liver health, and restoring gastrointestinal well-being through evidence-based naturopathic medicine."
+      },
+      {
+        "title": "Immunology & Immune-Mediated Disorders",
+        "icon": "shield",
+        "href": "/autoimmune-diseases/",
+        "text": "Exploring how modern research and evidence-based approaches are advancing naturopathic medicine in the areas of immune system regulation, chronic inflammation, autoimmune disorders, allergic conditions, and immune dysfunction. This work focuses on understanding immunological mechanisms, balancing inflammatory responses, supporting immune homeostasis, and improving clinical outcomes through naturopathic interventions that have been scientifically evaluated."
+      },
+      {
+        "title": "Molecular & Cellular Biology, Stem Cell Research, and Naturopathic Drug Discovery",
+        "icon": "dna",
+        "href": "",
+        "text": "Exploring bioactive compounds, phytochemicals, and naturally derived molecules to discover and develop new naturopathic medicines, while also advancing stem cell research and regenerative biology. Key areas include cellular signalling pathways, gene expression, mitochondrial function, molecular targets, stem cell differentiation, tissue regeneration, and pharmacological mechanisms. This work aims to identify promising therapeutic candidates and support evidence-based approaches to preventing and managing chronic, degenerative, and complex diseases."
+      }
+    ]
+  },
+  "divisions": {
+    "heading": "Our Research & Innovation Divisions",
+    "items": [
+      {
+        "title": "Molecular & Cellular Biology",
+        "icon": "microscope",
+        "paragraphs": [
+          "Investigating the fundamental biological processes underlying health and disease, including cellular signalling, gene expression, mitochondrial activity, molecular targets, and disease-associated pathways.",
+          "Our interest lies in understanding how naturally derived bioactive compounds interact with biological systems and in identifying molecular mechanisms that may be relevant to future therapeutic development."
+        ]
+      },
+      {
+        "title": "Naturopathic Drug Discovery & Natural Product Research",
+        "icon": "flask",
+        "paragraphs": [
+          "Exploring medicinal plants, phytochemicals, and naturally occurring bioactive molecules as potential sources of novel therapeutic candidates.",
+          "Research interests include compound identification, phytochemical characterisation, biological screening, pharmacological evaluation, mechanism-of-action studies, safety assessment, and the development of naturopathic formulations grounded in scientific investigation."
+        ]
+      },
+      {
+        "title": "Stem Cell Biology & Regenerative Research",
+        "icon": "sprout",
+        "paragraphs": [
+          "Exploring the emerging science of stem cells, cellular differentiation, tissue repair, and regenerative biology.",
+          "The objective is to understand the biological processes involved in cellular renewal and tissue regeneration, while investigating potential areas of scientific collaboration between natural product research and regenerative medicine."
+        ]
+      },
+      {
+        "title": "Clinical Research & Scientific Validation",
+        "icon": "clipboard",
+        "paragraphs": [
+          "Promoting systematic evaluation of naturopathic interventions through appropriate research methodologies, clinical observations, and scientifically designed studies.",
+          "Key considerations include safety, efficacy, dosage, biological activity, potential interactions, and clinically meaningful outcomes."
+        ]
+      },
+      {
+        "title": "Ageing Biology & Longevity Research",
+        "icon": "hourglass",
+        "paragraphs": [
+          "Investigating the biological processes associated with ageing, cellular deterioration, metabolic changes, mitochondrial dysfunction, and chronic inflammation.",
+          "Our research interests include understanding the mechanisms that influence healthy ageing, preservation of organ function, metabolic resilience, and long-term quality of life."
+        ]
+      }
+    ]
+  },
+  "commitment": {
+    "eyebrow": "Our Commitment to Human Health",
+    "heading": "Beyond Disease Management: Towards Healthy Ageing and Longevity",
+    "paragraphs": [
+      "Our approach to health extends beyond the management of individual diseases. We are interested in understanding the biological factors that influence long-term health, organ function, cellular ageing, and disease progression.",
+      "Through scientific research and responsible clinical applications, we seek to explore approaches that may contribute to:"
+    ],
+    "points": [
+      "Better understanding and management of chronic metabolic disorders.",
+      "Reduction of preventable complications associated with chronic diseases.",
+      "Preservation of kidney, liver, cardiovascular, and neurological function.",
+      "Improved understanding of inflammation and immune dysfunction.",
+      "Scientific exploration of cellular repair and regenerative processes.",
+      "Promotion of healthy ageing and long-term functional independence.",
+      "Better health-related quality of life."
+    ],
+    "image": "/images/yoga-outdoor-stretch.webp",
+    "imageAlt": "A person stretching outdoors"
+  },
+  "future": {
+    "eyebrow": "Building the Future of Naturopathic Medicine",
+    "heading": "Research Today. Scientific Possibilities Tomorrow.",
+    "paragraphs": [
+      "Naturopathic medicine can continue to advance by exploring traditional knowledge with modern scientific methods and thoughtfully applying credible findings in clinical care.",
+      "Raghavan Naturopathy is proud to support this exciting scientific progress through research in natural products, molecular science, drug discovery, regenerative biology, and clinical care.",
+      "We believe that meaningful innovation emerges when curiosity is supported by scientific discipline, traditional knowledge is examined through evidence, and new discoveries are evaluated responsibly."
+    ]
+  },
+  "closing": {
+    "name": "Raghavan Naturopathy",
+    "tagline": "Advancing natural medicine through scientific discovery, research, and innovation."
+  }
+}

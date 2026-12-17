@@ -1,7 +1,8 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import DiseasePage from '../components/DiseasePage.astro';
-import liver from '../content/diseases/liver.json';
+// Main URL /liver/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/liver/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
 
 // Source: content/liver.md, design-reference (liver) and Site-Content-Inventory.md.
 // Changes from the source text, per the inventory and CLAUDE.md rules:
@@ -22,72 +23,8 @@ import liver from '../content/diseases/liver.json';
 // these claims are kept as the owner asked, to be reviewed later.
 //
 // Layout: this page now uses the shared DiseasePage template, like the other disease pages.
-// The content stays in src/content/diseases/liver.json (and the CMS entry for it, public/cms/config.yml);
-// the mapping below turns that content into the shared section shape.
-const d = liver;
-
-const data = {
-  eyebrow: d.eyebrow,
-  title: d.title,
-  intro: d.intro,
-  image: d.image,
-  emergency: d.emergency,
-  callout: d.medicines,
-  sections: [
-    {
-      id: 'failure',
-      heading: d.failure.heading,
-      paragraphs: d.failure.paragraphs,
-      figures: d.failure.figures,
-    },
-    {
-      id: 'science',
-      heading: d.science.heading,
-      paragraphs: [d.science.intro],
-      subsections: [
-        { heading: d.science.principlesHeading, items: d.science.principles },
-        { heading: d.science.howHeading, paragraphs: [d.science.how], items: d.science.items },
-      ],
-      figures: d.science.figures,
-    },
-    {
-      id: 'comparison',
-      heading: d.comparison.heading,
-      paragraphs: [d.comparison.intro],
-      table: d.comparison.table,
-      tableStyle: 'live',
-    },
-    {
-      id: 'fatty-liver',
-      heading: d.fattyLiver.heading,
-      paragraphs: d.fattyLiver.paragraphs,
-      figures: d.fattyLiver.figures,
-    },
-    {
-      id: 'cirrhosis',
-      heading: d.cirrhosis.heading,
-      paragraphs: d.cirrhosis.paragraphs,
-      image: d.cirrhosis.image,
-    },
-    {
-      id: 'hepatitis',
-      heading: d.hepatitis.heading,
-      paragraphs: d.hepatitis.paragraphs,
-      figures: d.hepatitis.figures,
-      below: [
-        { heading: d.hepatitis.subheading, paragraphs: d.hepatitis.subparagraphs, figures: d.hepatitis.subFigures },
-        { paragraphs: [d.hepatitis.intro], items: d.hepatitis.items },
-        { paragraphs: [d.hepatitis.closing] },
-      ],
-    },
-  ],
-  consultation: d.consultation,
-};
+// The content stays in src/content/hi/diseases/liver.json (and the CMS entry for it, public/cms/config.yml);
+// src/lib/liver.ts turns that content into the shared section shape.
 ---
 
-<BaseLayout
-  title="Liver Health"
-  description="Liver care at Raghavan Naturopathy, Patna: a nutrition and lifestyle approach for fatty liver, cirrhosis and hepatitis, working alongside your hepatologist. Book a consultation."
->
-  <DiseasePage data={data} />
-</BaseLayout>
+<DiseaseView lang={mainLang('/liver/')} slug="liver" />

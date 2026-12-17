@@ -1,14 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import DiseasePage from '../components/DiseasePage.astro';
-import diabetes from '../content/diseases/diabetes.json';
+// Main URL /diabetes/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/diabetes/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
+
 // Wording follows the live diabetes page. Omitted per CLAUDE.md: "drug-less" wording,
 // the "better than allopathy" comparison table and claims of results (HbA1c, BP).
 ---
 
-<BaseLayout
-  title="Diabetes Care"
-  description="Diabetes care at Raghavan Naturopathy, Patna: a metabolic, lifestyle-based approach focused on blood sugar, insulin balance and regular monitoring. Book a consultation."
->
-  <DiseasePage data={diabetes} />
-</BaseLayout>
+<DiseaseView lang={mainLang('/diabetes/')} slug="diabetes" />

@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "Medical Disclaimer",
+    "description": "Important information about the general health information on this website and why it does not replace a consultation with a doctor."
+  },
   "draft": "__मसौदा, मालिक की समीक्षा के लिए।__ यह अस्वीकरण (disclaimer) अभी अंतिम नहीं है। साइट लाइव होने से पहले क्लिनिक और एक चिकित्सा समीक्षक इसकी पुष्टि करेंगे।",
   "title": "मेडिकल डिस्क्लेमर",
   "lastUpdatedLabel": "अंतिम अपडेट:",

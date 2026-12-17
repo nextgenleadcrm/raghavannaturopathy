@@ -1,7 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import DiseasePage from '../components/DiseasePage.astro';
-import cancer from '../content/diseases/cancer.json';
+// Main URL /cancer/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/cancer/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
+
 // Wording follows the live cancer page, framed as supportive care alongside the
 // oncologist's treatment. Omitted per CLAUDE.md: the "cures at the root" and
 // "removes cancer" claims, the claims of better recovery and response, the
@@ -9,9 +11,4 @@ import cancer from '../content/diseases/cancer.json';
 // allopathy comparison table.
 ---
 
-<BaseLayout
-  title="Cancer Care"
-  description="Supportive care for cancer patients at Raghavan Naturopathy, Patna: nutrition, sleep, fatigue and stress support, always alongside the oncologist's treatment. Book a consultation."
->
-  <DiseasePage data={cancer} />
-</BaseLayout>
+<DiseaseView lang={mainLang('/cancer/')} slug="cancer" />

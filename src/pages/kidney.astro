@@ -1,7 +1,8 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import DiseasePage from '../components/DiseasePage.astro';
-import kidney from '../content/diseases/kidney.json';
+// Main URL /kidney/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/kidney/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
 
 // Wording follows the live kidney page. Removed from the live text, per CLAUDE.md
 // (no treatment promises, no comparisons with allopathy): dialysis-avoidance and
@@ -9,9 +10,4 @@ import kidney from '../content/diseases/kidney.json';
 // rows that claim results, and the transplant-risk section. See the handoff notes.
 ---
 
-<BaseLayout
-  title="Kidney Care"
-  description="Kidney care at Raghavan Naturopathy, Patna: a metabolic and lifestyle-based approach to kidney failure, with regular monitoring. Book a consultation."
->
-  <DiseasePage data={kidney} />
-</BaseLayout>
+<DiseaseView lang={mainLang('/kidney/')} slug="kidney" />

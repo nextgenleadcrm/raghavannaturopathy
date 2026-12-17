@@ -1,0 +1,75 @@
+---
+// Contact page body, in any language. Main URL: src/pages/contact.astro; Hindi copy once English is published: src/pages/hi/[...path].astro.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Lang } from '../i18n';
+import { getContent } from '../i18n/pages';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Text and phone numbers come from src/content/<lang>/pages/contact.json (editable in /cms/).
+const contact = getContent(lang, 'pages/contact');
+---
+
+<BaseLayout lang={lang} path="/contact/" title={contact.meta.title} description={contact.meta.description}>
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <header class="mb-8">
+      <h1 class="t-h1 mb-2 text-navy">{contact.title}</h1>
+      <p class="t-body text-body">
+        {contact.intro}
+      </p>
+    </header>
+
+    <div class="grid grid-cols-2 items-start gap-6 max-md:grid-cols-1">
+      <!-- Branches and phone -->
+      <section id="contact-details" class="rounded-xl border border-gray-200 bg-white p-7 shadow-sm max-md:p-5">
+        <h2 class="t-h2 mb-5 text-navy">{contact.heading}</h2>
+
+        <div class="flex flex-col gap-6">
+          {
+            contact.branches.map((b) => (
+              <div class="rounded-lg border border-line bg-mist p-4">
+                <h3 class="t-h3 mb-1 text-title">{b.name}</h3>
+                {b.doctor && <p class="mb-2 text-sm font-semibold text-navy">{b.doctor}</p>}
+                <address class="mb-3 text-[14px] leading-relaxed text-body not-italic">{b.address}</address>
+                <a
+                  href={contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded bg-navy px-4 py-2 text-sm font-bold text-white no-underline hover:bg-navy-hover hover:text-white"
+                >
+                  {contact.whatsappLabel}
+                </a>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 border-t border-gray-200 pt-5">
+          <h3 class="t-h3 mb-2 text-title">{contact.phoneHeading}</h3>
+          <a
+            href={`tel:${contact.phoneTel}`}
+            class="inline-flex items-center gap-2 rounded bg-brand-green px-4 py-2.5 text-sm font-bold text-title no-underline hover:bg-brand-green-hover hover:text-title"
+          >
+            {contact.callLabel} {contact.phoneDisplay}
+          </a>
+        </div>
+      </section>
+
+      <!-- Map -->
+      <section id="location" class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <h2 class="t-h2 mb-3 px-2 text-navy">{contact.mapHeading}</h2>
+        <iframe
+          src={contact.mapSrc}
+          title={t(lang, 'contact.mapTitle')}
+          class="h-[420px] w-full rounded-lg border-0 max-md:h-[320px]"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

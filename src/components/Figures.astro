@@ -4,13 +4,15 @@
 // into public/images (CLAUDE.md: no hotlinking).
 import { url } from '../lib/url';
 import ImagePlaceholder from './ImagePlaceholder.astro';
+import type { Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   items: { src?: string; alt: string }[];
   // stack: one column, for a side column next to the text
   stack?: boolean;
 }
-const { items, stack = false } = Astro.props;
+const { lang, items, stack = false } = Astro.props;
 const cols = items.length >= 3 ? 'grid-cols-3' : items.length === 2 ? 'grid-cols-2' : 'grid-cols-1';
 const wrap = stack ? 'flex flex-col gap-4' : `mt-4 grid ${cols} gap-4 max-md:grid-cols-1`;
 ---
@@ -20,7 +22,7 @@ const wrap = stack ? 'flex flex-col gap-4' : `mt-4 grid ${cols} gap-4 max-md:gri
     f.src ? (
       <img src={url(f.src)} alt={f.alt} loading="lazy" width="1600" height="1068" class="h-64 w-full rounded-xl object-cover shadow-sm" />
     ) : (
-      <ImagePlaceholder label={f.alt} class="h-64 w-full" />
+      <ImagePlaceholder lang={lang} label={f.alt} class="h-64 w-full" />
     )
   )}
 </div>

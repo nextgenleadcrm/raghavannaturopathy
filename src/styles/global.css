@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
-/* Brand tokens from design-reference (CLAUDE.md "Site facts") */
+/* Brand tokens from the Brand Guideline 2025 (ref/Raghavan Brand Guideline.md).
+   Palette: Blue, Green, Grey, Black. The guide defines Blue as CMYK 100/100/0/0, shown on screen as
+   about #2E3192 (the swatch page prints #0000FF, which is a naive conversion). Owner to confirm.
+   The token is still called "navy" because many classes use it. */
 @theme {
-  --color-navy: #0a1f5c;
-  --color-navy-hover: #132f82;
-  --color-sky: #cdebf7;
-  --color-title: #111827;
-  --color-body: #1f2937;
+  --color-navy: #2e3192; /* brand Blue */
+  --color-navy-hover: #3a3da3;
+  --color-sky: #dddff1; /* light tint of the brand Blue */
+  --color-mist: #f2f3f7; /* page tint used in the guide */
+  --color-line: #d5d7ea; /* borders and dividers */
+  --color-brand-green: #76c04e; /* brand Green: accent */
+  --color-brand-green-hover: #65ad3f;
+  --color-brand-grey: #999999; /* brand Grey: rules and outlines (too light for body text) */
+  --color-muted: #666666; /* secondary text: a darker grey that passes contrast on white */
+  --color-title: #231f20; /* brand Black as printed in the guide */
+  --color-body: #333031;
 
-  --color-footer-navy: #041b7a;
-  --color-footer-navy-deep: #021257;
-  --color-footer-text: #071b75;
-  --color-footer-green: #16c75a;
-  --color-footer-green-hover: #11ad4c;
-  --color-footer-orange: #eb4d17;
-  --color-footer-orange-hover: #cc3e0e;
+  --color-footer-navy: #2e3192;
+  --color-footer-navy-deep: #1f2170;
+  --color-footer-text: #2e3192;
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  /* Roboto is the primary brand font, Archivo the secondary (headlines). Neither has Devanagari,
+     so Hindi text falls through to Noto Sans Devanagari. */
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  --font-display: "Archivo", "Roboto", system-ui, "Noto Sans Devanagari", sans-serif;
 }
 
 html {
@@ -31,12 +39,29 @@ body {
 
 /* Type scale: every heading level and body paragraph uses one of these classes.
    Colour and spacing stay on each element. Change sizes here, not per page. */
+/* Hero name on a profile page (About). */
+.t-display {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* Pull quote on a dark band (About). */
+.t-quote {
+  font-family: Georgia, "Times New Roman", "Noto Sans Devanagari", serif;
+  font-size: 25px;
+  line-height: 1.55;
+  font-style: italic;
+}
 .t-h1 {
+  font-family: var(--font-display);
   font-size: 30px;
   line-height: 1.25;
   font-weight: 800;
 }
 .t-h2 {
+  font-family: var(--font-display);
   font-size: 24px;
   line-height: 1.3;
   font-weight: 800;
@@ -63,6 +88,12 @@ body {
   line-height: 1.6;
 }
 @media (max-width: 767.98px) {
+  .t-display {
+    font-size: 32px;
+  }
+  .t-quote {
+    font-size: 19px;
+  }
   .t-h1 {
     font-size: 24px;
   }

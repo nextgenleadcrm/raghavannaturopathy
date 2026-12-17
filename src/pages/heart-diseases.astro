@@ -1,16 +1,13 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import DiseasePage from '../components/DiseasePage.astro';
-import heartDiseases from '../content/diseases/heart-diseases.json';
+// Main URL /heart-diseases/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/heart-diseases/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
+
 // Wording follows the live heart page. Omitted per CLAUDE.md: "cures every heart
 // disease at the root", the stent and bypass risk sections and the surgery-impact
 // section (they steer away from surgery and claim metabolic treatment helps
 // recovery), the fasting wording and the allopathy comparison table.
 ---
 
-<BaseLayout
-  title="Heart Diseases"
-  description="Heart care at Raghavan Naturopathy, Patna: a lifestyle and metabolic approach to blood pressure, cholesterol and other heart risk factors, alongside your cardiologist's care. Book a consultation."
->
-  <DiseasePage data={heartDiseases} />
-</BaseLayout>
+<DiseaseView lang={mainLang('/heart-diseases/')} slug="heart-diseases" />

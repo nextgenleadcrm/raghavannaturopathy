@@ -1,17 +1,21 @@
 ---
 // Stand-in for a photo that is not yet self-hosted (CLAUDE.md: don't hotlink third-party images).
 // Replace with an <img> once the owner's photo or a downloaded image is in public/images.
+import { t, type Lang } from '../i18n';
+
 interface Props {
+  lang: Lang;
   label: string;
   class?: string;
 }
-const { label, class: className = '' } = Astro.props;
+const { lang, label, class: className = '' } = Astro.props;
+const needed = t(lang, 'common.photoNeeded');
 ---
 
 <div
   role="img"
-  aria-label={`Photo needed: ${label}`}
-  class={`flex items-center justify-center rounded-xl border-2 border-dashed border-sky-300 bg-sky-50 p-4 text-center text-xs font-medium text-sky-700 ${className}`}
+  aria-label={`${needed}: ${label}`}
+  class={`flex items-center justify-center rounded-xl border-2 border-dashed border-navy/30 bg-mist p-4 text-center text-xs font-medium text-navy ${className}`}
 >
-  Photo needed: {label}
+  {needed}: {label}
 </div>

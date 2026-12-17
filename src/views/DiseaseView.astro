@@ -1,0 +1,21 @@
+---
+// Disease page, in any language. Main URL: src/pages/<slug>.astro; Hindi copy once English is published: src/pages/hi/[...path].astro.
+// Content: src/content/<lang>/diseases/<slug>.json (editable in /cms/).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DiseasePage from '../components/DiseasePage.astro';
+import { liverPage } from '../lib/liver';
+import type { Lang } from '../i18n';
+import { getContent } from '../i18n/pages';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const content = getContent(lang, `diseases/${slug}`);
+const data = slug === 'liver' ? liverPage(content) : content;
+---
+
+<BaseLayout lang={lang} path={`/${slug}/`} title={content.meta.title} description={content.meta.description}>
+  <DiseasePage lang={lang} data={data} />
+</BaseLayout>

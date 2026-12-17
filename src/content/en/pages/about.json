@@ -1,0 +1,113 @@
+{
+  "_translation": {
+    "status": "draft",
+    "origin": "own",
+    "source": "ref/About us page.docx",
+    "reviewed": ""
+  },
+  "meta": {
+    "title": "About Dr. Vijay Raghavan",
+    "description": "Dr. Vijay Raghavan, MBBS, MD, physician, academician and founder of Raghavan Naturopathy, Patna: a research-oriented approach to natural medicine."
+  },
+  "profile": {
+    "eyebrow": "Founder & Visionary",
+    "name": "Dr. Vijay Raghavan",
+    "credentials": "MBBS, MD",
+    "role": "Founder – Raghavan Naturopathy",
+    "headline": "A Medical Visionary Advancing the Science of Naturopathic Medicine",
+    "intro": [
+      "Dr. Vijay Raghavan, MBBS, MD, is a physician, academician, and the founder of Raghavan Naturopathy. With professional experience in clinical medicine and medical education, he brings together his understanding of modern medical science and his interest in advancing naturopathic medicine scientifically.",
+      "His professional journey includes clinical association with Anupama Hospital, an IVF centre, and academic experience as an Associate Professor at Lord Buddha Medical College, Saharsa, Bihar. His exposure to reproductive medicine and metabolic health has strengthened his interest in understanding the relationship among metabolic disorders, hormonal regulation, nutrition, and chronic diseases."
+    ],
+    "photoLabel": "Dr. Vijay Raghavan",
+    "highlights": [
+      { "label": "Clinical", "text": "Anupama Hospital, an IVF centre" },
+      { "label": "Academic", "text": "Associate Professor, Lord Buddha Medical College, Saharsa, Bihar" },
+      { "label": "Focus", "text": "Metabolic disorders, hormonal regulation, nutrition and chronic diseases" }
+    ]
+  },
+  "vision": {
+    "sections": [
+      {
+        "heading": "A Vision Beyond Conventional Healthcare",
+        "paragraphs": [
+          "Driven by an interest in exploring nature's therapeutic potential through modern scientific methods, Dr. Raghavan established Raghavan Naturopathy with a vision to develop a research-oriented approach to natural medicine.",
+          "His philosophy centres on understanding the underlying biological mechanisms of disease rather than focusing exclusively on individual symptoms. He advocates scientific investigation into medicinal plants, naturally derived bioactive compounds, metabolic pathways, and evidence-based naturopathic approaches."
+        ]
+      },
+      {
+        "heading": "Championing Scientific Naturopathy",
+        "paragraphs": [
+          "Dr. Raghavan's vision extends beyond the conventional boundaries of naturopathic practice. He is particularly interested in advancing research across natural product drug discovery, molecular and cellular biology, stem cell research, regenerative science, and the clinical validation of naturopathic interventions."
+        ]
+      },
+      {
+        "heading": "Building a Research-Driven Future",
+        "paragraphs": [
+          "Through Raghavan Naturopathy, Dr. Raghavan aspires to foster a scientific culture in which traditional natural medicine is systematically investigated using contemporary biomedical knowledge and research methodologies.",
+          "He envisions stronger collaboration among medical professionals, naturopathic practitioners, biomedical scientists, and clinical researchers to explore new possibilities in natural product development, disease management, preservation of organ function, and healthy ageing."
+        ]
+      }
+    ]
+  },
+  "interests": {
+    "heading": "Clinical and research interests",
+    "items": [
+      { "title": "Diabetes and metabolic disorders", "href": "/diabetes/" },
+      { "title": "Cardiovascular diseases", "href": "/heart-diseases/" },
+      { "title": "Kidney health", "href": "/kidney/" },
+      { "title": "Neurological conditions", "href": "/neurology/" },
+      { "title": "Gastrointestinal disorders", "href": "" },
+      { "title": "Autoimmune diseases", "href": "/autoimmune-diseases/" },
+      { "title": "Reproductive health", "href": "" }
+    ]
+  },
+  "philosophy": {
+    "heading": "His Guiding Philosophy",
+    "quote": "Nature offers immense possibilities for scientific discovery. Our responsibility is to explore its potential through research, understand its mechanisms through modern science, and establish its applications through evidence and clinical validation.",
+    "name": "Dr. Vijay Raghavan, MBBS, MD",
+    "role": "Founder – Raghavan Naturopathy",
+    "tagline": "Advancing Natural Medicine Through Scientific Research, Discovery and Innovation."
+  },
+  "inspirations": {
+    "heading": "Our Inspirations & Scientific Influences",
+    "intro": "At Raghavan Naturopathy, our philosophy draws inspiration from pioneering thinkers, researchers, physicians, and advocates of natural health who have explored the interplay among nutrition, metabolism, cellular biology, and human health. Their ideas encourage us to investigate nature's therapeutic potential and to advance naturopathic medicine through modern scientific research, critical evaluation, and evidence-based innovation.",
+    "listHeading": "Pioneers Who Inspire Our Vision",
+    "items": [
+      {
+        "name": "Dr. Thomas N. Seyfried",
+        "field": "Cancer Metabolism & Molecular Biology",
+        "image": "/images/inspiration-thomas-seyfried.webp",
+        "text": "Dr. Thomas Seyfried, Professor of Biology at Boston College, is known for his research on cancer metabolism, mitochondrial function, and the metabolic theory of cancer. His work examines how cellular energy production and metabolic pathways influence cancer development and progression. His research inspires our interest in mitochondrial biology, metabolic regulation, and the scientific investigation of metabolic approaches to complex diseases."
+      },
+      {
+        "name": "Dr. Joseph Mercola",
+        "field": "Preventive Health & Natural Medicine",
+        "image": "/images/inspiration-joseph-mercola.webp",
+        "text": "Dr. Joseph Mercola is an osteopathic physician and natural health author known for emphasising nutrition, preventive healthcare, and whole-person approaches to health. His work has popularised discussions on nutritional science, environmental influences, and natural approaches to health maintenance. His focus on prevention and patient education inspires exploration of the relationship between nutrition, metabolic health, and naturopathic medicine."
+      },
+      {
+        "name": "Dr. Joel D. Wallach",
+        "field": "Nutritional Science & Mineral Research",
+        "image": "/images/inspiration-joel-wallach.webp",
+        "text": "Dr. Joel Wallach, a veterinarian and naturopathic physician, is recognised for his work and publications on comparative pathology, nutrition, trace minerals, and micronutrients. His background in animal pathology and nutritional research inspires interest in understanding the role of essential minerals and nutrients in cellular function, metabolism, and physiological health. However, his nutritional claims and recommendations require independent scientific assessment and appropriate clinical validation."
+      },
+      {
+        "name": "Dr. Max Gerson",
+        "field": "Therapeutic Nutrition & Dietary Research",
+        "image": "/images/inspiration-max-gerson.webp",
+        "text": "Dr. Max Gerson was a physician who developed a dietary regimen centred on plant-based foods and nutritional interventions. His work contributed to discussions about the relationship between nutrition, metabolism, and disease. At Raghavan Naturopathy, his emphasis on dietary approaches inspires scientific interest in nutritional research and the role of food in supporting human health. The Gerson cancer treatment programme itself has not been established as an effective cancer treatment in clinical trials and should not be presented as a proven cancer therapy."
+      }
+    ],
+    "broader": {
+      "heading": "Broader Scientific Influences – Exploring Nature Through Modern Biology",
+      "text": "Beyond these individual contributors, our intellectual foundation draws on developments in nutritional biochemistry, phytochemistry, molecular biology, mitochondrial research, immunology, and regenerative medicine. We are particularly interested in exploring how naturally derived bioactive compounds interact with biological systems and how their potential applications can be investigated through modern experimental and clinical research.",
+      "fields": ["Nutritional biochemistry", "Phytochemistry", "Molecular biology", "Mitochondrial research", "Immunology", "Regenerative medicine"]
+    }
+  },
+  "principle": {
+    "heading": "Our Guiding Principle",
+    "steps": ["Inspiration from Pioneers.", "Validation Through Science.", "Innovation for Humanity."],
+    "text": "At Raghavan Naturopathy, we respect the contributions of pioneering thinkers while recognising that scientific progress requires independent investigation, reproducible evidence, and rigorous clinical validation. We aim to build on promising ideas without assuming that every historical theory or therapeutic claim is scientifically established."
+  }
+}

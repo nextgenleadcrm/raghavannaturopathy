@@ -1,15 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import DiseasePage from '../components/DiseasePage.astro';
-import neurology from '../content/diseases/neurology.json';
+// Main URL /neurology/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/neurology/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
+
 // Wording follows the live neurology page. Omitted per CLAUDE.md: "less dependence on
 // medicines", "freedom from machine-based help", the claim that brain-cell function
 // improves naturally, the program's "cure" wording and the allopathy comparison table.
 ---
 
-<BaseLayout
-  title="Neurology"
-  description="Neurology-related care at Raghavan Naturopathy, Patna: lifestyle and nutrition support alongside your neurologist's diagnosis and treatment. Book a consultation."
->
-  <DiseasePage data={neurology} />
-</BaseLayout>
+<DiseaseView lang={mainLang('/neurology/')} slug="neurology" />

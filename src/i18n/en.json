@@ -1,0 +1,81 @@
+{
+  "_translation": {
+    "status": "draft",
+    "reviewed": ""
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "diseases": "Diseases",
+    "privacyPolicy": "Privacy Policy",
+    "medicalDisclaimer": "Medical Disclaimer",
+    "diabetes": "Diabetes Care",
+    "kidney": "Kidney Care",
+    "liver": "Liver Health",
+    "autoimmune": "Autoimmune Care",
+    "cancer": "Cancer Care",
+    "heart": "Heart Care",
+    "neurology": "Neurology"
+  },
+  "common": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "photoNeeded": "Photo needed",
+    "logoAlt": "RAGHAVAN NATUROPATHY"
+  },
+  "header": {
+    "menu": "Menu",
+    "mainNavLabel": "Main Navigation"
+  },
+  "footer": {
+    "diseasesHeading": "Diseases",
+    "clinicHeading": "Patna clinic",
+    "linksHeading": "Links",
+    "disclaimer": "This information is not a substitute for a doctor's advice.",
+    "socialLabel": "Social links",
+    "diseasesNavLabel": "Diseases",
+    "footerNavLabel": "Footer"
+  },
+  "midCta": {
+    "heading": "Have a question?",
+    "text": "Bring your reports and book an appointment."
+  },
+  "jumpList": {
+    "heading": "On this page"
+  },
+  "diseasePage": {
+    "whatsappMessage": "Hello, I would like advice about {title}."
+  },
+  "home": {
+    "alt": {
+      "clinicalReport": "Reviewing a clinical report",
+      "labSample": "Analysing a sample in the lab",
+      "microscope": "Research with a microscope in the laboratory",
+      "foodBowl": "A plate of fresh vegetables and fruit",
+      "doctorReport": "A doctor reviewing a report",
+      "consultation": "Consultation with a doctor",
+      "botanical": "Wellness with a stethoscope and natural herbs"
+    },
+    "ratneshName": "Naturopath Ratnesh",
+    "vijayName": "Naturopath Vijay Raghavan",
+    "centrePhoto": "Raghavan Naturopathy Patna session"
+  },
+  "contact": {
+    "mapTitle": "Raghavan Naturopathy, Vedant Hospital, Patna on Google Maps"
+  },
+  "chat": {
+    "greeting": "Hello! I am the Raghavan Naturopathy assistant. You can ask in Hindi or English. This is general information, not medical advice. Talk to your doctor before changing any medicine or treatment. In an emergency, go to the nearest hospital straight away.",
+    "error": "Please try again later.",
+    "connectionError": "There is a connection problem. Please try again later.",
+    "panelLabel": "Raghavan chat",
+    "title": "Raghavan assistant",
+    "closeLabel": "Close chat",
+    "typing": "Writing a reply…",
+    "inputLabel": "Type your question",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "close": "Close",
+    "open": "Ask a question"
+  }
+}

@@ -1,6 +1,7 @@
 ---
 // A titled block inside a disease section: optional heading, paragraphs, list and figures.
 import Figures from './Figures.astro';
+import TickList from './TickList.astro';
 import { rich } from '../lib/rich';
 import type { Lang } from '../i18n';
 
@@ -15,9 +16,6 @@ interface Props {
   };
 }
 const { lang, sub } = Astro.props;
-
-const itemHtml = (i: string | Item) =>
-  typeof i === 'string' ? rich(i) : i.title ? rich(`**${i.title}:** ${i.text ?? ''}`) : rich(i.text ?? '');
 ---
 
 <div class="mb-4">
@@ -25,15 +23,6 @@ const itemHtml = (i: string | Item) =>
   {sub.paragraphs?.map((p) => (
     <p class="t-body mb-4 text-body" set:html={rich(p)} />
   ))}
-  {sub.items && (
-    <ul class="t-list mb-4 space-y-2 text-body">
-      {sub.items.map((i) => (
-        <li class="flex gap-3">
-          <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true" />
-          <span set:html={itemHtml(i)} />
-        </li>
-      ))}
-    </ul>
-  )}
+  {sub.items && <div class="mb-4"><TickList items={sub.items} /></div>}
   {sub.figures && <Figures lang={lang} items={sub.figures} />}
 </div>

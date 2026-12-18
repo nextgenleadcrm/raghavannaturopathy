@@ -29,61 +29,69 @@
     "items": [
       {
         "title": "Oncology",
-        "icon": "target",
+        "icon": "ribbon",
+        "image": "/images/icons/cancer.webp",
         "href": "/cancer/",
         "text": "Exploring cancer biology, molecular mechanisms, metabolism, nutrition, and emerging basic research to improve quality of life and well-being for people living with cancer."
       },
       {
         "title": "Nephrology",
-        "icon": "droplet",
+        "icon": "kidney",
+        "image": "/images/icons/kidney-disease.webp",
         "href": "/kidney/",
         "text": "Exploring kidney physiology, renal health, metabolic dysfunction, and nutrition, including dialysis and transplantation challenges and outcomes. Investigating evidence-informed naturopathic strategies to protect kidney health, address metabolic factors, improve quality of life, and support long-term outcomes."
       },
       {
         "title": "Endocrinology & Metabolic Health",
-        "icon": "activity",
+        "icon": "glucometer",
+        "image": "/images/icons/diabetes.webp",
         "href": "/diabetes/",
         "text": "Evidence-based naturopathic support for diabetes management and prevention, reducing complications, protecting kidney function, and promoting metabolic health, healthy ageing, longevity, and quality of life through research-backed nutrition and naturopathic care."
       },
       {
         "title": "Sexology & Reproductive Health",
-        "icon": "users",
+        "icon": "gender",
+        "image": "/images/icons/sexology.webp",
         "href": "",
         "text": "Focusing on the scientific investigation and evidence-based naturopathic management of sexual health and reproductive disorders, including erectile dysfunction, premature ejaculation, male and female infertility, hormonal imbalances, diminished libido, and other sexual dysfunctions. Emphasis is placed on reproductive physiology, hormonal regulation, sexual function, fertility health, and evaluating scientifically supported naturopathic approaches to improve reproductive health and overall quality of life."
       },
       {
         "title": "Rheumatology",
-        "icon": "flame",
+        "icon": "joint",
+        "image": "/images/icons/rheumatoid-disease.webp",
         "href": "/autoimmune-diseases/",
         "text": "Exploring autoimmune and inflammatory processes, joint health, medication risks, and evidence-based complementary approaches to support musculoskeletal health and quality of life."
       },
       {
         "title": "Cardiology & Cardiovascular Health",
-        "icon": "heart",
+        "icon": "heart-pulse",
+        "image": "/images/icons/cardiology.webp",
         "href": "/heart-diseases/",
         "text": "An evidence-informed naturopathic approach supporting healthy lipid metabolism, blood pressure, endothelial and vascular health, and optimal cardiac function through nutrition and research-backed natural therapies."
       },
       {
         "title": "Neurology & Neurodegenerative Disorders",
-        "icon": "zap",
+        "icon": "brain",
+        "image": "/images/icons/neurology.webp",
         "href": "/neurology/",
         "text": "A research-backed naturopathic approach to supporting people living with Parkinson’s disease, Alzheimer’s disease, brain haemorrhage, brain tumours, and paralysis. The focus is on supporting neurological function, neuroprotection, and functional recovery; addressing neuroinflammation; and improving quality of life through the thoughtful, evidence-informed use of naturopathic medicines."
       },
       {
         "title": "Gastroenterology & Digestive Health",
-        "icon": "leaf",
+        "icon": "stomach",
+        "image": "/images/icons/gastroenterology.webp",
         "href": "/liver/",
         "text": "A research-backed naturopathic approach to managing ulcerative colitis, Crohn’s disease, irritable bowel syndrome (IBS), gastric disorders, fatty liver disease, and other gastrointestinal conditions. We focus on supporting gut microbiome balance, reducing intestinal inflammation, improving digestive function and liver health, and restoring gastrointestinal well-being through evidence-based naturopathic medicine."
       },
       {
         "title": "Immunology & Immune-Mediated Disorders",
-        "icon": "shield",
+        "icon": "antibody",
         "href": "/autoimmune-diseases/",
         "text": "Exploring how modern research and evidence-based approaches are advancing naturopathic medicine in the areas of immune system regulation, chronic inflammation, autoimmune disorders, allergic conditions, and immune dysfunction. This work focuses on understanding immunological mechanisms, balancing inflammatory responses, supporting immune homeostasis, and improving clinical outcomes through naturopathic interventions that have been scientifically evaluated."
       },
       {
         "title": "Molecular & Cellular Biology, Stem Cell Research, and Naturopathic Drug Discovery",
-        "icon": "dna",
+        "icon": "cell",
         "href": "",
         "text": "Exploring bioactive compounds, phytochemicals, and naturally derived molecules to discover and develop new naturopathic medicines, while also advancing stem cell research and regenerative biology. Key areas include cellular signalling pathways, gene expression, mitochondrial function, molecular targets, stem cell differentiation, tissue regeneration, and pharmacological mechanisms. This work aims to identify promising therapeutic candidates and support evidence-based approaches to preventing and managing chronic, degenerative, and complex diseases."
       }

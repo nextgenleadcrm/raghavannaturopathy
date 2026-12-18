@@ -7,7 +7,6 @@ import { callLink } from '../lib/contact';
 import { site } from '../config/site';
 import { t, type Lang } from '../i18n';
 import { getContent, pageUrl } from '../i18n/pages';
-import ImagePlaceholder from './ImagePlaceholder.astro';
 import MidCta from './MidCta.astro';
 
 interface Props {
@@ -35,7 +34,7 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <!-- Hero -->
-<section class="relative overflow-hidden bg-gradient-to-br from-sky via-mist to-white">
+<section class="relative overflow-hidden bg-gradient-to-br from-sky via-mist to-white bg-cover bg-right max-md:bg-[center_top]" style={`background-image: linear-gradient(90deg, rgba(243,244,250,1) 0%, rgba(243,244,250,0.97) 40%, rgba(243,244,250,0) 62%), url('${url('/images/founder-banner.webp')}');`}>
   <div
     class="pointer-events-none absolute inset-0 opacity-60"
     style="background-image: radial-gradient(rgba(46,49,146,0.09) 1px, transparent 1px); background-size: 22px 22px;"
@@ -70,17 +69,12 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
         </a>
       </div>
     </div>
-
-    <div class="relative mx-auto w-full max-w-[340px] max-md:max-w-[280px]">
-      <div class="absolute -bottom-3 -right-3 h-full w-full rounded-2xl bg-navy" aria-hidden="true"></div>
-      <ImagePlaceholder lang={lang} label={profile.photoLabel} class="relative aspect-[4/5] w-full rounded-2xl bg-white" />
-    </div>
   </div>
 </section>
 
 <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
   <!-- Profile -->
-  <section class="grid grid-cols-[1.4fr_1fr] gap-10 py-14 max-lg:gap-7 max-md:grid-cols-1 max-md:py-9">
+  <section class="grid grid-cols-[1.4fr_1fr] gap-10 py-10 max-lg:gap-7 max-md:grid-cols-1 max-md:py-7">
     <div class="space-y-4">
       {profile.intro.map((p: string, i: number) => <p class={i === 0 ? 't-lead text-title' : 't-body text-body'}>{p}</p>)}
     </div>
@@ -102,7 +96,7 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
   </section>
 
   <!-- Vision -->
-  <section class="grid grid-cols-3 gap-5 pb-14 max-lg:grid-cols-1 max-md:pb-9">
+  <section class="grid grid-cols-3 gap-3 pb-14 max-lg:grid-cols-1 max-md:pb-9">
     {
       vision.sections.map((s: { heading: string; paragraphs: string[] }, i: number) => (
         <article class="feature-card relative flex flex-col rounded-xl border border-gray-200 border-t-4 border-t-navy bg-white p-6 shadow-sm">
@@ -147,34 +141,34 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
 </div>
 
 <!-- Guiding philosophy -->
-<section class="relative overflow-hidden bg-navy px-6 py-16 text-white max-md:px-4 max-md:py-11">
-  <svg class="pointer-events-none absolute -left-6 -top-10 size-56 rotate-180 text-white/5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<section class="relative overflow-hidden bg-sky/40 px-6 py-7 text-title max-md:px-4 max-md:py-8">
+  <svg class="pointer-events-none absolute -left-6 -top-10 size-56 rotate-180 text-navy/5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
   </svg>
   <figure class="relative mx-auto max-w-[860px] text-center">
-    <h2 class="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-sky">{philosophy.heading}</h2>
+    <h2 class="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-navy">{philosophy.heading}</h2>
     <blockquote>
-      <p class="t-quote">“{philosophy.quote}”</p>
+      <p class="t-quote text-justify [text-align-last:center]">“{philosophy.quote}”</p>
     </blockquote>
     <figcaption class="mt-7">
       <span class="block text-[15px] font-bold">{philosophy.name}</span>
-      <span class="t-small block text-white/70">{philosophy.role}</span>
+      <span class="t-small block text-muted">{philosophy.role}</span>
     </figcaption>
-    <p class="mx-auto mt-8 max-w-[560px] border-t border-white/15 pt-6 text-[15px] italic text-sky">{philosophy.tagline}</p>
+    <p class="mx-auto mt-8 max-w-[560px] border-t border-navy/15 pt-6 text-[15px] italic text-navy">{philosophy.tagline}</p>
   </figure>
 </section>
 
 <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
   <!-- Inspirations -->
-  <section class="py-14 max-md:py-9">
+  <section class="py-10 max-md:py-7">
     <div class="mx-auto mb-9 max-w-[820px] text-center">
       <h2 class="t-h2 mb-3 text-title">{inspirations.heading}</h2>
       <div class="mx-auto mb-4 h-1 w-14 rounded bg-navy"></div>
-      <p class="t-body text-muted">{inspirations.intro}</p>
+      <p class="t-body text-justify text-muted [text-align-last:center]">{inspirations.intro}</p>
     </div>
 
     <h3 class="t-h3 mb-5 text-navy">{inspirations.listHeading}</h3>
-    <div class="grid grid-cols-2 gap-5 max-lg:grid-cols-1">
+    <div class="grid grid-cols-2 gap-3 max-lg:grid-cols-1">
       {
         inspirations.items.map((p: { name: string; field: string; image: string; text: string }, i: number) => (
           <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm max-sm:flex-col">
@@ -187,8 +181,10 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
               class="h-36 w-32 shrink-0 rounded-lg object-cover max-sm:h-48 max-sm:w-full"
             />
             <div>
-              <span class="mb-1 block text-xs font-bold text-navy/50">{two(i)}</span>
-              <h4 class="t-h3 text-title">{p.name}</h4>
+              <div class="flex items-baseline justify-between gap-3">
+                <h4 class="t-h3 text-title">{p.name}</h4>
+                <span class="shrink-0 text-xs font-bold text-navy/50">{two(i)}</span>
+              </div>
               <p class="mb-3 mt-1 inline-block rounded bg-sky/60 px-2 py-0.5 text-xs font-semibold text-navy">{p.field}</p>
               <p class="text-[13.5px] leading-relaxed text-body">{p.text}</p>
             </div>
@@ -198,8 +194,10 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
     </div>
 
     <article class="mt-5 rounded-xl border border-sky bg-gradient-to-br from-mist to-white p-6 max-md:p-5">
-      <span class="mb-1 block text-xs font-bold text-navy/50">{two(inspirations.items.length)}</span>
-      <h4 class="t-h3 mb-3 text-title">{inspirations.broader.heading}</h4>
+      <div class="mb-3 flex items-baseline justify-between gap-3">
+        <h4 class="t-h3 text-title">{inspirations.broader.heading}</h4>
+        <span class="shrink-0 text-xs font-bold text-navy/50">{two(inspirations.items.length)}</span>
+      </div>
       <p class="t-body mb-4 text-body">{inspirations.broader.text}</p>
       <ul class="flex flex-wrap gap-2">
         {inspirations.broader.fields.map((f: string) => <li class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy shadow-sm">{f}</li>)}

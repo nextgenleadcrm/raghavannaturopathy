@@ -1,6 +1,6 @@
 // Decorative line icons (24x24, stroke) that content files can name with an "icon" field.
 // Render inside <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ...> with set:html.
-// Shapes follow the Lucide icon set (ISC licence).
+// Shapes follow the Lucide icon set (ISC licence), except the clinical-area icons below, drawn for this site.
 export const icons: Record<string, string> = {
   target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
@@ -21,6 +21,22 @@ export const icons: Record<string, string> = {
   compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
   check: '<polyline points="20 6 9 17 4 12"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  // Clinical areas on the English Home page (home.json "areas"), one per topic.
+  ribbon: '<path d="M15.5 7.5a3.5 3.5 0 1 0-7 0c0 2.4 1.7 4.4 3.6 6.6L16.5 21"/><path d="M15.5 7.5c0 1.8-.9 3.3-2.1 4.8"/><path d="M10.6 15.8 7.5 21"/>',
+  kidney: '<path d="M11.5 3C7.9 3 5 6.6 5 12s2.9 9 6.5 9c2.3 0 3.8-1.5 3.8-3.4 0-1.9-1.6-2.9-1.6-5.6s1.6-3.7 1.6-5.6C15.3 4.5 13.8 3 11.5 3Z"/><path d="M9 9c-.8.9-1.2 1.9-1.2 3s.4 2.1 1.2 3"/><path d="M13.7 12H17a2.5 2.5 0 0 1 2.5 2.5V21"/>',
+  glucometer: '<rect x="4" y="7" width="11" height="14" rx="2.5"/><rect x="6.5" y="9.5" width="6" height="4" rx="1"/><path d="M8 17.5h3"/><path d="M8.5 7V3.5h2V7"/><path d="M19 3c1.3 1.7 2 2.9 2 4a2 2 0 0 1-4 0c0-1.1.7-2.3 2-4Z"/>',
+  gender: '<circle cx="8.5" cy="9" r="4.5"/><path d="M8.5 13.5V21M6 18.5h5"/><circle cx="15" cy="13.5" r="4.5"/><path d="M18.2 10.3 21.5 7M18 7h3.5v3.5"/>',
+  joint: '<path d="M10 2v3.7C8.2 6.1 7 7.2 7 8.6 7 9.9 8.3 10.5 10 10.5c.9 0 1.4-.5 2-.5s1.1.5 2 .5c1.7 0 3-.6 3-1.9 0-1.4-1.2-2.5-3-2.9V2"/><path d="M10 22v-3.7c-1.8-.4-3-1.5-3-2.9 0-1.3 1.3-1.9 3-1.9.9 0 1.4.5 2 .5s1.1-.5 2-.5c1.7 0 3 .6 3 1.9 0 1.4-1.2 2.5-3 2.9V22"/><path d="M3 12h1.5M19.5 12H21"/>',
+  'heart-pulse': '<path d="M19.5 13.5c1.5-1.5 2.5-3.1 2.5-5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 1.9 1 3.5 2.5 5L12 21Z"/><path d="M3.5 12H8l1.5-2.5 2.5 5 2-3.5 1 1h5.5"/>',
+  brain: '<path d="M12 5.5A3 3 0 0 0 6.2 4.6 3 3 0 0 0 4 9.1a3.2 3.2 0 0 0-.6 5.2A3.2 3.2 0 0 0 6.7 19a3 3 0 0 0 5.3.9"/><path d="M8.5 8.5a2.5 2.5 0 0 1 2.5 2.5"/><path d="M6.5 14a2.5 2.5 0 0 1 3 1.5"/><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 5.5A3 3 0 0 0 6.2 4.6 3 3 0 0 0 4 9.1a3.2 3.2 0 0 0-.6 5.2A3.2 3.2 0 0 0 6.7 19a3 3 0 0 0 5.3.9"/><path d="M8.5 8.5a2.5 2.5 0 0 1 2.5 2.5"/><path d="M6.5 14a2.5 2.5 0 0 1 3 1.5"/></g><path d="M12 5.5v14.4"/>',
+  stomach: '<path d="M10 2v4.5c2.8 1.2 5.5 2 5.5 4.5 0 3-1.6 5.5-4.5 5.5-2 0-2.8-1-4.5-1H3"/><path d="M3 18.5h3c1 1.5 2.5 2.5 5 2.5 5.5 0 10-4 10-10 0-5.5-4-8-7.5-7V2"/>',
+  antibody: '<path d="M12 21v-8.5M12 12.5 6.5 6M12 12.5 17.5 6"/><path d="M8.5 12.1 4.7 7.6M15.5 12.1l3.8-4.5"/>',
+  cell: '<circle cx="12" cy="12" r="9"/><circle cx="10.5" cy="10.5" r="3.5"/><path d="M10.5 10.5h.01M16.5 8.5h.01M16 15.5h.01M9.5 17h.01"/>',
+  // Disease pages: card icons (subsection "icon" field), the disclaimer card and the FAQ toggle.
+  scale: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10a6 6 0 0 1 9 0"/><path d="m12 10 1.6-2.2"/>',
+  foot: '<path d="M9 21.5c-2.3 0-3.5-1.8-3.5-4 0-2.8 1.4-4.6 1.4-7C6.9 7.6 8.4 6 10.4 6c2.1 0 3.3 1.8 3.3 4.3 0 2.6-1.4 3.8-1.4 6.5 0 2.7-1.2 4.7-3.3 4.7Z"/><path d="M14.5 3.5h.01M17.5 5.5h.01M19.5 8.5h.01M20 12h.01"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
 };
 
 // Markup of a named icon; an unknown name gives the target icon, so a typo never breaks the page.

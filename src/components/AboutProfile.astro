@@ -34,14 +34,15 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <!-- Hero -->
-<section class="relative overflow-hidden bg-gradient-to-br from-sky via-mist to-white bg-cover bg-right max-md:bg-[center_top]" style={`background-image: linear-gradient(90deg, rgba(243,244,250,1) 0%, rgba(243,244,250,0.97) 40%, rgba(243,244,250,0) 62%), url('${url('/images/founder-banner.webp')}');`}>
+<section class="relative bg-gradient-to-br from-sky via-mist to-white px-6 py-6 max-md:px-4 max-md:py-4">
+  <div class="relative mx-auto max-w-[1180px] overflow-hidden rounded-2xl bg-cover bg-right max-md:bg-[center_top]" style={`background-image: linear-gradient(90deg, rgba(243,244,250,1) 0%, rgba(243,244,250,0.97) 40%, rgba(243,244,250,0) 62%), url('${url('/images/founder-banner.webp')}');`}>
   <div
     class="pointer-events-none absolute inset-0 opacity-60"
     style="background-image: radial-gradient(rgba(46,49,146,0.09) 1px, transparent 1px); background-size: 22px 22px;"
     aria-hidden="true"
   >
   </div>
-  <div class="relative mx-auto grid w-full max-w-[1180px] grid-cols-[1.25fr_0.75fr] items-center gap-12 px-6 py-14 max-lg:gap-8 max-md:grid-cols-1 max-md:px-4 max-md:py-9">
+  <div class="relative grid w-full grid-cols-[1.25fr_0.75fr] items-center gap-12 px-6 py-14 max-lg:gap-8 max-md:grid-cols-1 max-md:px-4 max-md:py-9">
     <div>
       <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-navy">
         <span class="size-1.5 rounded-full bg-navy" aria-hidden="true"></span>
@@ -69,6 +70,7 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
         </a>
       </div>
     </div>
+  </div>
   </div>
 </section>
 

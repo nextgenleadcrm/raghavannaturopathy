@@ -8,6 +8,7 @@ import type { Lang } from '../i18n';
 interface Item { title?: string; text?: string }
 interface Props {
   lang: Lang;
+  cols?: boolean;
   sub: {
     heading?: string;
     paragraphs?: string[];
@@ -15,7 +16,7 @@ interface Props {
     figures?: { src?: string; alt: string }[];
   };
 }
-const { lang, sub } = Astro.props;
+const { lang, sub, cols = false } = Astro.props;
 ---
 
 <div class="mb-4">
@@ -23,6 +24,6 @@ const { lang, sub } = Astro.props;
   {sub.paragraphs?.map((p) => (
     <p class="t-body mb-4 text-body" set:html={rich(p)} />
   ))}
-  {sub.items && <div class="mb-4"><TickList items={sub.items} /></div>}
+  {sub.items && <div class="mb-4"><TickList items={sub.items} cols={cols} /></div>}
   {sub.figures && <Figures lang={lang} items={sub.figures} />}
 </div>

@@ -1,6 +1,6 @@
 ---
 // Shared body for the disease pages, styled like the English Home page. Each page passes its content
-// object (src/content/<lang>/diseases/*.json) and this renders: a navy hero with the page photo, the
+// object (src/content/<lang>/diseases/*.json) and this renders: a plain navy hero, the
 // disclaimer card over the hero's edge, the jump list, the sections as alternating white and grey
 // bands, a mid-page call-to-action, a navy closing band with the consultation buttons, and the
 // mobile contact bar. Sections fade in on scroll (Reveal).
@@ -109,8 +109,6 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 <!-- Hero: as on the Home page -->
 <section class="relative overflow-hidden bg-navy">
-  <img src={url(d.image.src)} alt={d.image.alt} width="1600" height="1068" class="absolute inset-0 h-full w-full object-cover" />
-  <div class="absolute inset-0 bg-navy/90 md:bg-gradient-to-r md:from-navy/95 md:via-navy/85 md:to-navy/45" aria-hidden="true"></div>
   <div class={`relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12 ${d.notice ? 'pb-24 max-md:pb-16' : ''}`}>
     <div class="max-w-[760px] text-white">
       <ul class="mb-5 flex flex-wrap gap-2">
@@ -177,17 +175,22 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   const paraChars = paras.join('').length;
   const sideBySide = items.length > 0 && !chips && paras.length > 0 && paraChars >= itemChars * 0.9;
   const isFaq = s.id === 'faq';
+  const isRefs = /reference/.test(s.id);
   // A card with a long list of short items keeps its text; the list moves to a full-width strip under the cards.
-  const panels: { title?: string; lead?: string; items: (string | Item)[]; notes: string[] }[] = [];
+  const panels: { title?: string; lead?: string; items: (string | Item)[]; notes: string[]; solo?: boolean }[] = [];
+  const hasBody = (p: Sub) => !!(p.paragraphs?.length || p.items?.length || p.figures?.length);
   const subCards = (!hasSide && !isFaq && s.subsections?.length ? cards(s.subsections) : []).map((c) => {
     const k = c.parts.findIndex((p) => p.items && asChips(p.items));
     if (k < 0) return c;
     const lp = c.parts[k];
     const ps = [...(lp.paragraphs ?? [])];
     const lead = ps.length > 1 && ps[ps.length - 1].trim().endsWith(':') ? ps.pop() : undefined;
-    panels.push({ title: c.head.heading, lead: lead?.replace(/:\s*$/, ''), items: lp.items ?? [], notes: c.parts.slice(k + 1).flatMap((p) => p.paragraphs ?? []) });
-    return { head: c.head, parts: [...c.parts.slice(0, k), { ...lp, paragraphs: ps, items: undefined }] };
-  });
+    const rest = { head: c.head, parts: [...c.parts.slice(0, k), { ...lp, paragraphs: ps, items: undefined }] };
+    // When nothing is left in the card, it would show only a heading: the strip below carries that heading and the card is dropped.
+    const solo = !rest.parts.some(hasBody);
+    panels.push({ title: c.head.heading, lead: lead?.replace(/:\s*$/, ''), items: lp.items ?? [], notes: c.parts.slice(k + 1).flatMap((p) => p.paragraphs ?? []), solo });
+    return rest;
+  }).filter((c) => c.parts.some(hasBody));
   // Two columns of cards: each card goes under the shorter column (estimated by text length), so neither column has a gap.
   const cardCols: (typeof subCards)[] = [[], []];
   const colH = [0, 0];
@@ -197,6 +200,8 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
     cardCols[k].push(c);
     colH[k] += h;
   });
+  // One card, or two columns of very different heights: stack the cards full width (lists in two columns) instead of leaving a gap.
+  const stackCards = subCards.length === 1 || (subCards.length > 1 && Math.min(...colH) * 1.8 < Math.max(...colH));
   const paraBlock = (cls: string) => paras.map((p) => <p class={`t-body mb-4 break-inside-avoid text-body ${cls}`} set:html={rich(p)} />);
   return (
   <>
@@ -231,9 +236,19 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         </div>
       ) : (
         <>
-          {paras.length > 0 && (
+          {paras.length > 0 && (isRefs ? (
+            // References: a numbered card each, in two columns, with the web addresses as links
+            <ol class="grid gap-3 md:grid-cols-2">
+              {paras.map((p, n) => (
+                <li class="flex items-start gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
+                  <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-navy/10 text-xs font-bold text-navy">{n + 1}</span>
+                  <span class="min-w-0 text-[14.5px] leading-relaxed text-body" set:html={rich(p)} />
+                </li>
+              ))}
+            </ol>
+          ) : (
             <div class={paras.length >= 4 ? 'gap-x-12 md:columns-2' : 'max-w-[820px]'}>{paraBlock('')}</div>
-          )}
+          ))}
           {items.length > 0 && (
             <div class="mt-2 mb-4">
               {chips ? <TickList items={items} variant="chips" /> : (
@@ -251,18 +266,24 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           <div class="mt-4 flex flex-col gap-3 md:hidden">
             {subCards.map((c) => <FeatureCard lang={lang} card={c} />)}
           </div>
-          <div class="mt-4 hidden items-start gap-3 md:grid md:grid-cols-2">
-            {cardCols.map((col) => (
-              <div class="flex flex-col gap-3">{col.map((c) => <FeatureCard lang={lang} card={c} />)}</div>
-            ))}
-          </div>
+          {stackCards ? (
+            <div class="mt-4 hidden flex-col gap-3 md:flex">
+              {subCards.map((c) => <FeatureCard lang={lang} card={c} cols />)}
+            </div>
+          ) : (
+            <div class="mt-4 hidden items-start gap-3 md:grid md:grid-cols-2">
+              {cardCols.map((col) => (
+                <div class="flex flex-col gap-3">{col.map((c) => <FeatureCard lang={lang} card={c} />)}</div>
+              ))}
+            </div>
+          )}
         </>
       )}
 
       {panels.map((p) => (
         <div class="mt-5 rounded-2xl bg-sky/50 p-6 max-md:p-5">
-          {p.title && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.title}</p>}
-          {p.lead && <h3 class="t-h3 mb-4 text-navy">{p.lead}</h3>}
+          {p.title && !(p.solo && !p.lead) && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.title}</p>}
+          {(p.lead || (p.solo && p.title)) && <h3 class="t-h3 mb-4 text-navy">{p.lead ?? p.title}</h3>}
           <TickList items={p.items} variant="chips" wide={p.items.length > 6} />
           {p.notes.length > 0 && (
             <div class="mt-5 flex gap-3 text-navy">

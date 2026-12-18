@@ -1,0 +1,8 @@
+---
+// Main URL /sexology/: English once its English version is published, Hindi until then
+// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/sexology/ is src/pages/hi/[...path].astro.
+import DiseaseView from '../views/DiseaseView.astro';
+import { mainLang } from '../i18n/pages';
+---
+
+<DiseaseView lang={mainLang('/sexology/')} slug="sexology" />

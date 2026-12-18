@@ -4,8 +4,8 @@ import SubBlock from './SubBlock.astro';
 import { icon } from '../lib/icons';
 import type { Lang } from '../i18n';
 
-interface Props { lang: Lang; card: { head: any; parts: any[] } }
-const { lang, card: c } = Astro.props;
+interface Props { lang: Lang; card: { head: any; parts: any[] }; cols?: boolean }
+const { lang, card: c, cols = false } = Astro.props;
 const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
 ---
 
@@ -17,6 +17,6 @@ const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', '
   )}
   <div class="min-w-0 flex-1">
     {c.head.heading && <h3 class="t-h3 mb-3 text-navy">{c.head.heading}</h3>}
-    {c.parts.map((p: any) => <SubBlock lang={lang} sub={p} />)}
+    {c.parts.map((p: any) => <SubBlock lang={lang} sub={p} cols={cols} />)}
   </div>
 </article>

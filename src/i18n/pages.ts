@@ -30,6 +30,8 @@ export const pages: Page[] = [
   { path: '/autoimmune-diseases/', content: 'diseases/autoimmune-diseases', view: 'disease' },
   { path: '/neurology/', content: 'diseases/neurology', view: 'disease' },
   { path: '/cancer/', content: 'diseases/cancer', view: 'disease' },
+  { path: '/sexology/', content: 'diseases/sexology', view: 'disease' },
+  { path: '/digestive/', content: 'diseases/digestive', view: 'disease' },
 ];
 
 // Every content file of every language, read at build time.

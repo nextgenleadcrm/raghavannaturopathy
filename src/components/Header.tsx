@@ -166,7 +166,7 @@ export default function Header({ homeHref, logoSrc, brandName, mainNav, diseaseN
               className={`${diseasesOpen ? 'block' : 'hidden'} w-full pl-3 md:absolute md:left-0 md:top-full md:w-auto md:pt-2 md:pl-0 md:group-hover:block`}
             >
               {/* The top padding above keeps the hover area connected to the button, so the menu stays open while the pointer moves down. */}
-              <div className="md:min-w-[210px] md:rounded-md md:border md:border-line md:bg-white md:py-1.5 md:shadow-[0_12px_28px_rgba(46,49,146,0.14)]">
+              <div className="md:min-w-[160px] md:rounded-md md:border md:border-line md:bg-white md:py-1.5 md:shadow-[0_12px_28px_rgba(46,49,146,0.14)]">
               {diseaseNav.map((item) => (
                 <a
                   key={item.href}

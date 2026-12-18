@@ -347,6 +347,16 @@ collections:
         file: src/content/hi/diseases/neurology.json
         fields: *diseaseFields
 
+      - name: sexology
+        label: "Sexology care"
+        file: src/content/hi/diseases/sexology.json
+        fields: *diseaseFields
+
+      - name: digestive
+        label: "Digestive care"
+        file: src/content/hi/diseases/digestive.json
+        fields: *diseaseFields
+
   - name: pages
     label: "Other pages"
     label_singular: "Page"

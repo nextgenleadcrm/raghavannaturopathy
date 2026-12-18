@@ -52,7 +52,7 @@
         "title": "Sexology & Reproductive Health",
         "icon": "gender",
         "image": "/images/icons/sexology.webp",
-        "href": "",
+        "href": "/sexology/",
         "text": "Focusing on the scientific investigation and evidence-based naturopathic management of sexual health and reproductive disorders, including erectile dysfunction, premature ejaculation, male and female infertility, hormonal imbalances, diminished libido, and other sexual dysfunctions. Emphasis is placed on reproductive physiology, hormonal regulation, sexual function, fertility health, and evaluating scientifically supported naturopathic approaches to improve reproductive health and overall quality of life."
       },
       {
@@ -80,7 +80,7 @@
         "title": "Gastroenterology & Digestive Health",
         "icon": "stomach",
         "image": "/images/icons/gastroenterology.webp",
-        "href": "/liver/",
+        "href": "/digestive/",
         "text": "A research-backed naturopathic approach to managing ulcerative colitis, Crohn’s disease, irritable bowel syndrome (IBS), gastric disorders, fatty liver disease, and other gastrointestinal conditions. We focus on supporting gut microbiome balance, reducing intestinal inflammation, improving digestive function and liver health, and restoring gastrointestinal well-being through evidence-based naturopathic medicine."
       },
       {

@@ -35,6 +35,8 @@ export const diseaseNav: NavLink[] = [
   { key: 'cancer', href: '/cancer/' },
   { key: 'heart', href: '/heart-diseases/' },
   { key: 'neurology', href: '/neurology/' },
+  { key: 'sexology', href: '/sexology/' },
+  { key: 'digestive', href: '/digestive/' },
 ];
 
 export const mainNav: NavLink[] = [

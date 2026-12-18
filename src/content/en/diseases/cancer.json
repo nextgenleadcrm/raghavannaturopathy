@@ -1,0 +1,216 @@
+{
+  "_translation": {
+    "status": "approved",
+    "origin": "own",
+    "source": "ref/Oncology.md",
+    "reviewed": "2026-12-18, approved by the site owner"
+  },
+  "meta": {
+    "title": "Cancer Care",
+    "description": "Metabolic and naturopathic support for people living with cancer at Raghavan Naturopathy, Patna: nutrition, herbal guidance, yoga rehabilitation and emotional wellness, alongside medical treatment."
+  },
+  "eyebrow": "A Comprehensive Naturopathic Approach to Cancer Through Metabolic Science and Natural Medicine | Beyond the Tumour – Caring for the Whole Person.",
+  "title": "Oncology & Metabolic Cancer Wellness – Raghavan Naturopathy",
+  "intro": "Cancer is a complex disease involving genetic alterations, cellular metabolism, mitochondrial function, immune regulation and the surrounding cellular environment. At Raghavan Naturopathy, our approach to oncology extends beyond the tumour to address the nutritional, metabolic, physical and psychological needs of individuals living with cancer. Through scientific nutrition, metabolic wellness, evidence-informed herbal medicine, therapeutic exercise and personalised naturopathic healthcare, we aim to improve physical resilience, functional independence and quality of life.",
+  "image": {
+    "src": "/images/supportive-care-hands.webp",
+    "alt": "Comfort and support"
+  },
+  "sections": [
+    {
+      "id": "why-naturopathy-offers-a-broader",
+      "heading": "Why Naturopathy Offers a Broader Approach to Cancer Wellness",
+      "paragraphs": [
+        "While conventional oncology primarily focuses on controlling or eliminating malignant cells, naturopathy places additional emphasis on the overall health of the individual.",
+        "Our approach focuses on:"
+      ],
+      "items": [
+        "Cellular and metabolic health.",
+        "Nutritional adequacy.",
+        "Preservation of muscle mass and physical strength.",
+        "Blood glucose management.",
+        "Emotional and psychological wellness.",
+        "Management of treatment-related symptoms.",
+        "Physical rehabilitation.",
+        "Long-term quality of life."
+      ],
+      "below": [
+        {
+          "paragraphs": [
+            "These areas complement modern oncology and deserve attention throughout the cancer journey."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemotherapy-and-radiation-understanding-their",
+      "heading": "Chemotherapy and Radiation – Understanding Their Limitations",
+      "paragraphs": [
+        "Although chemotherapy and radiation can be effective and lifesaving, they may also damage healthy tissues and produce significant adverse effects, including fatigue, neuropathy, malnutrition, immune suppression and organ-specific toxicity.",
+        "The extent of these complications varies according to the treatment and individual health status.",
+        "A historical study published by Morgan, Ward and Barton in Clinical Oncology in 2004 estimated the contribution of cytotoxic chemotherapy to five-year survival across 22 adult malignancies at 2.3% in Australia and 2.1% in the United States.",
+        "These figures highlight the importance of evaluating treatment benefits, adverse effects and quality of life. They do not represent the overall survival rate of chemotherapy patients or the effectiveness of contemporary cancer treatment."
+      ]
+    },
+    {
+      "id": "thomas-seyfried-and-the-metabolic",
+      "heading": "Thomas Seyfried and the Metabolic Approach to Cancer",
+      "paragraphs": [
+        "Professor Thomas N. Seyfried has advanced scientific discussion surrounding cancer as a metabolic disease, particularly the relationship between mitochondrial dysfunction, abnormal energy metabolism and tumour development.",
+        "Building upon the pioneering research of Nobel laureate Otto Warburg, Seyfried has investigated the potential role of glucose and glutamine metabolism in cancer progression.",
+        "His research has encouraged investigation into ketogenic metabolic therapy and other metabolism-directed interventions.",
+        "Although experimental findings are scientifically interesting, further controlled human clinical trials are necessary to establish their effectiveness in improving cancer survival."
+      ]
+    },
+    {
+      "id": "scientific-pioneers-in-cancer-metabolism",
+      "heading": "Scientific Pioneers in Cancer Metabolism and Natural Healthcare",
+      "paragraphs": [
+        "The scientific foundations of metabolic cancer research and comprehensive cancer wellness have been influenced by researchers including:"
+      ],
+      "items": [
+        "**Otto Warburg:** Abnormal cellular energy metabolism.",
+        "**Thomas N. Seyfried:** Mitochondrial dysfunction and metabolic cancer theory.",
+        "**Peter L. Pedersen:** Cancer cell bioenergetics.",
+        "**Matthew Vander Heiden:** Metabolic requirements of cancer cells.",
+        "**Lewis Cantley:** Cellular metabolic signalling.",
+        "**Valter Longo:** Nutritional interventions and cellular stress responses.",
+        "**Lise Alschuler, ND:** Evidence-informed naturopathic oncology.",
+        "**Donald Abrams, MD:** Complementary oncology and nutritional medicine.",
+        "**Dean Ornish, MD:** Comprehensive lifestyle intervention research."
+      ],
+      "below": [
+        {
+          "paragraphs": [
+            "Their contributions highlight the importance of continued scientific investigation into metabolism, nutrition and whole-person healthcare."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-distinctive-advantages-of-naturopathic",
+      "heading": "The Distinctive Advantages of Naturopathic Oncology",
+      "subsections": [
+        {
+          "heading": "Personalised Metabolic Wellness",
+          "paragraphs": [
+            "Individualised assessment of nutritional status, blood glucose regulation, body composition and metabolic health."
+          ]
+        },
+        {
+          "heading": "Scientific Nutritional Therapy",
+          "paragraphs": [
+            "Appropriate dietary planning to preserve strength, maintain muscle mass, prevent nutritional deficiencies and improve general well-being."
+          ]
+        },
+        {
+          "heading": "Evidence-Informed Herbal Medicine",
+          "paragraphs": [
+            "Carefully selected botanical interventions based on available scientific evidence, individual suitability and potential medication interactions."
+          ]
+        },
+        {
+          "heading": "Therapeutic Yoga and Physical Rehabilitation",
+          "paragraphs": [
+            "Personalised physical activity designed to improve mobility, functional capacity, physical confidence and fatigue management."
+          ]
+        },
+        {
+          "heading": "Mind–Body Medicine",
+          "paragraphs": [
+            "Meditation, relaxation, breathing exercises and psychological guidance to promote emotional stability and stress management."
+          ]
+        },
+        {
+          "heading": "Cancer Rehabilitation and Survivorship",
+          "paragraphs": [
+            "Long-term healthcare guidance focusing on physical recovery, nutritional rehabilitation, metabolic wellness and sustainable lifestyle improvement."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Naturopathic healthcare offers a broad framework for addressing aspects of health that may require additional attention during conventional cancer treatment."
+      ]
+    },
+    {
+      "id": "how-raghavan-naturopathy-can-benefit",
+      "heading": "How Raghavan Naturopathy Can Benefit Cancer Patients",
+      "paragraphs": [
+        "Our personalised naturopathic programmes aim to help individuals achieve:"
+      ],
+      "items": [
+        "Better nutritional status.",
+        "Improved physical resilience.",
+        "Reduced treatment-related fatigue where possible.",
+        "Preservation of muscle strength.",
+        "Improved mobility and functional independence.",
+        "Better sleep quality.",
+        "Improved emotional well-being.",
+        "Healthier metabolic function.",
+        "Better management of coexisting diabetes and metabolic disorders.",
+        "Improved confidence and personal dignity.",
+        "Enhanced overall quality of life."
+      ]
+    },
+    {
+      "id": "our-philosophy-healthcare-beyond-cancer",
+      "heading": "Our Philosophy – Healthcare Beyond Cancer",
+      "paragraphs": [
+        "At Raghavan Naturopathy, we believe that cancer healthcare must consider more than tumour size, laboratory findings and survival statistics.",
+        "The ability to remain physically active, eat comfortably, sleep peacefully, maintain relationships and participate meaningfully in everyday life is equally important to the patient's experience.",
+        "Our approach brings together natural medicine, scientific knowledge, personalised nutrition and allied healthcare to address these broader needs."
+      ]
+    },
+    {
+      "id": "why-choose-raghavan-naturopathy",
+      "heading": "Why Choose Raghavan Naturopathy?",
+      "paragraphs": [],
+      "items": [
+        "Science-guided naturopathic oncology.",
+        "Personalised metabolic wellness programmes.",
+        "Evidence-informed herbal medicine.",
+        "Scientific nutritional therapy.",
+        "Therapeutic yoga and physical rehabilitation.",
+        "Psychological and emotional wellness.",
+        "Multidisciplinary healthcare guidance.",
+        "Cancer rehabilitation and survivorship programmes.",
+        "Individualised, compassionate healthcare.",
+        "Emphasis on dignity and quality of life."
+      ]
+    },
+    {
+      "id": "begin",
+      "heading": "Beyond the Tumour. Towards Complete Wellness.",
+      "paragraphs": [],
+      "below": [
+        {
+          "paragraphs": [
+            "**Raghavan Naturopathy**"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scientific-references",
+      "heading": "Scientific References",
+      "paragraphs": [
+        "Morgan G, Ward R, Barton M. The Contribution of Cytotoxic Chemotherapy to 5-Year Survival in Adult Malignancies. Clinical Oncology. 2004;16(8):549–560. https://doi.org/10.1016/j.clon.2004.06.007",
+        "Seyfried TN. Cancer as a Metabolic Disease: On the Origin, Management, and Prevention of Cancer. Wiley; 2012.",
+        "Warburg O. On the Origin of Cancer Cells. Science. 1956;123(3191):309–314. https://doi.org/10.1126/science.123.3191.309",
+        "Vander Heiden MG, Cantley LC, Thompson CB. Understanding the Warburg Effect: The Metabolic Requirements of Cell Proliferation. Science. 2009;324(5930):1029–1033. https://doi.org/10.1126/science.1160809",
+        "National Cancer Institute. Cancer Therapy Interactions With Foods and Dietary Supplements."
+      ]
+    },
+    {
+      "id": "disclaimer",
+      "heading": "Medical Disclaimer",
+      "paragraphs": [
+        "Naturopathic oncology services complement medically indicated cancer treatment. Dietary metabolic interventions and herbal medicines have not been established as standalone cancer cures. Patients should not discontinue or delay prescribed oncological treatment. All interventions require appropriate individual assessment and coordination with qualified oncology professionals. Individual outcomes vary."
+      ]
+    }
+  ],
+  "consultation": {
+    "heading": "Book Your Personalised Oncology and Metabolic Wellness Consultation Today.",
+    "intro": "Nature-Inspired Healthcare. Scientific Understanding. Personalised Attention."
+  }
+}

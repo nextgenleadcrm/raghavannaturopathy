@@ -29,7 +29,11 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Builds for the custom domain at the site root (SITE_TARGET=cloudflare sets base "/").
       - run: npx astro build
+        env:
+          SITE_TARGET: cloudflare
+          SITE_URL: https://raghavannaturopathy.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -29,6 +29,7 @@ import SubBlock from './SubBlock.astro';
 import FeatureCard from './FeatureCard.astro';
 import TickList from './TickList.astro';
 import Reveal from './Reveal.astro';
+import DisclaimerCard from './DisclaimerCard.astro';
 
 interface Item { title?: string; text?: string }
 // Subsections sit in the section body (subsections) or full width under it (below).
@@ -166,15 +167,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 <div class={`mx-auto w-full max-w-[1180px] px-6 max-md:px-4 ${d.notice ? '' : 'pt-10'}`}>
   {d.notice && (
-    <aside class="relative z-10 -mt-12 mb-8 flex gap-4 rounded-xl bg-white p-6 shadow-[0_12px_32px_rgba(46,49,146,0.12)] max-md:-mt-8 max-md:p-5">
-      <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky text-navy">
-        <svg width="20" height="20" set:html={icon('info')} {...svgAttrs} />
-      </span>
-      <div class="min-w-0 flex-1">
-        {noticeLabel && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">{noticeLabel}</p>}
-        <p class="t-body max-w-none! text-body" set:html={rich(noticeText ?? '')} />
-      </div>
-    </aside>
+    <DisclaimerCard label={noticeLabel} paragraphs={[noticeText ?? '']} class="relative z-10 -mt-12 mb-8 shadow-[0_12px_32px_rgba(46,49,146,0.12)] max-md:-mt-8" />
   )}
 
   {d.emergency && (
@@ -240,6 +233,14 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   // One card, or two columns of very different heights: stack the cards full width (lists in two columns) instead of leaving a gap.
   const stackCards = subCards.length === 1 || (subCards.length > 1 && Math.min(...colH) * 1.8 < Math.max(...colH));
   const paraBlock = (cls: string) => paras.map((p) => <p class={`t-body mb-4 break-inside-avoid text-body ${cls}`} set:html={rich(p)} />);
+  // The "disclaimer" section shows as the same navy accent card as the disclaimer under the hero.
+  if (s.id === 'disclaimer') return (
+  <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-mist' : 'bg-white'}`}>
+    <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
+      <DisclaimerCard label={s.heading} paragraphs={paras} heading />
+    </div>
+  </section>
+  );
   return (
   <>
   <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-mist' : 'bg-white'}`}>

@@ -56,6 +56,7 @@ export const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/raghavannaturopathy/' },
   { label: 'Instagram', href: 'https://www.instagram.com/raghavannaturopathypatna/' },
   { label: 'YouTube', href: 'https://www.youtube.com/@RaghavanNaturopathyPatna' },
+  { label: 'WhatsApp', href: settings.whatsappUrl },
 ] as const;
 
 // Clinic locations for search engines (schema.org MedicalClinic, on Home and Contact; see

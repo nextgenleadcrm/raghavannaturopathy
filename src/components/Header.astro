@@ -50,10 +50,10 @@ const languageClass =
   'inline-flex items-center gap-1.5 text-sm font-medium leading-none text-body no-underline transition-colors hover:text-navy';
 ---
 
-<header data-site-header class="sticky top-0 z-50 w-full border-b border-line bg-white">
+<header data-site-header class="sticky top-0 z-50 w-full border-b border-line">
   <div class="relative mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-2 md:px-6">
     <a href={homeHref} aria-label={brandName} class="inline-flex shrink-0 items-center no-underline">
-      <img src={logoSrc} alt={text.logoAlt} width="328" height="168" class="h-10 w-auto md:h-11" />
+      <img data-logo src={logoSrc} alt={text.logoAlt} width="328" height="168" class="h-10 w-auto md:h-11" />
     </a>
 
     <!-- Mobile menu button: 44px square (tap target). The icon follows aria-expanded. -->
@@ -80,7 +80,7 @@ const languageClass =
     <nav
       id="main-nav"
       aria-label={text.mainNavLabel}
-      class="absolute inset-x-0 top-full hidden flex-col gap-1 border-t border-line bg-white px-4 pt-3 pb-5 shadow-[0_12px_24px_rgba(46,49,146,0.08)] data-[open]:flex md:static md:flex md:flex-1 md:flex-row md:items-center md:justify-end md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+      class="absolute inset-x-0 top-full hidden flex-col gap-1 border-t border-line px-4 pt-3 pb-5 shadow-[0_12px_24px_rgba(46,49,146,0.08)] data-[open]:flex md:static md:flex md:flex-1 md:flex-row md:items-center md:justify-end md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
     >
       <a href={mainNav[0].href} aria-current={isActive(mainNav[0].href) ? 'page' : undefined} class={`${linkClass(isActive(mainNav[0].href))} py-2.5 md:py-1`}>
         {mainNav[0].label}
@@ -158,6 +158,55 @@ const languageClass =
   const dropdown = header?.querySelector<HTMLElement>('[data-dropdown]');
   const dropButton = header?.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
 
+  // Header colour follows the section under it. Three points just below the header are sampled
+  // (left, middle, right); each point's background is the first non-transparent colour found walking
+  // up from the element there. The most common colour becomes the header background, and a dark
+  // colour switches the header to its dark theme (white text and logo). Replaced on each scroll.
+  type Rgb = { r: number; g: number; b: number };
+  // A 1x1 canvas turns any CSS colour (rgb, oklab, color-mix...) into plain RGB values.
+  const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const parseRgb = (value: string): Rgb | null => {
+    if (!pixel) return null;
+    pixel.clearRect(0, 0, 1, 1);
+    pixel.fillStyle = value;
+    pixel.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+    return a === 0 ? null : { r, g, b };
+  };
+  const backdropAt = (x: number, y: number): Rgb => {
+    let el = document.elementFromPoint(x, y) as HTMLElement | null;
+    while (el) {
+      const colour = parseRgb(getComputedStyle(el).backgroundColor);
+      if (colour) return colour;
+      el = el.parentElement;
+    }
+    return { r: 255, g: 255, b: 255 };
+  };
+  const luminance = (c: Rgb) => (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+  let frame = 0;
+  const updateTheme = () => {
+    frame = 0;
+    if (!header || nav?.hasAttribute('data-open') || dropdown?.hasAttribute('data-open')) return;
+    const y = header.getBoundingClientRect().bottom + 2;
+    const votes = new Map<string, { n: number; c: Rgb }>();
+    [0.06, 0.5, 0.94].forEach((f) => {
+      const c = backdropAt(Math.round(window.innerWidth * f), y);
+      const key = `${c.r},${c.g},${c.b}`;
+      votes.set(key, { n: (votes.get(key)?.n ?? 0) + 1, c });
+    });
+    const best = [...votes.values()].sort((a, b) => b.n - a.n)[0].c;
+    header.style.setProperty('--hdr-bg', `rgb(${best.r} ${best.g} ${best.b})`);
+    header.dataset.theme = luminance(best) < 0.5 ? 'dark' : 'light';
+  };
+  const scheduleTheme = () => {
+    if (!frame) frame = requestAnimationFrame(updateTheme);
+  };
+  if (header) {
+    updateTheme();
+    window.addEventListener('scroll', scheduleTheme, { passive: true });
+    window.addEventListener('resize', scheduleTheme);
+  }
+
   const setOpen = (el: HTMLElement, button: HTMLButtonElement, open: boolean) => {
     el.toggleAttribute('data-open', open);
     button.setAttribute('aria-expanded', String(open));
@@ -179,3 +228,62 @@ const languageClass =
     });
   }
 </script>
+
+<style is:global>
+  /* The header takes the colour of the section under it (--hdr-bg, set by the script above). These rules
+     are not in a Tailwind layer, so they override the utility classes on the header's own elements. */
+  [data-site-header] {
+    background-color: var(--hdr-bg, #ffffff);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  [data-site-header] #main-nav {
+    background-color: var(--hdr-bg, #ffffff);
+  }
+
+  /* Dark theme: a dark section sits under the header. White text, white logo, white outlines. */
+  [data-site-header][data-theme="dark"] {
+    border-bottom-color: rgb(255 255 255 / 0.16);
+  }
+  /* The logo file has its own white background, so on a dark header it sits on a white tile. */
+  [data-site-header][data-theme="dark"] img[data-logo] {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 4px 6px;
+    box-sizing: content-box;
+  }
+  [data-site-header][data-theme="dark"] #main-nav {
+    border-top-color: rgb(255 255 255 / 0.16);
+  }
+  [data-site-header][data-theme="dark"] #main-nav > a,
+  [data-site-header][data-theme="dark"] #main-nav > [data-dropdown] > button,
+  [data-site-header][data-theme="dark"] a[lang],
+  [data-site-header][data-theme="dark"] [data-menu-toggle] {
+    color: rgb(255 255 255 / 0.9);
+  }
+  [data-site-header][data-theme="dark"] [data-menu-toggle] {
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  [data-site-header][data-theme="dark"] #main-nav > a:hover,
+  [data-site-header][data-theme="dark"] #main-nav > [data-dropdown] > button:hover {
+    color: #ffffff;
+  }
+  [data-site-header][data-theme="dark"] #main-nav .border-navy {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+  [data-site-header][data-theme="dark"] a[href="#patna-clinic"] {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+  [data-site-header][data-theme="dark"] a[href="#patna-clinic"]:hover {
+    background-color: rgb(255 255 255 / 0.12);
+  }
+  [data-site-header][data-theme="dark"] a.bg-navy {
+    background-color: #ffffff;
+    color: var(--color-navy);
+  }
+  [data-site-header][data-theme="dark"] a.bg-navy:hover {
+    background-color: rgb(255 255 255 / 0.85);
+    color: var(--color-navy);
+  }
+</style>

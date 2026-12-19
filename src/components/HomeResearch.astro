@@ -9,6 +9,7 @@ import { site } from '../config/site';
 import { t, type Lang } from '../i18n';
 import { getContent, pageUrl } from '../i18n/pages';
 import MidCta from './MidCta.astro';
+import Img from './Img.astro';
 
 interface Props {
   lang: Lang;
@@ -23,14 +24,16 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <!-- Hero -->
-<section data-rise class="relative overflow-hidden bg-navy">
+<!-- No data-rise on the hero or the cards over its edge: they are the first screen, so they show at once (faster first paint). -->
+<section class="hero-tex relative overflow-hidden bg-navy">
   <div class="relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12">
     <div class="max-w-[720px] text-white">
       <span class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-sky">
         <span class="size-1.5 rounded-full bg-sky" aria-hidden="true"></span>
         {hero.eyebrow}
       </span>
-      <h1 class="t-display mb-5">{hero.heading}</h1>
+      <h1 class="t-display mb-4">{hero.heading}</h1>
+      <div class="mb-5 h-1 w-16 rounded bg-sky/70" aria-hidden="true"></div>
       <p class="t-lead mb-8 text-white/85">{hero.text}</p>
       <div class="flex flex-wrap gap-3">
         <a
@@ -51,7 +54,7 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
 
 <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
   <!-- Vision and mission -->
-  <section data-rise class="relative z-10 -mt-10 grid grid-cols-2 gap-5 max-md:-mt-6 max-md:grid-cols-1">
+  <section class="relative z-10 -mt-10 grid grid-cols-2 gap-5 max-md:-mt-6 max-md:grid-cols-1">
     <!-- Each card: a colour strip on top, a light tint, and a colour icon (public/images/icons/vision.svg, mission.svg) -->
     <article class="group relative flex h-full flex-col overflow-hidden rounded-xl bg-gradient-to-br from-white via-white to-[#eaf4fd] p-7 shadow-[0_12px_32px_rgba(46,49,146,0.12)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(46,49,146,0.18)] max-md:p-5">
       <span class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2f86d6] via-[#4b4fc4] to-[#f2a93b]" aria-hidden="true"></span>
@@ -81,7 +84,7 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
       {
         // "image": a colour icon in public/images/icons/ (128px, shown as a round badge); without it the line icon "icon" is used.
         areas.items.map((a: { title: string; icon: string; image?: string; href: string; text: string }, i: number) => (
-          <article class="feature-card group flex gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-navy/30 hover:shadow-md">
+          <article class="feature-card group relative flex gap-4 rounded-xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy border border-gray-200 bg-white p-5 shadow-sm transition hover:border-navy/30 hover:shadow-md">
             {a.image ? (
               <img src={url(a.image)} alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-full transition group-hover:scale-105" />
             ) : (
@@ -95,8 +98,9 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
                 <span class="text-xs font-bold text-navy/40">{two(i)}</span>
               </div>
               <p class="flex-1 text-[13.5px] leading-relaxed text-body">{a.text}</p>
+              {/* The link covers the whole card (after:inset-0), so the card is the tap target (plan D4). */}
               {a.href && (
-                <a href={pageUrl(lang, a.href)} class="mt-3 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy no-underline hover:underline">
+                <a href={pageUrl(lang, a.href)} class="mt-1 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-navy no-underline outline-none group-hover:underline after:absolute after:inset-0 after:rounded-xl after:content-['']">
                   {areas.linkLabel}
                   <svg width="14" height="14" set:html={icon('arrow')} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
                 </a>
@@ -145,12 +149,10 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
       <div class="space-y-3">
         {commitment.paragraphs.map((p: string) => <p class="t-body text-body">{p}</p>)}
       </div>
-      <img
-        src={url(commitment.image)}
+      <Img
+        src={commitment.image}
         alt={commitment.imageAlt}
-        width="1600"
-        height="1009"
-        loading="lazy"
+        sizes="(min-width: 1200px) 560px, (min-width: 768px) 48vw, 100vw"
         class="mt-6 h-56 w-full rounded-xl object-cover max-md:h-48"
       />
     </div>

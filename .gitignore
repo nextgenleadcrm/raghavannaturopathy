@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # local planning docs (not published)
 docs/plan/
+
+# smaller photo copies, made by scripts/sized-images.mjs on every build
+public/images/_sized/

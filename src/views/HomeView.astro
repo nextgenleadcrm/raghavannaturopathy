@@ -4,6 +4,7 @@ import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reveal from '../components/Reveal.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import Img from '../components/Img.astro';
 import HomeResearch from '../components/HomeResearch.astro';
 import { site } from '../config/site';
 import { rich } from '../lib/rich';
@@ -30,8 +31,8 @@ const bookingHref = site.whatsappUrl;
 <BaseLayout lang={lang} path="/" title={home.meta.title} description={home.meta.description}>
   {home.areas ? <HomeResearch lang={lang} home={home} /> : (
   <Fragment>
-  <!-- Hero -->
-  <section data-rise
+  <!-- Hero (no data-rise: it is the first screen, so it shows at once) -->
+  <section
     id="home"
     class="relative flex min-h-[460px] items-center bg-sky bg-cover bg-right bg-no-repeat px-6 py-12 max-md:min-h-0 max-md:px-4 max-md:py-9"
     style={`background-image: linear-gradient(90deg, rgba(242,243,247,0.86) 0%, rgba(234,235,245,0.72) 52%, rgba(221,223,241,0.12) 78%, rgba(221,223,241,0) 100%), url('${url("/images/hand-holding-a-blue-stethoscope.webp")}');`}
@@ -92,12 +93,12 @@ const bookingHref = site.whatsappUrl;
 
       <div class="flex flex-col gap-4">
         <div class="grid grid-cols-2 gap-3.5">
-          <img src={url("/images/clinical-report-review.webp")} alt={t(lang, 'home.alt.clinicalReport')} width="1600" height="1068" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
-          <img src={url("/images/lab-sample-analysis.webp")} alt={t(lang, 'home.alt.labSample')} width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+          <Img src={"/images/clinical-report-review.webp"} alt={t(lang, 'home.alt.clinicalReport')} sizes="(min-width: 768px) 25vw, 50vw" class="h-[122px] w-full rounded-xl object-cover" />
+          <Img src={"/images/lab-sample-analysis.webp"} alt={t(lang, 'home.alt.labSample')} sizes="(min-width: 768px) 25vw, 50vw" class="h-[122px] w-full rounded-xl object-cover" />
         </div>
         <div class="grid grid-cols-[1.25fr_0.75fr] items-center gap-3.5">
-          <img src={url("/images/lab-microscope-research.webp")} alt={t(lang, 'home.alt.microscope')} width="1067" height="1600" loading="lazy" class="h-[178px] w-full rounded-xl object-cover" />
-          <img src={url("/images/healthy-food-bowl.webp")} alt={t(lang, 'home.alt.foodBowl')} width="1600" height="1067" loading="lazy" class="h-[122px] w-full rounded-xl object-cover" />
+          <Img src={"/images/lab-microscope-research.webp"} alt={t(lang, 'home.alt.microscope')} sizes="(min-width: 768px) 25vw, 50vw" class="h-[178px] w-full rounded-xl object-cover" />
+          <Img src={"/images/healthy-food-bowl.webp"} alt={t(lang, 'home.alt.foodBowl')} sizes="(min-width: 768px) 25vw, 50vw" class="h-[122px] w-full rounded-xl object-cover" />
         </div>
         <div class="rounded-[10px] border border-line border-l-4 border-l-navy bg-white p-4.5 shadow-[0_6px_18px_rgba(46,49,146,0.05)]">
           <h3 class="t-h3 mb-3 flex items-center gap-2 text-navy">
@@ -129,7 +130,7 @@ const bookingHref = site.whatsappUrl;
       </div>
       <div>
         <div class="overflow-hidden rounded-[10px] border border-gray-200 shadow-[0_10px_24px_rgba(17,24,39,0.08)]">
-          <img src={url("/images/doctor-report-laptop.webp")} alt={t(lang, 'home.alt.doctorReport')} width="1600" height="1067" loading="lazy" class="h-[290px] w-full rounded-none border-0 object-cover max-[900px]:h-60 max-[560px]:h-[200px]" />
+          <Img src={"/images/doctor-report-laptop.webp"} alt={t(lang, 'home.alt.doctorReport')} sizes="(min-width: 768px) 50vw, 100vw" class="h-[290px] w-full rounded-none border-0 object-cover max-[900px]:h-60 max-[560px]:h-[200px]" />
         </div>
       </div>
     </div>
@@ -162,18 +163,11 @@ const bookingHref = site.whatsappUrl;
             ))}
           </ul>
         </div>
-        <img src={url("/images/doctor-consultation.webp")} alt={t(lang, 'home.alt.consultation')} width="1600" height="1067" loading="lazy" class="h-[245px] w-full rounded-xl object-cover max-md:h-[220px]" />
+        <Img src={"/images/doctor-consultation.webp"} alt={t(lang, 'home.alt.consultation')} sizes="(min-width: 768px) 50vw, 100vw" class="h-[245px] w-full rounded-xl object-cover max-md:h-[220px]" />
       </div>
 
       <div class="flex flex-col gap-5">
-        <img
-          src={url("/images/stethoscope-and-botanical-wellness-still-life.webp")}
-          alt={t(lang, 'home.alt.botanical')}
-          width="800"
-          height="600"
-          loading="lazy"
-          class="h-[245px] w-full rounded-xl border border-line object-cover shadow-[0_10px_24px_rgba(46,49,146,0.08)] max-md:h-[220px]"
-        />
+        <Img src="/images/stethoscope-and-botanical-wellness-still-life.webp" alt={t(lang, 'home.alt.botanical')} sizes="(min-width: 768px) 50vw, 100vw" class="h-[245px] w-full rounded-xl border border-line object-cover shadow-[0_10px_24px_rgba(46,49,146,0.08)] max-md:h-[220px]" />
         <div class="rounded-xl border border-line bg-gradient-to-b from-white to-mist p-5.5 shadow-[0_8px_24px_rgba(46,49,146,0.05)]">
           <h3 class="t-h3 mb-3 text-navy">{homeText.support.heading}</h3>
           <p class="mb-3.5 text-[12.8px] leading-relaxed text-muted">
@@ -204,7 +198,7 @@ const bookingHref = site.whatsappUrl;
     <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
       {inspirations.map(({ name, text, image }, i) => (
         <article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <img src={url(image)} alt={name} width="470" height="376" loading="lazy" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
+          <Img src={image} alt={name} sizes="(min-width: 1080px) 270px, (min-width: 768px) 45vw, 100vw" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
           <h3 class="t-h3 mb-1.5 text-title">0{i + 1}. {name}</h3>
           <p class="text-[12.8px] leading-relaxed text-body">{text}</p>
         </article>
@@ -218,16 +212,17 @@ const bookingHref = site.whatsappUrl;
       <h2 class="t-h2 mb-6 text-title">{homeText.diseasesHeading}</h2>
       <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
         {diseases.map((d) => (
-          <article class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <article class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy">
             {d.image ? (
-              <img src={url(d.image)} alt={d.title} width="1600" height="1067" loading="lazy" class="h-44 w-full object-cover" />
+              <Img src={d.image} alt={d.title} sizes="(min-width: 1080px) 370px, (min-width: 768px) 45vw, 100vw" class="h-44 w-full object-cover" />
             ) : (
               <ImagePlaceholder lang={lang} label={d.title} class="h-44 rounded-none border-0 border-b" />
             )}
             <div class="flex flex-1 flex-col p-5">
               <h3 class="t-h3 mb-2 text-navy">{d.title}</h3>
               <p class="mb-4 flex-1 text-[13px] leading-relaxed text-body">{d.text}</p>
-              <a href={pageUrl(lang, d.href)} class="self-start text-sm font-semibold text-navy hover:text-navy-hover hover:underline">{L.readMore}</a>
+              {/* The link covers the whole card, so the card is the tap target (plan D4). */}
+              <a href={pageUrl(lang, d.href)} class="inline-flex min-h-11 items-center self-start text-sm font-semibold text-navy outline-none group-hover:underline after:absolute after:inset-0 after:content-['']">{L.readMore}</a>
             </div>
           </article>
         ))}

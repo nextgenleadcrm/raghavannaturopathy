@@ -386,7 +386,7 @@ collections:
           - { label: "Section heading", name: heading, widget: string }
           - { label: "WhatsApp button text", name: whatsappLabel, widget: string }
           - { label: "WhatsApp link", name: whatsappUrl, widget: string }
-          - { label: "Branches", name: branches, widget: list, summary: "{{name}}", fields: [ { label: "Name", name: name, widget: string }, { label: "Doctor (leave empty if none)", name: doctor, widget: string, required: false }, { label: "Address", name: address, widget: text } ] }
+          - { label: "Branches", name: branches, widget: list, summary: "{{name}}", fields: [ { label: "Name", name: name, widget: string }, { label: "Doctor (leave empty if none)", name: doctor, widget: string, required: false }, { label: "Address", name: address, widget: text }, { label: "Phone for this clinic (with +91; leave empty to use the main number)", name: phone, widget: string, required: false }, { label: "Opening hours (leave empty until confirmed)", name: hours, widget: text, required: false } ] }
           - { label: "Phone heading", name: phoneHeading, widget: string }
           - { label: "Call label", name: callLabel, widget: string }
           - { label: "Phone (for tel: link, with +91)", name: phoneTel, widget: string }

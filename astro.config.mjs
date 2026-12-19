@@ -1,9 +1,10 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { checkI18n } from './scripts/check-i18n.mjs';
+import { makeSizedImages } from './scripts/sized-images.mjs';
 
 // The dev server runs at the root (http://localhost:4321/).
 const isDev = process.argv.includes('dev');
@@ -35,6 +36,17 @@ const i18nCheck = {
   },
 };
 
+// Smaller copies of the photos for srcset (scripts/sized-images.mjs), made before the dev server
+// starts and before every build, so CMS uploads get them too.
+const sizedImages = {
+  name: 'sized-images',
+  hooks: {
+    'astro:config:setup': async ({ logger }) => {
+      await makeSizedImages(logger);
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: targets[target].site,
@@ -44,7 +56,39 @@ export default defineConfig({
     locales: ['en', 'hi'],
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [react(), sitemap(), i18nCheck],
+  integrations: [react(), sitemap(), i18nCheck, sizedImages],
+  // Fonts are downloaded from Google at build time and served from this site (no request to Google
+  // from the visitor's browser). Only the weights the site uses. BaseLayout loads Devanagari on Hindi pages only.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Roboto',
+      cssVariable: '--font-roboto',
+      weights: [400, 500, 700],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      // Ends at Arial, not a generic family, so Hindi text can still fall through to Devanagari (global.css).
+      fallbacks: ['Arial'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Archivo',
+      cssVariable: '--font-archivo',
+      weights: [600, 700, 800, 900],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Arial'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Noto Sans Devanagari',
+      cssVariable: '--font-devanagari',
+      weights: [400, 600, 700, 800],
+      styles: ['normal'],
+      subsets: ['devanagari'],
+      fallbacks: ['sans-serif'],
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

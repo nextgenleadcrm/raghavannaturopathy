@@ -20,7 +20,7 @@ Static Astro site for Raghavan Naturopathy, a naturopathy clinic in Patna, Bihar
 - `src/views/`: the page bodies, shared by all languages (`HomeView`, `AboutView`, `ContactView`, `PrivacyView`, `DisclaimerView`, `DiseaseView`). `src/lib/liver.ts` turns the Liver content into the shared disease page.
 - `src/content/hi/`: the Hindi page text (`home.json`, `pages/*.json`, `diseases/*.json`, `settings.json` for address, footer and booking text). Each file starts with `meta` (page title and description). `src/content/settings.json` holds the phone numbers and WhatsApp link, shared by all languages. English files go in `src/content/en/` with the same names.
 - `src/i18n/`: interface text (`hi.json`, `en.json`), `t()` and the language list (`index.ts`), and the page list with publishing rules (`pages.ts`).
-- `src/components/`: `Header.tsx` (sticky header, React, with the Diseases dropdown, mobile menu and language link), `Footer.astro`, `ImagePlaceholder.astro`, and the disease page parts. Components take `lang` as a prop.
+- `src/components/`: `Header.astro` (sticky header with the Diseases dropdown, mobile menu and language link; a small inline script, no React), `Footer.astro`, `ImagePlaceholder.astro`, and the disease page parts. Components take `lang` as a prop.
 - `src/config/site.ts`: shared values. Phone numbers, WhatsApp URL, navigation (as text keys), footer links and social links.
 - `public/images/`: self-hosted images (WebP, max 1600 px) and `logo.png`.
 - `docs/plan/01-migration-plan.md`: the migration plan and the open checklist (the old `TODO.md` was merged into it). Keep it current when items change.

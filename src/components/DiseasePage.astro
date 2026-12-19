@@ -21,6 +21,7 @@ import { t, type Lang } from '../i18n';
 import { getContent } from '../i18n/pages';
 import { callLink, waLink } from '../lib/contact';
 import Figures from './Figures.astro';
+import Img from './Img.astro';
 import ContactBar from './ContactBar.astro';
 import JumpList from './JumpList.astro';
 import MidCta from './MidCta.astro';
@@ -102,13 +103,32 @@ const cards = (subs: Sub[]) =>
     return acc;
   }, []);
 
+// Long hero intros (docs/plan/08-site-improvement-plan.md, C3): the first sentences, up to about
+// INTRO_MIN characters, always show; the rest opens in place with "Read more". The split is only at a
+// sentence end outside **bold** marks, and only when the rest is at least INTRO_REST characters.
+const INTRO_MIN = 220;
+const INTRO_REST = 120;
+const splitIntro = (text: string): [string, string] => {
+  const end = /[.!?।]["”']?\s+/g;
+  for (let m; (m = end.exec(text)); ) {
+    const at = m.index + m[0].length;
+    if (at < INTRO_MIN) continue;
+    const head = text.slice(0, at);
+    if ((head.match(/\*\*/g) ?? []).length % 2) continue;
+    const rest = text.slice(at).trim();
+    return rest.length >= INTRO_REST ? [head.trim(), rest] : [text, ''];
+  }
+  return [text, ''];
+};
+const [introHead, introRest] = splitIntro(d.intro ?? '');
+
 const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
 const btnSolid = 'inline-flex items-center rounded bg-white px-5 py-2.5 text-sm font-bold text-navy no-underline shadow-sm transition hover:-translate-y-px hover:bg-sky';
 const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5 py-2.5 text-sm font-bold text-white no-underline hover:bg-white/10';
 ---
 
 <!-- Hero: as on the Home page -->
-<section class="relative overflow-hidden bg-navy">
+<section class="hero-tex relative overflow-hidden bg-navy">
   <div class={`relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12 ${d.notice ? 'pb-24 max-md:pb-16' : ''}`}>
     <div class="max-w-[760px] text-white">
       <ul class="mb-5 flex flex-wrap gap-2">
@@ -119,8 +139,23 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           </li>
         ))}
       </ul>
-      <h1 class="t-display mb-5">{d.title}</h1>
-      <p class="t-lead mb-8 text-white/85">{d.intro}</p>
+      <h1 class="t-display mb-4 outline-none" tabindex="-1">{d.title}</h1>
+      <div class="mb-5 h-1 w-16 rounded bg-sky/70" aria-hidden="true"></div>
+      <!-- A long intro: the first sentences are the summary, so they always show; "Read more" opens the rest below them (no script). -->
+      {introRest ? (
+        <details class="group/intro mb-8">
+          <summary class="t-lead cursor-pointer list-none text-white/85 [&::-webkit-details-marker]:hidden [&_strong]:text-white">
+            <Fragment set:html={rich(introHead)} />{' '}
+            <span class="whitespace-nowrap text-[15px] font-bold text-sky underline underline-offset-4 hover:text-white">
+              <span class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
+              <span class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
+            </span>
+          </summary>
+          <p class="t-lead mt-3 text-white/85 [&_strong]:text-white" set:html={rich(introRest)} />
+        </details>
+      ) : (
+        <p class="t-lead mb-8 text-white/85 [&_strong]:text-white" set:html={rich(d.intro)} />
+      )}
       <div class="flex flex-wrap gap-3">
         <a href={waLink(waMessage)} class={btnSolid} target="_blank" rel="noopener noreferrer">{bookingLabel}</a>
         <a href={callLink} class={btnOutline}>{t(lang, 'common.call')}</a>
@@ -166,7 +201,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 <!-- Sections, in the order of the live page: alternating white and grey bands -->
 {sections.map((s, i) => {
   // Sections with an image: text on the left, images on the right (md and up). Stacks on mobile.
-  const hasSide = !!(s.figures?.length || s.image);
+  // On the built site a figure without a photo is left out, so it does not hold a side column open.
+  const figs = (s.figures ?? []).filter((f) => f.src || !import.meta.env.PROD);
+  const hasSide = !!(figs.length || s.image);
   const paras = s.paragraphs ?? [];
   const items = s.items ?? [];
   const chips = items.length > 0 && asChips(items);
@@ -205,8 +242,12 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   const paraBlock = (cls: string) => paras.map((p) => <p class={`t-body mb-4 break-inside-avoid text-body ${cls}`} set:html={rich(p)} />);
   return (
   <>
-  <section id={s.id} data-rise class={`scroll-mt-24 py-10 max-md:py-8 ${i % 2 ? 'bg-mist' : 'bg-white'}`}>
+  <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-mist' : 'bg-white'}`}>
     <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
+      <!-- Section number: helps on long pages (plan E2); decorative, so hidden from screen readers -->
+      <p class="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-navy/45" aria-hidden="true">
+        {String(i + 1).padStart(2, '0')}<span class="h-px w-8 bg-navy/25"></span>
+      </p>
       <h2 class="t-h2 max-w-[860px] text-title">{s.heading}</h2>
       <div class="mt-3 mb-7 h-1 w-14 rounded bg-navy" aria-hidden="true"></div>
 
@@ -222,8 +263,8 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             {s.subsections?.map((sub) => <SubBlock lang={lang} sub={sub} />)}
           </div>
           <div class="md:sticky md:top-28">
-            {s.figures && <Figures lang={lang} items={s.figures} stack />}
-            {s.image && <img src={url(s.image.src)} alt={s.image.alt} loading="lazy" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
+            {figs.length > 0 && <Figures lang={lang} items={figs} stack />}
+            {s.image && <Img src={s.image.src} alt={s.image.alt} sizes="(min-width: 1200px) 484px, (min-width: 768px) 40vw, 100vw" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
           </div>
         </div>
       ) : sideBySide ? (
@@ -237,7 +278,14 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
       ) : (
         <>
           {paras.length > 0 && (isRefs ? (
-            // References: a numbered card each, in two columns, with the web addresses as links
+            // References: a numbered card each, in two columns, with the web addresses as links. Collapsed on
+            // mobile, open on desktop (data-desktop-open, see JumpList.astro).
+            <details data-desktop-open open class="group/refs">
+            <summary class="mb-4 inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-navy/30 bg-white px-4 text-sm font-bold text-navy hover:bg-sky [&::-webkit-details-marker]:hidden">
+              <span class="group-open/refs:hidden">{t(lang, 'diseasePage.showReferences').replace('{n}', String(paras.length))}</span>
+              <span class="hidden group-open/refs:inline">{t(lang, 'diseasePage.hideReferences')}</span>
+              <svg width="16" height="16" {...svgAttrs} stroke-width="2.5" class="transition group-open/refs:rotate-180"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
             <ol class="grid gap-3 md:grid-cols-2">
               {paras.map((p, n) => (
                 <li class="flex items-start gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
@@ -246,8 +294,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
                 </li>
               ))}
             </ol>
+            </details>
           ) : (
-            <div class={paras.length >= 4 ? 'gap-x-12 md:columns-2' : 'max-w-[820px]'}>{paraBlock('')}</div>
+            <div class={paras.length >= 4 ? 'gap-x-12 md:columns-2' : ''}>{paraBlock('')}</div>
           ))}
           {items.length > 0 && (
             <div class="mt-2 mb-4">

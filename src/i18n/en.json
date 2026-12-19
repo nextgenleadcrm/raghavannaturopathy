@@ -24,7 +24,8 @@
     "call": "Call",
     "whatsapp": "WhatsApp",
     "photoNeeded": "Photo needed",
-    "logoAlt": "RAGHAVAN NATUROPATHY"
+    "logoAlt": "RAGHAVAN NATUROPATHY",
+    "backToTop": "Back to top"
   },
   "header": {
     "menu": "Menu",
@@ -37,7 +38,8 @@
     "disclaimer": "This information is not a substitute for a doctor's advice.",
     "socialLabel": "Social links",
     "diseasesNavLabel": "Diseases",
-    "footerNavLabel": "Footer"
+    "footerNavLabel": "Footer",
+    "directions": "Get directions"
   },
   "midCta": {
     "heading": "Have a question?",
@@ -47,7 +49,11 @@
     "heading": "On this page"
   },
   "diseasePage": {
-    "whatsappMessage": "Hello, I would like advice about {title}."
+    "whatsappMessage": "Hello, I would like advice about {title}.",
+    "readMore": "Read more",
+    "readLess": "Show less",
+    "showReferences": "Show all {n} references",
+    "hideReferences": "Hide references"
   },
   "home": {
     "alt": {
@@ -64,7 +70,10 @@
     "centrePhoto": "Raghavan Naturopathy Patna session"
   },
   "contact": {
-    "mapTitle": "Raghavan Naturopathy, Vedant Hospital, Patna on Google Maps"
+    "mapTitle": "Raghavan Naturopathy, Vedant Hospital, Patna on Google Maps",
+    "directions": "Get directions",
+    "hours": "Opening hours",
+    "callClinic": "Call"
   },
   "chat": {
     "greeting": "Hello! I am the Raghavan Naturopathy assistant. You can ask in Hindi or English. This is general information, not medical advice. Talk to your doctor before changing any medicine or treatment. In an emergency, go to the nearest hospital straight away.",
@@ -79,5 +88,12 @@
     "send": "Send",
     "close": "Close",
     "open": "Ask a question"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for may have moved or no longer exists. These links may help.",
+    "home": "Go to the home page",
+    "contact": "Contact us",
+    "diseases": "Our care areas"
   }
 }

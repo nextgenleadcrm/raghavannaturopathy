@@ -20,3 +20,7 @@ export function rich(s: string): string {
     .replace(/__(.+?)__/g, '<strong>$1</strong>')
     .replace(/\{\{(.+?)\}\}/g, '<span class="italic text-gray-500">$1</span>');
 }
+
+// The same text without markers, for places that take plain text (search-engine data, meta tags).
+export const plain = (s: string): string =>
+  s.replace(/\*\*(.+?)\*\*|~~(.+?)~~|__(.+?)__/g, (_, a, b, c) => a ?? b ?? c).replace(/\s+/g, ' ').trim();

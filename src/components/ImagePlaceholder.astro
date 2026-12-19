@@ -10,12 +10,14 @@ interface Props {
 }
 const { lang, label, class: className = '' } = Astro.props;
 const needed = t(lang, 'common.photoNeeded');
+// Shown only on the dev server, so the owner sees which photos are missing; the built site leaves it out.
+const show = !import.meta.env.PROD;
 ---
 
-<div
+{show && <div
   role="img"
   aria-label={`${needed}: ${label}`}
   class={`flex items-center justify-center rounded-xl border-2 border-dashed border-navy/30 bg-mist p-4 text-center text-xs font-medium text-navy ${className}`}
 >
   {needed}: {label}
-</div>
+</div>}

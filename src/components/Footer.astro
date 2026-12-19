@@ -36,11 +36,20 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
   <div class="mx-auto grid max-w-[1180px] grid-cols-[1.3fr_1fr_1.3fr_1fr] gap-8 px-6 py-11 text-sm leading-relaxed max-lg:grid-cols-2 max-md:px-4 max-sm:gap-7 max-sm:py-8">
     <!-- Brand -->
     <div class="max-sm:col-span-2">
-      <!-- Logo: public/images/logo.png, taken from the existing site. Replace with the owner's file when supplied. -->
+      {/* Logo: public/images/logo.webp, made from logo.png (the existing site's file) at 3x its largest display size. Replace both with the owner's file when supplied. */}
       <a href={pageUrl(lang, "/")} aria-label={site.brandName} class="inline-flex rounded-lg bg-white p-2 no-underline">
-        <img src={url("/images/logo.png")} alt={t(lang, 'common.logoAlt')} width="1410" height="723" loading="lazy" class="h-14 w-auto" />
+        <img src={url("/images/logo.webp")} alt={t(lang, 'common.logoAlt')} width="328" height="168" loading="lazy" class="h-14 w-auto" />
       </a>
       <p class="mt-4 max-w-[260px] text-sky/90">{text.footerTagline}</p>
+      {/* Booking on WhatsApp, as in the header (plan E5). */}
+      <a
+        href={site.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-flex min-h-11 items-center rounded bg-white px-5 text-sm font-bold text-navy no-underline shadow-sm transition hover:bg-sky"
+      >
+        {text.bookingLabel}
+      </a>
       <div class="mt-4 flex items-center gap-2.5" aria-label={t(lang, 'footer.socialLabel')}>
         {socialLinks.map((s) => (
           <a
@@ -91,7 +100,17 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
-        <span>{text.patnaAddress}</span>
+        <span>
+          {text.patnaAddress}
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text.patnaAddress)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`mt-1 block font-semibold ${linkClass}`}
+          >
+            {t(lang, 'footer.directions')} →
+          </a>
+        </span>
       </address>
       <div class="mt-3 flex gap-2.5">
         <svg class="mt-1 size-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

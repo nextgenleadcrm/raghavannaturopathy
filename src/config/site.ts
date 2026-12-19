@@ -58,3 +58,23 @@ export const socialLinks = [
   { label: 'Instagram', href: 'https://www.instagram.com/raghavannaturopathypatna/' },
   { label: 'YouTube', href: 'https://www.youtube.com/@RaghavanNaturopathyPatna' },
 ] as const;
+
+// Clinic locations for search engines (schema.org MedicalClinic, on Home and Contact; see
+// BaseLayout.astro). Addresses as on the Contact page (src/content/<lang>/pages/contact.json).
+// Opening hours are not added: the owner has not given them (docs/plan/08-site-improvement-plan.md, D6).
+export const clinics = [
+  {
+    name: 'Raghavan Naturopathy, Patna',
+    telephone: settings.phoneTel,
+    streetAddress: 'Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad',
+    addressLocality: 'Patna',
+    postalCode: '800002',
+  },
+  {
+    name: 'Raghavan Naturopathy, Purnia',
+    telephone: undefined,
+    streetAddress: 'Naka Chawk, Kasba Road, Purnia City',
+    addressLocality: 'Purnia',
+    postalCode: '854302',
+  },
+] as const;

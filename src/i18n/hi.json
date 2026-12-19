@@ -20,7 +20,8 @@
     "call": "कॉल करें",
     "whatsapp": "WhatsApp",
     "photoNeeded": "Photo needed",
-    "logoAlt": "RAGHAVAN NATUROPATHY"
+    "logoAlt": "RAGHAVAN NATUROPATHY",
+    "backToTop": "ऊपर जाएँ"
   },
   "header": {
     "menu": "Menu",
@@ -33,7 +34,8 @@
     "disclaimer": "यह जानकारी डॉक्टर की सलाह का विकल्प नहीं है।",
     "socialLabel": "Social links",
     "diseasesNavLabel": "Diseases",
-    "footerNavLabel": "Footer"
+    "footerNavLabel": "Footer",
+    "directions": "रास्ता देखें"
   },
   "midCta": {
     "heading": "कोई सवाल है?",
@@ -43,7 +45,11 @@
     "heading": "इस पेज पर"
   },
   "diseasePage": {
-    "whatsappMessage": "नमस्ते, मुझे {title} के बारे में सलाह चाहिए।"
+    "whatsappMessage": "नमस्ते, मुझे {title} के बारे में सलाह चाहिए।",
+    "readMore": "और पढ़ें",
+    "readLess": "कम दिखाएँ",
+    "showReferences": "सभी {n} संदर्भ देखें",
+    "hideReferences": "संदर्भ छिपाएँ"
   },
   "home": {
     "alt": {
@@ -60,7 +66,10 @@
     "centrePhoto": "Raghavan Naturopathy Patna सेशन"
   },
   "contact": {
-    "mapTitle": "Raghavan Naturopathy, Vedant Hospital, Patna on Google Maps"
+    "mapTitle": "Raghavan Naturopathy, Vedant Hospital, Patna on Google Maps",
+    "directions": "रास्ता देखें",
+    "hours": "खुलने का समय",
+    "callClinic": "कॉल करें"
   },
   "chat": {
     "greeting": "नमस्ते! मैं राघवन नेचुरोपैथी की सहायक हूँ। आप हिंदी या English में पूछ सकते हैं। यह सामान्य जानकारी है, चिकित्सा सलाह नहीं। किसी भी दवा या उपचार को बदलने से पहले अपने डॉक्टर से बात करें। आपात स्थिति में तुरंत नज़दीकी अस्पताल जाएं।",
@@ -75,5 +84,12 @@
     "send": "भेजें",
     "close": "बंद करें",
     "open": "सवाल पूछें"
+  },
+  "notFound": {
+    "title": "पेज नहीं मिला",
+    "text": "आप जो पेज खोज रहे हैं, वह हटाया जा चुका है या उसका पता बदल गया है। ये लिंक आपकी मदद कर सकते हैं।",
+    "home": "होम पेज पर जाएँ",
+    "contact": "संपर्क करें",
+    "diseases": "हमारी चिकित्सा सेवाएँ"
   }
 }

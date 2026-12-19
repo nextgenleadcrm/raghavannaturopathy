@@ -11,6 +11,8 @@ const { lang } = Astro.props;
 
 // Text and phone numbers come from src/content/<lang>/pages/contact.json (editable in /cms/).
 const contact = getContent(lang, 'pages/contact');
+// Branch buttons: at least 44px tall (tap target).
+const btn = 'inline-flex min-h-11 items-center gap-2 rounded px-4 text-sm font-bold no-underline';
 ---
 
 <BaseLayout lang={lang} path="/contact/" title={contact.meta.title} description={contact.meta.description}>
@@ -34,14 +36,33 @@ const contact = getContent(lang, 'pages/contact');
                 <h3 class="t-h3 mb-1 text-title">{b.name}</h3>
                 {b.doctor && <p class="mb-2 text-sm font-semibold text-navy">{b.doctor}</p>}
                 <address class="mb-3 text-[14px] leading-relaxed text-body not-italic">{b.address}</address>
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded bg-navy px-4 py-2 text-sm font-bold text-white no-underline hover:bg-navy-hover hover:text-white"
-                >
-                  {contact.whatsappLabel}
-                </a>
+                {b.hours && (
+                  <p class="mb-3 text-[14px] leading-relaxed text-body">
+                    <span class="font-semibold text-title">{t(lang, 'contact.hours')}:</span> <span class="whitespace-pre-line">{b.hours}</span>
+                  </p>
+                )}
+                {/* WhatsApp, call (the clinic's own number, or the main one) and directions (Google Maps search for the address). */}
+                <div class="flex flex-wrap gap-2">
+                  <a
+                    href={contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`${btn} bg-navy text-white hover:bg-navy-hover hover:text-white`}
+                  >
+                    {contact.whatsappLabel}
+                  </a>
+                  <a href={`tel:${b.phone || contact.phoneTel}`} class={`${btn} border border-navy bg-white text-navy hover:bg-sky`}>
+                    {t(lang, 'contact.callClinic')}
+                  </a>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`${btn} border border-navy bg-white text-navy hover:bg-sky`}
+                  >
+                    {t(lang, 'contact.directions')}
+                  </a>
+                </div>
               </div>
             ))
           }

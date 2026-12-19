@@ -3,19 +3,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, type Lang } from '../i18n';
 import { getContent } from '../i18n/pages';
+import { directionsHref, mapEmbedSrc, type ClinicKey } from '../config/site';
+import PhoneList from '../components/PhoneList.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 
-// Text and phone numbers come from src/content/<lang>/pages/contact.json (editable in /cms/).
+// Text comes from src/content/<lang>/pages/contact.json (editable in /cms/). Phone numbers come from
+// src/content/settings.json through src/config/site.ts; each branch names its clinic ("patna" or "purnia").
 const contact = getContent(lang, 'pages/contact');
 // Branch buttons: at least 44px tall (tap target).
 const btn = 'inline-flex min-h-11 items-center gap-2 rounded px-4 text-sm font-bold no-underline';
-// Map embed for a place: each branch shows its own map (mapQuery, or its address).
-const embed = (q: string) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-const branchMap = (b: { mapQuery?: string; address: string }) => embed(b.mapQuery || b.address);
+// Each branch shows its own map and "Get directions" link. With the clinic's Google Maps place id
+// (src/config/site.ts, clinicMapCid) they open that exact place; otherwise mapQuery or the address is searched.
+type Branch = { clinic: string; mapQuery?: string; address: string };
+const branchMap = (b: Branch) => mapEmbedSrc(b.clinic as ClinicKey, b.mapQuery || b.address);
+const branchLink = (b: Branch) => directionsHref(b.clinic as ClinicKey, b.address);
 const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : contact.mapSrc;
 ---
 
@@ -55,11 +60,12 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
                   >
                     {contact.whatsappLabel}
                   </a>
-                  <a href={`tel:${b.phone || contact.phoneTel}`} class={`${btn} border border-navy bg-white text-navy hover:bg-sky`}>
+                  {/* Like the site's other "Call" buttons, this jumps to this clinic's numbers (the Phone block below) instead of dialling. */}
+                  <a href={`#phone-${b.clinic}`} class={`${btn} border border-navy bg-white text-navy hover:bg-sky`}>
                     {t(lang, 'contact.callClinic')}
                   </a>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`}
+                    href={branchLink(b)}
                     target="_blank"
                     rel="noopener noreferrer"
                     class={`${btn} border border-navy bg-white text-navy hover:bg-sky`}
@@ -82,14 +88,19 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
           }
         </div>
 
-        <div class="mt-6 border-t border-gray-200 pt-5">
-          <h3 class="t-h3 mb-2 text-title">{contact.phoneHeading}</h3>
-          <a
-            href={`tel:${contact.phoneTel}`}
-            class="inline-flex items-center gap-2 rounded bg-brand-green px-4 py-2.5 text-sm font-bold text-title no-underline hover:bg-brand-green-hover hover:text-title"
-          >
-            {contact.callLabel} {contact.phoneDisplay}
-          </a>
+        {/* Each clinic's numbers, from src/config/site.ts (the same list the footer shows). */}
+        <div id="phone" class="mt-6 scroll-mt-28 border-t border-gray-200 pt-5">
+          <h3 class="t-h3 mb-3 text-title">{contact.phoneHeading}</h3>
+          {contact.branches.map((b) => (
+            <div id={`phone-${b.clinic}`} class="mb-3 scroll-mt-28 last:mb-0">
+              <p class="mb-1.5 text-sm font-semibold text-navy">{b.name}</p>
+              <PhoneList
+                clinic={b.clinic as ClinicKey}
+                class="gap-2"
+                linkClass="inline-flex items-center rounded bg-brand-green px-4 py-2.5 text-sm font-bold text-title no-underline hover:bg-brand-green-hover hover:text-title"
+              />
+            </div>
+          ))}
         </div>
       </section>
 

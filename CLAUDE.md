@@ -29,7 +29,7 @@ Static Astro site for Raghavan Naturopathy, a naturopathy clinic in Patna, Bihar
 
 ## Brand and content
 - Colours (Brand Guideline 2025, `ref/Raghavan Brand Guideline.md`): Blue `#2E3192` (token `navy`; hover `#3A3DA3`), Green `#76C04E` (`brand-green`), Grey `#999999`, Black `#231F20` (`title`), tints `sky` `#DDDFF1` and `mist` `#F2F3F7`. The guide prints Blue as `#0000FF`, but its CMYK value is 100/100/0/0, which is `#2E3192` on screen (confirmed for the site on 2026-12-17). Use the tokens in `src/styles/global.css`, not new hex values. Dark text on Green. Max content width 1180px.
-- Phone: 9231421482 (primary). The Contact page uses 9231421484, and the owner still needs to confirm which one.
+- Phone: Patna 9231421482, 9231421483, 9231421484; Purnia 9231421476, 9231421477, 9231421478. Set once in `src/content/settings.json` (`patnaPhones`, `purniaPhones`), read through `clinicPhones` in `src/config/site.ts`, and shown by `PhoneList.astro` in the footer and on the Contact page.
 - Clinic: Patna (Vedant Hospital, Anisabad). Purnia is unconfirmed.
 - Keep these URLs (trailing slashes): `/`, `/about/`, `/contact/`, `/kidney/`, `/diabetes/`, `/liver/`, `/heart-diseases/`, `/autoimmune-diseases/`, `/neurology/`, `/cancer/`, `/privacy-policy/`, `/medical-disclaimer/`.
 

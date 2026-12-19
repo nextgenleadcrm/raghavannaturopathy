@@ -274,4 +274,17 @@ const languageClass =
     background-color: rgb(255 255 255 / 0.85);
     color: var(--color-navy);
   }
+  /* Phone menu: the disease links sit straight on the navy header (on desktop they are in a white dropdown). */
+  @media (max-width: 767.98px) {
+    [data-site-header][data-theme="dark"] #diseases-menu a {
+      color: rgb(255 255 255 / 0.8);
+    }
+    [data-site-header][data-theme="dark"] #diseases-menu a:hover {
+      color: #ffffff;
+      background-color: rgb(255 255 255 / 0.1);
+    }
+    [data-site-header][data-theme="dark"] #diseases-menu a[aria-current="page"] {
+      color: #ffffff;
+    }
+  }
 </style>

@@ -84,7 +84,7 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
       {
         // "image": a colour icon in public/images/icons/ (128px, shown as a round badge); without it the line icon "icon" is used.
         areas.items.map((a: { title: string; icon: string; image?: string; href: string; text: string }, i: number) => (
-          <article class="feature-card group relative flex gap-4 rounded-xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy border border-gray-200 bg-white p-5 shadow-sm transition hover:border-navy/30 hover:shadow-md">
+          <article class="feature-card group relative flex gap-4 rounded-xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy border border-gray-200 bg-white p-5 shadow-sm transition hover:border-navy/30 hover:shadow-md max-md:flex-col max-md:p-6">
             {a.image ? (
               <img src={url(a.image)} alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-full transition group-hover:scale-105" />
             ) : (
@@ -95,7 +95,8 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
             <div class="flex flex-1 flex-col">
               <div class="mb-2 flex items-baseline justify-between gap-3">
                 <h3 class="t-h3 text-navy">{a.title}</h3>
-                <span class="text-xs font-bold text-navy/40">{two(i)}</span>
+                {/* On phones the card stacks like the Divisions cards: icon on top, the number large and faint in the top-right corner. */}
+                <span class="text-xs font-bold text-navy/40 max-md:absolute max-md:right-6 max-md:top-6 max-md:text-3xl max-md:font-extrabold max-md:leading-none max-md:text-navy/10" aria-hidden="true">{two(i)}</span>
               </div>
               <p class="flex-1 text-[13.5px] leading-relaxed text-body">{a.text}</p>
               {/* The link covers the whole card (after:inset-0), so the card is the tap target (plan D4). */}

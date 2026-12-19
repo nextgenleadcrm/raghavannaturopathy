@@ -1,23 +1,42 @@
 // Shared site data: contact details, navigation and footer links.
 // Single source for header, footer and pages. Keep URLs as in the live WordPress site.
-// Phone numbers and the WhatsApp link live in src/content/settings.json (the same in every language);
+// Clinic phone numbers and the WhatsApp link live in src/content/settings.json (the same in every language);
 // the address, footer text and booking label live in src/content/<lang>/settings.json. Both are
 // editable in the CMS (/cms/). Menu and link labels are in src/i18n/<lang>.json under "nav".
 import settings from '../content/settings.json';
+
+// Phone numbers per clinic: the one place they are set (src/content/settings.json, one per line, no +91).
+// The footer, the Contact page and the search-engine data all read them from here (PhoneList.astro shows them).
+const lines = (s: string) => s.split('\n').map((n) => n.trim()).filter(Boolean);
+export type ClinicKey = 'patna' | 'purnia';
+export const clinicPhones: Record<ClinicKey, string[]> = {
+  patna: lines(settings.patnaPhones),
+  purnia: lines(settings.purniaPhones),
+};
+// "9231421482" -> "92314 21482"
+export const formatPhone = (n: string) => `${n.slice(0, 5)} ${n.slice(5)}`;
+export const telHref = (n: string) => `tel:+91${n}`;
+
+// Google Maps place id per clinic (the cid= number in the place's Google Maps link), also set in
+// src/content/settings.json. When set, maps and "Get directions" open that exact place; when empty, they search the address.
+export const clinicMapCid: Record<ClinicKey, string> = {
+  patna: settings.patnaMapCid.trim(),
+  purnia: settings.purniaMapCid.trim(),
+};
+export const directionsHref = (clinic: ClinicKey, address: string) =>
+  clinicMapCid[clinic]
+    ? `https://www.google.com/maps?cid=${clinicMapCid[clinic]}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+export const mapEmbedSrc = (clinic: ClinicKey, query: string) =>
+  clinicMapCid[clinic]
+    ? `https://maps.google.com/maps?cid=${clinicMapCid[clinic]}&z=15&output=embed`
+    : `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
 export const site = {
   name: 'Raghavan Naturopathy',
   brandName: 'RAGHAVAN NATUROPATHY',
   domain: 'https://raghavannaturopathy.com',
-  // Primary phone/WhatsApp (CLAUDE.md: Contact page uses ...484, to confirm)
-  phoneTel: settings.phoneTel,
-  phoneDisplay: settings.phoneDisplay,
   whatsappUrl: settings.whatsappUrl,
-  // Shown in the footer address block
-  phoneNumbers: settings.footerPhones
-    .split('\n')
-    .map((n) => n.trim())
-    .filter(Boolean),
 } as const;
 
 // key: the label's key in src/i18n/<lang>.json, under "nav".
@@ -65,14 +84,14 @@ export const socialLinks = [
 export const clinics = [
   {
     name: 'Raghavan Naturopathy, Patna',
-    telephone: settings.phoneTel,
+    telephone: `+91${clinicPhones.patna[0]}`,
     streetAddress: 'Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad',
     addressLocality: 'Patna',
     postalCode: '800002',
   },
   {
     name: 'Raghavan Naturopathy, Purnia',
-    telephone: undefined,
+    telephone: clinicPhones.purnia[0] ? `+91${clinicPhones.purnia[0]}` : undefined,
     streetAddress: 'Naka Chawk, Kasba Road, Purnia City',
     addressLocality: 'Purnia',
     postalCode: '854302',

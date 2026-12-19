@@ -165,10 +165,11 @@ collections:
         label: "Phone numbers and WhatsApp (all languages)"
         file: src/content/settings.json
         fields:
-          - { label: "Primary phone (for tel: link, with +91)", name: phoneTel, widget: string }
-          - { label: "Primary phone (display)", name: phoneDisplay, widget: string }
           - { label: "WhatsApp link", name: whatsappUrl, widget: string, hint: "https://wa.me/91 followed by the number" }
-          - { label: "Footer phone numbers (one per line, no +91)", name: footerPhones, widget: text }
+          - { label: "Patna clinic phone numbers (one per line, no +91)", name: patnaPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Purnia clinic phone numbers (one per line, no +91)", name: purniaPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Patna Google Maps place id (optional)", name: patnaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
+          - { label: "Purnia Google Maps place id (optional)", name: purniaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
       - name: text_hi
         label: "Address, footer and booking text (Hindi)"
         file: src/content/hi/settings.json
@@ -386,11 +387,8 @@ collections:
           - { label: "Section heading", name: heading, widget: string }
           - { label: "WhatsApp button text", name: whatsappLabel, widget: string }
           - { label: "WhatsApp link", name: whatsappUrl, widget: string }
-          - { label: "Branches", name: branches, widget: list, summary: "{{name}}", fields: [ { label: "Name", name: name, widget: string }, { label: "Doctor (leave empty if none)", name: doctor, widget: string, required: false }, { label: "Address", name: address, widget: text }, { label: "Phone for this clinic (with +91; leave empty to use the main number)", name: phone, widget: string, required: false }, { label: "Opening hours (leave empty until confirmed)", name: hours, widget: text, required: false } ] }
+          - { label: "Branches", name: branches, widget: list, summary: "{{name}}", fields: [ { label: "Name", name: name, widget: string }, { label: "Doctor (leave empty if none)", name: doctor, widget: string, required: false }, { label: "Address", name: address, widget: text }, { label: "Clinic (for its phone numbers, set in Site settings)", name: clinic, widget: select, options: ["patna", "purnia"] }, { label: "Opening hours (leave empty until confirmed)", name: hours, widget: text, required: false } ] }
           - { label: "Phone heading", name: phoneHeading, widget: string }
-          - { label: "Call label", name: callLabel, widget: string }
-          - { label: "Phone (for tel: link, with +91)", name: phoneTel, widget: string }
-          - { label: "Phone (display)", name: phoneDisplay, widget: string }
           - { label: "Map heading", name: mapHeading, widget: string }
           - { label: "Map embed link", name: mapSrc, widget: string }
 

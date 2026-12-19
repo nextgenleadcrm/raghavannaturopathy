@@ -1,0 +1,929 @@
+{
+  "_translation": {
+    "status": "approved",
+    "origin": "own",
+    "source": "ref/Neurology.md",
+    "reviewed": "2026-12-19, approved by the site owner"
+  },
+  "meta": {
+    "title": "Neurology",
+    "description": "Neurological and metabolic brain health at Raghavan Naturopathy, Patna: nutritional and ketogenic therapy where indicated, rehabilitation after stroke, and support for people living with neurological conditions."
+  },
+  "eyebrow": "Exploring the Therapeutic Potential of Nutrition, Metabolic Science and Naturopathy in Neurological Disorders | Nourish the Brain. Strengthen Neurological Function. Improve Quality of Life.",
+  "title": "Neurology & Metabolic Brain Health – Raghavan Naturopathy",
+  "intro": "The human brain is one of the most metabolically active organs in the body. Its ability to function depends on an adequate energy supply, mitochondrial activity, neurotransmitter regulation, blood circulation and cellular communication. Disturbances in these processes may contribute to neurological dysfunction, cognitive decline and progressive neurodegenerative diseases. At Raghavan Naturopathy, our comprehensive approach to neurological wellness combines scientific nutritional therapy, ketogenic metabolic therapy where clinically indicated, evidence-informed herbal medicine, therapeutic yoga, neurological rehabilitation and allied healthcare services. Our philosophy extends beyond symptom management to address nutritional, metabolic, physical and psychological factors influencing neurological health.",
+  "image": {
+    "src": "/images/supportive-care-hands.webp",
+    "alt": "Comfort and support"
+  },
+  "sections": [
+    {
+      "id": "understanding-neurological-disorders-through-metabolic",
+      "heading": "Understanding Neurological Disorders Through Metabolic Science",
+      "paragraphs": [
+        "Conventional neurological treatments frequently focus on controlling seizures, regulating neurotransmitters, managing symptoms and reducing disease progression.",
+        "Contemporary research is increasingly investigating the importance of cellular energy metabolism and mitochondrial function in neurological disorders.",
+        "Several biological mechanisms are being studied, including:"
+      ],
+      "items": [
+        "Mitochondrial dysfunction.",
+        "Impaired cerebral glucose metabolism.",
+        "Neuroinflammation.",
+        "Oxidative stress.",
+        "Abnormal protein accumulation.",
+        "Insulin resistance.",
+        "Impaired neurotransmitter regulation.",
+        "Reduced cerebral blood circulation.",
+        "Altered gut–brain communication.",
+        "Loss of neuronal function."
+      ],
+      "below": [
+        {
+          "paragraphs": [
+            "Metabolic therapy explores whether modifying energy availability, nutritional intake and metabolic pathways can influence neurological function.",
+            "The successful application of ketogenic dietary therapy in childhood epilepsy provides an important example of how nutrition can directly influence neurological disease."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ketogenic-diet-a-scientific-breakthrough",
+      "heading": "Ketogenic Diet – A Scientific Breakthrough in Childhood Epilepsy",
+      "subsections": [
+        {
+          "heading": "When Nutrition Becomes a Therapeutic Intervention",
+          "paragraphs": [
+            "The ketogenic diet is one of the most scientifically established dietary treatments in neurology, particularly for children with drug-resistant epilepsy.",
+            "Unlike ordinary weight-loss diets, a therapeutic ketogenic diet is a carefully calculated nutritional intervention designed to alter the body's energy metabolism.",
+            "It encourages the liver to produce ketone bodies, which can provide an alternative energy source for the brain.",
+            "The therapeutic use of ketogenic nutrition in epilepsy dates back more than a century and is recognised by specialist epilepsy centres internationally."
+          ]
+        },
+        {
+          "heading": "How the Ketogenic Diet May Control Epileptic Seizures",
+          "paragraphs": [
+            "Several mechanisms have been proposed to explain its anticonvulsant effects:"
+          ],
+          "items": [
+            "Modification of neuronal energy metabolism.",
+            "Regulation of neuronal excitability.",
+            "Changes in inhibitory and excitatory neurotransmitter activity.",
+            "Improved mitochondrial energy regulation.",
+            "Modulation of oxidative stress.",
+            "Changes in inflammatory signalling.",
+            "Alteration of neuronal ion channel activity.",
+            "Modulation of gut–brain interactions."
+          ]
+        },
+        {
+          "paragraphs": [
+            "The precise mechanisms remain an active area of scientific investigation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-evidence-the-landmark-childhood",
+      "heading": "Clinical Evidence – The Landmark Childhood Epilepsy Trial",
+      "paragraphs": [
+        "In 2008, Elizabeth Neal, Professor Helen Cross and colleagues published a landmark randomised controlled trial in The Lancet Neurology involving 145 children aged between two and sixteen years with drug-resistant epilepsy.",
+        "After three months:"
+      ],
+      "items": [
+        "38% of children assigned to ketogenic therapy experienced a reduction in seizure frequency exceeding 50%, compared with 6% in the control group.",
+        "7% of children assigned to ketogenic therapy experienced a seizure reduction exceeding 90%, compared with none in the control group."
+      ],
+      "below": [
+        {
+          "paragraphs": [
+            "The research provided important clinical evidence that a carefully supervised nutritional intervention could substantially reduce seizures in some children whose epilepsy had not responded adequately to medication."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neurological-conditions-where-ketogenic-therapy",
+      "heading": "Neurological Conditions Where Ketogenic Therapy Has an Established Role",
+      "subsections": [
+        {
+          "items": [
+            "Drug-resistant childhood epilepsy.",
+            "Lennox–Gastaut syndrome.",
+            "Dravet syndrome.",
+            "Epilepsy with myoclonic-atonic seizures.",
+            "Glucose transporter type 1 deficiency syndrome.",
+            "Pyruvate dehydrogenase deficiency."
+          ]
+        },
+        {
+          "paragraphs": [
+            "In certain inherited metabolic disorders, particularly GLUT1 deficiency, ketogenic therapy directly addresses the impaired availability of energy substrates to the brain.",
+            "This represents one of the clearest examples of disease-specific metabolic treatment in neurological medicine."
+          ]
+        },
+        {
+          "heading": "Different Forms of Therapeutic Ketogenic Nutrition",
+          "paragraphs": [
+            "Depending on the patient's diagnosis, age, nutritional requirements and clinical response, specialist dietary teams may consider:"
+          ],
+          "items": [
+            "Classical therapeutic ketogenic diet.",
+            "Medium-chain triglyceride ketogenic diet.",
+            "Modified Atkins diet.",
+            "Low glycaemic index treatment."
+          ]
+        },
+        {
+          "paragraphs": [
+            "These approaches differ in their nutritional composition, degree of carbohydrate restriction and clinical suitability."
+          ]
+        },
+        {
+          "heading": "Ketogenic Therapy for Children at Raghavan Naturopathy",
+          "paragraphs": [
+            "Our approach to ketogenic nutrition emphasises individual assessment, nutritional adequacy, family education, treatment adherence and regular monitoring.",
+            "Therapeutic ketogenic programmes for children must be coordinated with a paediatric neurologist and a qualified ketogenic dietitian.",
+            "Monitoring is essential because potential adverse effects include hypoglycaemia, constipation, kidney stones, nutritional deficiencies, abnormal lipid levels, metabolic acidosis and impaired growth.",
+            "Certain inherited metabolic disorders make ketogenic diets unsafe.",
+            "Antiseizure medications must not be discontinued without specialist supervision."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Ketogenic dietary therapy may be particularly relevant in:"
+      ]
+    },
+    {
+      "id": "parkinson-s-disease-and-metabolic",
+      "heading": "Parkinson's Disease and Metabolic Therapy",
+      "subsections": [
+        {
+          "heading": "Looking Beyond Dopamine Deficiency",
+          "paragraphs": [
+            "Parkinson's disease is a progressive neurological disorder commonly associated with the degeneration of dopamine-producing neurons.",
+            "However, contemporary research has also identified mitochondrial dysfunction, oxidative stress, neuroinflammation and disturbances in cellular energy metabolism as important areas of investigation.",
+            "These findings have encouraged researchers to explore whether metabolic interventions can improve selected aspects of neurological function."
+          ]
+        },
+        {
+          "heading": "Dr. Matthew Phillips and Ketogenic Therapy in Parkinson's Disease",
+          "paragraphs": [
+            "In 2018, neurologist Dr. Matthew C. L. Phillips and colleagues published a pilot randomised controlled trial in the journal Movement Disorders comparing a ketogenic diet with a low-fat diet in individuals with Parkinson's disease.",
+            "The study involved 47 participants over an eight-week intervention period.",
+            "Both dietary groups experienced improvements in selected symptoms. However, the ketogenic group demonstrated greater improvement in non-motor symptoms.",
+            "These included selected difficulties associated with:"
+          ],
+          "items": [
+            "Fatigue.",
+            "Daytime sleepiness.",
+            "Pain.",
+            "Urinary symptoms.",
+            "Cognitive difficulties."
+          ]
+        },
+        {
+          "paragraphs": [
+            "This research is particularly interesting because non-motor symptoms can substantially affect the quality of life of individuals living with Parkinson's disease.",
+            "The study was small and short-term. It did not establish ketogenic therapy as superior to levodopa or demonstrate that it prevents neuronal degeneration."
+          ]
+        },
+        {
+          "heading": "Potential Role of Metabolic Wellness in Parkinson's Disease",
+          "paragraphs": [
+            "A comprehensive naturopathic programme may address:"
+          ],
+          "items": [
+            "Nutritional adequacy.",
+            "Physical strength and mobility.",
+            "Metabolic health.",
+            "Constipation management.",
+            "Sleep disturbances.",
+            "Balance and coordination.",
+            "Psychological well-being.",
+            "Physical endurance.",
+            "Functional independence."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Appropriate nutrition, physiotherapy and regular physical activity are valuable components of Parkinson's disease management.",
+            "Specialised metabolic diets may be considered individually, recognising that their disease-modifying effects remain unproven."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alzheimer-s-disease-dementia-and",
+      "heading": "Alzheimer's Disease, Dementia and Brain Energy Metabolism",
+      "subsections": [
+        {
+          "heading": "Understanding the Metabolic Dimension of Cognitive Decline",
+          "paragraphs": [
+            "Alzheimer's disease is associated with progressive cognitive impairment, memory loss and reduced functional independence.",
+            "Alongside abnormal amyloid and tau protein accumulation, researchers have identified disturbances in cerebral glucose utilisation and mitochondrial energy metabolism.",
+            "These observations have encouraged investigation into alternative energy substrates for the brain, particularly ketone bodies."
+          ]
+        },
+        {
+          "heading": "Professor Stephen Cunnane – Brain Energy Deficiency Research",
+          "paragraphs": [
+            "Professor Stephen Cunnane has contributed extensively to research examining brain energy metabolism, ageing, mild cognitive impairment and Alzheimer's disease.",
+            "His research has investigated whether ketones can provide an alternative energy source when cerebral glucose utilisation becomes impaired.",
+            "Clinical studies involving ketogenic nutritional supplements have reported improvements in selected cognitive measures in individuals with mild cognitive impairment.",
+            "These findings support further investigation into the metabolic dimension of cognitive decline."
+          ]
+        },
+        {
+          "heading": "Dr. Matthew Phillips – Ketogenic Diet and Alzheimer's Disease",
+          "paragraphs": [
+            "In 2021, Phillips and colleagues published a randomised crossover clinical trial in Alzheimer's Research & Therapy involving 26 individuals with Alzheimer's disease.",
+            "The study investigated a modified ketogenic diet over a twelve-week intervention period.",
+            "Compared with the usual dietary intervention, participants following ketogenic nutrition demonstrated:"
+          ],
+          "items": [
+            "Statistically significant improvement in daily functional ability.",
+            "Statistically significant improvement in quality of life.",
+            "A non-significant improvement in the cognitive assessment score."
+          ]
+        },
+        {
+          "paragraphs": [
+            "These findings suggest that metabolic nutritional interventions may have potential benefits for selected aspects of daily functioning.",
+            "However, the research did not establish reversal of Alzheimer's disease, prevention of disease progression or superiority over established dementia treatments.",
+            "The 2024 European Society for Clinical Nutrition and Metabolism guidelines do not recommend routine ketogenic interventions for preventing cognitive decline or correcting cognitive impairment in dementia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naturopathic-approach-to-cognitive-wellness",
+      "heading": "Naturopathic Approach to Cognitive Wellness",
+      "paragraphs": [
+        "Our approach to brain health may incorporate:"
+      ],
+      "items": [
+        "Personalised nutritional assessment.",
+        "Appropriate metabolic management.",
+        "Correction of nutritional deficiencies.",
+        "Physical activity.",
+        "Cognitive stimulation.",
+        "Sleep management.",
+        "Psychological wellness.",
+        "Social engagement.",
+        "Cardiovascular risk reduction.",
+        "Caregiver education."
+      ],
+      "below": [
+        {
+          "paragraphs": [
+            "Particular attention is given to preventing malnutrition, dehydration and unintentional weight loss in older individuals."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brain-stroke-and-metabolic-rehabilitation",
+      "heading": "Brain Stroke and Metabolic Rehabilitation",
+      "subsections": [
+        {
+          "heading": "Restoring Function and Supporting Neurological Recovery",
+          "paragraphs": [
+            "A brain stroke occurs when blood flow to part of the brain is interrupted or when bleeding occurs within or around brain tissue.",
+            "Stroke may result in paralysis, muscular weakness, speech difficulties, cognitive impairment, swallowing problems and loss of functional independence.",
+            "Following the acute medical phase, comprehensive rehabilitation plays an essential role in helping individuals regain physical function and improve quality of life."
+          ]
+        },
+        {
+          "heading": "Metabolic Therapy and Stroke Research",
+          "paragraphs": [
+            "Experimental studies have investigated the potential neuroprotective effects of ketone bodies in cerebral ischaemia and neurological injury.",
+            "Research areas include:"
+          ],
+          "items": [
+            "Mitochondrial energy production.",
+            "Oxidative stress.",
+            "Inflammatory signalling.",
+            "Cellular responses to oxygen deprivation.",
+            "Neuronal survival.",
+            "Brain energy metabolism following injury."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Animal and laboratory studies have produced scientifically interesting findings. However, sufficient human clinical evidence is not available to establish ketogenic therapy as an effective treatment for acute stroke or a superior method of stroke rehabilitation."
+          ]
+        },
+        {
+          "heading": "Naturopathic Neurological Rehabilitation After Stroke",
+          "paragraphs": [
+            "At Raghavan Naturopathy, the post-stroke wellness approach may focus on:"
+          ],
+          "items": [
+            "Personalised nutritional rehabilitation.",
+            "Maintenance of adequate protein and energy intake.",
+            "Blood glucose management.",
+            "Blood pressure and cholesterol management.",
+            "Physiotherapy and physical rehabilitation.",
+            "Balance and coordination training.",
+            "Progressive muscle strengthening.",
+            "Occupational therapy referrals.",
+            "Speech and swallowing therapy referrals.",
+            "Psychological and emotional rehabilitation.",
+            "Prevention of recurrent cardiovascular and cerebrovascular events."
+          ]
+        },
+        {
+          "paragraphs": [
+            "The objective is to help individuals regain as much functional independence as possible while addressing modifiable risk factors."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuroplasticity-the-brain-s-capacity",
+      "heading": "Neuroplasticity – The Brain's Capacity to Adapt",
+      "paragraphs": [
+        "Neuroplasticity refers to the nervous system's ability to reorganise its connections and adapt in response to experience, learning and rehabilitation.",
+        "Structured, repetitive and task-specific rehabilitation can help individuals improve selected functions following neurological injury.",
+        "Appropriate exercise, physiotherapy, occupational therapy and cognitive rehabilitation are important applications of neuroplasticity research.",
+        "Nutritional adequacy, sleep and metabolic health may contribute to the general conditions necessary for recovery.",
+        "**Emergency warning:** Sudden facial drooping, arm weakness, speech difficulty, severe headache or loss of balance may indicate a stroke. Immediate emergency hospital treatment is essential. Call 112 in India. Naturopathic therapies must never delay emergency stroke treatment."
+      ]
+    },
+    {
+      "id": "metabolic-therapy-in-other-neurodegenerative",
+      "heading": "Metabolic Therapy in Other Neurodegenerative Disorders",
+      "subsections": [
+        {
+          "heading": "Amyotrophic Lateral Sclerosis (ALS)",
+          "paragraphs": [
+            "Research has explored disturbances in mitochondrial function, oxidative stress and energy metabolism in motor neuron disease.",
+            "Metabolic interventions remain experimental. Preventing weight loss and maintaining adequate energy intake are particularly important in ALS."
+          ]
+        },
+        {
+          "heading": "Multiple Sclerosis (MS)",
+          "paragraphs": [
+            "Nutritional and metabolic research has investigated inflammatory regulation, mitochondrial function, fatigue and quality of life in multiple sclerosis.",
+            "Preliminary studies have explored ketogenic dietary interventions, but they are not established substitutes for disease-modifying treatment."
+          ]
+        },
+        {
+          "heading": "Huntington's Disease",
+          "paragraphs": [
+            "Alterations in cellular energy metabolism and mitochondrial function have been investigated in Huntington's disease.",
+            "Metabolic therapy remains an experimental area of research."
+          ]
+        },
+        {
+          "heading": "Traumatic Brain Injury",
+          "paragraphs": [
+            "Experimental research has explored the utilisation of ketone bodies following brain injury and their potential influence on cerebral energy metabolism.",
+            "Clinical evidence remains insufficient to recommend ketogenic therapy as a standard treatment for traumatic brain injury."
+          ]
+        },
+        {
+          "heading": "Peripheral Neuropathy",
+          "paragraphs": [
+            "Peripheral nerve dysfunction may be associated with diabetes, nutritional deficiencies, medication toxicity and other underlying conditions.",
+            "Identifying and treating the underlying cause, maintaining metabolic health and providing appropriate physical rehabilitation are important components of care."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Researchers are also investigating ketogenic nutrition, mitochondrial function and metabolic interventions in several other neurological conditions."
+      ]
+    },
+    {
+      "id": "scientific-pioneers-in-ketogenic-and",
+      "heading": "Scientific Pioneers in Ketogenic and Metabolic Neurology",
+      "subsections": [
+        {
+          "heading": "Dr. Russell M. Wilder – The Origin of the Ketogenic Diet",
+          "paragraphs": [
+            "In 1921, Dr. Russell Wilder of the Mayo Clinic introduced the concept of ketogenic dietary therapy for epilepsy.",
+            "His pioneering work established the foundation for more than a century of therapeutic ketogenic nutrition research."
+          ]
+        },
+        {
+          "heading": "Dr. John M. Freeman – Revival of Ketogenic Epilepsy Treatment",
+          "paragraphs": [
+            "Dr. John Freeman of Johns Hopkins played an important role in restoring international clinical interest in ketogenic therapy for children with difficult-to-control epilepsy.",
+            "His contributions helped bring therapeutic dietary interventions into mainstream neurological practice."
+          ]
+        },
+        {
+          "heading": "Dr. Eric H. Kossoff – Modern Ketogenic Dietary Therapies",
+          "paragraphs": [
+            "Dr. Eric Kossoff has contributed extensively to clinical research, treatment protocols and international recommendations concerning ketogenic dietary therapies for epilepsy.",
+            "His work has helped improve understanding of dietary effectiveness, clinical safety and long-term management."
+          ]
+        },
+        {
+          "heading": "Professor J. Helen Cross and Dr. Elizabeth Neal",
+          "paragraphs": [
+            "Their landmark clinical research provided randomised controlled evidence supporting ketogenic therapy for drug-resistant childhood epilepsy.",
+            "Their work represents an important milestone in evidence-based nutritional neurology."
+          ]
+        },
+        {
+          "heading": "Dr. Matthew C. L. Phillips",
+          "paragraphs": [
+            "Dr. Phillips has investigated metabolic nutritional interventions in Parkinson's disease and Alzheimer's disease through human clinical trials.",
+            "His research has encouraged further investigation into the relationship between brain energy metabolism and neurological function."
+          ]
+        },
+        {
+          "heading": "Professor Stephen Cunnane",
+          "paragraphs": [
+            "Professor Cunnane's research focuses on brain energy metabolism, ketone utilisation, cognitive ageing and nutritional interventions in cognitive impairment."
+          ]
+        },
+        {
+          "heading": "Professor Kieran Clarke",
+          "paragraphs": [
+            "Professor Clarke has contributed to the scientific understanding of ketone metabolism, cellular energy production and the physiological applications of ketone-based interventions."
+          ]
+        },
+        {
+          "heading": "Dr. Richard L. Veech",
+          "paragraphs": [
+            "Dr. Veech contributed foundational biochemical research into ketone bodies, mitochondrial energy metabolism and the regulation of cellular energy production."
+          ]
+        },
+        {
+          "heading": "Dr. Jong M. Rho",
+          "paragraphs": [
+            "Dr. Rho has investigated the mechanisms underlying ketogenic therapy, mitochondrial function, neuronal excitability and neurological disease."
+          ]
+        },
+        {
+          "heading": "Professor Dominic D'Agostino",
+          "paragraphs": [
+            "Professor D'Agostino has investigated nutritional ketosis, metabolic physiology and potential neurological applications of ketone-based interventions.",
+            "Collectively, these scientists have expanded the understanding of how nutritional and metabolic interventions can influence neurological function. Their findings range from established clinical applications to emerging experimental research."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "our-comprehensive-naturopathic-approach-to",
+      "heading": "Our Comprehensive Naturopathic Approach to Neurological Health",
+      "subsections": [
+        {
+          "heading": "1. Personalised Metabolic and Nutritional Assessment",
+          "paragraphs": [
+            "Neurological disorders frequently involve complex nutritional and metabolic requirements.",
+            "Individual assessment may consider:"
+          ],
+          "items": [
+            "Neurological diagnosis and medical history.",
+            "Current medications.",
+            "Nutritional status.",
+            "Blood glucose regulation.",
+            "Body weight and muscle mass.",
+            "Lipid profile.",
+            "Kidney and liver function.",
+            "Vitamin and mineral status.",
+            "Physical and cognitive function.",
+            "Digestive health.",
+            "Sleep quality."
+          ]
+        },
+        {
+          "paragraphs": [
+            "The findings help guide an individualised healthcare programme."
+          ]
+        },
+        {
+          "heading": "2. Therapeutic Ketogenic Nutrition",
+          "paragraphs": [
+            "Where clinically appropriate, specialised ketogenic dietary interventions may be considered in coordination with qualified neurological and nutritional professionals.",
+            "The programme emphasises nutritional adequacy, safety, adherence and measurable clinical outcomes.",
+            "Ketogenic therapy is not automatically suitable for every neurological patient."
+          ]
+        },
+        {
+          "heading": "3. Mitochondrial and Cellular Energy Wellness",
+          "paragraphs": [
+            "Mitochondria play an essential role in producing the energy required for neuronal activity.",
+            "Our nutritional and lifestyle approach focuses on factors relevant to normal cellular function, including adequate nutrition, physical activity, metabolic regulation and correction of identified deficiencies.",
+            "Claims that supplements can regenerate damaged neurons or reverse mitochondrial disease require stronger clinical evidence."
+          ]
+        },
+        {
+          "heading": "4. Evidence-Informed Herbal Medicine for Neurological Wellness",
+          "paragraphs": [
+            "Medicinal plants have historically been used to support memory, emotional well-being and nervous system function.",
+            "Contemporary research continues to investigate their biological properties and potential therapeutic applications."
+          ]
+        },
+        {
+          "heading": "Brahmi (Bacopa monnieri)",
+          "paragraphs": [
+            "Clinical research has investigated Bacopa for selected aspects of memory, attention and cognitive performance. Evidence for treating established dementia remains insufficient."
+          ]
+        },
+        {
+          "heading": "Ashwagandha (Withania somnifera)",
+          "paragraphs": [
+            "Studied for its potential role in stress regulation, sleep quality and selected cognitive outcomes. Evidence for reversing neurodegenerative disease remains unproven."
+          ]
+        },
+        {
+          "heading": "Kaunch Beej (Mucuna pruriens)",
+          "paragraphs": [
+            "Contains naturally occurring levodopa and has been investigated in small clinical studies involving Parkinson's disease.",
+            "Its pharmacologically active compounds require particular caution because they may produce unpredictable levodopa exposure and interact with prescribed Parkinson's medications."
+          ]
+        },
+        {
+          "heading": "Turmeric (Curcuma longa)",
+          "paragraphs": [
+            "Curcumin has been investigated for its effects on inflammatory signalling, oxidative stress and neurological processes. Clinical evidence for treating Alzheimer's disease or Parkinson's disease remains limited."
+          ]
+        },
+        {
+          "heading": "Ginkgo biloba",
+          "paragraphs": [
+            "Certain standardised extracts have been investigated for cognitive symptoms in dementia, with mixed findings. Potential bleeding risks and medication interactions require careful assessment."
+          ]
+        },
+        {
+          "heading": "Gotu Kola (Centella asiatica)",
+          "paragraphs": [
+            "Traditionally used for cognitive wellness and investigated for selected neurological effects. Robust human clinical evidence remains limited."
+          ]
+        },
+        {
+          "heading": "Saffron (Crocus sativus)",
+          "paragraphs": [
+            "Small clinical studies have investigated saffron in cognitive impairment and Alzheimer's disease. Larger and longer-duration trials are necessary to establish its therapeutic role."
+          ]
+        },
+        {
+          "heading": "Responsible Herbal Neurological Care",
+          "paragraphs": [
+            "Herbal medicines may interact with antiseizure medications, levodopa, anticoagulants, antidepressants and other neurological treatments.",
+            "Individual clinical assessment, formulation quality and professional supervision are essential.",
+            "Herbal medicine should not replace medically indicated neurological treatment."
+          ]
+        },
+        {
+          "heading": "5. Clinical Nutrition and Nutraceutical Guidance",
+          "paragraphs": [
+            "Appropriate nutrition is essential for maintaining nervous system function.",
+            "Individualised nutritional guidance may address:"
+          ],
+          "items": [
+            "Vitamin B12 and folate deficiencies.",
+            "Adequate protein intake.",
+            "Omega-3 fatty acid intake.",
+            "Vitamin D status.",
+            "Appropriate mineral intake.",
+            "Dietary fibre and digestive health.",
+            "Healthy blood glucose regulation.",
+            "Hydration.",
+            "Prevention of muscle loss."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Nutritional supplements are considered according to clinical requirements rather than routinely prescribed to every patient."
+          ]
+        },
+        {
+          "heading": "6. Therapeutic Yoga and Neurological Rehabilitation",
+          "paragraphs": [
+            "Appropriately adapted yoga and physical activity may help improve selected aspects of mobility, flexibility, balance, emotional well-being and physical confidence.",
+            "Individual programmes may include:"
+          ],
+          "items": [
+            "Chair-based yoga.",
+            "Assisted movement exercises.",
+            "Balance training.",
+            "Gentle stretching.",
+            "Progressive muscle strengthening.",
+            "Gait training.",
+            "Coordination exercises.",
+            "Relaxation practices.",
+            "Functional movement training."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Exercise programmes must be adapted to neurological limitations, seizure risk, fall risk and cardiovascular status."
+          ]
+        },
+        {
+          "heading": "7. Gut–Brain Axis and Digestive Wellness",
+          "paragraphs": [
+            "The gut and nervous system communicate through complex neurological, hormonal, metabolic and immune pathways.",
+            "Research into the gut microbiome has generated considerable interest in Parkinson's disease, epilepsy, multiple sclerosis and cognitive disorders.",
+            "Our approach emphasises appropriate dietary fibre, nutritional diversity, digestive wellness and sustainable dietary practices.",
+            "Microbiome-directed treatments for neurodegenerative diseases remain an evolving research area."
+          ]
+        },
+        {
+          "heading": "8. Sleep, Stress Management and Mind–Body Medicine",
+          "paragraphs": [
+            "Sleep disturbances and psychological stress can influence neurological symptoms, cognitive performance and general well-being.",
+            "Personalised interventions may include meditation, mindfulness, relaxation exercises, sleep hygiene and appropriate psychological counselling.",
+            "These practices aim to improve emotional resilience and daily functioning."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specialised-neurological-wellness-for-individuals",
+      "heading": "Specialised Neurological Wellness for Individuals with Diabetes",
+      "subsections": [
+        {
+          "heading": "Protecting the Brain and Peripheral Nervous System Through Metabolic Health",
+          "paragraphs": [
+            "Diabetes can contribute to peripheral nerve damage, cerebrovascular disease and increased risk of cognitive decline.",
+            "Chronic hyperglycaemia, hypertension, abnormal lipid levels and vascular dysfunction can influence neurological health.",
+            "Our comprehensive approach may address:"
+          ],
+          "items": [
+            "Blood glucose management.",
+            "Personalised diabetic nutrition.",
+            "Healthy weight management.",
+            "Cardiovascular risk reduction.",
+            "Diabetic peripheral neuropathy.",
+            "Physical activity and mobility.",
+            "Nutritional deficiencies.",
+            "Sleep and emotional wellness.",
+            "Foot care education.",
+            "Stroke prevention."
+          ]
+        },
+        {
+          "paragraphs": [
+            "Specialised low-carbohydrate or ketogenic diets require particular caution in individuals receiving insulin or other glucose-lowering medicines.",
+            "Combining ketogenic diets with SGLT2 inhibitor medications can increase the risk of diabetic ketoacidosis.",
+            "Medication adjustments must be supervised by the treating medical professional."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allied-healthcare-services-and-multidisciplinary",
+      "heading": "Allied Healthcare Services and Multidisciplinary Neurological Care",
+      "subsections": [
+        {
+          "heading": "Neurology and Paediatric Neurology",
+          "paragraphs": [
+            "Specialist diagnosis, neurological assessment, medication management and evaluation of disease progression."
+          ]
+        },
+        {
+          "heading": "Clinical Nutrition and Ketogenic Dietetics",
+          "paragraphs": [
+            "Individualised therapeutic nutrition, ketogenic dietary planning and nutritional monitoring."
+          ]
+        },
+        {
+          "heading": "Neurological Physiotherapy",
+          "paragraphs": [
+            "Rehabilitation focusing on mobility, balance, muscle strength, gait, coordination and functional independence."
+          ]
+        },
+        {
+          "heading": "Occupational Therapy",
+          "paragraphs": [
+            "Training to improve the ability to perform everyday activities and maintain independence."
+          ]
+        },
+        {
+          "heading": "Speech and Language Therapy",
+          "paragraphs": [
+            "Professional rehabilitation for speech, communication and swallowing difficulties."
+          ]
+        },
+        {
+          "heading": "Neuropsychology and Cognitive Rehabilitation",
+          "paragraphs": [
+            "Assessment and rehabilitation of memory, attention, executive function and other cognitive abilities."
+          ]
+        },
+        {
+          "heading": "Psychological Counselling",
+          "paragraphs": [
+            "Support for anxiety, depression, adjustment difficulties and emotional challenges associated with neurological illness."
+          ]
+        },
+        {
+          "heading": "Caregiver Education and Family Wellness",
+          "paragraphs": [
+            "Practical guidance to help families understand neurological conditions, rehabilitation requirements and long-term healthcare needs.",
+            "All allied healthcare services should be delivered by appropriately qualified professionals, directly or through referral arrangements."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Neurological disorders frequently require collaboration between different healthcare disciplines."
+      ]
+    },
+    {
+      "id": "how-raghavan-naturopathy-can-benefit",
+      "heading": "How Raghavan Naturopathy Can Benefit Neurological Patients",
+      "subsections": [
+        {
+          "heading": "Moving Beyond Symptom Management Towards Functional Wellness",
+          "paragraphs": [
+            "Neurological healthcare involves more than controlling symptoms. It also involves preserving independence, maintaining physical strength, supporting emotional well-being and improving everyday functioning.",
+            "Our personalised naturopathic approach aims to address these broader healthcare needs."
+          ]
+        },
+        {
+          "heading": "Potential Benefits",
+          "items": [
+            "Improved seizure control in suitable patients receiving specialist ketogenic therapy.",
+            "Better nutritional status.",
+            "Improved metabolic health.",
+            "Preservation of muscle strength.",
+            "Improved mobility and physical confidence.",
+            "Better balance and coordination through rehabilitation.",
+            "Improved digestive wellness.",
+            "Better sleep quality.",
+            "Reduced psychological stress.",
+            "Support for cognitive and daily functional abilities.",
+            "Improved management of coexisting diabetes.",
+            "Greater independence in everyday activities.",
+            "Improved caregiver awareness.",
+            "Enhanced overall quality of life."
+          ]
+        },
+        {
+          "paragraphs": [
+            "The extent of improvement depends on the neurological diagnosis, disease severity, individual health status and effectiveness of the selected interventions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "our-personalised-neurological-wellness-programme",
+      "heading": "Our Personalised Neurological Wellness Programme",
+      "subsections": [
+        {
+          "heading": "Step 1: Comprehensive Health Assessment",
+          "paragraphs": [
+            "Understanding neurological symptoms, medical history, existing investigations, medications, nutritional status and functional limitations."
+          ]
+        },
+        {
+          "heading": "Step 2: Metabolic and Nutritional Evaluation",
+          "paragraphs": [
+            "Identifying nutritional deficiencies, metabolic disturbances and other modifiable factors affecting neurological wellness."
+          ]
+        },
+        {
+          "heading": "Step 3: Individualised Therapeutic Planning",
+          "paragraphs": [
+            "Developing a personalised programme incorporating appropriate nutrition, metabolic interventions, physical rehabilitation, herbal guidance and allied healthcare."
+          ]
+        },
+        {
+          "heading": "Step 4: Guided Therapeutic Intervention",
+          "paragraphs": [
+            "Providing structured guidance for nutritional changes, rehabilitation exercises, sleep improvement and sustainable lifestyle modification."
+          ]
+        },
+        {
+          "heading": "Step 5: Clinical Progress Monitoring",
+          "paragraphs": [
+            "Reviewing relevant outcomes such as seizure frequency, mobility, nutritional status, cognitive function, blood glucose regulation and quality of life."
+          ]
+        },
+        {
+          "heading": "Step 6: Long-Term Neurological Wellness",
+          "paragraphs": [
+            "Encouraging sustainable healthcare practices, continued specialist follow-up, functional independence and appropriate family involvement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-choose-raghavan-naturopathy-for",
+      "heading": "Why Choose Raghavan Naturopathy for Neurological Wellness?",
+      "paragraphs": [],
+      "items": [
+        "Science-guided naturopathic neurological healthcare.",
+        "Emphasis on brain energy metabolism and nutritional science.",
+        "Therapeutic ketogenic nutrition guidance.",
+        "Personalised neurological wellness programmes.",
+        "Evidence-informed herbal medicine.",
+        "Specialised nutritional assessment.",
+        "Therapeutic yoga and neurological rehabilitation.",
+        "Diabetes-associated neurological wellness.",
+        "Cognitive health and healthy ageing.",
+        "Multidisciplinary healthcare guidance.",
+        "Patient-centred and family-oriented healthcare.",
+        "Focus on functional independence and quality of life."
+      ]
+    },
+    {
+      "id": "frequently-asked-questions",
+      "heading": "Frequently Asked Questions",
+      "subsections": [
+        {
+          "heading": "Can a ketogenic diet control childhood epilepsy?",
+          "paragraphs": [
+            "Yes. Therapeutic ketogenic diets are recognised treatments for drug-resistant epilepsy. Clinical trials demonstrate meaningful seizure reductions in selected children. Specialist supervision is essential."
+          ]
+        },
+        {
+          "heading": "Is metabolic therapy superior to neurological medication?",
+          "paragraphs": [
+            "Metabolic therapy has distinctive advantages in certain neurological conditions, particularly drug-resistant epilepsy and specific inherited metabolic disorders. However, superiority over established treatments has not been demonstrated across neurological diseases."
+          ]
+        },
+        {
+          "heading": "Can ketogenic therapy improve Parkinson's disease?",
+          "paragraphs": [
+            "Small clinical trials suggest potential benefits for selected non-motor symptoms. Further research is necessary to establish long-term effectiveness and effects on disease progression."
+          ]
+        },
+        {
+          "heading": "Can Alzheimer's disease be reversed through metabolic therapy?",
+          "paragraphs": [
+            "Preliminary studies have reported improvements in selected functional, cognitive or quality-of-life outcomes. Reversal of Alzheimer's disease has not been established."
+          ]
+        },
+        {
+          "heading": "Can naturopathy help patients recover after a brain stroke?",
+          "paragraphs": [
+            "Appropriate nutrition, risk-factor management, physical rehabilitation and psychological wellness interventions may contribute to post-stroke recovery. Emergency stroke treatment and specialist neurological rehabilitation remain essential."
+          ]
+        },
+        {
+          "heading": "Can herbal medicines regenerate damaged brain cells?",
+          "paragraphs": [
+            "No herbal medicine has been conclusively demonstrated to regenerate damaged human brain tissue or reverse established neurodegenerative disease."
+          ]
+        },
+        {
+          "heading": "Is ketogenic therapy safe for children?",
+          "paragraphs": [
+            "It can be used safely in suitable children under specialist supervision, with careful nutritional planning and regular clinical monitoring."
+          ]
+        },
+        {
+          "heading": "Can neurological medications be discontinued after starting naturopathic treatment?",
+          "paragraphs": [
+            "Medication changes must be directed by the treating neurologist. Abrupt discontinuation of neurological medications can cause serious complications."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "begin",
+      "heading": "Begin Your Journey Towards Better Brain Health",
+      "paragraphs": [
+        "The relationship between nutrition, cellular energy metabolism and neurological function represents an important frontier in modern healthcare.",
+        "The established success of ketogenic therapy in drug-resistant epilepsy demonstrates that dietary interventions can have meaningful therapeutic effects when applied to appropriate neurological conditions.",
+        "Emerging research in Parkinson's disease, Alzheimer's disease and other neurological disorders continues to expand scientific understanding of metabolic healthcare.",
+        "At Raghavan Naturopathy, we believe that personalised nutrition, scientific knowledge, responsible natural medicine and neurological rehabilitation can contribute meaningfully to the health and quality of life of individuals living with neurological disorders."
+      ],
+      "below": [
+        {
+          "paragraphs": [
+            "**Raghavan Naturopathy**",
+            "Rooted in Nature. Guided by Science. Dedicated to Complete Wellness."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scientific-references-and-further-reading",
+      "heading": "Scientific References and Further Reading",
+      "paragraphs": [
+        "Neal EG, et al. The ketogenic diet for the treatment of childhood epilepsy: a randomised controlled trial. Lancet Neurology. 2008;7(6):500–506. https://doi.org/10.1016/S1474-4422(08)70092-9",
+        "Neal EG, et al. A randomized trial of classical and medium-chain triglyceride ketogenic diets in the treatment of childhood epilepsy. Epilepsia. 2009;50(5):1109–1117. https://doi.org/10.1111/j.1528-1167.2008.01870.x",
+        "Kossoff EH, et al. Optimal clinical management of children receiving dietary therapies for epilepsy: Updated recommendations of the International Ketogenic Diet Study Group. Epilepsia Open. 2018;3(2):175–192. https://doi.org/10.1002/epi4.12225",
+        "Phillips MCL, et al. Low-fat versus ketogenic diet in Parkinson's disease: A pilot randomized controlled trial. Movement Disorders. 2018;33(8):1306–1314. https://doi.org/10.1002/mds.27390",
+        "Phillips MCL, et al. Randomized crossover trial of a modified ketogenic diet in Alzheimer's disease. Alzheimer's Research & Therapy. 2021;13:51. https://pubmed.ncbi.nlm.nih.gov/33622392/",
+        "Fortier M, et al. A ketogenic drink improves brain energy and some measures of cognition in mild cognitive impairment. Alzheimer's & Dementia. 2019;15(5):625–634. https://doi.org/10.1016/j.jalz.2018.12.017",
+        "Use of ketogenic diets in the treatment of central nervous system diseases: A systematic review. https://pubmed.ncbi.nlm.nih.gov/32757903/",
+        "ESPEN guideline on nutrition and hydration in dementia – Update 2024. Clinical Nutrition. https://doi.org/10.1016/j.clnu.2024.04.039",
+        "Winstein CJ, et al. Guidelines for Adult Stroke Rehabilitation and Recovery. Stroke. 2016;47:e98–e169. https://doi.org/10.1161/STR.0000000000000098"
+      ]
+    },
+    {
+      "id": "disclaimer",
+      "heading": "Medical Disclaimer",
+      "paragraphs": [
+        "Naturopathic neurological healthcare and metabolic nutritional interventions must be selected according to individual clinical requirements and available scientific evidence.",
+        "Therapeutic ketogenic diets have an established role in selected forms of epilepsy, while their applications in most neurodegenerative disorders remain investigational.",
+        "Natural medicines, nutritional supplements and specialised diets may cause adverse effects or interact with prescribed medications.",
+        "No guarantee of neurological disease reversal, neuronal regeneration, seizure freedom or cure is made.",
+        "Patients should continue medically indicated neurological treatment and seek immediate emergency medical assistance for acute stroke symptoms, prolonged seizures or sudden neurological deterioration."
+      ]
+    }
+  ],
+  "consultation": {
+    "heading": "Book Your Personalised Neurological and Metabolic Wellness Consultation Today.",
+    "intro": "Nourish the Brain. Optimise Metabolic Health. Preserve Independence. Enhance Quality of Life."
+  }
+}

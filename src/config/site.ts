@@ -26,16 +26,15 @@ export interface NavLink {
   href: string;
 }
 
-// Header "Diseases" dropdown and footer list: every disease page that exists on the site.
+// Header "Diseases" dropdown and footer list, in display order. Labels are in src/i18n/en.json (nav).
 export const diseaseNav: NavLink[] = [
-  { key: 'diabetes', href: '/diabetes/' },
   { key: 'kidney', href: '/kidney/' },
-  { key: 'liver', href: '/liver/' },
-  { key: 'autoimmune', href: '/autoimmune-diseases/' },
   { key: 'cancer', href: '/cancer/' },
+  { key: 'diabetes', href: '/diabetes/' },
+  { key: 'sexology', href: '/sexology/' },
+  { key: 'autoimmune', href: '/autoimmune-diseases/' },
   { key: 'heart', href: '/heart-diseases/' },
   { key: 'neurology', href: '/neurology/' },
-  { key: 'sexology', href: '/sexology/' },
   { key: 'digestive', href: '/digestive/' },
 ];
 

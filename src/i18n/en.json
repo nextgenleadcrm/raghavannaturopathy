@@ -10,15 +10,15 @@
     "diseases": "Diseases",
     "privacyPolicy": "Privacy Policy",
     "medicalDisclaimer": "Medical Disclaimer",
-    "diabetes": "Diabetes",
-    "kidney": "Kidney",
+    "diabetes": "Endocrinology",
+    "kidney": "Nephrology",
     "liver": "Liver Health",
-    "autoimmune": "Autoimmune",
-    "cancer": "Cancer",
-    "heart": "Heart",
+    "autoimmune": "Rheumatology & Immunology",
+    "cancer": "Oncology",
+    "heart": "Cardiology",
     "neurology": "Neurology",
     "sexology": "Sexology",
-    "digestive": "Digestive Health"
+    "digestive": "Gastroenterology & Hepatology"
   },
   "common": {
     "call": "Call",

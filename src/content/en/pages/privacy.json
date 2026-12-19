@@ -1,0 +1,87 @@
+{
+  "_translation": {
+    "status": "approved",
+    "origin": "own",
+    "source": "src/content/hi/pages/privacy.json (Hindi draft)",
+    "reviewed": "2026-12-19, English translation of the Hindi draft; owner to confirm the placeholders"
+  },
+  "meta": {
+    "title": "Privacy Policy",
+    "description": "How Raghavan Naturopathy collects, uses and protects your personal information, including phone, WhatsApp and website data."
+  },
+  "title": "Privacy Policy",
+  "lastUpdatedLabel": "Last updated:",
+  "lastUpdated": "11 December 2026",
+  "sections": [
+    {
+      "heading": "1. Who we are",
+      "before": [
+        "This website is run by ~~Raghavan Naturopathy~~, a natural health centre at Vedant Hospital, House No. 5, near Bandhan Bank, Devi Sthan Road, New Harni Chak, Anisabad, Patna – 800002, Bihar."
+      ]
+    },
+    {
+      "heading": "2. What information we collect",
+      "before": ["We collect information only when you choose to share it with us. Today this happens in these ways:"],
+      "bullets": [
+        "~~By phone or WhatsApp.~~ When you call or message us to ask about treatment or to book an appointment, we receive the information you give us, such as your name, phone number and the reason you are contacting us.",
+        "~~Website links.~~ This site has no contact or booking form. Pressing the Call or WhatsApp button opens your phone or WhatsApp app; what happens after that is governed by the policies of those services.",
+        "~~Map.~~ The Contact page shows an embedded Google Map. When it loads, Google may collect some data; see Google's privacy policy."
+      ],
+      "after": ["We do not currently run website analytics or advertising trackers."]
+    },
+    {
+      "heading": "3. Health information",
+      "before": ["When you share health information with us, we treat it as sensitive. We use it only to answer your question or to plan your care. Please share only what is necessary. The information on this website is general and is not a substitute for consulting a doctor. In a medical emergency, contact your nearest hospital or emergency number immediately."]
+    },
+    {
+      "heading": "4. How we use your information",
+      "bullets": [
+        "To answer your questions and arrange appointments.",
+        "To follow up on enquiries where you asked us to get back to you.",
+        "To keep our records accurate and to meet our legal obligations."
+      ]
+    },
+    {
+      "heading": "5. Who we share information with",
+      "before": ["We do not sell your personal information. We share it only with the service providers that help run this website and our communication, and only when needed:"],
+      "bullets": [
+        "WhatsApp (Meta), when you message us.",
+        "Google, for the map embedded on the Contact page.",
+        "Cloudflare, which hosts this website."
+      ]
+    },
+    {
+      "heading": "6. Cookies",
+      "before": ["This website does not set any cookies of its own. Google Maps and WhatsApp may set cookies when you use them."]
+    },
+    {
+      "heading": "7. How long we keep information",
+      "before": ["{{[retention period to be set by the owner]}}"]
+    },
+    {
+      "heading": "8. Your rights",
+      "before": ["Under the Digital Personal Data Protection Act, 2023, you can ask us to:"],
+      "bullets": [
+        "tell you what personal data we hold about you, and give you a copy;",
+        "correct data that is wrong or incomplete;",
+        "delete data we no longer need, or withdraw the consent you gave;",
+        "raise a complaint with us about how we handle your data."
+      ],
+      "after": ["To use these rights, contact us on the phone or WhatsApp number below."]
+    },
+    {
+      "heading": "9. Security",
+      "before": ["We take reasonable steps to protect your information. No way of sending or storing information over the internet is completely secure, so please share only what is necessary."]
+    },
+    {
+      "heading": "10. Changes to this policy",
+      "before": ["We may update this policy. The date above shows when it last changed."]
+    }
+  ],
+  "contact": {
+    "heading": "11. Contact us",
+    "phoneLabel": "Phone or WhatsApp:",
+    "phone": "+91 92314 21482",
+    "address": "Address: Raghavan Naturopathy, Vedant Hospital, House No. 5, near Bandhan Bank, Devi Sthan Road, New Harni Chak, Anisabad, Patna – 800002"
+  }
+}

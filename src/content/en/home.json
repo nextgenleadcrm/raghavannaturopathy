@@ -35,18 +35,18 @@
         "text": "Exploring cancer biology, molecular mechanisms, metabolism, nutrition, and emerging basic research to improve quality of life and well-being for people living with cancer."
       },
       {
-        "title": "Nephrology",
-        "icon": "kidney",
-        "image": "/images/icons/kidney-disease.webp",
-        "href": "/kidney/",
-        "text": "Exploring kidney physiology, renal health, metabolic dysfunction, and nutrition, including dialysis and transplantation challenges and outcomes. Investigating evidence-informed naturopathic strategies to protect kidney health, address metabolic factors, improve quality of life, and support long-term outcomes."
-      },
-      {
         "title": "Endocrinology & Metabolic Health",
         "icon": "glucometer",
         "image": "/images/icons/diabetes.webp",
         "href": "/diabetes/",
         "text": "Evidence-based naturopathic support for diabetes management and prevention, reducing complications, protecting kidney function, and promoting metabolic health, healthy ageing, longevity, and quality of life through research-backed nutrition and naturopathic care."
+      },
+      {
+        "title": "Nephrology",
+        "icon": "kidney",
+        "image": "/images/icons/kidney-disease.webp",
+        "href": "/kidney/",
+        "text": "Exploring kidney physiology, renal health, metabolic dysfunction, and nutrition, including dialysis and transplantation challenges and outcomes. Investigating evidence-informed naturopathic strategies to protect kidney health, address metabolic factors, improve quality of life, and support long-term outcomes."
       },
       {
         "title": "Sexology & Reproductive Health",

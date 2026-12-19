@@ -16,10 +16,12 @@ const disclaimer = getContent(lang, 'pages/disclaimer');
 ---
 
 <BaseLayout lang={lang} path="/medical-disclaimer/" title={disclaimer.meta.title} description={disclaimer.meta.description}>
-  <article class="reading mx-auto w-full max-w-[760px] px-6 py-10 text-[15px] leading-relaxed text-body max-md:px-4 max-md:py-7 md:text-base md:leading-[1.75]">
-    <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-      <Fragment set:html={rich(disclaimer.draft)} />
-    </div>
+  <article class="mx-auto w-full max-w-[1180px] px-6 py-10 text-[15px] leading-relaxed text-body max-md:px-4 max-md:py-7 md:text-base md:leading-[1.75]">
+    {disclaimer.draft && (
+      <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <Fragment set:html={rich(disclaimer.draft)} />
+      </div>
+    )}
 
     <h1 class="t-h1 mb-2 text-navy">{disclaimer.title}</h1>
     <p class="mb-8 text-sm text-gray-500">{disclaimer.lastUpdatedLabel} {disclaimer.lastUpdated}</p>

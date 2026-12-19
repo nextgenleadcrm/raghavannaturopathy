@@ -1,0 +1,57 @@
+{
+  "_translation": {
+    "status": "approved",
+    "origin": "own",
+    "source": "src/content/hi/pages/disclaimer.json (Hindi draft)",
+    "reviewed": "2026-12-19, English translation of the Hindi draft; approved by the site owner"
+  },
+  "meta": {
+    "title": "Medical Disclaimer",
+    "description": "Important information about the general health information on this website and why it does not replace a consultation with a doctor."
+  },
+  "title": "Medical Disclaimer",
+  "lastUpdatedLabel": "Last updated:",
+  "lastUpdated": "11 December 2026",
+  "emergency": {
+    "title": "If this is a medical emergency, do not delay.",
+    "text": "Call your local emergency number immediately or go to the nearest hospital."
+  },
+  "sections": [
+    {
+      "heading": "1. General information only",
+      "before": ["The information on this website, including our pages, articles and any chat replies, is general information about natural and metabolic health approaches. It is not medical advice, diagnosis or treatment, and it cannot replace a consultation with a qualified doctor who knows your health history."]
+    },
+    {
+      "heading": "2. Do not stop your medical treatment",
+      "before": ["Do not stop, reduce or change any medicine, dialysis, insulin, chemotherapy or other treatment prescribed by your doctor because of anything you read here. Talk to your doctor first. Any change to your treatment should be made with the doctor who prescribed it."]
+    },
+    {
+      "heading": "3. No guarantee of results",
+      "before": ["Descriptions of our approach, including statements about helping to manage or prevent conditions such as kidney failure, diabetes, liver disease, autoimmune disorders, cancer, and heart or neurological problems, explain what we aim to do. They are not promises or guarantees. Results differ from person to person and depend on the condition, its stage, other health factors and how closely the plan is followed."]
+    },
+    {
+      "heading": "4. Consult a doctor for your condition",
+      "before": [
+        "Before you start any diet, supplement, detox, therapy or other programme, speak to a qualified doctor, especially if you are pregnant, breastfeeding, taking medicines, or have a serious or long-term illness.",
+        "We recommend a consultation so that any plan is based on your own medical reports and history."
+      ]
+    },
+    {
+      "heading": "5. Chat and online messages",
+      "before": ["Any automated or written reply from us is only general guidance. It does not create a doctor-patient relationship and cannot assess your symptoms. If you describe symptoms that worry you, contact a doctor or hospital straight away."]
+    },
+    {
+      "heading": "6. Testimonials and patient experiences",
+      "before": ["Any patient experience shared on this site is a personal account. It is not a promise that you will get the same result."]
+    },
+    {
+      "heading": "7. Limits of responsibility",
+      "before": ["To the extent permitted by law, we are not responsible for any harm or loss from relying on the general information on this website without consulting a qualified doctor."]
+    }
+  ],
+  "questions": {
+    "heading": "8. Questions",
+    "text": "If you have any questions about this disclaimer, call or WhatsApp us on ",
+    "phone": "+91 92314 21482"
+  }
+}

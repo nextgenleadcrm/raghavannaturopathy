@@ -170,9 +170,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
       <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky text-navy">
         <svg width="20" height="20" set:html={icon('info')} {...svgAttrs} />
       </span>
-      <div>
+      <div class="min-w-0 flex-1">
         {noticeLabel && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">{noticeLabel}</p>}
-        <p class="t-body text-body" set:html={rich(noticeText ?? '')} />
+        <p class="t-body max-w-none! text-body" set:html={rich(noticeText ?? '')} />
       </div>
     </aside>
   )}
@@ -245,10 +245,12 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-mist' : 'bg-white'}`}>
     <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
       <!-- Section number: helps on long pages (plan E2); decorative, so hidden from screen readers -->
-      <p class="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-navy/45" aria-hidden="true">
-        {String(i + 1).padStart(2, '0')}<span class="h-px w-8 bg-navy/25"></span>
-      </p>
-      <h2 class="t-h2 max-w-[860px] text-title">{s.heading}</h2>
+      <div class="flex items-start justify-between gap-6">
+        <h2 class="t-h2 max-w-[860px] text-title">{s.heading}</h2>
+        <p class="flex shrink-0 items-center gap-2 pt-2 text-xs font-bold tracking-[0.18em] text-navy/45" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}<span class="h-px w-8 bg-navy/25"></span>
+        </p>
+      </div>
       <div class="mt-3 mb-7 h-1 w-14 rounded bg-navy" aria-hidden="true"></div>
 
       {s.notice && (
@@ -256,10 +258,10 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
       )}
 
       {hasSide ? (
+        <>
         <div class="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-start">
           <div>
             {paraBlock('')}
-            {items.length > 0 && <div class="mb-4"><TickList items={items} /></div>}
             {s.subsections?.map((sub) => <SubBlock lang={lang} sub={sub} />)}
           </div>
           <div class="md:sticky md:top-28">
@@ -267,6 +269,12 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             {s.image && <Img src={s.image.src} alt={s.image.alt} sizes="(min-width: 1200px) 484px, (min-width: 768px) 40vw, 100vw" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
           </div>
         </div>
+        {items.length > 0 && (
+          <div class="mt-8 mb-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <TickList items={items} cols />
+          </div>
+        )}
+        </>
       ) : sideBySide ? (
         // Text on the left, the list in a card on the right (like the Home page commitment section)
         <div class="grid gap-10 md:grid-cols-2 md:items-start">
@@ -296,7 +304,18 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             </ol>
             </details>
           ) : (
-            <div class={paras.length >= 4 ? 'gap-x-12 md:columns-2' : ''}>{paraBlock('')}</div>
+            paras.length >= 4 ? (
+              // Long text: two cards side by side (first half left, second half right), reading order kept
+              <div class="grid items-start gap-6 md:grid-cols-2">
+                {[paras.slice(0, Math.ceil(paras.length / 2)), paras.slice(Math.ceil(paras.length / 2))].map((col) => (
+                  <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm max-md:p-5">
+                    {col.map((p) => <p class="t-body mb-4 last:mb-0 text-body" set:html={rich(p)} />)}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div>{paraBlock('')}</div>
+            )
           ))}
           {items.length > 0 && (
             <div class="mt-2 mb-4">
@@ -346,7 +365,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
       {isFaq && s.subsections && (
         <div class="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           {s.subsections.map((q) => (
-            <details class="faq group">
+            <details class="faq group" name="faq">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-[16px] font-bold text-title hover:bg-mist max-md:px-5">
                 <span>{q.heading}</span>
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-mist text-navy transition group-open:rotate-180 group-open:bg-navy group-open:text-white">
@@ -460,7 +479,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 {closingName && (
   <section data-rise class="px-6 py-7 text-center max-md:px-4 max-md:py-7">
-    <p class="mb-2 text-sm font-extrabold uppercase tracking-[0.2em] text-navy">{closingName}</p>
+    <p class="mx-auto mb-2 text-sm font-extrabold uppercase tracking-[0.2em] text-navy">{closingName}</p>
     {closingTagline.map((p) => <p class="t-lead mx-auto max-w-[900px] text-justify italic text-body [text-align-last:center]" set:html={rich(p)} />)}
   </section>
 )}

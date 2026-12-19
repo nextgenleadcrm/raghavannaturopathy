@@ -85,6 +85,9 @@
       "id": "urine-output",
       "heading": "Importance of 400 ml Daily Urine Output in Kidney Failure",
       "navLabel": "Urine output",
+      "figures": [
+        { "alt": "Urine output monitoring in a clinic" }
+      ],
       "paragraphs": [
         "Residual urine output is an important clinical consideration in patients with advanced chronic kidney disease and kidney failure.",
         "At Raghavan Naturopathy Nephrology, patients producing at least 400 ml of urine per day may be considered for further assessment under our individualized kidney management programme.",
@@ -168,8 +171,12 @@
       "id": "comparison",
       "heading": "Dialysis, Kidney Transplant and Integrative Naturopathic Care",
       "navLabel": "Dialysis, transplant and naturopathy",
+      "figures": [
+        { "alt": "Dialysis and transplant care, with naturopathic support" }
+      ],
       "paragraphs": [
-        "Dialysis and kidney transplantation are established, life-saving treatments for advanced kidney failure. However, each treatment presents its own benefits, limitations and long-term considerations."
+        "Dialysis and kidney transplantation are established, life-saving treatments for advanced kidney failure. However, each treatment presents its own benefits, limitations and long-term considerations.",
+        "At Raghavan Naturopathy Nephrology, our objective is to provide personalized supportive kidney care while respecting the patient's clinical requirements and treatment safety."
       ],
       "table": {
         "headers": [
@@ -211,14 +218,7 @@
           ]
         ]
       },
-      "tableStyle": "live",
-      "below": [
-        {
-          "paragraphs": [
-            "At Raghavan Naturopathy Nephrology, our objective is to provide personalized supportive kidney care while respecting the patient's clinical requirements and treatment safety."
-          ]
-        }
-      ]
+      "tableStyle": "live"
     },
     {
       "id": "conditions",

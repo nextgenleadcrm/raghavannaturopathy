@@ -12,12 +12,14 @@
     {
       "name": "Patna Hospital",
       "doctor": "Naturopath Vijay Raghavan",
-      "address": "Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad, Patna – 800002"
+      "address": "Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad, Patna – 800002",
+      "mapQuery": "Vedant Hospital, New Harni Chak, Anisabad, Patna -800002"
     },
     {
       "name": "Purnia Hospital",
       "doctor": "",
-      "address": "Raghavan Naturopathy, Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302"
+      "address": "Raghavan Naturopathy, Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302",
+      "mapQuery": "Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302"
     }
   ],
   "phoneHeading": "Phone",

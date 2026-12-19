@@ -39,6 +39,9 @@
       "id": "naturopathic-programme",
       "heading": "Naturopathic Diabetes Management at Raghavan Naturopathy",
       "navLabel": "Our programme",
+      "figures": [
+        { "alt": "Naturopathic diabetes management programme" }
+      ],
       "paragraphs": [
         "Our specialized diabetes management programme combines naturopathic principles with contemporary scientific understanding of glucose metabolism, insulin resistance, therapeutic nutrition and preventive healthcare.",
         "We develop personalized treatment strategies based on each patient's metabolic profile, medical history, duration of diabetes, medication requirements and existing complications.",

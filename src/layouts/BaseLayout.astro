@@ -22,9 +22,11 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   // Keep the page out of search results (the 404 page): no canonical or language links either.
   noindex?: boolean;
+  // The page starts with a navy section (home, disease pages): the header starts navy too, with no white flash.
+  darkTop?: boolean;
 }
 
-const { lang, path, title, description = '', image, jsonLd = [], noindex = false } = Astro.props;
+const { lang, path, title, description = '', image, jsonLd = [], noindex = false, darkTop = false } = Astro.props;
 const settings = getContent(lang, 'settings');
 
 // Link previews (WhatsApp, Facebook, X): Open Graph and Twitter tags (plan F1).
@@ -122,7 +124,7 @@ const header = {
     {structured.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
   </head>
   <body class="flex min-h-screen flex-col">
-    <Header {...header} />
+    <Header {...header} dark={darkTop} />
     <main class="flex-1">
       <slot />
     </main>

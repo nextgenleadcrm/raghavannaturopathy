@@ -21,6 +21,9 @@ export interface Props {
   bookingHref: string;
   // Other languages this page is published in; empty when there is none.
   languages: (HeaderLink & { lang: string })[];
+  // The page starts with a navy section: render the header navy (dark theme) from the first frame,
+  // instead of white until the colour script below runs, which showed as a white flash.
+  dark?: boolean;
   text: {
     logoAlt: string;
     menu: string;
@@ -31,7 +34,7 @@ export interface Props {
   };
 }
 
-const { homeHref, logoSrc, brandName, mainNav, diseaseNav, bookingHref, languages, text } = Astro.props;
+const { homeHref, logoSrc, brandName, mainNav, diseaseNav, bookingHref, languages, dark = false, text } = Astro.props;
 
 const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const here = slash(Astro.url.pathname);
@@ -50,7 +53,12 @@ const languageClass =
   'inline-flex items-center gap-1.5 text-sm font-medium leading-none text-body no-underline transition-colors hover:text-navy';
 ---
 
-<header data-site-header class="sticky top-0 z-50 w-full border-b border-line">
+<header
+  data-site-header
+  data-theme={dark ? 'dark' : 'light'}
+  style={dark ? '--hdr-bg: rgb(46 49 146)' : undefined}
+  class="sticky top-0 z-50 w-full border-b border-line"
+>
   <div class="relative mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-2 md:px-6">
     <a href={homeHref} aria-label={brandName} class="inline-flex shrink-0 items-center no-underline">
       <img data-logo src={logoSrc} alt={text.logoAlt} width="328" height="168" class="h-10 w-auto" />
@@ -193,6 +201,18 @@ const languageClass =
     updateTheme();
     window.addEventListener('scroll', scheduleTheme, { passive: true });
     window.addEventListener('resize', scheduleTheme);
+    // No colour fade while the page loads: on a refresh the browser restores the scroll position
+    // around the load event, and fading to that section's colour showed as a flash. Colour changes
+    // fade (data-animate, CSS below) only once the page has loaded and the position is settled.
+    const settle = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          updateTheme();
+          header.toggleAttribute('data-animate', true);
+        }),
+      );
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true });
   }
 
   const setOpen = (el: HTMLElement, button: HTMLButtonElement, open: boolean) => {
@@ -222,7 +242,15 @@ const languageClass =
      are not in a Tailwind layer, so they override the utility classes on the header's own elements. */
   [data-site-header] {
     background-color: var(--hdr-bg, #ffffff);
+  }
+  [data-site-header][data-animate] {
     transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  /* Until the page has loaded (data-animate, set by the script above), colours change at once: no fade
+     on the header or on its links, buttons and logo. */
+  [data-site-header]:not([data-animate]),
+  [data-site-header]:not([data-animate]) * {
+    transition: none !important;
   }
   [data-site-header] #main-nav {
     background-color: var(--hdr-bg, #ffffff);

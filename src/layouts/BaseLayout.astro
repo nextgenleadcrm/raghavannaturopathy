@@ -72,7 +72,7 @@ const header = {
   mainNav: mainNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   diseaseNav: diseaseNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   bookingHref: site.whatsappUrl,
-  // No language link on pages outside the page list (the 404 page has no Hindi copy).
+  // No language link on pages outside the page list (the 404 page).
   languages: (noindex ? [] : pageLangs)
     .filter((l) => l !== lang)
     .map((l) => ({ lang: l, label: languages[l].name, href: pageUrl(l, path) })),

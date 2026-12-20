@@ -3,6 +3,7 @@
 // Clinic phone numbers and the WhatsApp link live in src/content/settings.json (the same in every language);
 // the address, footer text and booking label live in src/content/<lang>/settings.json. Both are
 // editable in the CMS (/cms/). Menu and link labels are in src/i18n/<lang>.json under "nav".
+import siteConfig from '../i18n/site.json';
 import settings from '../content/settings.json';
 
 // Phone numbers per clinic: the one place they are set (src/content/settings.json, one per line, no +91).
@@ -35,7 +36,8 @@ export const mapEmbedSrc = (clinic: ClinicKey, query: string) =>
 export const site = {
   name: 'Raghavan Naturopathy',
   brandName: 'RAGHAVAN NATUROPATHY',
-  domain: 'https://raghavannaturopathy.com',
+  // This site's domain (src/i18n/site.json: English .com, Hindi .in).
+  domain: siteConfig.sites[siteConfig.lang as 'en' | 'hi'],
   whatsappUrl: settings.whatsappUrl,
 } as const;
 

@@ -1,8 +1,8 @@
 ---
-// Main URL /medical-disclaimer/: English once its English version is published, Hindi until then
-// (src/i18n/pages.ts). The body is in src/views/DisclaimerView.astro; the Hindi copy at /hi/medical-disclaimer/ is src/pages/hi/[...path].astro.
+// Main URL /medical-disclaimer/, in this site's language (src/i18n/site.json; docs/plan/12-hindi-site-split.md).
+// The body is in src/views/DisclaimerView.astro.
 import DisclaimerView from '../views/DisclaimerView.astro';
-import { mainLang } from '../i18n/pages';
+import { siteLang } from '../i18n';
 
 // DRAFT. No disclaimer text existed in the handoff files, so this is drafted from the
 // rules in CLAUDE.md (no diagnosis, no medical advice, never advise stopping treatment,
@@ -11,4 +11,4 @@ import { mainLang } from '../i18n/pages';
 // TODO(owner): if patient stories are published, state in section 6 that they describe individual experiences and are not typical results.
 ---
 
-<DisclaimerView lang={mainLang('/medical-disclaimer/')} />
+<DisclaimerView lang={siteLang} />

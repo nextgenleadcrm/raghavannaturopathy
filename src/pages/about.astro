@@ -1,12 +1,12 @@
 ---
-// Main URL /about/: English once its English version is published, Hindi until then
-// (src/i18n/pages.ts). The body is in src/views/AboutView.astro; the Hindi copy at /hi/about/ is src/pages/hi/[...path].astro.
+// Main URL /about/, in this site's language (src/i18n/site.json; docs/plan/12-hindi-site-split.md).
+// The body is in src/views/AboutView.astro.
 import AboutView from '../views/AboutView.astro';
-import { mainLang } from '../i18n/pages';
+import { siteLang } from '../i18n';
 
 // Source: content/about.md and design-reference/about.html.
 // TODO(team): team names differ between this page and the home page / footer
 // (home: Ratnesh, Vijay Raghavan; footer: Vaishali Choudhary, Sarita Kumari). Owner to confirm.
 ---
 
-<AboutView lang={mainLang('/about/')} />
+<AboutView lang={siteLang} />

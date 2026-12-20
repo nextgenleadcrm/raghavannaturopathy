@@ -1,13 +1,13 @@
 ---
 // Branded "page not found" page (docs/plan/08-site-improvement-plan.md, D7). Astro writes it to 404.html,
-// which GitHub Pages and Cloudflare Pages serve for any missing address. In English; text in
+// which GitHub Pages and Cloudflare Pages serve for any missing address. In this site's language; text in
 // src/i18n/<lang>.json under "notFound".
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { diseaseNav } from '../config/site';
-import { t } from '../i18n';
+import { siteLang, t } from '../i18n';
 import { pageUrl } from '../i18n/pages';
 
-const lang = 'en';
+const lang = siteLang;
 const btn = 'inline-flex min-h-11 items-center rounded px-5 text-sm font-bold no-underline';
 ---
 

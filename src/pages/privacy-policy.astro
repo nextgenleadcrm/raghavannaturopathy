@@ -1,8 +1,8 @@
 ---
-// Main URL /privacy-policy/: English once its English version is published, Hindi until then
-// (src/i18n/pages.ts). The body is in src/views/PrivacyView.astro; the Hindi copy at /hi/privacy-policy/ is src/pages/hi/[...path].astro.
+// Main URL /privacy-policy/, in this site's language (src/i18n/site.json; docs/plan/12-hindi-site-split.md).
+// The body is in src/views/PrivacyView.astro.
 import PrivacyView from '../views/PrivacyView.astro';
-import { mainLang } from '../i18n/pages';
+import { siteLang } from '../i18n';
 
 // DRAFT. Written from what the site does today (no forms, no analytics, no chat yet).
 // Must be reviewed by the owner and checked against the India Digital Personal Data
@@ -14,4 +14,4 @@ import { mainLang } from '../i18n/pages';
 // TODO(owner): set retention periods for enquiries and any lead records.
 ---
 
-<PrivacyView lang={mainLang('/privacy-policy/')} />
+<PrivacyView lang={siteLang} />

@@ -1,30 +1,35 @@
 // Languages and interface text (buttons, labels, menu, footer).
+// Each language is its own site on its own domain (docs/plan/12-hindi-site-split.md): English at
+// raghavannaturopathy.com (repo raghavannaturopathy-com), Hindi at raghavannaturopathy.in (repo
+// raghavannaturopathy-in). Both repos share this code; ./site.json says which language this one builds.
 // Page text lives in src/content/<lang>/; the short interface text used by components lives in
 // src/i18n/<lang>.json, with the same keys in every language. Hindi is the source.
-// Plan: docs/plan/06-i18n-plan.md.
 import { url } from '../lib/url';
-import hi from './hi.json';
-import en from './en.json';
+import site from './site.json';
 
-// prefix: the URL path in front of a page of that language. English is the default and owns the main
-// URLs; Hindi pages move under /hi/ once their English version is published (see pageUrl in ./pages).
+// Each language's site. EN_SITE_URL and HI_SITE_URL change them at build time (a test address).
+const env = (name: string) => (typeof process !== 'undefined' ? process.env[name] : undefined);
 export const languages = {
-  en: { name: 'English', prefix: '' },
-  hi: { name: 'हिन्दी', prefix: '/hi' },
+  en: { name: 'English', site: env('EN_SITE_URL') || site.sites.en },
+  hi: { name: 'हिन्दी', site: env('HI_SITE_URL') || site.sites.hi },
 } as const;
 
 export type Lang = keyof typeof languages;
-// The language visitors and search engines get first.
+// The language this site builds.
+export const siteLang = site.lang as Lang;
+// The language visitors and search engines get first (hreflang x-default).
 export const defaultLang: Lang = 'en';
-// The language the content is written in: always complete, and every translation is checked against it.
+// The language the content is written in: every translation is checked against it.
 export const sourceLang: Lang = 'hi';
 export const langs = Object.keys(languages) as Lang[];
 
 type Dict = { [key: string]: string | Dict };
-const dictionaries: Record<Lang, Dict> = { hi, en };
+// Only this site's language has its interface text here; the other language's is in the other repo.
+const dictionaries = import.meta.glob<Dict>('./{hi,en}.json', { eager: true, import: 'default' });
+const dictionary = (lang: Lang): Dict | undefined => dictionaries[`./${lang}.json`];
 
 function lookup(lang: Lang, key: string): string | Dict | undefined {
-  let value: string | Dict | undefined = dictionaries[lang];
+  let value: string | Dict | undefined = dictionary(lang);
   for (const part of key.split('.')) {
     value = typeof value === 'object' ? value[part] : undefined;
   }
@@ -53,10 +58,12 @@ export function group(lang: Lang, key: string): Record<string, string> {
 // True when the interface text of a language is approved (Hindi always is).
 export function uiApproved(lang: Lang): boolean {
   if (lang === sourceLang) return true;
-  const record = dictionaries[lang]._translation;
+  const record = dictionary(lang)?._translation;
   return typeof record === 'object' && record.status === 'approved';
 }
 
-// URL of a path in a language, with the site's base path: localeUrl('hi', '/kidney/') -> /hi/kidney/.
-// Use pageUrl() from ./pages for links to site pages: it knows which language each main URL shows.
-export const localeUrl = (lang: Lang, path: string): string => url(languages[lang].prefix + path);
+// URL of a path in a language: on this site with its base path (/kidney/), or on the other language's
+// site (https://raghavannaturopathy.in/kidney/). Use pageUrl() from ./pages for links to site pages:
+// it knows which pages each site has.
+export const siteUrl = (lang: Lang, path: string): string =>
+  lang === siteLang ? url(path) : languages[lang].site.replace(/\/$/, '') + path;

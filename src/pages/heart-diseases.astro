@@ -1,8 +1,8 @@
 ---
-// Main URL /heart-diseases/: English once its English version is published, Hindi until then
-// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/heart-diseases/ is src/pages/hi/[...path].astro.
+// Main URL /heart-diseases/, in this site's language (src/i18n/site.json; docs/plan/12-hindi-site-split.md).
+// The body is in src/views/DiseaseView.astro.
 import DiseaseView from '../views/DiseaseView.astro';
-import { mainLang } from '../i18n/pages';
+import { siteLang } from '../i18n';
 
 // Wording follows the live heart page. Omitted per CLAUDE.md: "cures every heart
 // disease at the root", the stent and bypass risk sections and the surgery-impact
@@ -10,4 +10,4 @@ import { mainLang } from '../i18n/pages';
 // recovery), the fasting wording and the allopathy comparison table.
 ---
 
-<DiseaseView lang={mainLang('/heart-diseases/')} slug="heart-diseases" />
+<DiseaseView lang={siteLang} slug="heart-diseases" />

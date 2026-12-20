@@ -1,8 +1,8 @@
 ---
-// Main URL /autoimmune-diseases/: English once its English version is published, Hindi until then
-// (src/i18n/pages.ts). The body is in src/views/DiseaseView.astro; the Hindi copy at /hi/autoimmune-diseases/ is src/pages/hi/[...path].astro.
+// Main URL /autoimmune-diseases/, in this site's language (src/i18n/site.json; docs/plan/12-hindi-site-split.md).
+// The body is in src/views/DiseaseView.astro.
 import DiseaseView from '../views/DiseaseView.astro';
-import { mainLang } from '../i18n/pages';
+import { siteLang } from '../i18n';
 
 // Wording follows the live autoimmune page. Omitted per CLAUDE.md: the claim that
 // symptoms are "fully cured" without medicines, the inhaler and gas-medicine harm
@@ -11,4 +11,4 @@ import { mainLang } from '../i18n/pages';
 // recovery), the arthritis "long-term relief" claim, and the allopathy comparison.
 ---
 
-<DiseaseView lang={mainLang('/autoimmune-diseases/')} slug="autoimmune-diseases" />
+<DiseaseView lang={siteLang} slug="autoimmune-diseases" />

@@ -43,6 +43,8 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
     aria-hidden="true"
   >
   </div>
+  <!-- On phones the text is full width, so a mist layer keeps it readable over the photo -->
+  <div class="pointer-events-none absolute inset-0 hidden bg-mist/85 max-md:block" aria-hidden="true"></div>
   <div class="relative grid w-full grid-cols-[1.25fr_0.75fr] items-center gap-12 px-6 py-14 max-lg:gap-8 max-md:grid-cols-1 max-md:px-4 max-md:py-9">
     <div>
       <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-navy">

@@ -11,9 +11,14 @@
 //   (for example the English About page); it skips the field and staleness checks.
 // - staleness: when a Hindi file has changed since its translation was made (the "sourceHash" in the
 //   translation record no longer matches), it warns. Fix by updating the translation, then the hash.
+//
+// Each language is its own site (docs/plan/12-hindi-site-split.md). The Hindi site (src/i18n/site.json
+// says "hi") is the source and has nothing to compare. The English site reads the Hindi files from the
+// Hindi repo: HI_SOURCE_DIR, or the sibling folder ../raghavannaturopathy-in. Where neither is there (the
+// GitHub build checks out one repo), the comparison is skipped with a warning.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SOURCE = 'hi';
@@ -75,24 +80,38 @@ export function checkI18n(root = process.cwd()) {
   const warnings = [];
   const rel = (file) => relative(root, file).replaceAll('\\', '/');
 
+  const siteLang = readJson(join(root, 'src/i18n/site.json')).lang;
+  if (siteLang === SOURCE) return { errors, warnings };
+
+  // The Hindi source: this repo (if it still has it), HI_SOURCE_DIR, or the Hindi repo next to this one.
+  const sourceRoot = [root, process.env.HI_SOURCE_DIR, resolve(root, '../raghavannaturopathy-in')]
+    .filter(Boolean)
+    .find((dir) => existsSync(join(dir, 'src/i18n', `${SOURCE}.json`)));
+  if (!sourceRoot) {
+    warnings.push(
+      'Hindi source not found (set HI_SOURCE_DIR or keep ../raghavannaturopathy-in next to this repo): ' +
+        'translations were not compared with Hindi.',
+    );
+    return { errors, warnings };
+  }
+
   // Interface text
   const uiDir = join(root, 'src/i18n');
-  const uiSource = readJson(join(uiDir, `${SOURCE}.json`));
-  for (const file of listJson(uiDir)) {
-    if (file.endsWith(`${SOURCE}.json`)) continue;
-    for (const p of compare(uiSource, readJson(file))) errors.push(`${rel(file)}: ${p}`);
-  }
+  const uiSource = readJson(join(sourceRoot, 'src/i18n', `${SOURCE}.json`));
+  const uiFile = join(uiDir, `${siteLang}.json`);
+  for (const p of compare(uiSource, readJson(uiFile))) errors.push(`${rel(uiFile)}: ${p}`);
 
   // Translated content
   const contentDir = join(root, 'src/content');
-  const sourceDir = join(contentDir, SOURCE);
-  const langDirs = readdirSync(contentDir).filter((d) => d !== SOURCE && statSync(join(contentDir, d)).isDirectory());
+  const sourceDir = join(sourceRoot, 'src/content', SOURCE);
+  const langDirs = [siteLang].filter((d) => existsSync(join(contentDir, d)));
   for (const lang of langDirs) {
     for (const file of listJson(join(contentDir, lang))) {
       const name = rel(file);
       const sourceFile = join(sourceDir, relative(join(contentDir, lang), file));
+      const sourceName = `${SOURCE}/${relative(sourceDir, sourceFile).replaceAll('\\', '/')}`;
       if (!existsSync(sourceFile)) {
-        errors.push(`${name}: no Hindi file ${rel(sourceFile)}`);
+        errors.push(`${name}: no Hindi file ${sourceName}`);
         continue;
       }
       const data = readJson(file);
@@ -107,7 +126,7 @@ export function checkI18n(root = process.cwd()) {
       const hash = sourceHash(sourceFile);
       if (record.sourceHash !== hash) {
         warnings.push(
-          `${name}: ${rel(sourceFile)} has changed since this translation was made. ` +
+          `${name}: ${sourceName} (Hindi site) has changed since this translation was made. ` +
             `Update the translation, then set "sourceHash": "${hash}".`,
         );
       }

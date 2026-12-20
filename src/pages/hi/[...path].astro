@@ -1,33 +1,21 @@
 ---
-// Hindi copies of pages whose main URL shows English (/hi/, /hi/about/ ...). A page's main URL shows
-// English once its English content file is approved (src/i18n/pages.ts, docs/plan/06-i18n-plan.md);
-// its Hindi version then moves here. Pages without English stay Hindi at the main URL, with no copy here.
-import { pages, mainLang, type Page } from '../../i18n/pages';
-import HomeView from '../../views/HomeView.astro';
-import AboutView from '../../views/AboutView.astro';
-import ContactView from '../../views/ContactView.astro';
-import PrivacyView from '../../views/PrivacyView.astro';
-import DisclaimerView from '../../views/DisclaimerView.astro';
-import DiseaseView from '../../views/DiseaseView.astro';
+// Old addresses of the Hindi pages on this site (/hi/, /hi/kidney/ ...). The Hindi pages moved to their
+// own site, raghavannaturopathy.in, at the main URLs (docs/plan/12-hindi-site-split.md). Each old address
+// redirects to the same page there, so links and search results keep working.
+import MovedPage from '../../components/MovedPage.astro';
+import { pages, pageUrl, publishedLangs } from '../../i18n/pages';
 
 export function getStaticPaths() {
   return pages
-    .filter((page) => mainLang(page.path) !== 'hi')
+    .filter((page) => publishedLangs(page.path).includes('hi'))
     .map((page) => ({
       // "/" -> /hi/, "/kidney/" -> /hi/kidney/
       params: { path: page.path === '/' ? undefined : page.path.slice(1, -1) },
-      props: { page },
+      props: { to: pageUrl('hi', page.path) },
     }));
 }
 
-const { page } = Astro.props as { page: Page };
-const lang = 'hi';
-const slug = page.path.slice(1, -1);
+const { to } = Astro.props as { to: string };
 ---
 
-{page.view === 'home' && <HomeView lang={lang} />}
-{page.view === 'about' && <AboutView lang={lang} />}
-{page.view === 'contact' && <ContactView lang={lang} />}
-{page.view === 'privacy' && <PrivacyView lang={lang} />}
-{page.view === 'disclaimer' && <DisclaimerView lang={lang} />}
-{page.view === 'disease' && <DiseaseView lang={lang} slug={slug} />}
+<MovedPage to={to} lang="hi" />

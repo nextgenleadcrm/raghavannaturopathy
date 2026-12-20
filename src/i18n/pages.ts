@@ -1,13 +1,17 @@
 // The site's pages, their content files, and which languages each page is published in.
-// Content files: src/content/<lang>/<content>.json. Hindi is the source and always published.
+// The same list is in both sites (raghavannaturopathy-com: English, raghavannaturopathy-in: Hindi;
+// docs/plan/12-hindi-site-split.md). Keep it the same in both repos.
+// Content files: src/content/<lang>/<content>.json, in the site of that language. Hindi is the source.
 // A translation is published only when its file says "_translation": { "status": "approved" } and the
 // interface text and site text of that language are approved too (docs/plan/06-i18n-plan.md, section 9).
 //
-// URLs: a page's main URL (/about/) shows English once its English version is published, and Hindi
-// until then. When English is published, the Hindi version moves to /hi/about/. So every main URL
-// always works, and no page exists twice in the same language.
-import { defaultLang, langs, localeUrl, sourceLang, uiApproved, type Lang } from './index';
-import { url } from '../lib/url';
+// URLs: every page has the same path on both domains. A page that is live in only some languages is
+// listed under "onlyIn" in ./site.json (the build reads it too, for the sitemap). This site checks its own
+// language's files; for the other language it trusts that list, because those files are in the other repo.
+import { langs, siteLang, siteUrl, sourceLang, uiApproved, type Lang } from './index';
+import site from './site.json';
+
+const onlyIn = site.onlyIn as Record<string, Lang[] | undefined>;
 
 export type View = 'home' | 'about' | 'contact' | 'privacy' | 'disclaimer' | 'disease';
 
@@ -34,7 +38,7 @@ export const pages: Page[] = [
   { path: '/digestive/', content: 'diseases/digestive', view: 'disease' },
 ];
 
-// Every content file of every language, read at build time.
+// Every content file of this site, read at build time.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const files = import.meta.glob('../content/*/**/*.json', { eager: true, import: 'default' }) as Record<string, any>;
 
@@ -56,30 +60,34 @@ const previewDrafts = import.meta.env.DEV && process.env.PREVIEW_DRAFTS === 'tru
 
 // True when a content file is published in a language.
 export function isPublished(lang: Lang, key: string): boolean {
+  if (!file(lang, key)) return false;
   if (lang === sourceLang) return true;
   if (previewDrafts) return Boolean(file(lang, 'settings') && file(lang, key));
   return uiApproved(lang) && approved(lang, 'settings') && approved(lang, key);
 }
 
-const pageAt = (path: string) => pages.find((p) => p.path === path);
+export const pageAt = (path: string) => pages.find((p) => p.path === path);
 
-// Languages a page is published in (English first).
+// Languages a page is published in (English first): this site's language when its file is published,
+// the other language when the page list says so.
 export function publishedLangs(path: string): Lang[] {
   const page = pageAt(path);
-  return page ? langs.filter((lang) => isPublished(lang, page.content)) : [sourceLang];
+  if (!page) return [siteLang];
+  return langs.filter((lang) =>
+    lang === siteLang ? isPublished(lang, page.content) : (onlyIn[path] ?? langs).includes(lang),
+  );
 }
 
-// The language shown at a page's main URL: English once published, Hindi until then.
-export function mainLang(path: string): Lang {
-  const page = pageAt(path);
-  return page && isPublished(defaultLang, page.content) ? defaultLang : sourceLang;
-}
+// True when this site has the page (its file in this site's language is published).
+export const onThisSite = (path: string): boolean => publishedLangs(path).includes(siteLang);
 
-// Link to a site page in a language. Falls back to the Hindi page while the translation is not
-// published, so a partly translated site never links to a missing page.
+// Link to a site page in a language: on this site for its own language, on the other domain for the
+// other one. When the page does not exist in that language, it links to the language that has it, so a
+// link never goes to a missing page (the English menu's Liver link goes to the Hindi site).
 export function pageUrl(lang: Lang, path: string): string {
   const page = pageAt(path);
-  if (!page) return localeUrl(lang, path);
-  const target = isPublished(lang, page.content) ? lang : sourceLang;
-  return target === mainLang(path) ? url(path) : localeUrl(target, path);
+  if (!page) return siteUrl(lang, path);
+  const available = publishedLangs(path);
+  const target = available.includes(lang) ? lang : available.includes(siteLang) ? siteLang : (available[0] ?? lang);
+  return siteUrl(target, path);
 }

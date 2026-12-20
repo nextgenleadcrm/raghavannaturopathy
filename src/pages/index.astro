@@ -1,8 +1,8 @@
 ---
-// Main URL /: English once its English version is published, Hindi until then
-// (src/i18n/pages.ts). The body is in src/views/HomeView.astro; the Hindi copy at /hi/ is src/pages/hi/[...path].astro.
+// Main URL /, in this site's language (src/i18n/site.json; docs/plan/12-hindi-site-split.md).
+// The body is in src/views/HomeView.astro.
 import HomeView from '../views/HomeView.astro';
-import { mainLang } from '../i18n/pages';
+import { siteLang } from '../i18n';
 ---
 
-<HomeView lang={mainLang('/')} />
+<HomeView lang={siteLang} />

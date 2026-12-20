@@ -99,12 +99,14 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       }
     });
 
-    // The bar sits right under the sticky header.
+    // The bar sits right under the sticky header. The header's height changes with its theme (the logo
+    // tile), so the value follows the header's size: read once at load, it left a gap after a switch.
     const setHeaderH = () => {
       if (header) document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
     };
     setHeaderH();
     window.addEventListener('resize', setHeaderH);
+    if (header) new ResizeObserver(setHeaderH).observe(header, { box: 'border-box' });
 
     new IntersectionObserver(([e]) => {
       const show = !e.isIntersecting && e.boundingClientRect.top < 0;

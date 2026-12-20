@@ -38,7 +38,7 @@ interface Sub {
   icon?: string;
   paragraphs?: string[];
   items?: (string | Item)[];
-  figures?: { src?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
+  figures?: { src?: string; video?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
 }
 interface Section {
   id: string;
@@ -49,7 +49,7 @@ interface Section {
   table?: { headers: string[]; rows: string[][] };
   tableStyle?: string;
   image?: { src: string; alt: string };
-  figures?: { src?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
+  figures?: { src?: string; video?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
   notice?: string;
   subsections?: Sub[];
   below?: Sub[];
@@ -130,7 +130,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 <!-- Hero: as on the Home page -->
 <section class="hero-tex relative overflow-hidden bg-navy">
-  <div class={`relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12 ${d.notice ? 'pb-24 max-md:pb-16' : ''}`}>
+  <div class="relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12">
     <div class="max-w-[760px] text-white">
       <ul class="mb-5 flex flex-wrap gap-2">
         {eyebrows.map((e) => (
@@ -165,10 +165,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   </div>
 </section>
 
-<div class={`mx-auto w-full max-w-[1180px] px-6 max-md:px-4 ${d.notice ? '' : 'pt-10'}`}>
-  {d.notice && (
-    <DisclaimerCard label={noticeLabel} paragraphs={[noticeText ?? '']} class="relative z-10 -mt-12 mb-8 shadow-[0_12px_32px_rgba(46,49,146,0.12)] max-md:-mt-8" />
-  )}
+<div class="mx-auto w-full max-w-[1180px] px-6 pt-10 max-md:px-4">
 
   {d.emergency && (
     <section id="emergency" class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
@@ -195,7 +192,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 {sections.map((s, i) => {
   // Sections with an image: text on the left, images on the right (md and up). Stacks on mobile.
   // On the built site a figure without a photo is left out, so it does not hold a side column open.
-  const figs = (s.figures ?? []).filter((f) => f.src || !import.meta.env.PROD);
+  const figs = (s.figures ?? []).filter((f) => f.src || f.video || !import.meta.env.PROD);
   const hasSide = !!(figs.length || s.image);
   const paras = s.paragraphs ?? [];
   const items = s.items ?? [];
@@ -464,6 +461,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           ))}
         </div>
       </div>
+    )}
+    {d.notice && (
+      <DisclaimerCard label={noticeLabel} paragraphs={[noticeText ?? '']} class="mt-10 mb-10 shadow-[0_12px_32px_rgba(46,49,146,0.12)]" />
     )}
     <div class={`flex flex-wrap items-center justify-between gap-6 rounded-xl bg-white p-7 shadow-sm ring-1 ring-navy/10 max-md:p-5 ${closing ? 'mt-10' : ''}`}>
       <div class="max-w-[640px]">

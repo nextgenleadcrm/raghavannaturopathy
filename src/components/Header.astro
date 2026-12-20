@@ -260,12 +260,17 @@ const languageClass =
   [data-site-header][data-theme="dark"] {
     border-bottom-color: rgb(255 255 255 / 0.16);
   }
-  /* The logo file has its own white background, so on a dark header it sits on a white tile. */
+  /* The logo file has its own white background, so on a dark header it sits on a white tile. The padding
+     is on in both themes and cancelled by the negative margin, so the header keeps the same height: a
+     taller header on the dark theme moved the whole page by 8px at each theme switch, which shook it. */
+  [data-site-header] img[data-logo] {
+    padding: 4px 6px;
+    margin: -4px -6px;
+    box-sizing: content-box;
+  }
   [data-site-header][data-theme="dark"] img[data-logo] {
     background-color: #ffffff;
     border-radius: 8px;
-    padding: 4px 6px;
-    box-sizing: content-box;
   }
   [data-site-header][data-theme="dark"] #main-nav {
     border-top-color: rgb(255 255 255 / 0.16);

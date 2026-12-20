@@ -1,7 +1,7 @@
 ---
 // Tick-mark list for the disease pages, in the style of the Home page.
 //   rows:  grey rows with a navy tick (like the Home page commitment list); cols splits them in two columns
-//   chips: short items as white tiles in a grid (2 or 3 columns)
+//   chips: short items as white tiles in a grid (2 or 3 columns; narrow keeps 2, for a column beside an image)
 import { rich } from '../lib/rich';
 import { icon } from '../lib/icons';
 
@@ -11,8 +11,9 @@ interface Props {
   variant?: 'rows' | 'chips';
   cols?: boolean;
   wide?: boolean;
+  narrow?: boolean;
 }
-const { items, variant = 'rows', cols = false, wide = false } = Astro.props;
+const { items, variant = 'rows', cols = false, wide = false, narrow = false } = Astro.props;
 
 const itemHtml = (i: string | Item) =>
   typeof i === 'string' ? rich(i) : i.title ? rich(`**${i.title}:** ${i.text ?? ''}`) : rich(i.text ?? '');
@@ -20,7 +21,7 @@ const tick = icon('check');
 ---
 
 {variant === 'chips' ? (
-  <ul class={`grid gap-3 sm:grid-cols-2 ${wide ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+  <ul class={`grid gap-3 sm:grid-cols-2 ${narrow ? '' : wide ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
     {items.map((i) => (
       <li class="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
         <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky text-navy" aria-hidden="true">

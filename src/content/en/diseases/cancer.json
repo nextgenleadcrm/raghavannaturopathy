@@ -24,6 +24,13 @@
         "While conventional oncology primarily focuses on controlling or eliminating malignant cells, naturopathy places additional emphasis on the overall health of the individual.",
         "Our approach focuses on:"
       ],
+      "figures": [
+        {
+          "src": "/images/oncology-cancer-wellness.webp",
+          "alt": "Illustration of the Raghavan Naturopathy building with an Oncology Department entrance, a doctor speaking with an older patient, herbs and spices on a table, and icons for research, genetics, lab tests, cancer awareness, infusion and care around a cancer cell",
+          "fit": "whole"
+        }
+      ],
       "items": [
         "Cellular and metabolic health.",
         "Nutritional adequacy.",
@@ -138,6 +145,13 @@
       "paragraphs": [
         "Our personalised naturopathic programmes aim to help individuals achieve:"
       ],
+      "figures": [
+        {
+          "src": "/images/oncology-patient-centric.webp",
+          "alt": "Banner reading Oncology Department, A Patient-Centric Approach to Cancer Care, with a doctor and a smiling patient in a headscarf, and four labels: Personalized Care Plans, Integrative Therapies, Emotional Support, Holistic Wellness",
+          "fit": "whole"
+        }
+      ],
       "items": [
         "Better nutritional status.",
         "Improved physical resilience.",
@@ -159,6 +173,13 @@
         "At Raghavan Naturopathy, we believe that cancer healthcare must consider more than tumour size, laboratory findings and survival statistics.",
         "The ability to remain physically active, eat comfortably, sleep peacefully, maintain relationships and participate meaningfully in everyday life is equally important to the patient's experience.",
         "Our approach brings together natural medicine, scientific knowledge, personalised nutrition and allied healthcare to address these broader needs."
+      ],
+      "figures": [
+        {
+          "src": "/images/oncology-opd-care.webp",
+          "alt": "Illustration of the Raghavan Naturopathy Oncology Department outpatient waiting area, with patients waiting, a staff member at the desk, and four labels: Consultation and Care Planning, Treatment Guidance, Follow-up and Monitoring, Supportive Care and Counseling",
+          "fit": "whole"
+        }
       ]
     },
     {

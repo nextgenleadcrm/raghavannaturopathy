@@ -257,21 +257,19 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
       {hasSide ? (
         <>
-        <div class="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-start">
+        <!-- Tiles stay in the text column (two across) and the image sits centred beside them, so neither side is left empty -->
+        <div class={`grid gap-10 md:grid-cols-[1.1fr_0.9fr] ${items.length > 0 ? 'md:items-center' : 'md:items-start'}`}>
           <div>
             {paraBlock('')}
+            {chips && <div class="mt-2"><TickList items={items} variant="chips" narrow /></div>}
+            {items.length > 0 && !chips && <div class="mt-2 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"><TickList items={items} /></div>}
             {s.subsections?.map((sub) => <SubBlock lang={lang} sub={sub} />)}
           </div>
-          <div class="md:sticky md:top-28">
+          <div class={items.length > 0 ? '' : 'md:sticky md:top-28'}>
             {figs.length > 0 && <Figures lang={lang} items={figs} stack />}
             {s.image && <Img src={s.image.src} alt={s.image.alt} sizes="(min-width: 1200px) 484px, (min-width: 768px) 40vw, 100vw" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
           </div>
         </div>
-        {items.length > 0 && (
-          <div class="mt-8 mb-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <TickList items={items} cols />
-          </div>
-        )}
         </>
       ) : sideBySide ? (
         // Text on the left, the list in a card on the right (like the Home page commitment section)

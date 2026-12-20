@@ -88,17 +88,15 @@
         "icon": "antibody",
         "href": "/autoimmune-diseases/",
         "text": "Exploring how modern research and evidence-based approaches are advancing naturopathic medicine in the areas of immune system regulation, chronic inflammation, autoimmune disorders, allergic conditions, and immune dysfunction. This work focuses on understanding immunological mechanisms, balancing inflammatory responses, supporting immune homeostasis, and improving clinical outcomes through naturopathic interventions that have been scientifically evaluated."
-      },
-      {
-        "title": "Molecular & Cellular Biology, Stem Cell Research, and Naturopathic Drug Discovery",
-        "icon": "cell",
-        "href": "",
-        "text": "Exploring bioactive compounds, phytochemicals, and naturally derived molecules to discover and develop new naturopathic medicines, while also advancing stem cell research and regenerative biology. Key areas include cellular signalling pathways, gene expression, mitochondrial function, molecular targets, stem cell differentiation, tissue regeneration, and pharmacological mechanisms. This work aims to identify promising therapeutic candidates and support evidence-based approaches to preventing and managing chronic, degenerative, and complex diseases."
       }
     ]
   },
   "divisions": {
     "heading": "Our Research & Innovation Divisions",
+    "intro": {
+      "title": "Molecular & Cellular Biology, Stem Cell Research, and Naturopathic Drug Discovery",
+      "text": "Exploring bioactive compounds, phytochemicals, and naturally derived molecules to discover and develop new naturopathic medicines, while also advancing stem cell research and regenerative biology. Key areas include cellular signalling pathways, gene expression, mitochondrial function, molecular targets, stem cell differentiation, tissue regeneration, and pharmacological mechanisms. This work aims to identify promising therapeutic candidates and support evidence-based approaches to preventing and managing chronic, degenerative, and complex diseases."
+    },
     "items": [
       {
         "title": "Molecular & Cellular Biology",

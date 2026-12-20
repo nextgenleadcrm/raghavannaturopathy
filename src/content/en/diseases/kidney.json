@@ -30,8 +30,10 @@
       ],
       "figures": [
         {
-          "src": "/images/doctor-consultation.webp",
-          "alt": "A doctor in a white coat with a stethoscope"
+          "src": "/images/kidney-nephrology.webp",
+          "alt": "Banner reading Science-Informed and Patient-Centred Naturopathic Nephrology, with kidney illustrations, a doctor speaking with a patient, and the Raghavan Naturopathy clinic building",
+          "fit": "whole",
+          "position": "left"
         }
       ]
     },
@@ -76,8 +78,9 @@
       ],
       "figures": [
         {
-          "src": "/images/supportive-care-hands.webp",
-          "alt": "Hands held together in support"
+          "src": "/images/kidney-without-dialysis.webp",
+          "alt": "Banner reading Kidney Disease Management Without Dialysis, with kidney illustrations, a hand holding them, and the labels Preserve Kidney Function, Reduce Toxin Build-up, Control Inflammation and Prevent Complications",
+          "fit": "whole"
         }
       ]
     },
@@ -252,8 +255,9 @@
       ],
       "figures": [
         {
-          "src": "/images/lab-sample-analysis.webp",
-          "alt": "A clinical laboratory with sample analysers"
+          "src": "/images/kidney-care-unit.webp",
+          "alt": "Banner reading Patient-Centred Kidney Care Unit, with people waiting in a clinic, a kidney illustration held in hands, and five icons for care, support, herbal medicine, laboratory work and kidney health",
+          "fit": "whole"
         }
       ]
     },

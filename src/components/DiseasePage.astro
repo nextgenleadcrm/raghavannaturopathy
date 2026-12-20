@@ -7,7 +7,7 @@
 // Section shape: { id, heading, navLabel?, paragraphs?, items?, table?, tableStyle?, image?, figures?, notice?, subsections?, below? }
 //   navLabel: short label for the jump list (the heading is used when it is missing)
 //   tableStyle: "live" uses the live-page table design (bold first column); on phones it switches to stacked cards
-//   figures: { src?, alt }[]; an entry without src shows a "Photo needed" placeholder
+//   figures: { src?, alt, position?, fit? }[]; fit 'whole' shows the whole picture (default: cropped to the frame); position 'left' | 'right' sets which side a cropped photo keeps (default centre); an entry without src shows a "Photo needed" placeholder
 //   items: string[] or { title, text }[]; six or more short items show as tiles, others as tick rows
 //   subsections: { heading?, icon?, paragraphs?, items?, figures? }[]; shown as cards (icon: a name from
 //     src/lib/icons.ts). A subsection without a heading continues the card before it. In the section with
@@ -38,7 +38,7 @@ interface Sub {
   icon?: string;
   paragraphs?: string[];
   items?: (string | Item)[];
-  figures?: { src?: string; alt: string }[];
+  figures?: { src?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
 }
 interface Section {
   id: string;
@@ -49,7 +49,7 @@ interface Section {
   table?: { headers: string[]; rows: string[][] };
   tableStyle?: string;
   image?: { src: string; alt: string };
-  figures?: { src?: string; alt: string }[];
+  figures?: { src?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
   notice?: string;
   subsections?: Sub[];
   below?: Sub[];

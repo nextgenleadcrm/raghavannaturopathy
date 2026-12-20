@@ -103,6 +103,7 @@
       {
         "title": "Molecular & Cellular Biology",
         "icon": "microscope",
+        "image": "/images/icons/research-molecular-cellular.webp",
         "paragraphs": [
           "Investigating the fundamental biological processes underlying health and disease, including cellular signalling, gene expression, mitochondrial activity, molecular targets, and disease-associated pathways.",
           "Our interest lies in understanding how naturally derived bioactive compounds interact with biological systems and in identifying molecular mechanisms that may be relevant to future therapeutic development."
@@ -111,6 +112,7 @@
       {
         "title": "Naturopathic Drug Discovery & Natural Product Research",
         "icon": "flask",
+        "image": "/images/icons/research-naturopathic-drug.webp",
         "paragraphs": [
           "Exploring medicinal plants, phytochemicals, and naturally occurring bioactive molecules as potential sources of novel therapeutic candidates.",
           "Research interests include compound identification, phytochemical characterisation, biological screening, pharmacological evaluation, mechanism-of-action studies, safety assessment, and the development of naturopathic formulations grounded in scientific investigation."
@@ -119,6 +121,7 @@
       {
         "title": "Stem Cell Biology & Regenerative Research",
         "icon": "sprout",
+        "image": "/images/icons/research-stem-cell.webp",
         "paragraphs": [
           "Exploring the emerging science of stem cells, cellular differentiation, tissue repair, and regenerative biology.",
           "The objective is to understand the biological processes involved in cellular renewal and tissue regeneration, while investigating potential areas of scientific collaboration between natural product research and regenerative medicine."
@@ -127,6 +130,7 @@
       {
         "title": "Clinical Research & Scientific Validation",
         "icon": "clipboard",
+        "image": "/images/icons/research-clinical.webp",
         "paragraphs": [
           "Promoting systematic evaluation of naturopathic interventions through appropriate research methodologies, clinical observations, and scientifically designed studies.",
           "Key considerations include safety, efficacy, dosage, biological activity, potential interactions, and clinically meaningful outcomes."
@@ -135,6 +139,7 @@
       {
         "title": "Ageing Biology & Longevity Research",
         "icon": "hourglass",
+        "image": "/images/icons/research-ageing.webp",
         "paragraphs": [
           "Investigating the biological processes associated with ageing, cellular deterioration, metabolic changes, mitochondrial dysfunction, and chronic inflammation.",
           "Our research interests include understanding the mechanisms that influence healthy ageing, preservation of organ function, metabolic resilience, and long-term quality of life."
@@ -158,8 +163,8 @@
       "Promotion of healthy ageing and long-term functional independence.",
       "Better health-related quality of life."
     ],
-    "image": "/images/yoga-outdoor-stretch.webp",
-    "imageAlt": "A person stretching outdoors"
+    "image": "/images/healthy-ageing-longevity.webp",
+    "imageAlt": "Banner reading Beyond Disease Management: Towards Healthy Ageing and Longevity, with a man and a woman jogging, a healthy-ageing timeline, and icons for heart health, immunity, brain and joints"
   },
   "future": {
     "eyebrow": "Building the Future of Naturopathic Medicine",

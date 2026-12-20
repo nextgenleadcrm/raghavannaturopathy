@@ -176,5 +176,20 @@
   "closing": {
     "name": "Raghavan Naturopathy",
     "tagline": "Advancing natural medicine through scientific discovery, research, and innovation."
+  },
+  "ui": {
+    "_note": "Short labels for the home layout (docs/plan/13-home-redesign-plan.md). Added 2026-12-20; owner to review.",
+    "statAreas": "Areas of clinical interest",
+    "statDivisions": "Research divisions",
+    "heroChip": { "title": "Molecular biology", "sub": "& clinical investigation" },
+    "clinicChip": { "title": "Patna clinic", "sub": "Book on WhatsApp" },
+    "aboutEyebrow": "Who we are",
+    "photoChip": { "title": "Evidence-based care", "sub": "Safety, efficacy, dosage" },
+    "areasEyebrow": "Clinical care",
+    "researchEyebrow": "Research",
+    "previous": "Previous",
+    "next": "Next",
+    "readMore": "Read more",
+    "commitChip": { "title": "focus areas", "sub": "for long-term health" }
   }
 }

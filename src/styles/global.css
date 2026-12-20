@@ -201,6 +201,796 @@ html.js [data-rise].is-in {
   }
 }
 
+/* Home page layout (docs/plan/13-home-redesign-plan.md): soft blue hero panel, bento, compact area cards,
+   research carousel, commitment checklist and a navy closing band. Class names start with "home-" so
+   they never clash with a Tailwind utility. Colours come from the tokens above; dark values are in the
+   dark palette block below. */
+.home-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--home-link);
+}
+.home-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-green);
+  flex: none;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid var(--color-navy);
+  transition: transform 0.15s, background-color 0.15s;
+}
+.home-btn:hover {
+  transform: translateY(-1px);
+}
+.home-btn--fill {
+  background: var(--color-navy);
+  color: #ffffff;
+}
+.home-btn--fill:hover {
+  background: var(--color-navy-hover);
+  color: #ffffff;
+}
+.home-btn--line {
+  background: transparent;
+  color: var(--home-link);
+  border-color: currentColor;
+}
+.home-btn--white {
+  background: #ffffff;
+  color: #2e3192;
+  border-color: #ffffff;
+}
+.home-btn--white:hover {
+  background: var(--color-sky);
+  color: #2e3192;
+}
+.home-btn--ghost {
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 0.6);
+}
+.home-btn--ghost:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+}
+:root {
+  --home-link: var(--color-navy);
+  --home-panel-from: #eef0fa;
+  --home-panel-to: var(--color-sky);
+  --home-chip: #ffffff;
+  --home-card: var(--color-mist);
+  --home-area-line: var(--color-line);
+}
+
+/* Hero */
+.home-hero {
+  padding-top: 8px;
+}
+.home-hero__panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 44px;
+  border-radius: 28px;
+  padding: 56px 56px 48px;
+  background: linear-gradient(135deg, var(--home-panel-from) 0%, var(--home-panel-to) 100%);
+}
+.home-hero__panel::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  top: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(46 49 146 / 0.14), transparent 70%);
+  pointer-events: none;
+}
+.home-hero__title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-title);
+  margin: 18px 0;
+}
+.home-hero__lead {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-body);
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+.home-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.home-hero__stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+}
+.home-hero__stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--color-title);
+  margin-bottom: 4px;
+}
+.home-hero__stat span {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.home-hero__media {
+  position: relative;
+  min-height: 440px;
+}
+.home-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* Floating label over a photo */
+.home-chip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  border-radius: 16px;
+  padding: 10px 14px;
+  background: var(--home-chip);
+  color: var(--color-title);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgb(35 31 32 / 0.12);
+}
+.home-chip small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.home-chip__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-sky);
+  color: var(--home-link);
+}
+.home-chip__count {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--home-link);
+}
+.home-chip--top {
+  left: -28px;
+  top: 36px;
+}
+.home-chip--bottom {
+  right: 18px;
+  bottom: 22px;
+}
+.home-chip--left {
+  left: 18px;
+  bottom: 18px;
+}
+a.home-chip:hover {
+  color: var(--color-title);
+  transform: translateY(-1px);
+}
+
+/* Section intro */
+.home-section {
+  padding-top: 96px;
+}
+.home-heading {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-title);
+  margin-top: 12px;
+}
+.home-intro {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+/* Vision and mission */
+.home-bento {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+.home-bento__media {
+  position: relative;
+  min-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.home-bento__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-bento__stack {
+  display: grid;
+  gap: 20px;
+}
+.home-card {
+  border-radius: 20px;
+  padding: 30px;
+  background: var(--home-card);
+}
+.home-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--home-link);
+}
+.home-card__tag-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: #ffffff;
+}
+
+/* Areas of clinical interest */
+.home-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.home-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--home-area-line);
+  border-radius: 20px;
+  padding: 26px;
+  background: var(--color-surface);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.home-area:has(a:focus-visible) {
+  outline: 2px solid var(--home-link);
+  outline-offset: 2px;
+}
+.home-area__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home-area__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-sky);
+  color: var(--home-link);
+}
+.home-area__icon img {
+  width: 100%;
+  height: 100%;
+}
+.home-area__go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--home-area-line);
+  color: var(--home-link);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.home-area__title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-title);
+}
+.home-area__link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+/* The link covers the whole card, so the card is the tap target (plan D4). */
+.home-area__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.home-area__text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-area:hover {
+    border-color: var(--color-navy);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgb(46 49 146 / 0.1);
+  }
+  .home-area:hover .home-area__go {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #ffffff;
+  }
+}
+
+/* Research divisions: a row that scrolls sideways with snap; the arrow buttons need the script. */
+.home-band {
+  margin-top: 96px;
+  padding: 88px 0;
+  background: var(--color-mist);
+}
+.home-rail-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.home-rail-btns {
+  display: flex;
+  gap: 10px;
+}
+.home-rail-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-title);
+  cursor: pointer;
+}
+.home-rail-btn--next {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #ffffff;
+}
+.home-rail-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.home-rail-lead {
+  max-width: 860px;
+  margin-bottom: 32px;
+  color: var(--color-muted);
+}
+.home-rail-lead strong {
+  font-family: var(--font-display);
+  color: var(--color-title);
+}
+.home-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 20px) / 3.4);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+.home-tile {
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border-radius: 20px;
+  padding: 14px;
+  background: var(--color-surface);
+}
+.home-tile__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 190px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--home-panel-from), var(--home-panel-to));
+}
+.home-tile__art img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+.home-tile__num {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--home-link);
+}
+.home-tile__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-title);
+  margin: 18px 8px 8px;
+}
+.home-tile__text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  margin: 0 8px 14px;
+}
+.home-tile__more {
+  margin: auto 8px 6px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+.home-tile__more summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--home-link);
+}
+.home-tile__more summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Commitment */
+.home-commit {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+.home-commit__text p {
+  margin-bottom: 12px;
+}
+.home-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+  margin-top: 22px;
+}
+.home-checks li {
+  display: flex;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--color-title);
+}
+.home-checks__tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--color-brand-green);
+  color: #231f20;
+}
+.home-commit__media {
+  position: relative;
+}
+.home-commit__photo {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+.home-commit__media .home-chip {
+  left: -26px;
+  bottom: 28px;
+}
+
+/* Future: the one navy band on the page, with the booking buttons */
+.home-future {
+  padding-top: 96px;
+}
+.home-future__panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 64px 56px;
+  background: #2e3192;
+  color: #ffffff;
+}
+.home-future__panel::before {
+  content: "";
+  position: absolute;
+  left: -140px;
+  bottom: -180px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(118 192 78 / 0.22), transparent 70%);
+  pointer-events: none;
+}
+.home-future .home-eyebrow {
+  color: #dddff1;
+}
+.home-future__title {
+  position: relative;
+  max-width: 640px;
+  margin: 14px 0 40px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #ffffff;
+}
+.home-cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.home-cols > div {
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  padding-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.85);
+}
+.home-cols b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-brand-green);
+}
+.home-future__ctas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+.home-closing {
+  padding: 72px 0;
+  text-align: center;
+}
+.home-closing__name {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--home-link);
+}
+.home-closing__tagline {
+  font-size: 19px;
+  font-style: italic;
+  color: var(--color-body);
+}
+
+@media (max-width: 1023.98px) {
+  .home-hero__panel {
+    grid-template-columns: 1fr;
+    padding: 48px 36px;
+  }
+  .home-hero__media {
+    min-height: 360px;
+  }
+  .home-chip--top {
+    left: 12px;
+  }
+  .home-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-rail {
+    grid-auto-columns: 46%;
+  }
+  .home-bento,
+  .home-commit {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767.98px) {
+  .home-wrap {
+    padding: 0 16px;
+  }
+  .home-hero__panel {
+    padding: 34px 20px 22px;
+    border-radius: 22px;
+    gap: 32px;
+  }
+  .home-hero__title {
+    font-size: 32px;
+  }
+  /* Phones: the booking button gets its own full-width row, so its label stays on one line. */
+  .home-hero__ctas .home-btn,
+  .home-future__ctas .home-btn {
+    flex: 1 1 100%;
+  }
+  .home-hero__stats {
+    gap: 28px;
+    margin-top: 30px;
+  }
+  .home-hero__stat b {
+    font-size: 32px;
+  }
+  .home-hero__media {
+    min-height: 260px;
+  }
+  .home-chip--top {
+    left: 10px;
+    top: 12px;
+  }
+  .home-chip--bottom {
+    right: 10px;
+    bottom: 12px;
+  }
+  .home-section,
+  .home-future {
+    padding-top: 56px;
+  }
+  .home-heading {
+    font-size: 27px;
+  }
+  .home-intro {
+    margin-bottom: 24px;
+  }
+  .home-bento__media {
+    min-height: 260px;
+  }
+  .home-card {
+    padding: 22px;
+  }
+  .home-areas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  /* Phones: icon, title and arrow on one line, then two lines of text. */
+  .home-area {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 14px;
+    padding: 18px;
+  }
+  .home-area__top {
+    display: contents;
+  }
+  .home-area__icon {
+    width: 46px;
+    height: 46px;
+  }
+  .home-area__go {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .home-area__title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 17px;
+  }
+  .home-area__text {
+    grid-column: 1 / -1;
+    -webkit-line-clamp: 2;
+  }
+  .home-band {
+    margin-top: 56px;
+    padding: 56px 0;
+  }
+  .home-rail {
+    grid-auto-columns: 82%;
+  }
+  .home-rail-btns {
+    display: none;
+  }
+  .home-checks {
+    grid-template-columns: 1fr;
+  }
+  .home-commit {
+    gap: 32px;
+  }
+  .home-commit__media .home-chip {
+    left: 12px;
+    bottom: 12px;
+  }
+  .home-future__panel {
+    padding: 40px 22px;
+    border-radius: 22px;
+  }
+  .home-future__title {
+    font-size: 27px;
+    margin-bottom: 26px;
+  }
+  .home-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .home-closing {
+    padding: 56px 0;
+  }
+  .home-closing__tagline {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-btn,
+  .home-area,
+  .home-area__go {
+    transition: none;
+  }
+  .home-rail {
+    scroll-behavior: auto;
+  }
+}
+
 /* Dark palette (docs/plan/10-dark-mode-plan.md, step 3). Applies when <html data-theme="dark"> is set
    (the toggle, step 4). Brand navy stays on buttons (bg-navy); text and outlines in navy get a lighter
    navy so they read on the dark surfaces. Light values are in @theme above.
@@ -288,6 +1078,44 @@ html[data-theme="dark"] [class~="shadow-sm"],
 html[data-theme="dark"] [class~="shadow-md"],
 html[data-theme="dark"] [class~="shadow-lg"] {
   box-shadow: 0 0 0 1px var(--color-line);
+}
+
+/* Home page (plan 13): dark panels and cards, the light blue tint for links, and thin outlines in place of shadows. */
+html[data-theme="dark"] {
+  --home-link: #8b8feb;
+  --home-panel-from: #0d0d12;
+  --home-panel-to: #1a1a1a;
+  --home-chip: #161616;
+  --home-card: var(--color-surface);
+  --home-area-line: #333333;
+}
+html[data-theme="dark"] .home-chip {
+  box-shadow: 0 0 0 1px #333333;
+}
+html[data-theme="dark"] .home-card,
+html[data-theme="dark"] .home-tile {
+  box-shadow: 0 0 0 1px #2a2a2a;
+}
+html[data-theme="dark"] .home-card__tag {
+  background: #1d1d1d;
+}
+html[data-theme="dark"] .home-band {
+  background: var(--color-surface-alt);
+}
+html[data-theme="dark"] .home-rail-btn {
+  border-color: #333333;
+}
+html[data-theme="dark"] .home-rail-btn--next {
+  border-color: var(--color-navy);
+}
+html[data-theme="dark"] .home-btn--line {
+  border-color: #6e73e0;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .home-area:hover {
+    border-color: #6e73e0;
+    box-shadow: none;
+  }
 }
 }
 

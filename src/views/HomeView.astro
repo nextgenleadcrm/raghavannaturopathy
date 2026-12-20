@@ -28,7 +28,7 @@ const { bookingLabel } = getContent(lang, 'settings');
 const bookingHref = site.whatsappUrl;
 ---
 
-<BaseLayout lang={lang} path="/" title={home.meta.title} description={home.meta.description} darkTop={Boolean(home.areas)}>
+<BaseLayout lang={lang} path="/" title={home.meta.title} description={home.meta.description}>
   {home.areas ? <HomeResearch lang={lang} home={home} /> : (
   <Fragment>
   <!-- Hero (no data-rise: it is the first screen, so it shows at once) -->

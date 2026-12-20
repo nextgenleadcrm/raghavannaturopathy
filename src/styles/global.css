@@ -16,6 +16,12 @@
   --color-muted: #666666; /* secondary text: a darker grey that passes contrast on white */
   --color-title: #231f20; /* brand Black as printed in the guide */
   --color-body: #333031;
+  /* Surfaces: the page background and the card/panel background. Light values equal the current
+     colours; the dark palette (docs/plan/10-dark-mode-plan.md) changes them later. */
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f2f3f7;
+  --color-wash: #eaebf5; /* the soft blue-grey wash over the home photo */
 
   --color-footer-navy: #2e3192;
   --color-footer-navy-deep: #1f2170;
@@ -36,7 +42,7 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--color-body);
-  background: #fff;
+  background: var(--color-page);
 }
 
 /* Type scale: every heading level and body paragraph uses one of these classes.
@@ -192,5 +198,115 @@ html.js [data-rise].is-in {
 @media (prefers-reduced-motion: reduce) {
   .feature-card {
     transition: none;
+  }
+}
+
+/* Dark palette (docs/plan/10-dark-mode-plan.md, step 3). Applies when <html data-theme="dark"> is set
+   (the toggle, step 4). Brand navy stays on buttons (bg-navy); text and outlines in navy get a lighter
+   navy so they read on the dark surfaces. Light values are in @theme above.
+   Screen only (step 7): printing always uses the light palette, so these rules are not used on paper. */
+@media screen {
+/* Brand dark palette (ref/Raghavan Brand Guideline.md, logo pairings: white logo on black). Black is the
+   page; cards are neutral greys from Black (derived); text is white and body grey-white; Grey is the muted
+   text and outline colour; Green is the accent; Blue stays on buttons and the hero panels, with white text. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #000000; /* brand Black */
+  --color-surface: #111111; /* cards: a step lighter than Black (derived) */
+  --color-surface-alt: #0a0a0a; /* bands between the page and the cards */
+  --color-wash: #1a1a1a;
+  --color-title: #ffffff; /* white text on Black and Blue, as the guide shows */
+  --color-body: #d9d9d9;
+  --color-muted: #999999; /* brand Grey: 7.4:1 on Black */
+  --color-line: #999999; /* brand Grey for outlines and dividers */
+}
+html[data-theme="dark"] body {
+  background: var(--color-page);
+}
+/* The light sky tint (bg-sky, any opacity) becomes a dark neutral. Text-sky stays light, because it
+   is used on the navy hero. */
+html[data-theme="dark"] [class~="bg-sky"],
+html[data-theme="dark"] [class*=" bg-sky/"],
+html[data-theme="dark"] [class^="bg-sky/"] {
+  background-color: #1a1a1a;
+}
+/* Brand Blue as text is too dark on Black (about 2:1), so text in navy becomes a light blue tint, #8B8FEB
+   (7.2:1 on Black, 6.5:1 on the dark card). Buttons keep brand Blue with white text (bg-navy), and white
+   buttons on the hero keep their navy text (bg-white). */
+html[data-theme="dark"] [class*="text-navy"]:not(.bg-white) {
+  color: #8b8feb;
+}
+/* Navy outlines (the active nav underline, outlined buttons): a medium blue tint, #6E73E0 (5.2:1 on Black).
+   Matches the whole class only: a substring match also caught hover:border-navy/40 on the inactive nav links,
+   which then showed a blue underline. */
+html[data-theme="dark"] [class~="border-navy"] {
+  border-color: #6e73e0;
+}
+html[data-theme="dark"] [class~="border-gray-200"],
+html[data-theme="dark"] [class~="border-gray-300"],
+html[data-theme="dark"] [class~="divide-gray-200"] > :not(:last-child) {
+  border-color: var(--color-line);
+}
+html[data-theme="dark"] [class~="text-gray-500"],
+html[data-theme="dark"] [class~="text-gray-600"] {
+  color: var(--color-muted);
+}
+/* The brand green is a fixed colour (WhatsApp and contact buttons). Its text stays the dark brand black,
+   not the light title colour, so the contrast holds (step 8 check: 2.0:1 before this rule). */
+html[data-theme="dark"] [class~="bg-brand-green"] {
+  color: #231f20;
+}
+/* Translucent white chips and buttons on the About hero: dark glass in dark mode, so the light text reads. */
+html[data-theme="dark"] [class~="bg-white/70"],
+html[data-theme="dark"] [class~="bg-white/80"] {
+  background-color: rgb(17 17 17 / 0.8);
+}
+
+/* Gradients: the light stops (white, mist, sky and the tinted cards) become dark surfaces. Tailwind
+   sets the stops as custom properties on the element, so these override them. */
+html[data-theme="dark"] [class~="from-white"] { --tw-gradient-from: var(--color-surface); }
+html[data-theme="dark"] [class~="via-white"] { --tw-gradient-via: var(--color-surface); }
+html[data-theme="dark"] [class~="to-white"] { --tw-gradient-to: var(--color-surface); }
+html[data-theme="dark"] [class~="from-mist"] { --tw-gradient-from: var(--color-surface-alt); }
+html[data-theme="dark"] [class~="via-mist"] { --tw-gradient-via: var(--color-surface-alt); }
+html[data-theme="dark"] [class~="to-mist"] { --tw-gradient-to: var(--color-surface-alt); }
+html[data-theme="dark"] [class~="from-sky"] { --tw-gradient-from: #1a1a1a; }
+html[data-theme="dark"] [class~="to-[#eaf4fd]"] { --tw-gradient-to: #0d0d0d; }
+html[data-theme="dark"] [class~="to-[#fdeeed]"] { --tw-gradient-to: #111111; }
+
+/* Hero panels stay brand Blue with white text in both themes (the guide's "white text on Blue panels"),
+   so the hero keeps its light-mode gradient in dark mode. */
+html[data-theme="dark"] .hero-tex {
+  background-image:
+    radial-gradient(circle at 88% 18%, rgb(255 255 255 / 0.13), transparent 42%),
+    radial-gradient(circle at 70% 120%, rgb(221 223 241 / 0.16), transparent 45%),
+    linear-gradient(160deg, #2e3192 0%, #262985 100%);
+}
+
+/* Shadows barely show on dark surfaces: cards get a 1px outline instead. */
+html[data-theme="dark"] [class~="shadow-sm"],
+html[data-theme="dark"] [class~="shadow-md"],
+html[data-theme="dark"] [class~="shadow-lg"] {
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+}
+
+/* Print (step 7): white paper, dark text, no toggle or menu buttons. The light palette is used whatever
+   the screen theme is, because the dark rules above are screen only. */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #13201a;
+    color-scheme: light;
+  }
+  [data-site-header],
+  [data-site-header] #main-nav {
+    background: #ffffff !important;
+    color: #13201a;
+  }
+  [data-theme-toggle],
+  [data-menu-toggle] {
+    display: none !important;
   }
 }

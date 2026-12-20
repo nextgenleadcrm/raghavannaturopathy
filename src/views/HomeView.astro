@@ -35,7 +35,7 @@ const bookingHref = site.whatsappUrl;
   <section
     id="home"
     class="relative flex min-h-[460px] items-center bg-sky bg-cover bg-right bg-no-repeat px-6 py-12 max-md:min-h-0 max-md:px-4 max-md:py-9"
-    style={`background-image: linear-gradient(90deg, rgba(242,243,247,0.86) 0%, rgba(234,235,245,0.72) 52%, rgba(221,223,241,0.12) 78%, rgba(221,223,241,0) 100%), url('${url("/images/hand-holding-a-blue-stethoscope.webp")}');`}
+    style={`background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-surface-alt) 86%, transparent) 0%, color-mix(in srgb, var(--color-wash) 72%, transparent) 52%, color-mix(in srgb, var(--color-sky) 12%, transparent) 78%, color-mix(in srgb, var(--color-sky) 0%, transparent) 100%), url('${url("/images/hand-holding-a-blue-stethoscope.webp")}');`}
   >
     <div class="mx-auto w-full max-w-[1060px] pl-12 max-lg:pl-4 max-md:pl-0">
       <div class="max-w-[660px]">
@@ -58,7 +58,7 @@ const bookingHref = site.whatsappUrl;
   <!-- Scientific protocol -->
   <section data-rise id="scientific-protocol" class="mx-auto my-5 w-full max-w-[1200px] rounded-2xl border border-line bg-gradient-to-b from-white to-mist px-6 py-7 shadow-[0_12px_32px_rgba(46,49,146,0.06)] max-md:px-3.5 max-md:py-6">
     <div class="mb-6 max-w-[740px]">
-      <span class="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-bold text-navy">
+      <span class="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-surface-alt px-3 py-1 text-xs font-bold text-navy">
         {L.protocolBadge}
       </span>
       <h2 class="t-h2 mb-3 text-navy">
@@ -70,7 +70,7 @@ const bookingHref = site.whatsappUrl;
     </div>
 
     <div class="grid grid-cols-[1.2fr_0.8fr] items-start gap-7 max-[980px]:grid-cols-1">
-      <div class="overflow-x-auto rounded-[10px] border border-line bg-white shadow-[0_6px_18px_rgba(46,49,146,0.05)]">
+      <div class="overflow-x-auto rounded-[10px] border border-line bg-surface shadow-[0_6px_18px_rgba(46,49,146,0.05)]">
         <table class="w-full border-collapse text-[12.8px] leading-relaxed">
           <thead>
             <tr class="bg-sky text-navy">
@@ -81,7 +81,7 @@ const bookingHref = site.whatsappUrl;
           </thead>
           <tbody>
             {protocolRows.map(({ step, what, aim }, i) => (
-              <tr class={i % 2 === 1 ? 'bg-mist' : ''}>
+              <tr class={i % 2 === 1 ? 'bg-surface-alt' : ''}>
                 <td class="w-[23%] border-b border-r border-line px-3 py-2.5 text-center font-bold text-navy">{step}</td>
                 <td class="w-[44%] border-b border-r border-line px-3 py-2.5 text-body">{what}</td>
                 <td class="w-[33%] border-b border-line px-3 py-2.5 font-medium text-body">{aim}</td>
@@ -100,7 +100,7 @@ const bookingHref = site.whatsappUrl;
           <Img src={"/images/lab-microscope-research.webp"} alt={t(lang, 'home.alt.microscope')} sizes="(min-width: 768px) 25vw, 50vw" class="h-[178px] w-full rounded-xl object-cover" />
           <Img src={"/images/healthy-food-bowl.webp"} alt={t(lang, 'home.alt.foodBowl')} sizes="(min-width: 768px) 25vw, 50vw" class="h-[122px] w-full rounded-xl object-cover" />
         </div>
-        <div class="rounded-[10px] border border-line border-l-4 border-l-navy bg-white p-4.5 shadow-[0_6px_18px_rgba(46,49,146,0.05)]">
+        <div class="rounded-[10px] border border-line border-l-4 border-l-navy bg-surface p-4.5 shadow-[0_6px_18px_rgba(46,49,146,0.05)]">
           <h3 class="t-h3 mb-3 flex items-center gap-2 text-navy">
             <svg class="size-5.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
             <span>{L.featureHeading}</span>
@@ -120,7 +120,7 @@ const bookingHref = site.whatsappUrl;
         <h2 class="t-h2 mb-5 text-navy">{homeText.whyHeading}</h2>
         <ul class="flex flex-col gap-3.5">
           {whyUs.map(({ label, text }, i) => (
-            <li class="flex items-start gap-2.5 rounded-lg border border-gray-200 border-l-[3px] border-l-navy bg-mist px-3.5 py-3 text-[13.8px] leading-relaxed text-body">
+            <li class="flex items-start gap-2.5 rounded-lg border border-gray-200 border-l-[3px] border-l-navy bg-surface-alt px-3.5 py-3 text-[13.8px] leading-relaxed text-body">
               <span class="font-bold text-navy">{i + 1}.</span>
               <svg class="mt-0.5 size-4 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span><span class="font-bold text-title">{label}</span> {text}</span>
@@ -197,7 +197,7 @@ const bookingHref = site.whatsappUrl;
     </p>
     <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
       {inspirations.map(({ name, text, image }, i) => (
-        <article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <article class="rounded-xl border border-gray-200 bg-surface p-4 shadow-sm">
           <Img src={image} alt={name} sizes="(min-width: 1080px) 270px, (min-width: 768px) 45vw, 100vw" class="mb-3 h-48 w-full rounded-lg object-cover object-center" />
           <h3 class="t-h3 mb-1.5 text-title">0{i + 1}. {name}</h3>
           <p class="text-[12.8px] leading-relaxed text-body">{text}</p>
@@ -212,7 +212,7 @@ const bookingHref = site.whatsappUrl;
       <h2 class="t-h2 mb-6 text-title">{homeText.diseasesHeading}</h2>
       <div class="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
         {diseases.map((d) => (
-          <article class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy">
+          <article class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-surface shadow-sm transition hover:shadow-md has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy">
             {d.image ? (
               <Img src={d.image} alt={d.title} sizes="(min-width: 1080px) 370px, (min-width: 768px) 45vw, 100vw" class="h-44 w-full object-cover" />
             ) : (
@@ -234,7 +234,7 @@ const bookingHref = site.whatsappUrl;
   <section data-rise id="team" class="mx-auto w-full max-w-[1180px] px-6 py-7 max-md:px-3.5">
     <h2 class="t-h2 mb-6 text-title">{homeText.team.heading}</h2>
     <div class="grid grid-cols-2 gap-6 max-md:grid-cols-1">
-      <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
+      <article class="flex gap-5 rounded-xl border border-gray-200 bg-surface p-5 max-md:flex-col">
         <ImagePlaceholder lang={lang} label={t(lang, 'home.ratneshName')} class="h-44 w-40 shrink-0 max-md:w-full" />
         <div>
           <h3 class="t-h3 mb-2 text-navy">{t(lang, 'home.ratneshName')}</h3>
@@ -243,7 +243,7 @@ const bookingHref = site.whatsappUrl;
           </p>
         </div>
       </article>
-      <article class="flex gap-5 rounded-xl border border-gray-200 bg-white p-5 max-md:flex-col">
+      <article class="flex gap-5 rounded-xl border border-gray-200 bg-surface p-5 max-md:flex-col">
         <ImagePlaceholder lang={lang} label={t(lang, 'home.vijayName')} class="h-44 w-40 shrink-0 max-md:w-full" />
         <div>
           <h3 class="t-h3 mb-2 text-navy">{t(lang, 'home.vijayName')}</h3>
@@ -273,7 +273,7 @@ const bookingHref = site.whatsappUrl;
 
   <!-- New life section -->
   <section data-rise id="new-life" class="mx-auto w-full max-w-[1180px] px-6 pb-4 max-md:px-3.5">
-    <div class="rounded-2xl border border-line bg-white p-8 shadow-sm max-md:p-5">
+    <div class="rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-5">
       <h2 class="t-h2 mb-5 text-center text-navy">{homeText.newLife.heading}</h2>
       <p class="t-body mx-auto mb-4 max-w-[900px] text-center text-body">
         <Fragment set:html={rich(homeText.newLife.p1)} />
@@ -286,10 +286,10 @@ const bookingHref = site.whatsappUrl;
       </p>
       <div class="mx-auto my-6 h-[3px] w-16 rounded bg-brand-green"></div>
       <div class="grid grid-cols-3 gap-4 max-md:grid-cols-1">
-        {L.pills.map((p) => <div class="t-h3 rounded-lg border border-line bg-mist px-5 py-4 text-center text-navy">{p}</div>)}
+        {L.pills.map((p) => <div class="t-h3 rounded-lg border border-line bg-surface-alt px-5 py-4 text-center text-navy">{p}</div>)}
       </div>
       <div class="mt-8 grid grid-cols-2 gap-5 max-md:grid-cols-1">
-        <div class="rounded-xl border border-line bg-mist p-7">
+        <div class="rounded-xl border border-line bg-surface-alt p-7">
           <h3 class="t-h3 mb-5 text-navy">{homeText.approach.heading}</h3>
           <ul class="t-body space-y-3 text-body">
             {L.approachPoints.map((p) => (
@@ -300,7 +300,7 @@ const bookingHref = site.whatsappUrl;
             ))}
           </ul>
         </div>
-        <div class="rounded-xl border border-line border-t-4 border-t-brand-green bg-mist p-7">
+        <div class="rounded-xl border border-line border-t-4 border-t-brand-green bg-surface-alt p-7">
           <p class="t-h3 mb-3 flex items-center gap-2 text-navy">
             <span aria-hidden="true">✓</span>
             {L.rootCauseHeading}
@@ -313,7 +313,7 @@ const bookingHref = site.whatsappUrl;
 
   <!-- Why our treatment is different -->
   <section data-rise id="our-approach" class="mx-auto w-full max-w-[1180px] px-6 py-7 max-md:px-3.5">
-    <div class="mb-8 rounded-2xl border border-line bg-white p-8 shadow-sm max-md:p-5">
+    <div class="mb-8 rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-5">
       <h2 class="t-h2 mb-4 text-title">{homeText.approach.trustHeading}</h2>
       <p class="t-body mb-4 text-body">
         {homeText.approach.trust1}
@@ -323,7 +323,7 @@ const bookingHref = site.whatsappUrl;
       </p>
     </div>
 
-    <div class="rounded-xl border border-gray-200 bg-white p-7 text-navy shadow-sm">
+    <div class="rounded-xl border border-gray-200 bg-surface p-7 text-navy shadow-sm">
       <h2 class="t-h2 mb-3 text-navy">{homeText.approach.vowHeading}</h2>
       <p class="t-body mb-5 text-navy">
         {homeText.approach.vow}

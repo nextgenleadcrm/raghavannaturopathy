@@ -58,7 +58,7 @@ export default function ChatWidget({ text }: { text: Record<string, string> }) {
       {open && (
         <section
           aria-label={text.panelLabel}
-          className="flex h-[480px] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg"
+          className="flex h-[480px] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-gray-200 bg-surface shadow-lg"
         >
           <header className="flex items-center justify-between bg-navy px-4 py-3 text-white">
             <p className="text-sm font-bold">{text.title}</p>
@@ -72,14 +72,14 @@ export default function ChatWidget({ text }: { text: Record<string, string> }) {
             </button>
           </header>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-mist p-4">
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-surface-alt p-4">
             {messages.map((m, i) => (
               <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
                 <p
                   className={
                     m.role === 'user'
                       ? 'max-w-[85%] rounded-lg bg-navy px-3 py-2 text-sm text-white'
-                      : 'max-w-[85%] rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-title'
+                      : 'max-w-[85%] rounded-lg border border-gray-200 bg-surface px-3 py-2 text-sm text-title'
                   }
                 >
                   {m.text}

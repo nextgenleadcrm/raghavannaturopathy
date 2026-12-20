@@ -68,6 +68,7 @@ const absolute = (l: Lang) => new URL(pageUrl(l, path), Astro.site).href;
 const header = {
   homeHref: pageUrl(lang, '/'),
   logoSrc: url('/images/logo.webp'),
+  logoDarkSrc: url('/images/logo-dark.webp'),
   brandName: site.brandName,
   mainNav: mainNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   diseaseNav: diseaseNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
@@ -80,6 +81,8 @@ const header = {
     logoAlt: t(lang, 'common.logoAlt'),
     menu: t(lang, 'header.menu'),
     mainNavLabel: t(lang, 'header.mainNavLabel'),
+    themeToDark: t(lang, 'header.themeToDark'),
+    themeToLight: t(lang, 'header.themeToLight'),
     diseases: t(lang, 'nav.diseases'),
     booking: settings.bookingLabel,
     call: t(lang, 'common.call'),
@@ -92,6 +95,14 @@ const header = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Dark mode (docs/plan/10-dark-mode-plan.md, step 5): the saved choice is applied here, before the
+         page paints, so a visitor who chose dark does not see a light flash. Same key as the toggle in
+         Header.astro (rn-theme). No saved choice means light, the default. -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('rn-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
     <!-- Icons from the clinic's lotus mark (scripts/brand-assets.mjs); the old favicon files were Astro's default logo. -->
     <link rel="icon" type="image/png" sizes="32x32" href={url("/icons/icon-32.png")} />
     <link rel="apple-touch-icon" href={url("/icons/icon-180.png")} />

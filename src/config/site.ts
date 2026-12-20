@@ -67,8 +67,8 @@ export const mainNav: NavLink[] = [
 
 export const footerLinks: NavLink[] = [
   { key: 'home', href: '/' },
-  { key: 'about', href: '/about/' },
   { key: 'contact', href: '/contact/' },
+  { key: 'about', href: '/about/' },
   { key: 'privacyPolicy', href: '/privacy-policy/' },
   { key: 'medicalDisclaimer', href: '/medical-disclaimer/' },
 ];

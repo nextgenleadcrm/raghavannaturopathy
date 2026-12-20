@@ -29,7 +29,7 @@ const btn = 'inline-flex min-h-11 items-center rounded px-5 text-sm font-bold no
     <ul class="grid grid-cols-3 gap-3 max-lg:grid-cols-2 max-sm:grid-cols-1">
       {diseaseNav.map((d) => (
         <li>
-          <a href={pageUrl(lang, d.href)} class="flex min-h-11 items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3 font-semibold text-navy no-underline shadow-sm hover:border-navy/40 hover:bg-mist">
+          <a href={pageUrl(lang, d.href)} class="flex min-h-11 items-center justify-between rounded-lg border border-gray-200 bg-surface px-4 py-3 font-semibold text-navy no-underline shadow-sm hover:border-navy/40 hover:bg-surface-alt">
             {t(lang, `nav.${d.key}`)} <span aria-hidden="true">→</span>
           </a>
         </li>

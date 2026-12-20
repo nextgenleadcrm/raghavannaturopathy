@@ -29,7 +29,9 @@
   },
   "header": {
     "menu": "Menu",
-    "mainNavLabel": "Main Navigation"
+    "mainNavLabel": "Main Navigation",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode"
   },
   "footer": {
     "diseasesHeading": "Diseases",

@@ -23,7 +23,7 @@ const tick = icon('check');
 {variant === 'chips' ? (
   <ul class={`grid gap-3 sm:grid-cols-2 ${narrow ? '' : wide ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
     {items.map((i) => (
-      <li class="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
+      <li class="flex items-center gap-3 rounded-lg border border-gray-200 bg-surface px-4 py-3 shadow-sm">
         <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky text-navy" aria-hidden="true">
           <svg width="13" height="13" set:html={tick} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </span>
@@ -34,7 +34,7 @@ const tick = icon('check');
 ) : (
   <ul class={`grid gap-2.5 ${cols ? 'md:grid-cols-2' : ''}`}>
     {items.map((i) => (
-      <li class="flex items-start gap-3 rounded-lg bg-mist px-4 py-3">
+      <li class="flex items-start gap-3 rounded-lg bg-surface-alt px-4 py-3">
         <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-navy text-white" aria-hidden="true">
           <svg width="13" height="13" set:html={tick} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </span>

@@ -75,7 +75,12 @@
       "figures": [
         {
           "src": "/images/spilled-capsules.webp",
-          "alt": "Capsules spilling from a medicine bottle"
+          "alt": "Diabetes Department: a holistic and personalized approach to diabetes care",
+          "fit": "whole"
+        },
+        {
+          "video": "YRklQN0Qra8",
+          "alt": "YouTube video (in Hindi): how to avoid kidney failure and dialysis?"
         }
       ]
     },
@@ -92,8 +97,8 @@
       ],
       "figures": [
         {
-          "src": "/images/yoga-outdoor-stretch.webp",
-          "alt": "A woman stretching outdoors at sunset"
+          "video": "nKS6fYT3mhE",
+          "alt": "YouTube video (in Hindi): long-term diabetes, and the right way to control blood sugar"
         }
       ]
     },
@@ -242,6 +247,12 @@
       "paragraphs": [
         "Conventional diabetes treatment plays an important role in controlling blood glucose levels and preventing complications. Certain diabetes medications also offer established cardiovascular and kidney-protective benefits.",
         "Naturopathic diabetes management places particular emphasis on nutrition, lifestyle, insulin resistance, metabolic health and individualized supportive interventions."
+      ],
+      "figures": [
+        {
+          "video": "ktaM3ME3G_8",
+          "alt": "YouTube video (in Hindi): can diabetes lead to kidney failure?"
+        }
       ],
       "table": {
         "headers": [

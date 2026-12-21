@@ -60,7 +60,7 @@ export const diseaseNav: NavLink[] = [
 ];
 
 // Header "Our Research" dropdown, in display order. Labels are in src/i18n/en.json (nav).
-// Each item links to the research section on the home page until each has its own page.
+// Each item links to its research page (the home page division cards link to the same pages).
 export const researchNav: NavLink[] = [
   { key: 'researchStemCell', href: '/stem-cell-biology-regenerative/' },
   { key: 'researchDrugDiscovery', href: '/naturopathic-drug-discovery/' },

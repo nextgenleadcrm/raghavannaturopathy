@@ -97,11 +97,13 @@
       "title": "Molecular & Cellular Biology, Stem Cell Research, and Naturopathic Drug Discovery",
       "text": "Exploring bioactive compounds, phytochemicals, and naturally derived molecules to discover and develop new naturopathic medicines, while also advancing stem cell research and regenerative biology. Key areas include cellular signalling pathways, gene expression, mitochondrial function, molecular targets, stem cell differentiation, tissue regeneration, and pharmacological mechanisms. This work aims to identify promising therapeutic candidates and support evidence-based approaches to preventing and managing chronic, degenerative, and complex diseases."
     },
+    "linkLabel": "Learn more",
     "items": [
       {
         "title": "Molecular & Cellular Biology",
         "icon": "microscope",
         "image": "/images/icons/research-molecular-cellular.webp",
+        "href": "/molecular-cellular-biology/",
         "paragraphs": [
           "Investigating the fundamental biological processes underlying health and disease, including cellular signalling, gene expression, mitochondrial activity, molecular targets, and disease-associated pathways.",
           "Our interest lies in understanding how naturally derived bioactive compounds interact with biological systems and in identifying molecular mechanisms that may be relevant to future therapeutic development."
@@ -111,6 +113,7 @@
         "title": "Naturopathic Drug Discovery & Natural Product Research",
         "icon": "flask",
         "image": "/images/icons/research-naturopathic-drug.webp",
+        "href": "/naturopathic-drug-discovery/",
         "paragraphs": [
           "Exploring medicinal plants, phytochemicals, and naturally occurring bioactive molecules as potential sources of novel therapeutic candidates.",
           "Research interests include compound identification, phytochemical characterisation, biological screening, pharmacological evaluation, mechanism-of-action studies, safety assessment, and the development of naturopathic formulations grounded in scientific investigation."
@@ -120,6 +123,7 @@
         "title": "Stem Cell Biology & Regenerative Research",
         "icon": "sprout",
         "image": "/images/icons/research-stem-cell.webp",
+        "href": "/stem-cell-biology-regenerative/",
         "paragraphs": [
           "Exploring the emerging science of stem cells, cellular differentiation, tissue repair, and regenerative biology.",
           "The objective is to understand the biological processes involved in cellular renewal and tissue regeneration, while investigating potential areas of scientific collaboration between natural product research and regenerative medicine."
@@ -138,6 +142,7 @@
         "title": "Ageing Biology & Longevity Research",
         "icon": "hourglass",
         "image": "/images/icons/research-ageing.webp",
+        "href": "/ageing-biology-longevity/",
         "paragraphs": [
           "Investigating the biological processes associated with ageing, cellular deterioration, metabolic changes, mitochondrial dysfunction, and chronic inflammation.",
           "Our research interests include understanding the mechanisms that influence healthy ageing, preservation of organ function, metabolic resilience, and long-term quality of life."

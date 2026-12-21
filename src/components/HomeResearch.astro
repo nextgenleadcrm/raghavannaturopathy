@@ -83,8 +83,9 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
     <div class="grid grid-cols-2 gap-3 max-md:grid-cols-1">
       {
         // "image": a colour icon in public/images/icons/ (128px, shown as a round badge); without it the line icon "icon" is used.
+        // An odd last card (alone in its row) is centred at the same width as the others.
         areas.items.map((a: { title: string; icon: string; image?: string; href: string; text: string }, i: number) => (
-          <article class="feature-card group relative flex gap-4 rounded-xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy border border-gray-200 bg-surface p-5 shadow-sm transition hover:border-navy/30 hover:shadow-md max-md:flex-col max-md:p-6">
+          <article class="feature-card group relative flex gap-4 rounded-xl md:last:odd:col-span-2 md:last:odd:w-[calc(50%_-_0.375rem)] md:last:odd:justify-self-center has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy border border-gray-200 bg-surface p-5 shadow-sm transition hover:border-navy/30 hover:shadow-md max-md:flex-col max-md:p-6">
             {a.image ? (
               <img src={url(a.image)} alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-full transition group-hover:scale-105" />
             ) : (
@@ -130,8 +131,9 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
     </div>
     <div class="grid grid-cols-6 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
       {
-        divisions.items.map((d: { title: string; icon: string; image?: string; paragraphs: string[] }, i: number) => (
-          <article class={`division-card col-span-2 flex flex-col rounded-xl border border-line bg-surface p-6 shadow-sm max-lg:col-span-1 ${i === 3 ? 'lg:col-start-2' : ''}`}>
+        // "href": the division's research page; the "Learn more" link then covers the whole card, as in the areas cards.
+        divisions.items.map((d: { title: string; icon: string; image?: string; href?: string; paragraphs: string[] }, i: number) => (
+          <article class={`division-card col-span-2 flex flex-col rounded-xl border border-line bg-surface p-6 shadow-sm max-lg:col-span-1 ${i === 3 ? 'lg:col-start-2' : ''} ${d.href ? 'group relative transition hover:border-navy/30 hover:shadow-md has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy' : ''}`}>
             <div class="mb-4 flex items-center justify-between">
               {d.image ? (
                 <img src={url(d.image)} alt="" width="64" height="64" loading="lazy" class="size-16 shrink-0 object-contain" />
@@ -145,6 +147,12 @@ const two = (i: number) => String(i + 1).padStart(2, '0');
             <h3 class="t-h3 mb-3 text-navy">{d.title}</h3>
             <p class="t-body mb-3 text-body">{d.paragraphs[0]}</p>
             {d.paragraphs.slice(1).map((p) => <p class="text-[13.5px] leading-relaxed text-muted">{p}</p>)}
+            {d.href && (
+              <a href={pageUrl(lang, d.href)} class="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-2 text-sm font-semibold text-navy no-underline outline-none group-hover:underline after:absolute after:inset-0 after:rounded-xl after:content-['']">
+                {divisions.linkLabel}
+                <svg width="14" height="14" set:html={icon('arrow')} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
+              </a>
+            )}
           </article>
         ))
       }

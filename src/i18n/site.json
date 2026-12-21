@@ -7,6 +7,18 @@
   "onlyIn": {
     "/liver/": [
       "hi"
+    ],
+    "/ageing-biology-longevity/": [
+      "en"
+    ],
+    "/stem-cell-biology-regenerative/": [
+      "en"
+    ],
+    "/naturopathic-drug-discovery/": [
+      "en"
+    ],
+    "/molecular-cellular-biology/": [
+      "en"
     ]
   }
 }

@@ -14,6 +14,20 @@
 //     id "faq" they show as questions that open on click.
 // The section with id "first-step" or "begin" is the page's closing text: it goes in the navy closing band,
 // and its "below" paragraphs (clinic name, then tagline) in the closing line under the band.
+// Opt-in layouts (docs/plan/14-research-page-layout-plan.md); pages that do not set them are unchanged:
+//   page heroImage: true   the hero in two columns with `image`; eyebrow phrases after the first caption the photo
+//                  "banner" the same for an image with its own text: shown whole (16:9), no caption
+//   section layout "split" text (sub-headings, paragraphs) in one column; lists with their "…include:" lead,
+//                          the table and figures in a panel column beside it; "below" as a note. The panel side
+//                          alternates from one split section to the next. Little text beside one long list
+//                          or a table stacks: text and note side by side, the list or table full width under
+//                          them (a two-column table in two halves side by side).
+//   section layout "grid"  subsection cards in an even grid, three across (four cards: four across); an intro
+//                          card (text ending in ":", or unnumbered before numbered cards) spans two columns, or
+//                          the full row when that leaves a fuller last row; a heading with no text becomes a
+//                          sub-heading across the grid; an incomplete last row is centred; "below" paragraphs
+//                          as a note under the cards
+//   section tone "navy"    the section on a navy band
 import { url } from '../lib/url';
 import { rich } from '../lib/rich';
 import { icon } from '../lib/icons';
@@ -53,6 +67,8 @@ interface Section {
   notice?: string;
   subsections?: Sub[];
   below?: Sub[];
+  layout?: 'split' | 'grid';
+  tone?: 'navy';
 }
 interface Props {
   lang: Lang;
@@ -61,6 +77,7 @@ interface Props {
     title: string;
     intro: string;
     image: { src: string; alt: string };
+    heroImage?: boolean | 'banner';
     notice?: string;
     emergency?: { title: string; items: string[] };
     callout?: { title: string; text: string };
@@ -123,6 +140,70 @@ const splitIntro = (text: string): [string, string] => {
 };
 const [introHead, introRest] = splitIntro(d.intro ?? '');
 
+// Split layout: the text flow and the panel column of one section.
+interface Panel { eyebrow?: string; lead?: string; items: (string | Item)[] }
+const colonLead = (ps: string[]) => (ps.length && ps[ps.length - 1].trim().endsWith(':') ? ps.pop()!.trim().replace(/:$/, '') : undefined);
+const splitParts = (s: Section) => {
+  const flow: { h3?: string; p?: string }[] = [];
+  const panels: Panel[] = [];
+  const add = (heading: string | undefined, paragraphs: string[] = [], items: (string | Item)[] = []) => {
+    const ps = [...paragraphs];
+    if (items.length) {
+      // The "…include:" line before a list goes with the list. A heading stays in the text when text is left under
+      // it; otherwise it heads the panel.
+      const lead = colonLead(ps);
+      const headInFlow = !!heading && ps.length > 0;
+      panels.push({ eyebrow: !headInFlow && lead ? heading : undefined, lead: lead ?? (headInFlow ? undefined : heading), items });
+      if (headInFlow) flow.push({ h3: heading });
+    } else if (heading) flow.push({ h3: heading });
+    ps.forEach((p) => flow.push({ p }));
+  };
+  add(undefined, s.paragraphs, s.items);
+  s.subsections?.forEach((sub) => add(sub.heading, sub.paragraphs, sub.items));
+  const notes = s.below?.flatMap((b) => b.paragraphs ?? []) ?? [];
+  // Rough heights (px) to balance the two columns: about 70 characters a line, 28px a line.
+  const textH = (t: string) => Math.ceil(t.length / 70) * 28 + 16;
+  const flowH = flow.reduce((n, f) => n + (f.h3 ? 44 : textH(f.p!)), 0) + notes.reduce((n, p) => n + textH(p), notes.length ? 48 : 0);
+  // Short items go two across in a panel, longer ones one per row.
+  const twoAcross = (items: (string | Item)[]) => items.every((i) => typeof i === 'string' && i.length <= 30);
+  const asideH =
+    panels.reduce((n, p) => n + 96 + (twoAcross(p.items) ? Math.ceil(p.items.length / 2) : p.items.length) * 40, 0) +
+    (s.table ? 56 + s.table.rows.length * 58 : 0) +
+    (s.figures?.length ?? 0) * 320;
+  // Little text beside a long list or table: stack them instead, the list spread over columns, or the table
+  // full width (a two-column table in two halves side by side), below the text.
+  const lone = s.table ? !panels.length : panels.length === 1;
+  const stack = !s.figures?.length && lone && flowH < asideH * (s.table ? 0.75 : 0.55);
+  return { flow, panels, notes, twoAcross, stack, sticky: asideH < 620 && asideH < flowH };
+};
+const banner = d.heroImage === 'banner';
+// Grid widths: three across (two on tablets), four across when there are exactly four cards. The intro card
+// spans two columns, or the full row when that leaves a fuller last row (or a sub-heading follows it).
+const third = 'w-full md:w-[calc(50%_-_0.5rem)] lg:w-[calc((100%_-_2rem)/3)]';
+const quarter = 'w-full md:w-[calc(50%_-_0.5rem)] lg:w-[calc((100%_-_3rem)/4)]';
+const gridPlan = (cs: { head: Sub; parts: Sub[] }[]) => {
+  const isHead = (c: { parts: Sub[] }) => !c.parts.some((p) => p.paragraphs?.length || p.items?.length || p.figures?.length);
+  // The first card introduces the grid: its text ends in ":", a sub-heading follows it, or the others are numbered and it is not.
+  const numbered = (c: { head: Sub }) => /^(\d+\.|stage \d)/i.test(c.head.heading ?? '');
+  const intro = cs.length > 1 && !isHead(cs[0]) && (isIntroCard(cs[0]) || isHead(cs[1]) || (!numbered(cs[0]) && cs.slice(1).every(numbered)));
+  const rest = intro ? cs.slice(1) : cs;
+  const r = rest.findIndex(isHead) < 0 ? rest.length : rest.findIndex(isHead);
+  const introFull = intro && (r === 0 || (r % 3 || 3) > ((r - 1) % 3 || 3));
+  const width = rest.filter((c) => !isHead(c)).length === 4 ? quarter : third;
+  return cs.map((c, k) => ({
+    card: c,
+    head: isHead(c),
+    intro: intro && k === 0,
+    cls: intro && k === 0 ? (introFull ? 'w-full' : 'w-full lg:w-[calc((100%_-_2rem)*2/3_+_1rem)]') : width,
+  }));
+};
+// The panel side alternates: right, left, right…
+const splitSide = new Map(d.sections.filter((s) => s.layout === 'split').map((s, k) => [s.id, k % 2 ? 'left' : 'right']));
+
+// Grid layout: an intro card is the first card when its text ends with ":" and it has no list.
+const isIntroCard = (c: { parts: Sub[] }) =>
+  !c.parts.some((p) => p.items?.length) && !!c.parts.flatMap((p) => p.paragraphs ?? []).at(-1)?.trim().endsWith(':');
+
 const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
 const btnSolid = 'inline-flex items-center rounded bg-white px-5 py-2.5 text-sm font-bold text-navy no-underline shadow-sm transition hover:-translate-y-px hover:bg-sky';
 const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5 py-2.5 text-sm font-bold text-white no-underline hover:bg-white/10';
@@ -130,11 +211,11 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 <!-- Hero: as on the Home page -->
 <section class="hero-tex relative overflow-hidden bg-navy">
-  <div class="relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12">
+  <div class={`relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12 ${d.heroImage ? 'grid items-center gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:py-16' : ''}`}>
     <div class="max-w-[760px] text-white">
       <ul class="mb-5 flex flex-wrap gap-2">
-        {eyebrows.map((e) => (
-          <li class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-sky">
+        {eyebrows.map((e, k) => (
+          <li class={`inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-sky ${d.heroImage && !banner && k > 0 ? 'md:hidden' : ''}`}>
             <span class="size-1.5 rounded-full bg-sky" aria-hidden="true"></span>
             {e}
           </li>
@@ -162,6 +243,17 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         <a href={callLink} class={btnOutline}>{t(lang, 'common.call')}</a>
       </div>
     </div>
+    <!-- heroImage: on desktop the page photo beside the text, the later eyebrow phrases as its caption (labels on phones) -->
+    {d.heroImage && (
+      <figure class="relative m-0 hidden overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.35)] ring-1 ring-white/20 md:block">
+        <Img src={d.image.src} alt={d.image.alt} sizes="(min-width: 1200px) 500px, 42vw" loading="eager" class={`w-full object-cover ${banner ? 'aspect-video' : 'aspect-[4/3]'}`} />
+        {eyebrows.length > 1 && !banner && (
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1d1f63]/95 via-[#1d1f63]/70 to-transparent px-6 pt-14 pb-5 text-[13px] font-bold uppercase leading-relaxed tracking-[0.1em] text-white">
+            {eyebrows.slice(1).join(' ')}
+          </figcaption>
+        )}
+      </figure>
+    )}
   </div>
 </section>
 
@@ -206,7 +298,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   // A card with a long list of short items keeps its text; the list moves to a full-width strip under the cards.
   const panels: { title?: string; lead?: string; items: (string | Item)[]; notes: string[]; solo?: boolean }[] = [];
   const hasBody = (p: Sub) => !!(p.paragraphs?.length || p.items?.length || p.figures?.length);
-  const subCards = (!hasSide && !isFaq && s.subsections?.length ? cards(s.subsections) : []).map((c) => {
+  const subCards = (!hasSide && !isFaq && !s.layout && s.subsections?.length ? cards(s.subsections) : []).map((c) => {
     const k = c.parts.findIndex((p) => p.items && asChips(p.items));
     if (k < 0) return c;
     const lp = c.parts[k];
@@ -230,6 +322,11 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   // One card, or two columns of very different heights: stack the cards full width (lists in two columns) instead of leaving a gap.
   const stackCards = subCards.length === 1 || (subCards.length > 1 && Math.min(...colH) * 1.8 < Math.max(...colH));
   const paraBlock = (cls: string) => paras.map((p) => <p class={`t-body mb-4 break-inside-avoid text-body ${cls}`} set:html={rich(p)} />);
+  const split = s.layout === 'split' ? splitParts(s) : undefined;
+  const panelLeft = splitSide.get(s.id) === 'left';
+  const gridCards = s.layout === 'grid' && s.subsections?.length ? cards(s.subsections) : [];
+  const gridNotes = gridCards.length && s.below?.every((b) => !b.heading && !b.items?.length) ? s.below.flatMap((b) => b.paragraphs ?? []) : [];
+  const navy = s.tone === 'navy';
   // The "disclaimer" section shows as the same navy accent card as the disclaimer under the hero.
   if (s.id === 'disclaimer') return (
   <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-surface-alt' : 'bg-surface'}`}>
@@ -240,22 +337,100 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   );
   return (
   <>
-  <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-surface-alt' : 'bg-surface'}`}>
+  <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${navy ? 'bg-navy' : i % 2 ? 'bg-surface-alt' : 'bg-surface'}`}>
     <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
       <!-- Section number: helps on long pages (plan E2); decorative, so hidden from screen readers -->
       <div class="flex items-start justify-between gap-6">
-        <h2 class="t-h2 max-w-[860px] text-title">{s.heading}</h2>
-        <p class="flex shrink-0 items-center gap-2 pt-2 text-xs font-bold tracking-[0.18em] text-navy/45" aria-hidden="true">
-          {String(i + 1).padStart(2, '0')}<span class="h-px w-8 bg-navy/25"></span>
+        <h2 class={`t-h2 max-w-[860px] ${navy ? 'text-white' : 'text-title'}`}>{s.heading}</h2>
+        <p class={`flex shrink-0 items-center gap-2 pt-2 text-xs font-bold tracking-[0.18em] ${navy ? 'text-white/55' : 'text-navy/45'}`} aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}<span class={`h-px w-8 ${navy ? 'bg-white/30' : 'bg-navy/25'}`}></span>
         </p>
       </div>
-      <div class="mt-3 mb-7 h-1 w-14 rounded bg-navy" aria-hidden="true"></div>
+      <div class={`mt-3 mb-7 h-1 w-14 rounded ${navy ? 'bg-sky' : 'bg-navy'}`} aria-hidden="true"></div>
 
       {s.notice && (
         <p class="t-body mb-6 rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 font-semibold text-title" set:html={rich(s.notice)} />
       )}
 
-      {hasSide ? (
+      {split ? (
+        // Split: text flow in one column, the lists, table and figures in panels beside it (side alternates).
+        // Items are in reading order for phones (text, panels, note); on wider screens the note sits under the text.
+        <div class={`grid grid-cols-1 gap-x-10 gap-y-6 ${split.stack ? 'lg:grid-cols-2' : `md:grid-rows-[auto_1fr] ${panelLeft ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : 'md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]'}`}`}>
+          {split.flow.length > 0 && (
+            <div class={split.stack
+              ? `[&>p]:max-w-none [&>p:last-child]:mb-0 ${split.notes.length ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-span-2'}`
+              : `[&>p:last-child]:mb-0 md:row-start-1 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}>
+              {split.flow.map((f) => f.h3
+                ? <h3 class="t-h3 mt-7 mb-3 text-navy first:mt-0">{f.h3}</h3>
+                : <p class="t-body mb-4 text-body" set:html={rich(f.p!)} />)}
+            </div>
+          )}
+          <div class={split.stack
+            ? 'flex flex-col gap-4 lg:col-span-2'
+            : `flex flex-col gap-4 md:row-span-2 md:row-start-1 ${panelLeft ? 'md:col-start-1' : 'md:col-start-2'} ${split.sticky ? 'md:sticky md:top-28 md:self-start' : ''}`}>
+            {split.panels.map((p) => (
+              <div class="rounded-2xl bg-sky/50 p-6 max-md:p-5">
+                {p.eyebrow && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.eyebrow}</p>}
+                {p.lead && <p class="mb-4 text-[16px] font-bold leading-snug text-navy">{p.lead}</p>}
+                <TickList items={p.items} variant="compact" cols={split.stack || split.twoAcross(p.items)} wide={split.stack} />
+              </div>
+            ))}
+            {s.table && (() => {
+              const tbl = s.table!;
+              const half = Math.ceil(tbl.rows.length / 2);
+              const one = (rows: string[][], cls = '') => (
+                <div class={`overflow-x-auto rounded-xl border border-line bg-surface shadow-sm ${cls}`}>
+                  <table class="w-full border-collapse text-left text-[15px] text-body">
+                    <thead>
+                      <tr class="bg-navy">{tbl.headers.map((h) => <th class="px-4 py-3 font-bold text-white">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((r) => (
+                        <tr class="border-t border-line align-top even:bg-surface-alt/60">
+                          {r.map((c, ci) => <td class={`px-4 py-2.5 ${ci === 0 ? 'font-semibold text-title' : ''}`} set:html={rich(c)} />)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+              // A stacked two-column table: in two halves side by side on wide screens (one table below that).
+              return split.stack && tbl.headers.length === 2 && tbl.rows.length > 5 ? (
+                <>
+                  {one(tbl.rows, 'lg:hidden')}
+                  <div class="hidden items-start gap-4 lg:grid lg:grid-cols-2">{one(tbl.rows.slice(0, half))}{one(tbl.rows.slice(half))}</div>
+                </>
+              ) : one(tbl.rows);
+            })()}
+            {figs.length > 0 && <Figures lang={lang} items={figs} stack />}
+          </div>
+          {split.notes.length > 0 && (
+            <div class={`flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy ${split.stack
+              ? (split.flow.length ? 'lg:col-start-2 lg:row-start-1' : 'lg:col-span-2 lg:row-start-1')
+              : `md:row-start-2 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}`}>
+              <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
+              <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+            </div>
+          )}
+        </div>
+      ) : gridCards.length > 0 ? (
+        // Grid: equal cards three across (two on tablets); the intro card spans two; a short last row is centred
+        <>
+          {paras.length > 0 && <div class="mb-6">{paraBlock('')}</div>}
+          <div class="flex flex-wrap justify-center gap-4">
+            {gridPlan(gridCards).map((g) => g.head
+              ? <h3 class="t-h3 mt-4 w-full text-navy">{g.card.head.heading}</h3>
+              : <FeatureCard lang={lang} card={g.card} soft={g.intro} class={g.cls} />)}
+          </div>
+          {/* Closing lines under the cards ("below", paragraphs only): a note across the grid */}
+          {gridNotes.length > 0 && (
+            <div class="mt-6 flex gap-3 rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy">
+              <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
+              <div>{gridNotes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+            </div>
+          )}
+        </>
+      ) : hasSide ? (
         <>
         <!-- Tiles stay in the text column (two across) and the image sits centred beside them, so neither side is left empty -->
         <div class={`grid gap-10 md:grid-cols-[1.1fr_0.9fr] ${items.length > 0 ? 'md:items-center' : 'md:items-start'}`}>
@@ -376,9 +551,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         </div>
       )}
 
-      {s.below?.map((sub) => <div class="mt-4"><SubBlock lang={lang} sub={sub} /></div>)}
+      {!split && !gridNotes.length && s.below?.map((sub) => <div class="mt-4"><SubBlock lang={lang} sub={sub} /></div>)}
 
-      {s.table && s.tableStyle === 'live' && (
+      {!split && s.table && s.tableStyle === 'live' && (
         <>
           <div class="mt-8 mb-4 hidden overflow-x-auto rounded-xl border border-line bg-surface shadow-sm md:block">
             <table class="w-full border-collapse text-left text-[15px] text-body">
@@ -416,7 +591,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           </div>
         </>
       )}
-      {s.table && s.tableStyle !== 'live' && (
+      {!split && s.table && s.tableStyle !== 'live' && (
         <div class="mt-8 mb-4 overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
           <table class="w-full border-collapse text-left t-body text-body">
             <thead>

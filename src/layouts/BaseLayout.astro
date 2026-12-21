@@ -5,7 +5,7 @@ import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import ChatWidget from '../components/ChatWidget.tsx';
 import Footer from '../components/Footer.astro';
-import { site, diseaseNav, mainNav, clinics, socialLinks } from '../config/site';
+import { site, diseaseNav, researchNav, mainNav, clinics, socialLinks } from '../config/site';
 import { shareImage, DEFAULT_SHARE } from '../lib/img';
 import { defaultLang, group, languages, t, type Lang } from '../i18n';
 import { getContent, pageUrl, publishedLangs } from '../i18n/pages';
@@ -72,6 +72,7 @@ const header = {
   brandName: site.brandName,
   mainNav: mainNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   diseaseNav: diseaseNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
+  researchNav: researchNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   bookingHref: site.whatsappUrl,
   // No language link on pages outside the page list (the 404 page).
   languages: (noindex ? [] : pageLangs)
@@ -84,6 +85,7 @@ const header = {
     themeToDark: t(lang, 'header.themeToDark'),
     themeToLight: t(lang, 'header.themeToLight'),
     diseases: t(lang, 'nav.diseases'),
+    research: t(lang, 'nav.research'),
     booking: settings.bookingLabel,
     call: t(lang, 'common.call'),
   },

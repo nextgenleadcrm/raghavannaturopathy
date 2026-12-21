@@ -20,6 +20,7 @@ export interface Props {
   brandName: string;
   mainNav: HeaderLink[];
   diseaseNav: HeaderLink[];
+  researchNav: HeaderLink[];
   bookingHref: string;
   // Other languages this page is published in; empty when there is none.
   languages: (HeaderLink & { lang: string })[];
@@ -33,12 +34,13 @@ export interface Props {
     themeToDark: string;
     themeToLight: string;
     diseases: string;
+    research: string;
     booking: string;
     call: string;
   };
 }
 
-const { homeHref, logoSrc, logoDarkSrc, brandName, mainNav, diseaseNav, bookingHref, languages, dark = false, text } = Astro.props;
+const { homeHref, logoSrc, logoDarkSrc, brandName, mainNav, diseaseNav, researchNav, bookingHref, languages, dark = false, text } = Astro.props;
 
 const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const here = slash(Astro.url.pathname);
@@ -133,6 +135,31 @@ const languageClass =
         </div>
       </div>
 
+      <!-- Our Research dropdown: same behaviour as Diseases (click on all sizes, hover on desktop) -->
+      <div data-dropdown class="group/rd relative">
+        <button
+          type="button"
+          data-dropdown-toggle
+          aria-expanded="false"
+          aria-controls="research-menu"
+          class={`${linkClass(false)} w-full cursor-pointer bg-transparent py-2.5 md:w-auto md:py-1`}
+        >
+          <span>{text.research}</span>
+          <svg class="size-2.5 transition-transform duration-200 group-data-[open]/rd:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="2.5 4.5 6 8 9.5 4.5" />
+          </svg>
+        </button>
+        <div id="research-menu" class="hidden w-full pl-3 group-data-[open]/rd:block md:absolute md:left-0 md:top-full md:w-auto md:pt-2 md:pl-0 md:group-hover/rd:block">
+          <div class="md:min-w-[260px] md:rounded-md md:border md:border-line md:bg-surface md:py-1.5 md:shadow-[0_12px_28px_rgba(46,49,146,0.14)]">
+            {researchNav.map((item) => (
+              <a href={item.href} class="block whitespace-nowrap px-3.5 py-2 text-sm text-body no-underline hover:bg-sky/60">
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {mainNav.slice(1).map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class={`${linkClass(isActive(item.href))} py-2.5 md:py-1`}>
           {item.label}
@@ -178,8 +205,8 @@ const languageClass =
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   const menuButton = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const nav = header?.querySelector<HTMLElement>('#main-nav');
-  const dropdown = header?.querySelector<HTMLElement>('[data-dropdown]');
-  const dropButton = header?.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+  // Each dropdown (Diseases, Our Research) has its own toggle; an outside click closes each one.
+  const dropdowns = [...(header?.querySelectorAll<HTMLElement>('[data-dropdown]') ?? [])];
 
   // Header colour follows the section under it. Three points just below the header are sampled
   // (left, middle, right); each point's background is the first non-transparent colour found walking
@@ -288,7 +315,9 @@ const languageClass =
     }),
   );
 
-  if (dropdown && dropButton) {
+  dropdowns.forEach((dropdown) => {
+    const dropButton = dropdown.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+    if (!dropButton) return;
     dropButton.addEventListener('click', (e) => {
       e.stopPropagation();
       setOpen(dropdown, dropButton, !dropdown.hasAttribute('data-open'));
@@ -299,7 +328,7 @@ const languageClass =
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') setOpen(dropdown, dropButton, false);
     });
-  }
+  });
 </script>
 
 <style is:global>
@@ -413,10 +442,12 @@ const languageClass =
   }
   /* Phone menu: the disease links sit straight on the navy header (on desktop they are in a white dropdown). */
   @media (max-width: 767.98px) {
-    [data-site-header][data-theme="dark"] #diseases-menu a {
+    [data-site-header][data-theme="dark"] #diseases-menu a,
+    [data-site-header][data-theme="dark"] #research-menu a {
       color: rgb(255 255 255 / 0.8);
     }
-    [data-site-header][data-theme="dark"] #diseases-menu a:hover {
+    [data-site-header][data-theme="dark"] #diseases-menu a:hover,
+    [data-site-header][data-theme="dark"] #research-menu a:hover {
       color: #ffffff;
       background-color: rgb(255 255 255 / 0.1);
     }

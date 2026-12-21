@@ -2,13 +2,14 @@
 // Tick-mark list for the disease pages, in the style of the Home page.
 //   rows:  grey rows with a navy tick (like the Home page commitment list); cols splits them in two columns
 //   chips: short items as white tiles in a grid (2 or 3 columns; narrow keeps 2, for a column beside an image)
+//   compact: one white card with divided rows (side panels of the split layout); cols makes two columns, wide three
 import { rich } from '../lib/rich';
 import { icon } from '../lib/icons';
 
 interface Item { title?: string; text?: string }
 interface Props {
   items: (string | Item)[];
-  variant?: 'rows' | 'chips';
+  variant?: 'rows' | 'chips' | 'compact';
   cols?: boolean;
   wide?: boolean;
   narrow?: boolean;
@@ -20,8 +21,19 @@ const itemHtml = (i: string | Item) =>
 const tick = icon('check');
 ---
 
-{variant === 'chips' ? (
-  <ul class={`grid gap-3 sm:grid-cols-2 ${narrow ? '' : wide ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+{variant === 'compact' ? (
+  <ul class={`grid gap-x-6 rounded-xl bg-surface px-5 py-1.5 shadow-sm ${wide ? 'sm:grid-cols-2 lg:grid-cols-3' : cols ? 'sm:grid-cols-2' : ''}`}>
+    {items.map((i) => (
+      <li class="flex items-start gap-2.5 border-b border-line py-2.5 last:border-b-0">
+        <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-white" aria-hidden="true">
+          <svg width="11" height="11" set:html={tick} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </span>
+        <span class="text-[14.5px] font-medium leading-snug text-title" set:html={itemHtml(i)} />
+      </li>
+    ))}
+  </ul>
+) : variant === 'chips' ? (
+  <ul class={`grid gap-3 ${narrow ? 'sm:grid-cols-2' : wide ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
     {items.map((i) => (
       <li class="flex items-center gap-3 rounded-lg border border-gray-200 bg-surface px-4 py-3 shadow-sm">
         <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky text-navy" aria-hidden="true">

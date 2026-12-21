@@ -9,7 +9,7 @@ import type { Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
-  items: { src?: string; video?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
+  items: { src?: string; video?: string; alt: string; position?: 'left' | 'center' | 'right' | 'top'; fit?: 'crop' | 'whole' }[];
   // stack: one column, for a side column next to the text
   stack?: boolean;
 }
@@ -23,11 +23,13 @@ const sizes = stack
   : `(min-width: 768px) ${Math.round(100 / Math.min(items.length || 1, 3))}vw, 100vw`;
 const wrap = stack ? 'flex flex-col gap-4' : `mt-4 grid ${cols} gap-4 max-md:grid-cols-1`;
 // fit 'whole' shows the full picture at its own proportions (for a banner whose wording must not be cut);
-// the default crops the photo to the frame, keeping the side chosen by position.
+// the default crops the photo to the frame, keeping the side chosen by position ('top': the upper part of a
+// portrait photo, where the face is).
+const place: Record<string, string> = { left: 'object-left', right: 'object-right', top: 'object-[50%_28%]' };
 const frame = (f: { fit?: string; position?: string }) =>
   f.fit === 'whole'
     ? 'h-auto w-full rounded-xl shadow-sm'
-    : `h-64 w-full rounded-xl object-cover shadow-sm ${f.position === 'left' ? 'object-left' : f.position === 'right' ? 'object-right' : 'object-center'}`;
+    : `h-64 w-full rounded-xl object-cover shadow-sm ${place[f.position ?? ''] ?? 'object-center'}`;
 ---
 
 <div class={wrap}>

@@ -36,6 +36,10 @@ export const pages: Page[] = [
   { path: '/cancer/', content: 'diseases/cancer', view: 'disease' },
   { path: '/sexology/', content: 'diseases/sexology', view: 'disease' },
   { path: '/digestive/', content: 'diseases/digestive', view: 'disease' },
+  { path: '/ageing-biology-longevity/', content: 'diseases/ageing-longevity', view: 'disease' },
+  { path: '/stem-cell-biology-regenerative/', content: 'diseases/stem-cell-regenerative', view: 'disease' },
+  { path: '/naturopathic-drug-discovery/', content: 'diseases/naturopathic-drug-discovery', view: 'disease' },
+  { path: '/molecular-cellular-biology/', content: 'diseases/molecular-cellular-biology', view: 'disease' },
 ];
 
 // Every content file of this site, read at build time.

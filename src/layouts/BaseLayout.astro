@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import { site, diseaseNav, researchNav, mainNav, clinics, socialLinks } from '../config/site';
 import { shareImage, DEFAULT_SHARE } from '../lib/img';
 import { defaultLang, group, languages, t, type Lang } from '../i18n';
-import { getContent, pageUrl, publishedLangs } from '../i18n/pages';
+import { getContent, isLive, pageUrl, publishedLangs } from '../i18n/pages';
 
 interface Props {
   lang: Lang;
@@ -70,7 +70,7 @@ const header = {
   logoSrc: url('/images/logo.webp'),
   logoDarkSrc: url('/images/logo-dark.webp'),
   brandName: site.brandName,
-  mainNav: mainNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
+  mainNav: mainNav.filter((n) => isLive(n.href)).map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   diseaseNav: diseaseNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   researchNav: researchNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   bookingHref: site.whatsappUrl,

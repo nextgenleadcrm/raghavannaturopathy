@@ -1,0 +1,39 @@
+---
+// Our Doctors page body (/doctors/), in any language. Main URL: src/pages/doctors/index.astro.
+// Text and doctors: src/content/<lang>/pages/doctors.json (src/lib/doctors.ts).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import MidCta from '../components/MidCta.astro';
+import type { Lang } from '../i18n';
+import { doctorsPage, getDoctors } from '../lib/doctors';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const page = doctorsPage(lang);
+const doctors = getDoctors(lang);
+---
+
+<BaseLayout lang={lang} path="/doctors/" title={page.meta.title} description={page.meta.description} image={doctors[0]?.photo}>
+  <!-- Hero: light gradient with a faint dot grid, like the About page -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-sky via-mist to-white px-6 py-14 text-center max-md:px-4 max-md:py-10">
+    <div class="pointer-events-none absolute inset-0 opacity-60" style="background-image: radial-gradient(rgba(46,49,146,0.09) 1px, transparent 1px); background-size: 22px 22px;" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[760px]">
+      <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-navy">
+        <span class="size-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+        {page.hero.eyebrow}
+      </span>
+      <h1 class="t-display mb-3 text-title">{page.hero.heading}</h1>
+      <p class="t-lead text-body">{page.hero.text}</p>
+    </div>
+  </section>
+
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-4 max-md:py-8">
+    <!-- Cards keep one width and centre, so one doctor or many both look right -->
+    <div class="mb-12 flex flex-wrap justify-center gap-6 max-md:mb-8 [&>article]:w-[300px] max-sm:[&>article]:w-full">
+      {doctors.map((d) => <DoctorCard lang={lang} doctor={d} labels={page.labels} as="h2" />)}
+    </div>
+    <MidCta lang={lang} />
+  </div>
+</BaseLayout>

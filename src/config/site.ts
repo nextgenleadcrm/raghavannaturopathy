@@ -68,8 +68,10 @@ export const researchNav: NavLink[] = [
   { key: 'researchAgeing', href: '/ageing-biology-longevity/' },
 ];
 
+// Shown after the Diseases and Our Research dropdowns.
 export const mainNav: NavLink[] = [
   { key: 'home', href: '/' },
+  { key: 'doctors', href: '/doctors/' },
   { key: 'contact', href: '/contact/' },
   { key: 'about', href: '/about/' },
 ];
@@ -78,6 +80,7 @@ export const footerLinks: NavLink[] = [
   { key: 'home', href: '/' },
   { key: 'contact', href: '/contact/' },
   { key: 'about', href: '/about/' },
+  { key: 'doctors', href: '/doctors/' },
   { key: 'privacyPolicy', href: '/privacy-policy/' },
   { key: 'medicalDisclaimer', href: '/medical-disclaimer/' },
 ];

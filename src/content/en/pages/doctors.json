@@ -1,0 +1,764 @@
+{
+  "_translation": {
+    "status": "approved",
+    "origin": "own",
+    "source": "Dr. Vijay Raghavan: src/content/en/pages/about.json. Dr. Vivek Chand: ref/Dr Vivek Chand.docx (owner). Other doctors: details from the owner.",
+    "reviewed": "Approved by the site owner on 2026-12-21. Doctor details only as given by the owner."
+  },
+  "meta": {
+    "title": "Our Doctors",
+    "description": "The doctors of Raghavan Naturopathy, Patna and Purnia: qualifications, special interests and OPD timings."
+  },
+  "hero": {
+    "eyebrow": "Our Doctors",
+    "heading": "Meet our doctors",
+    "text": "Open a profile to see each doctor's qualifications, experience, special interests and OPD timings."
+  },
+  "home": {
+    "eyebrow": "Our Doctors",
+    "heading": "Meet our doctors",
+    "text": "The doctors who see patients at Raghavan Naturopathy, with their qualifications and special interests.",
+    "linkLabel": "View all doctors"
+  },
+  "labels": {
+    "founder": "Founder",
+    "viewProfile": "View profile",
+    "allDoctors": "All doctors",
+    "about": "About",
+    "qualifications": "Qualifications",
+    "experience": "Experience",
+    "interests": "Special interests",
+    "languages": "Languages",
+    "clinic": "Clinic",
+    "timings": "OPD days and timings",
+    "registration": "Registration no.",
+    "diseaseHeading": "Doctors for this condition",
+    "whatsappMessage": "Hello, I would like an appointment with {name}.",
+    "onThisPage": "On this page",
+    "faq": "Frequently asked questions",
+    "note": "Medical note"
+  },
+  "doctors": [
+    {
+      "slug": "dr-vijay-raghavan",
+      "published": true,
+      "profileHref": "/about/",
+      "founder": true,
+      "name": "Dr. Vijay Raghavan",
+      "credentials": "MBBS, MD",
+      "role": "Founder – Raghavan Naturopathy",
+      "clinic": "",
+      "photo": "/images/doctor-vijay-raghavan.webp",
+      "summary": "Physician, academician and the founder of Raghavan Naturopathy.",
+      "bio": [
+        "Dr. Vijay Raghavan, MBBS, MD, is a physician, academician, and the founder of Raghavan Naturopathy. With professional experience in clinical medicine and medical education, he brings together his understanding of modern medical science and his interest in advancing naturopathic medicine scientifically.",
+        "His professional journey includes clinical association with Anupama Hospital, an IVF centre, and academic experience as an Associate Professor at Lord Buddha Medical College, Saharsa, Bihar. His exposure to reproductive medicine and metabolic health has strengthened his interest in understanding the relationship among metabolic disorders, hormonal regulation, nutrition, and chronic diseases."
+      ],
+      "qualifications": [
+        "MBBS, MD"
+      ],
+      "experience": [
+        "Anupama Hospital, an IVF centre",
+        "Associate Professor, Lord Buddha Medical College, Saharsa, Bihar"
+      ],
+      "interests": [
+        {
+          "title": "Diabetes and metabolic disorders",
+          "href": "/diabetes/"
+        },
+        {
+          "title": "Cardiovascular diseases",
+          "href": "/heart-diseases/"
+        },
+        {
+          "title": "Kidney health",
+          "href": "/kidney/"
+        },
+        {
+          "title": "Neurological conditions",
+          "href": "/neurology/"
+        },
+        {
+          "title": "Gastrointestinal disorders",
+          "href": ""
+        },
+        {
+          "title": "Autoimmune diseases",
+          "href": "/autoimmune-diseases/"
+        },
+        {
+          "title": "Reproductive health",
+          "href": ""
+        }
+      ],
+      "languages": [],
+      "timings": [],
+      "registration": ""
+    },
+    {
+      "slug": "dr-vivek-chand",
+      "published": true,
+      "profileHref": "",
+      "founder": false,
+      "name": "Dr. Vivek Chand",
+      "credentials": "BNYS",
+      "role": "Naturopathic Oncology Consultant",
+      "clinic": "",
+      "photo": "/images/doctor-vivek-chand.webp",
+      "summary": "Research-informed naturopathic oncology, personalised healthcare and quality-of-life improvement.",
+      "bio": [
+        "Dr. Vivek Chand is a naturopathic oncology professional with specialised clinical training in naturopathic cancer care, an academic background in naturopathy and yogic sciences, and professional experience in scientific healthcare research.",
+        "Currently working as a Naturopathic Oncology Consultant at Raghavan Naturopathy, Dr. Vivek Chand focuses on the nutritional, metabolic, physical and psychological dimensions of health in individuals living with cancer.",
+        "His professional journey combines university-based clinical education, mentorship under experienced medical professionals, scientific research and the application of naturopathic principles in cancer care."
+      ],
+      "qualifications": [
+        "Bachelor of Naturopathy and Yogic Sciences (BNYS), Swami Vivekananda Yoga Anusandhana Samsthana (S-VYASA), Bengaluru"
+      ],
+      "experience": [
+        "Naturopathic Oncology Consultant, Raghavan Naturopathy",
+        "Former Project Research Scientist, ICMR-funded yoga-based cardiac rehabilitation research project, in association with CCDC, Delhi",
+        "Specialised clinical training in the Oncology Department at S-VYASA, Bengaluru, during his BNYS internship",
+        "Clinical mentorship under Dr. R. Nagarathna"
+      ],
+      "interests": [
+        {
+          "title": "Naturopathic oncology",
+          "href": "/cancer/"
+        },
+        {
+          "title": "Cancer nutrition and metabolic health",
+          "href": ""
+        },
+        {
+          "title": "Yoga and mind-body medicine",
+          "href": ""
+        },
+        {
+          "title": "Lifestyle medicine",
+          "href": ""
+        },
+        {
+          "title": "Evidence-based healthcare research",
+          "href": ""
+        },
+        {
+          "title": "Quality-of-life improvement",
+          "href": ""
+        }
+      ],
+      "languages": [],
+      "timings": [],
+      "registration": "",
+      "facts": [
+        {
+          "label": "Designation",
+          "value": "Naturopathic Oncology Consultant"
+        },
+        {
+          "label": "Education",
+          "value": "S-VYASA University, Bengaluru"
+        },
+        {
+          "label": "Clinical mentorship",
+          "value": "Dr. R. Nagarathna"
+        },
+        {
+          "label": "Research experience",
+          "value": "Former Project Research Scientist – ICMR-Funded Research Project"
+        },
+        {
+          "label": "Current institution",
+          "value": "Raghavan Naturopathy"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Educational Qualifications",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Bachelor of Naturopathy and Yogic Sciences (BNYS), Swami Vivekananda Yoga Anusandhana Samsthana (S-VYASA), Bengaluru, India"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand completed his Bachelor of Naturopathy and Yogic Sciences from S-VYASA, a NAAC A+ accredited deemed-to-be university recognised for its contributions to naturopathy, yoga education, clinical healthcare and scientific research."
+            },
+            {
+              "type": "text",
+              "text": "His academic training provided a multidisciplinary foundation in:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Human anatomy and physiology",
+                "Clinical naturopathy",
+                "Biochemistry and pathology",
+                "Nutrition and dietetics",
+                "Yoga therapeutics",
+                "Lifestyle medicine",
+                "Preventive healthcare",
+                "Mind-body medicine",
+                "Chronic disease management",
+                "Scientific research methodology"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His education at S-VYASA provided exposure to a research-oriented healthcare environment where traditional therapeutic principles are investigated using modern scientific methodologies."
+            }
+          ]
+        },
+        {
+          "heading": "Specialised Clinical Training in Naturopathic Oncology",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "During his undergraduate clinical internship, Dr. Vivek Chand underwent specialised training in the Oncology Department at S-VYASA, Bengaluru."
+            },
+            {
+              "type": "text",
+              "text": "His training focused on the clinical application of naturopathic principles, yoga-based interventions, lifestyle modification and mind-body approaches in individuals undergoing cancer care."
+            },
+            {
+              "type": "text",
+              "text": "This experience contributed to his understanding of the complex healthcare requirements of cancer patients, including nutritional challenges, physical weakness, psychological stress and treatment-related difficulties."
+            },
+            {
+              "type": "text",
+              "text": "His exposure to oncology practitioners and multidisciplinary clinical environments helped shape his professional interest in naturopathic oncology."
+            }
+          ]
+        },
+        {
+          "heading": "Clinical Mentorship Under Dr. R. Nagarathna",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand received oncology-related clinical training under the mentorship of Dr. R. Nagarathna, a distinguished physician, medical researcher and pioneer in therapeutic yoga."
+            },
+            {
+              "type": "subheading",
+              "text": "Dr. R. Nagarathna – MBBS, MD, MRCP, FRCP"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Nagarathna is widely recognised for her contributions to yoga-based clinical research, chronic disease management and the scientific investigation of mind-body medicine."
+            },
+            {
+              "type": "text",
+              "text": "As a co-founder and senior medical professional associated with Arogyadhama at S-VYASA, Bengaluru, she has contributed to the development of research-oriented therapeutic yoga programmes for various chronic health conditions, including cancer."
+            },
+            {
+              "type": "text",
+              "text": "Her academic and professional background includes:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "MBBS – Bangalore Medical College",
+                "MD in Internal Medicine – Mysore Medical College",
+                "MRCP – United Kingdom",
+                "FRCP – Edinburgh, United Kingdom",
+                "Clinical research in yoga and chronic disease management",
+                "Scientific investigation of yoga-based interventions in oncology"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Under her mentorship, Dr. Vivek Chand gained exposure to the application of naturopathy and yoga in cancer care within a scientifically oriented clinical environment."
+            }
+          ]
+        },
+        {
+          "heading": "Academic Exposure to International Oncology Research",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "S-VYASA, MD Anderson Cancer Center and HCG Cancer Centre"
+            },
+            {
+              "type": "text",
+              "text": "An important aspect of Dr. Vivek Chand's academic background is his training within an institution associated with interdisciplinary oncology research."
+            },
+            {
+              "type": "text",
+              "text": "S-VYASA has contributed to scientific investigations exploring the relationship between yoga, psychological health, immune regulation, conventional cancer treatment and patient-reported quality of life."
+            },
+            {
+              "type": "text",
+              "text": "Its oncology research activities have included collaborations involving researchers from:"
+            },
+            {
+              "type": "subheading",
+              "text": "The University of Texas MD Anderson Cancer Center, USA"
+            },
+            {
+              "type": "text",
+              "text": "MD Anderson Cancer Center is an internationally recognised institution dedicated to cancer treatment, education and scientific research."
+            },
+            {
+              "type": "text",
+              "text": "Research collaboration between S-VYASA and MD Anderson began in 2005, exploring the clinical relevance of yoga and mind-body interventions in cancer care."
+            },
+            {
+              "type": "text",
+              "text": "These investigations have examined how yoga-based interventions may influence physical functioning, fatigue, psychological well-being and quality of life during cancer treatment."
+            },
+            {
+              "type": "subheading",
+              "text": "HCG Cancer Centre, India"
+            },
+            {
+              "type": "text",
+              "text": "S-VYASA has also participated in oncology-related clinical and research activities involving HCG Cancer Centre."
+            },
+            {
+              "type": "text",
+              "text": "These investigations have explored yoga-based interventions, psychological health, immune parameters and the broader healthcare requirements of cancer patients and survivors."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand's education within this academic environment provided exposure to the importance of scientific validation, multidisciplinary healthcare and evidence-based clinical practice."
+            },
+            {
+              "type": "text",
+              "text": "These institutional collaborations form part of his academic background and do not imply that he personally held appointments at MD Anderson or HCG."
+            }
+          ]
+        },
+        {
+          "heading": "Scientific Research in Yoga and Oncology",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The oncology research environment associated with S-VYASA has investigated several important aspects of cancer care."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Research area",
+                "Year",
+                "Research association"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Yoga during breast cancer treatment and quality of life",
+                    "2006",
+                    "MD Anderson and S-VYASA"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Yoga interventions during breast cancer radiotherapy",
+                    "2014",
+                    "MD Anderson and S-VYASA"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Long-term yoga practice, psychological health and immune outcomes in breast cancer survivors",
+                    "2015",
+                    "S-VYASA and HCG"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Dyadic yoga for thoracic radiotherapy patients and caregivers",
+                    "2019",
+                    "MD Anderson and S-VYASA"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These research areas demonstrate the growing scientific interest in mind-body interventions and their potential contribution to cancer-related physical and psychological well-being."
+            },
+            {
+              "type": "text",
+              "text": "Such studies are particularly relevant to understanding:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cancer-related fatigue",
+                "Psychological stress and anxiety",
+                "Sleep disturbances",
+                "Physical functioning",
+                "Emotional well-being",
+                "Immune-related biological parameters",
+                "Treatment-related quality of life",
+                "Patient and caregiver health"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These investigations primarily address patient well-being and functional outcomes rather than establishing yoga or naturopathy as a cure for cancer."
+            }
+          ]
+        },
+        {
+          "heading": "Former Project Research Scientist – ICMR-Funded Research",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Yoga-Based Cardiac Rehabilitation Research Project"
+            },
+            {
+              "type": "text",
+              "text": "Following his academic and clinical training, Dr. Vivek Chand served as a Project Research Scientist in a research project funded by the Indian Council of Medical Research (ICMR), in association with CCDC, Delhi."
+            },
+            {
+              "type": "text",
+              "text": "The project focused on the scientific evaluation of yoga-based cardiac rehabilitation."
+            },
+            {
+              "type": "text",
+              "text": "His professional involvement in this research project contributed to his understanding of clinical research methodology, evidence-based healthcare and the scientific evaluation of therapeutic interventions."
+            },
+            {
+              "type": "text",
+              "text": "His research experience provided exposure to:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Scientific evaluation of healthcare interventions",
+                "Clinical research methodology",
+                "Yoga-based therapeutic programmes",
+                "Evidence-based healthcare practices",
+                "Cardiovascular rehabilitation research",
+                "Lifestyle-related health outcomes",
+                "Clinical research assessment"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Although the project focused on cardiovascular rehabilitation, the principles of scientific evaluation and evidence-based healthcare are also relevant to his current professional work in naturopathic oncology."
+            },
+            {
+              "type": "text",
+              "text": "This experience represents an important component of his research-oriented clinical background."
+            }
+          ]
+        },
+        {
+          "heading": "Dr. Vivek Chand at Raghavan Naturopathy",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Naturopathic Oncology Consultant"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand currently works at Raghavan Naturopathy, where he is actively involved in the healthcare of individuals living with cancer."
+            },
+            {
+              "type": "text",
+              "text": "His professional approach considers the multidimensional nature of cancer-related health challenges and the importance of addressing the individual patient's nutritional, physiological, psychological and lifestyle requirements."
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, his clinical focus encompasses naturopathic interventions, personalised lifestyle guidance, nutritional health, mind-body medicine and quality-of-life improvement."
+            },
+            {
+              "type": "text",
+              "text": "His academic training and scientific research experience complement the institution's emphasis on research-informed naturopathic healthcare."
+            }
+          ]
+        },
+        {
+          "heading": "Areas of Clinical Expertise and Professional Focus",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "1. Naturopathic Oncology"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand's primary professional focus is naturopathic oncology, drawing upon his specialised clinical training and experience in cancer-related healthcare."
+            },
+            {
+              "type": "text",
+              "text": "His approach considers the individual patient's medical history, physical condition, nutritional requirements and overall physiological well-being."
+            },
+            {
+              "type": "subheading",
+              "text": "2. Cancer Nutrition and Metabolic Health"
+            },
+            {
+              "type": "text",
+              "text": "Nutrition and metabolism play important roles in maintaining physiological function and physical resilience in cancer patients."
+            },
+            {
+              "type": "text",
+              "text": "His professional interests include nutritional assessment, appropriate dietary modification and the maintenance of metabolic health."
+            },
+            {
+              "type": "text",
+              "text": "Personalised nutritional strategies may help address:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Loss of appetite",
+                "Unintentional weight loss",
+                "Nutritional deficiencies",
+                "Muscle weakness",
+                "Digestive disturbances",
+                "Reduced physical stamina",
+                "Metabolic abnormalities"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Nutritional interventions are individualised according to the patient's clinical condition and ongoing cancer treatment."
+            },
+            {
+              "type": "subheading",
+              "text": "3. Yoga and Mind-Body Medicine in Oncology"
+            },
+            {
+              "type": "text",
+              "text": "Drawing upon his academic background at S-VYASA and clinical training under Dr. R. Nagarathna, Dr. Vivek Chand recognises the importance of mind-body interventions in cancer care."
+            },
+            {
+              "type": "text",
+              "text": "Appropriately designed yoga and relaxation programmes may contribute to:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Reduced psychological stress",
+                "Improved sleep quality",
+                "Better emotional well-being",
+                "Improved physical functioning",
+                "Management of cancer-related fatigue",
+                "Greater relaxation and psychological resilience",
+                "Improved quality of life"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These interventions are adapted to the patient's physical capabilities and medical requirements."
+            },
+            {
+              "type": "subheading",
+              "text": "4. Lifestyle Medicine and Personalised Healthcare"
+            },
+            {
+              "type": "text",
+              "text": "Lifestyle-related factors can influence nutritional health, physical function, metabolic regulation and psychological well-being."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand's professional approach emphasises personalised strategies involving:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Appropriate nutrition",
+                "Physical activity",
+                "Restorative sleep",
+                "Stress management",
+                "Therapeutic yoga",
+                "Healthy daily routines",
+                "Functional health improvement"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "5. Natural Therapeutics and Evidence-Based Naturopathy"
+            },
+            {
+              "type": "text",
+              "text": "His naturopathic background provides a foundation for evaluating natural therapeutic approaches relevant to individual healthcare needs."
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, the application of natural therapeutics is guided by scientific evidence, individual clinical requirements, safety considerations and potential interactions with prescribed medications."
+            },
+            {
+              "type": "subheading",
+              "text": "6. Quality-of-Life Improvement in Cancer Patients"
+            },
+            {
+              "type": "text",
+              "text": "An important objective of Dr. Vivek Chand's clinical approach is to help patients maintain the best possible quality of life throughout their healthcare journey."
+            },
+            {
+              "type": "text",
+              "text": "His professional focus extends beyond the physical manifestations of disease to include emotional health, nutritional status, functional independence and everyday well-being."
+            },
+            {
+              "type": "subheading",
+              "text": "7. Evidence-Based Healthcare Research"
+            },
+            {
+              "type": "text",
+              "text": "His experience as a Project Research Scientist has contributed to his appreciation of scientific methodology and the importance of measurable clinical outcomes."
+            },
+            {
+              "type": "text",
+              "text": "His professional philosophy emphasises continuous learning, scientific evaluation and the responsible application of emerging healthcare research."
+            }
+          ]
+        },
+        {
+          "heading": "Research-Oriented Oncology at Raghavan Naturopathy",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Raghavan Naturopathy's research direction encompasses several scientific disciplines relevant to oncology and chronic disease management."
+            },
+            {
+              "type": "text",
+              "text": "These include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cancer metabolism and metabolic medicine",
+                "Molecular and cellular biology",
+                "Mitochondrial biology",
+                "Natural product research",
+                "Naturopathic drug discovery",
+                "Nutritional biochemistry",
+                "Cellular stress and inflammatory pathways",
+                "Stem cell biology and regenerative research",
+                "Mind-body medicine",
+                "Clinical quality-of-life research"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand's academic and research background aligns with this multidisciplinary healthcare philosophy."
+            },
+            {
+              "type": "text",
+              "text": "The institution's research interests provide a framework for exploring emerging scientific developments and evaluating their potential relevance to naturopathic healthcare."
+            },
+            {
+              "type": "text",
+              "text": "Experimental findings are distinguished from clinically established cancer treatments."
+            }
+          ]
+        },
+        {
+          "heading": "Clinical Philosophy",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Understanding the Patient Beyond the Disease"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Vivek Chand's professional approach recognises that cancer affects multiple dimensions of an individual's life."
+            },
+            {
+              "type": "text",
+              "text": "Effective patient-centred healthcare requires attention not only to the disease but also to nutritional health, physical resilience, psychological well-being, family circumstances and functional independence."
+            },
+            {
+              "type": "text",
+              "text": "His clinical philosophy is founded on:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Personalised naturopathic assessment",
+                "Scientific understanding of health and disease",
+                "Research-informed clinical practice",
+                "Nutritional and metabolic health",
+                "Mind-body medicine",
+                "Compassionate patient care",
+                "Patient safety and ethical healthcare",
+                "Continuous professional development",
+                "Improvement in quality of life"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Why Consult Dr. Vivek Chand at Raghavan Naturopathy?",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Qualified naturopathic doctor with a BNYS degree from S-VYASA, Bengaluru",
+                "Specialised clinical internship in naturopathic oncology",
+                "Clinical mentorship under Dr. R. Nagarathna",
+                "Academic exposure to an internationally connected oncology research environment",
+                "Former Project Research Scientist in an ICMR-funded healthcare research project",
+                "Professional experience in naturopathic cancer care",
+                "Research-oriented clinical approach",
+                "Personalised nutritional and lifestyle guidance",
+                "Expertise in yoga and mind-body approaches",
+                "Commitment to patient well-being and quality-of-life improvement"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Who is Dr. Vivek Chand?",
+          "answer": "Dr. Vivek Chand is a BNYS-qualified naturopathic doctor and Naturopathic Oncology Consultant currently working at Raghavan Naturopathy."
+        },
+        {
+          "question": "Where did Dr. Vivek Chand complete his medical education?",
+          "answer": "He completed his Bachelor of Naturopathy and Yogic Sciences at Swami Vivekananda Yoga Anusandhana Samsthana (S-VYASA), Bengaluru."
+        },
+        {
+          "question": "Where did he receive his oncology training?",
+          "answer": "He underwent specialised clinical training during his undergraduate internship in the Oncology Department at S-VYASA under the mentorship of Dr. R. Nagarathna."
+        },
+        {
+          "question": "Does Dr. Vivek Chand have scientific research experience?",
+          "answer": "Yes. He previously served as a Project Research Scientist in an ICMR-funded yoga-based cardiac rehabilitation research project in association with CCDC, Delhi."
+        },
+        {
+          "question": "What are his primary areas of professional focus?",
+          "answer": "His professional interests include naturopathic oncology, cancer nutrition, mind-body medicine, lifestyle interventions, evidence-based healthcare research and quality-of-life improvement."
+        },
+        {
+          "question": "Where can I consult Dr. Vivek Chand?",
+          "answer": "Dr. Vivek Chand is currently available for naturopathic oncology consultations at Raghavan Naturopathy."
+        }
+      ],
+      "cta": {
+        "heading": "Book a Consultation with Dr. Vivek Chand",
+        "text": "Individuals seeking professional guidance in naturopathic oncology, cancer-related nutritional management, lifestyle medicine and mind-body healthcare can consult Dr. Vivek Chand at Raghavan Naturopathy."
+      },
+      "note": "Naturopathic oncology consultations should be coordinated with the patient's treating medical oncology team. Naturopathic interventions, nutritional therapies and yoga should not replace medically indicated cancer treatment."
+    },
+    {
+      "slug": "new-doctor",
+      "published": false,
+      "profileHref": "",
+      "founder": false,
+      "name": "",
+      "credentials": "",
+      "role": "",
+      "clinic": "",
+      "photo": "",
+      "summary": "",
+      "bio": [],
+      "qualifications": [],
+      "experience": [],
+      "interests": [],
+      "languages": [],
+      "timings": [],
+      "registration": "",
+      "facts": [],
+      "sections": [],
+      "faq": [],
+      "cta": {
+        "heading": "",
+        "text": ""
+      },
+      "note": ""
+    }
+  ]
+}

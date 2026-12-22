@@ -45,10 +45,13 @@ const { homeHref, logoSrc, logoDarkSrc, brandName, mainNav, diseaseNav, research
 const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const here = slash(Astro.url.pathname);
 const isActive = (href: string) => slash(href) === here;
+// A section's own pages count too: "Our Doctors" stays marked on /doctors/<name>/.
+const inSection = (href: string) => isActive(href) || (slash(href).endsWith('/doctors/') && here.startsWith(slash(href)));
 const diseaseActive = diseaseNav.some((d) => isActive(d.href));
 
+// From 1024px the labels stay on one line ("Our Research", "Our Doctors"); narrower, they may wrap so the menu fits.
 const linkClass = (active: boolean) =>
-  `inline-flex items-center gap-1 border-b-2 pt-[6px] pb-1 text-sm font-medium leading-tight no-underline transition-colors ${
+  `inline-flex items-center gap-1 border-b-2 pt-[6px] pb-1 text-sm font-medium leading-tight no-underline transition-colors lg:whitespace-nowrap ${
     active ? 'border-navy text-navy' : 'border-transparent text-body hover:border-navy/40 hover:text-navy'
   }`;
 const callButtonClass =
@@ -161,7 +164,7 @@ const languageClass =
       </div>
 
       {mainNav.slice(1).map((item) => (
-        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class={`${linkClass(isActive(item.href))} py-2.5 md:py-1`}>
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class={`${linkClass(inSection(item.href))} py-2.5 md:py-1`}>
           {item.label}
         </a>
       ))}

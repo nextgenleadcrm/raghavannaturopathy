@@ -1,0 +1,15 @@
+---
+// Main URL /doctors/, in this site's language (src/i18n/site.json). The body is in src/views/DoctorsView.astro.
+// Doctors and text: src/content/<lang>/pages/doctors.json. Built only once that file is approved
+// ("_translation.status"); until then the menu, footer, home strip and disease-page boxes leave it out too.
+// A rest route, because a plain index.astro would always be built.
+import DoctorsView from '../../views/DoctorsView.astro';
+import { siteLang } from '../../i18n';
+import { doctorsPage } from '../../lib/doctors';
+
+export function getStaticPaths() {
+  return doctorsPage(siteLang) ? [{ params: { list: undefined } }] : [];
+}
+---
+
+<DoctorsView lang={siteLang} />

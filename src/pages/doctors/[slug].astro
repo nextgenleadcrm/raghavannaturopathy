@@ -1,0 +1,16 @@
+---
+// One page per published doctor, /doctors/<slug>/, from src/content/<lang>/pages/doctors.json.
+// A doctor with "profileHref" (the founder: /about/) gets no page here; the card links there instead.
+// The body is in src/views/DoctorView.astro.
+import DoctorView from '../../views/DoctorView.astro';
+import { siteLang } from '../../i18n';
+import { profileDoctors, type Doctor } from '../../lib/doctors';
+
+export function getStaticPaths() {
+  return profileDoctors(siteLang).map((doctor) => ({ params: { slug: doctor.slug }, props: { doctor } }));
+}
+
+const { doctor } = Astro.props as { doctor: Doctor };
+---
+
+<DoctorView lang={siteLang} doctor={doctor} />

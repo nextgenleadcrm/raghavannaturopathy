@@ -1,0 +1,250 @@
+---
+// One doctor's profile page (/doctors/<slug>/), in any language. Main URL: src/pages/doctors/[slug].astro.
+// Data: the doctor's entry in src/content/<lang>/pages/doctors.json (src/lib/doctors.ts).
+// Each part shows only when the doctor's entry has it. A long profile ("sections", "faq") gets an
+// "On this page" list in the side column, which stays in view on wide screens.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import MidCta from '../components/MidCta.astro';
+import TickList from '../components/TickList.astro';
+import DisclaimerCard from '../components/DisclaimerCard.astro';
+import { rich } from '../lib/rich';
+import { icon } from '../lib/icons';
+import { callLink, waLink } from '../lib/contact';
+import { t, type Lang } from '../i18n';
+import { getContent, pageUrl } from '../i18n/pages';
+import { doctorsPage, initials, sectionId, type Doctor } from '../lib/doctors';
+
+interface Props {
+  lang: Lang;
+  doctor: Doctor;
+}
+const { lang, doctor: d } = Astro.props;
+const { labels } = doctorsPage(lang);
+const { bookingLabel } = getContent(lang, 'settings');
+const path = `/doctors/${d.slug}/`;
+const title = [d.name, d.credentials].filter(Boolean).join(', ');
+const description = d.summary || d.bio?.[0] || '';
+const message = labels.whatsappMessage?.replace('{name}', d.name);
+
+// Clinic, timings, languages and registration, in the side card.
+const facts = [
+  { label: labels.clinic, items: d.clinic ? [d.clinic] : [], icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/>' },
+  { label: labels.timings, items: d.timings ?? [], icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  { label: labels.languages, items: d.languages?.length ? [d.languages.join(', ')] : [], icon: '<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-7 9"/><path d="m13 21 4-9 4 9M14.5 18h5"/>' },
+  { label: labels.registration, items: d.registration ? [d.registration] : [], icon: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' },
+  ...(d.facts ?? []).map((f) => ({ label: f.label, items: f.value ? [f.value] : [], icon: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>' })),
+].filter((f) => f.label && f.items.length);
+
+const sections = (d.sections ?? []).filter((s) => s.heading && s.blocks?.length);
+const faq = (d.faq ?? []).filter((q) => q.question && q.answer);
+const toc = [
+  ...sections.map((s) => ({ id: sectionId(s.heading), label: s.heading })),
+  ...(faq.length ? [{ id: 'faq', label: labels.faq }] : []),
+];
+const hasSide = facts.length > 0 || toc.length > 2;
+
+const lists = [
+  { label: labels.experience, items: d.experience ?? [] },
+  { label: labels.qualifications, items: d.qualifications ?? [] },
+].filter((l) => l.items.length);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Physician',
+    name: d.name,
+    ...(description ? { description } : {}),
+    ...(d.photo ? { image: new URL(d.photo, Astro.site).href } : {}),
+    url: new URL(pageUrl(lang, path), Astro.site).href,
+  },
+  ...(faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+      }]
+    : []),
+];
+const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
+---
+
+<BaseLayout lang={lang} path={path} title={title} description={description} image={d.photo} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-sky via-mist to-white px-6 py-10 max-md:px-4 max-md:py-7">
+    <div class="pointer-events-none absolute inset-0 opacity-60" style="background-image: radial-gradient(rgba(46,49,146,0.09) 1px, transparent 1px); background-size: 22px 22px;" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-[1180px] grid-cols-[260px_1fr] items-center gap-10 max-md:grid-cols-1 max-md:gap-6">
+      {d.photo ? (
+        <Img src={d.photo} alt={d.name} sizes="(min-width: 768px) 260px, 70vw" loading="eager" class="aspect-[4/5] w-full rounded-2xl object-cover object-top shadow-[0_24px_50px_-24px_rgba(31,33,112,0.5)] ring-4 ring-white max-md:mx-auto max-md:w-[70%]" />
+      ) : (
+        <span class="flex aspect-[4/5] w-full items-center justify-center rounded-2xl bg-sky text-7xl font-extrabold text-navy/30 ring-4 ring-white max-md:mx-auto max-md:w-[70%]" aria-hidden="true">{initials(d.name)}</span>
+      )}
+      <div>
+        <a href={pageUrl(lang, '/doctors/')} class="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy no-underline hover:underline">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          {labels.allDoctors}
+        </a>
+        <h1 class="t-display mb-2 text-title">{d.name}</h1>
+        {d.credentials && <p class="mb-2 inline-block rounded-md bg-navy px-2.5 py-1 text-[13px] font-bold tracking-wide text-white">{d.credentials}</p>}
+        {d.role && <p class="t-lead font-semibold text-navy">{d.role}</p>}
+        {d.summary && <p class="t-body mt-2 max-w-[620px] text-body">{d.summary}</p>}
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={waLink(message)} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded bg-navy px-5 py-2.5 text-sm font-bold text-white no-underline shadow-sm transition hover:-translate-y-px hover:bg-navy-hover">{bookingLabel}</a>
+          <a href={callLink} class="inline-flex items-center rounded border border-navy bg-white/70 px-5 py-2.5 text-sm font-bold text-navy no-underline hover:bg-surface">{t(lang, 'common.call')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
+    <div class={`grid gap-10 max-lg:grid-cols-1 ${hasSide ? 'grid-cols-[minmax(0,1fr)_320px]' : 'grid-cols-1'}`}>
+      <div class="min-w-0 space-y-10">
+        {d.bio?.length ? (
+          <section>
+            <h2 class="t-h2 mb-2 text-title">{labels.about}</h2>
+            <div class="mb-4 h-1 w-14 rounded bg-navy"></div>
+            <div class="space-y-4">{d.bio.map((p) => <p class="t-body text-body">{p}</p>)}</div>
+          </section>
+        ) : null}
+
+        {lists.length ? (
+          <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
+            {lists.map((l) => (
+              <section class="rounded-xl border border-gray-200 bg-surface p-5 shadow-sm">
+                <h2 class="t-h3 mb-3 text-navy">{l.label}</h2>
+                <ul class="space-y-2">
+                  {l.items.map((item) => (
+                    <li class="flex gap-2.5 text-[14.5px] leading-snug text-body">
+                      <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : null}
+
+        {d.interests?.length ? (
+          <section class="rounded-xl bg-surface-alt px-6 py-5">
+            <h2 class="t-h3 mb-4 text-title">{labels.interests}</h2>
+            <ul class="flex flex-wrap gap-2.5">
+              {d.interests.map((item) => (
+                <li>
+                  {item.href ? (
+                    <a href={pageUrl(lang, item.href)} class="inline-flex items-center gap-1.5 rounded-full border border-navy/20 bg-surface px-3.5 py-1.5 text-[13.5px] font-semibold text-navy no-underline transition hover:border-navy hover:bg-navy hover:text-white">
+                      {item.title}
+                      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                  ) : (
+                    <span class="inline-flex items-center rounded-full border border-gray-200 bg-surface px-3.5 py-1.5 text-[13.5px] font-semibold text-body">{item.title}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {sections.map((s) => (
+          <section id={sectionId(s.heading)} class="scroll-mt-24">
+            <h2 class="t-h2 mb-2 text-title">{s.heading}</h2>
+            <div class="mb-5 h-1 w-14 rounded bg-navy"></div>
+            <div class="space-y-4">
+              {s.blocks.map((b) =>
+                b.type === 'subheading' ? (
+                  <h3 class="t-h3 pt-2 text-navy">{b.text}</h3>
+                ) : b.type === 'list' ? (
+                  <TickList items={b.items} variant="compact" cols={b.items.length > 5} />
+                ) : b.type === 'table' ? (
+                  <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+                    <table class="w-full border-collapse text-left text-[15px] text-body">
+                      <thead>
+                        <tr class="bg-navy">{b.headers.map((h) => <th class="px-4 py-3 font-bold text-white">{h}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {b.rows.map((r) => (
+                          <tr class="border-t border-line align-top even:bg-surface-alt/60">
+                            {r.cells.map((c, ci) => <td class={`px-4 py-2.5 ${ci === 0 ? 'font-semibold text-title' : ''}`} set:html={rich(c)} />)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p class="t-body text-body" set:html={rich(b.text)} />
+                ),
+              )}
+            </div>
+          </section>
+        ))}
+
+        {faq.length ? (
+          <section id="faq" class="scroll-mt-24">
+            <h2 class="t-h2 mb-2 text-title">{labels.faq}</h2>
+            <div class="mb-5 h-1 w-14 rounded bg-navy"></div>
+            <div class="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-surface shadow-sm">
+              {faq.map((q) => (
+                <details class="faq group" name="faq">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-[16px] font-bold text-title hover:bg-surface-alt max-md:px-5">
+                    <span>{q.question}</span>
+                    <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-alt text-navy transition group-open:rotate-180 group-open:bg-navy group-open:text-white">
+                      <svg width="16" height="16" set:html={icon('chevron')} {...svgAttrs} stroke-width="2.5" />
+                    </span>
+                  </summary>
+                  <p class="t-body px-6 pb-5 text-body max-md:px-5" set:html={rich(q.answer)} />
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {d.note && <DisclaimerCard label={labels.note} paragraphs={[d.note]} />}
+      </div>
+
+      {hasSide ? (
+        <div class="flex flex-col gap-6 max-lg:order-first">
+      {facts.length ? (
+        <aside class="rounded-xl border border-gray-200 bg-surface p-5 shadow-sm">
+          <dl class="flex flex-col gap-4">
+            {facts.map((f) => (
+              <div class="flex items-start gap-3">
+                <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sky text-navy">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={f.icon} />
+                </span>
+                <div>
+                  <dt class="text-[11px] font-bold uppercase tracking-[0.1em] text-navy/70">{f.label}</dt>
+                  {f.items.map((item) => <dd class="text-[14px] font-semibold leading-snug text-title">{item}</dd>)}
+                </div>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      ) : null}
+      {toc.length > 2 ? (
+        <nav aria-label={labels.onThisPage} class="rounded-xl bg-surface-alt p-5 max-lg:hidden lg:sticky lg:top-24">
+          <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-navy/70">{labels.onThisPage}</p>
+          <ol class="space-y-1">
+            {toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`} class="block rounded-md px-2.5 py-1.5 text-[13.5px] font-semibold leading-snug text-body no-underline hover:bg-surface hover:text-navy">{item.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      ) : null}
+        </div>
+      ) : null}
+    </div>
+
+    <div class="mt-10">
+      <MidCta lang={lang} message={message} heading={d.cta?.heading} text={d.cta?.text} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* FAQ: hide the default disclosure triangle (a chevron is drawn instead). */
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

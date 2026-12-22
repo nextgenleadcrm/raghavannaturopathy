@@ -8,7 +8,7 @@ import { url } from '../lib/url';
 // review (docs/plan/01-migration-plan.md).
 import { site, diseaseNav, footerLinks, socialLinks, directionsHref } from '../config/site';
 import { t, type Lang } from '../i18n';
-import { getContent, pageUrl } from '../i18n/pages';
+import { getContent, isLive, pageUrl } from '../i18n/pages';
 import PhoneList from './PhoneList.astro';
 
 interface Props {
@@ -100,7 +100,7 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
     <nav aria-label={t(lang, 'footer.footerNavLabel')}>
       <h3 class={headingClass}>{t(lang, 'footer.linksHeading')}</h3>
       <ul class="space-y-1.5">
-        {footerLinks.map((l) => (
+        {footerLinks.filter((l) => isLive(l.href)).map((l) => (
           <li><a href={pageUrl(lang, l.href)} class={linkClass}>{t(lang, `nav.${l.key}`)}</a></li>
         ))}
       </ul>

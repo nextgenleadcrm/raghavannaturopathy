@@ -28,6 +28,8 @@
 //                          sub-heading across the grid; an incomplete last row is centred; "below" paragraphs
 //                          as a note under the cards
 //   section tone "navy"    the section on a navy band
+import DoctorCard from './DoctorCard.astro';
+import { doctorsFor, doctorsPage } from '../lib/doctors';
 import { url } from '../lib/url';
 import { rich } from '../lib/rich';
 import { icon } from '../lib/icons';
@@ -84,8 +86,12 @@ interface Props {
     sections: Section[];
     consultation: { heading: string; intro: string };
   };
+  // The page's path ("/kidney/"): doctors who list it among their interests show above the booking box.
+  path?: string;
 }
-const { lang, data: d } = Astro.props;
+const { lang, data: d, path } = Astro.props;
+const doctorsText = doctorsPage(lang);
+const pageDoctors = path ? doctorsFor(lang, path) : [];
 const { bookingLabel } = getContent(lang, 'settings');
 
 // Message prefilled in WhatsApp so the clinic knows which page the visitor came from.
@@ -632,6 +638,14 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
               <p class="t-body text-body" set:html={rich(p)} />
             </div>
           ))}
+        </div>
+      </div>
+    )}
+    {doctorsText && pageDoctors.length > 0 && (
+      <div class={`rounded-xl border border-sky bg-surface-alt p-6 max-md:p-5 ${closing ? 'mt-10' : ''}`}>
+        <h2 class="t-h3 mb-4 text-title">{doctorsText.labels.diseaseHeading}</h2>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3 max-sm:grid-cols-1">
+          {pageDoctors.map((doc) => <DoctorCard lang={lang} doctor={doc} labels={doctorsText.labels} variant="compact" />)}
         </div>
       </div>
     )}

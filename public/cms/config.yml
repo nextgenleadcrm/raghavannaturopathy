@@ -1,7 +1,8 @@
 # Decap CMS configuration for /cms.
 # The English site (docs/plan/12-hindi-site-split.md): the Hindi text and its CMS entries moved to the
-# Hindi site (raghavannaturopathy-in). The English text has no CMS entries yet (plan 12, D2), so only the
-# shared phone numbers and WhatsApp link are edited here. Change them on the Hindi site too.
+# Hindi site (raghavannaturopathy-in). The English text has no CMS entries yet (plan 12, D2), except the
+# doctors (Our Doctors page). The shared phone numbers and WhatsApp link are edited here too; change them on
+# the Hindi site as well.
 # Editing a field commits the change to the GitHub repo; Cloudflare Pages then rebuilds the site.
 # Login needs a GitHub OAuth app and an auth endpoint (see docs/plan/01-migration-plan.md, Phase 4).
 # Until then, set base_url to the deployed site and auth_endpoint to the OAuth route.
@@ -31,3 +32,134 @@ collections:
           - { label: "Purnia clinic phone numbers (one per line, no +91)", name: purniaPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
           - { label: "Patna Google Maps place id (optional)", name: patnaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
           - { label: "Purnia Google Maps place id (optional)", name: purniaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
+
+  - name: doctors
+    label: "Doctors"
+    description: "The Our Doctors page (/doctors/), each doctor's profile page, the Meet our doctors strip on the home page and the Doctors for this condition box on disease pages."
+    files:
+      - name: doctors
+        label: "Doctors (English site)"
+        file: src/content/en/pages/doctors.json
+        fields:
+          - { label: "Translation record", name: _translation, widget: hidden }
+          - label: "Page title and description (search results)"
+            name: meta
+            widget: object
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: description, widget: text }
+          - label: "Top of the Our Doctors page"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Small label", name: eyebrow, widget: string }
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Text", name: text, widget: text }
+          - label: "Meet our doctors strip on the home page"
+            name: home
+            widget: object
+            fields:
+              - { label: "Small label", name: eyebrow, widget: string }
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Text", name: text, widget: text }
+              - { label: "Button text", name: linkLabel, widget: string }
+          - label: "Labels"
+            name: labels
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Founder badge", name: founder, widget: string }
+              - { label: "View profile link", name: viewProfile, widget: string }
+              - { label: "Back to all doctors link", name: allDoctors, widget: string }
+              - { label: "About heading", name: about, widget: string }
+              - { label: "Qualifications heading", name: qualifications, widget: string }
+              - { label: "Experience heading", name: experience, widget: string }
+              - { label: "Special interests heading", name: interests, widget: string }
+              - { label: "Languages label", name: languages, widget: string }
+              - { label: "Clinic label", name: clinic, widget: string }
+              - { label: "OPD timings label", name: timings, widget: string }
+              - { label: "Registration label", name: registration, widget: string }
+              - { label: "Disease page box heading", name: diseaseHeading, widget: string }
+              - { label: "WhatsApp message ({name} is replaced by the doctor's name)", name: whatsappMessage, widget: string }
+              - { label: "On this page label", name: onThisPage, widget: string }
+              - { label: "FAQ heading", name: faq, widget: string }
+              - { label: "Medical note label", name: note, widget: string }
+          - label: "Doctors"
+            name: doctors
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "In the order they show on the site. A doctor shows only when Published is on."
+            fields:
+              - { label: "Published", name: published, widget: boolean, default: false, hint: "Turn on when the details are complete and approved." }
+              - { label: "Address name", name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "Small letters, numbers and dashes only"], hint: "The profile's address: dr-firstname-lastname gives /doctors/dr-firstname-lastname/. Do not change it once published." }
+              - { label: "Profile page link (optional)", name: profileHref, widget: string, required: false, hint: "Leave empty to make a profile page. The founder's card links to /about/." }
+              - { label: "Founder", name: founder, widget: boolean, default: false, required: false }
+              - { label: "Name", name: name, widget: string, hint: "As it should appear, for example Dr. Firstname Lastname" }
+              - { label: "Qualifications (short)", name: credentials, widget: string, required: false, hint: "For example MBBS, MD" }
+              - { label: "Role", name: role, widget: string, required: false }
+              - { label: "Clinic", name: clinic, widget: string, required: false, hint: "Patna, Purnia, or both" }
+              - { label: "Photo", name: photo, widget: image, required: false, hint: "A real photo used with the doctor's consent. Portrait (4:5), at least 640 px wide." }
+              - { label: "Short summary (card)", name: summary, widget: text, required: false, hint: "One or two lines" }
+              - { label: "About (paragraphs)", name: bio, widget: list, required: false, field: { label: "Paragraph", name: item, widget: text } }
+              - { label: "Qualifications and training", name: qualifications, widget: list, required: false, field: { label: "Qualifications and training", name: item, widget: string }, hint: "One per line, for example MD (Medicine), institution, year" }
+              - { label: "Experience", name: experience, widget: list, required: false, field: { label: "Experience", name: item, widget: string }, hint: "One per line" }
+              - label: "Special interests"
+                name: interests
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                hint: "The doctor also shows on each disease page chosen here."
+                fields:
+                  - { label: "Interest", name: title, widget: string }
+                  - { label: "Disease page (optional)", name: href, widget: select, required: false, options: [{ label: "Endocrinology / diabetes", value: "/diabetes/" }, { label: "Nephrology / kidney", value: "/kidney/" }, { label: "Oncology / cancer", value: "/cancer/" }, { label: "Sexology", value: "/sexology/" }, { label: "Rheumatology & Immunology", value: "/autoimmune-diseases/" }, { label: "Cardiology / heart", value: "/heart-diseases/" }, { label: "Neurology", value: "/neurology/" }, { label: "Gastroenterology & Hepatology", value: "/digestive/" }] }
+              - { label: "Languages", name: languages, widget: list, required: false, field: { label: "Languages", name: item, widget: string }, hint: "For example English, Hindi" }
+              - { label: "OPD days and timings", name: timings, widget: list, required: false, field: { label: "OPD days and timings", name: item, widget: string }, hint: "One per line, for example Mon to Sat, 10 am to 2 pm (Patna)" }
+              - { label: "Registration no. (optional)", name: registration, widget: string, required: false, hint: "Medical council registration, if the doctor wants it shown" }
+              - label: "At a glance (side card)"
+                name: facts
+                widget: list
+                required: false
+                summary: "{{fields.label}}: {{fields.value}}"
+                hint: "Extra lines for the side card, for example Designation, Education"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Value", name: value, widget: string }
+              - label: "Profile sections"
+                name: sections
+                widget: list
+                required: false
+                summary: "{{fields.heading}}"
+                hint: "The longer profile, in order. Each section is listed under On this page."
+                fields:
+                  - { label: "Heading", name: heading, widget: string }
+                  - label: "Content"
+                    name: blocks
+                    widget: list
+                    typeKey: type
+                    types:
+                      - { label: "Paragraph", name: text, widget: object, fields: [{ label: "Text", name: text, widget: text }] }
+                      - { label: "Small heading", name: subheading, widget: object, fields: [{ label: "Text", name: text, widget: string }] }
+                      - { label: "Tick list", name: list, widget: object, fields: [{ label: "Items", name: items, widget: list, field: { label: "Item", name: item, widget: string } }] }
+                      - label: "Table"
+                        name: table
+                        widget: object
+                        fields:
+                          - { label: "Column headings", name: headers, widget: list, field: { label: "Heading", name: item, widget: string } }
+                          - { label: "Rows", name: rows, widget: list, fields: [{ label: "Cells (in column order)", name: cells, widget: list, field: { label: "Cell", name: item, widget: string } }] }
+              - label: "Frequently asked questions"
+                name: faq
+                widget: list
+                required: false
+                summary: "{{fields.question}}"
+                fields:
+                  - { label: "Question", name: question, widget: string }
+                  - { label: "Answer", name: answer, widget: text }
+              - label: "Booking card at the end"
+                name: cta
+                widget: object
+                required: false
+                hint: "Leave empty for the site's usual text"
+                fields:
+                  - { label: "Heading", name: heading, widget: string, required: false }
+                  - { label: "Text", name: text, widget: text, required: false }
+              - { label: "Medical note", name: note, widget: text, required: false, hint: "Shown in a disclaimer card at the end of the profile" }

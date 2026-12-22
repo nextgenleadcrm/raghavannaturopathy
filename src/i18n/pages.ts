@@ -13,7 +13,7 @@ import site from './site.json';
 
 const onlyIn = site.onlyIn as Record<string, Lang[] | undefined>;
 
-export type View = 'home' | 'about' | 'contact' | 'privacy' | 'disclaimer' | 'disease';
+export type View = 'home' | 'about' | 'contact' | 'privacy' | 'disclaimer' | 'disease' | 'doctors';
 
 export interface Page {
   path: string;
@@ -27,6 +27,8 @@ export const pages: Page[] = [
   { path: '/contact/', content: 'pages/contact', view: 'contact' },
   { path: '/privacy-policy/', content: 'pages/privacy', view: 'privacy' },
   { path: '/medical-disclaimer/', content: 'pages/disclaimer', view: 'disclaimer' },
+  // Our Doctors list. Each doctor's profile, /doctors/<slug>/, comes from the same file (src/lib/doctors.ts).
+  { path: '/doctors/', content: 'pages/doctors', view: 'doctors' },
   { path: '/kidney/', content: 'diseases/kidney', view: 'disease' },
   { path: '/diabetes/', content: 'diseases/diabetes', view: 'disease' },
   { path: '/liver/', content: 'diseases/liver', view: 'disease' },
@@ -81,6 +83,10 @@ export function publishedLangs(path: string): Lang[] {
     lang === siteLang ? isPublished(lang, page.content) : (onlyIn[path] ?? langs).includes(lang),
   );
 }
+
+// True when a page is live in some language (a page not in the list counts as live). Menu links to a page
+// that is live nowhere yet (for example a draft) are left out.
+export const isLive = (path: string): boolean => !pageAt(path) || publishedLangs(path).length > 0;
 
 // True when this site has the page (its file in this site's language is published).
 export const onThisSite = (path: string): boolean => publishedLangs(path).includes(siteLang);

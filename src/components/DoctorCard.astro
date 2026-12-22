@@ -1,0 +1,70 @@
+---
+// One doctor's card, linking to the doctor's profile (src/lib/doctors.ts).
+// "full" (Our Doctors page, home page): photo on top, name, role, summary and up to three interests.
+// "compact" (disease pages): small round photo beside the name and role.
+// The whole card is clickable: the link's ::after covers the card.
+import Img from './Img.astro';
+import type { Lang } from '../i18n';
+import { doctorHref, initials, type Doctor } from '../lib/doctors';
+
+interface Props {
+  lang: Lang;
+  doctor: Doctor;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  labels: any;
+  variant?: 'full' | 'compact';
+  // Heading level of the doctor's name, to fit the page's outline.
+  as?: 'h2' | 'h3';
+}
+const { lang, doctor: d, labels, variant = 'full', as: Name = 'h3' } = Astro.props;
+const href = doctorHref(lang, d);
+const focus = 'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy';
+const arrow = '<path d="M5 12h14M13 6l6 6-6 6" />';
+---
+
+{variant === 'compact' ? (
+  <article class={`group relative flex items-center gap-4 rounded-xl border border-gray-200 bg-surface p-4 shadow-sm transition hover:border-navy/30 hover:shadow-md ${focus}`}>
+    {d.photo ? (
+      <Img src={d.photo} alt="" sizes="64px" class="size-16 shrink-0 rounded-full object-cover object-top ring-2 ring-sky" />
+    ) : (
+      <span class="flex size-16 shrink-0 items-center justify-center rounded-full bg-sky text-lg font-extrabold text-navy" aria-hidden="true">{initials(d.name)}</span>
+    )}
+    <div class="min-w-0">
+      <Name class="text-[16px] font-bold leading-snug text-title">
+        <a href={href} class="text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:text-navy">{d.name}</a>
+      </Name>
+      {d.credentials && <p class="text-[13px] font-semibold text-navy">{d.credentials}</p>}
+      {d.role && <p class="text-[13px] leading-snug text-muted">{d.role}</p>}
+    </div>
+    <svg class="ml-auto size-4 shrink-0 text-navy/50 transition group-hover:translate-x-0.5 group-hover:text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />
+  </article>
+) : (
+  <article class={`group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(31,33,112,0.45)] ${focus}`}>
+    <div class="relative aspect-[4/5] overflow-hidden bg-gradient-to-br from-sky to-mist">
+      {d.photo ? (
+        <Img src={d.photo} alt={d.name} sizes="(min-width: 640px) 320px, 100vw" class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+      ) : (
+        <span class="flex size-full items-center justify-center text-6xl font-extrabold text-navy/30" aria-hidden="true">{initials(d.name)}</span>
+      )}
+      {d.founder && (
+        <span class="absolute left-3 top-3 rounded-full bg-navy px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-sm">{labels.founder}</span>
+      )}
+    </div>
+    <div class="flex flex-1 flex-col p-5">
+      <Name class="t-h3 text-title group-hover:text-navy">{d.name}</Name>
+      {d.credentials && <p class="mt-1 text-[13px] font-bold tracking-wide text-navy">{d.credentials}</p>}
+      {d.role && <p class="mt-1 text-[13.5px] leading-snug text-muted">{d.role}</p>}
+      {d.clinic && <p class="mt-1 text-[13px] text-muted">{labels.clinic}: {d.clinic}</p>}
+      {d.summary && <p class="mt-3 text-[14.5px] leading-relaxed text-body">{d.summary}</p>}
+      {d.interests?.length ? (
+        <ul class="mt-3 flex flex-wrap gap-1.5">
+          {d.interests.slice(0, 3).map((i) => <li class="rounded-full bg-surface-alt px-2.5 py-1 text-[12px] font-semibold text-navy">{i.title}</li>)}
+        </ul>
+      ) : null}
+      <a href={href} class="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 text-sm font-semibold text-navy no-underline outline-none group-hover:underline after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+        {labels.viewProfile}
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />
+      </a>
+    </div>
+  </article>
+)}

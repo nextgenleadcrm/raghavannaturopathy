@@ -23,6 +23,8 @@
       "heading": "Natural Product Research – Where Traditional Knowledge Meets Modern Science",
       "navLabel": "Natural product research",
       "layout": "split",
+      "panel": "left",
+      "figuresIn": "text",
       "paragraphs": [
         "Natural product research involves the systematic investigation of biologically active substances obtained from plants, microorganisms, fungi, foods and other natural sources.",
         "Many important discoveries in modern pharmacology originated from natural compounds. These discoveries demonstrate the enormous scientific potential of nature when explored through appropriate experimental methods.",
@@ -48,6 +50,13 @@
           "paragraphs": [
             "By connecting traditional naturopathic knowledge with contemporary scientific methodologies, we aim to encourage the responsible development of natural healthcare products."
           ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "/images/drug-discovery-banner.webp",
+          "alt": "Naturopathic drug discovery and natural product research: from nature to new therapeutic solutions",
+          "fit": "whole"
         }
       ]
     },

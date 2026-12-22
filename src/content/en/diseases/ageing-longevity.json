@@ -23,6 +23,13 @@
       "heading": "Naturopathy – A Historical Foundation for Healthy Ageing",
       "navLabel": "Historical foundation",
       "layout": "split",
+      "figures": [
+        {
+          "src": "/images/ageing-longevity-banner.webp",
+          "alt": "Ageing biology and longevity research at Raghavan Naturopathy: cellular health, mitochondrial health, autophagy, senescence research and healthy ageing",
+          "fit": "whole"
+        }
+      ],
       "paragraphs": [
         "Long before longevity medicine emerged as a specialised scientific discipline, naturopathy emphasised many of the fundamental principles now being investigated by modern ageing researchers.",
         "Traditional naturopathic medicine has historically focused on disease prevention, natural nutrition, physical activity, adequate rest, fasting, psychological well-being and the preservation of the body's physiological functions.",

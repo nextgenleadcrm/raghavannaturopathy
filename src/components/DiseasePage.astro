@@ -70,6 +70,8 @@ interface Section {
   subsections?: Sub[];
   below?: Sub[];
   layout?: 'split' | 'grid';
+  panel?: 'left' | 'right';
+  figuresIn?: 'panel' | 'text';
   tone?: 'navy';
 }
 interface Props {
@@ -175,7 +177,7 @@ const splitParts = (s: Section) => {
   const asideH =
     panels.reduce((n, p) => n + 96 + (twoAcross(p.items) ? Math.ceil(p.items.length / 2) : p.items.length) * 40, 0) +
     (s.table ? 56 + s.table.rows.length * 58 : 0) +
-    (s.figures?.length ?? 0) * 320;
+    (s.figuresIn === 'text' ? 0 : (s.figures?.length ?? 0)) * 320;
   // Little text beside a long list or table: stack them instead, the list spread over columns, or the table
   // full width (a two-column table in two halves side by side), below the text.
   const lone = s.table ? !panels.length : panels.length === 1;
@@ -203,8 +205,8 @@ const gridPlan = (cs: { head: Sub; parts: Sub[] }[]) => {
     cls: intro && k === 0 ? (introFull ? 'w-full' : 'w-full lg:w-[calc((100%_-_2rem)*2/3_+_1rem)]') : width,
   }));
 };
-// The panel side alternates: right, left, right…
-const splitSide = new Map(d.sections.filter((s) => s.layout === 'split').map((s, k) => [s.id, k % 2 ? 'left' : 'right']));
+// The panel side alternates: right, left, right… A section may set "panel" to fix its side instead.
+const splitSide = new Map(d.sections.filter((s) => s.layout === 'split').map((s, k) => [s.id, s.panel ?? (k % 2 ? 'left' : 'right')]));
 
 // Grid layout: an intro card is the first card when its text ends with ":" and it has no list.
 const isIntroCard = (c: { parts: Sub[] }) =>
@@ -291,6 +293,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   // Sections with an image: text on the left, images on the right (md and up). Stacks on mobile.
   // On the built site a figure without a photo is left out, so it does not hold a side column open.
   const figs = (s.figures ?? []).filter((f) => f.src || f.video || !import.meta.env.PROD);
+  // Split sections: figures go in the panel (default) or under the text column ("figuresIn": "text").
+  const textFigs = s.layout === 'split' && s.figuresIn === 'text' ? figs : [];
+  const panelFigs = textFigs.length ? [] : figs;
   const hasSide = !!(figs.length || s.image);
   const paras = s.paragraphs ?? [];
   const items = s.items ?? [];
@@ -408,14 +413,24 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
                 </>
               ) : one(tbl.rows);
             })()}
-            {figs.length > 0 && <Figures lang={lang} items={figs} stack />}
+            {panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} stack />}
           </div>
-          {split.notes.length > 0 && (
-            <div class={`flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy ${split.stack
-              ? (split.flow.length ? 'lg:col-start-2 lg:row-start-1' : 'lg:col-span-2 lg:row-start-1')
-              : `md:row-start-2 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}`}>
+          {split.stack && split.notes.length > 0 && (
+            <div class={`flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy ${split.flow.length ? 'lg:col-start-2 lg:row-start-1' : 'lg:col-span-2 lg:row-start-1'}`}>
               <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
               <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+            </div>
+          )}
+          {/* Beside the text: the note, then the figures set under the text, in one column so the row follows the text. */}
+          {!split.stack && (split.notes.length > 0 || textFigs.length > 0) && (
+            <div class={`grid gap-6 md:row-start-2 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}>
+              {split.notes.length > 0 && (
+                <div class="flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy">
+                  <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
+                  <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+                </div>
+              )}
+              {textFigs.length > 0 && <Figures lang={lang} items={textFigs} stack />}
             </div>
           )}
         </div>

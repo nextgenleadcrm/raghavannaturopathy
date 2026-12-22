@@ -24,6 +24,13 @@
       "paragraphs": [
         "Rheumatoid arthritis (RA) is a chronic autoimmune inflammatory disorder in which the body's immune system mistakenly attacks healthy joint tissues. Unlike osteoarthritis, which primarily involves degenerative changes, rheumatoid arthritis is associated with immune-mediated inflammation.",
         "Without appropriate management, rheumatoid arthritis can lead to permanent joint damage, deformities, reduced mobility and systemic health complications."
+      ],
+      "figures": [
+        {
+          "src": "/images/rheumatoid-arthritis-banner.webp",
+          "alt": "Rheumatoid arthritis treatment at Raghavan Naturopathy: a natural approach to managing joint pain and restoring joint health",
+          "fit": "whole"
+        }
       ]
     },
     {

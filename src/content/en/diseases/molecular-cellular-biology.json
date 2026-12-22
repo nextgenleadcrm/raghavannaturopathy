@@ -23,6 +23,14 @@
       "heading": "Molecular & Cellular Biology – The Foundation of Modern Healthcare",
       "navLabel": "Molecular and cellular biology",
       "layout": "split",
+      "figuresIn": "text",
+      "figures": [
+        {
+          "src": "/images/molecular-cellular-biology-banner.webp",
+          "alt": "Molecular and cellular biology research at Raghavan Naturopathy: gene and molecular studies, cell culture, mitochondria, stem cell biology and signalling pathways",
+          "fit": "whole"
+        }
+      ],
       "paragraphs": [
         "Molecular biology investigates the biological processes that occur at the molecular level, while cellular biology explores the structure, function, behaviour and interactions of living cells.",
         "Together, these scientific disciplines help us understand how diseases develop, how cells respond to their environment and how therapeutic interventions may influence biological processes.",

@@ -26,8 +26,8 @@
       "figuresIn": "text",
       "figures": [
         {
-          "src": "/images/molecular-cellular-biology-banner.webp",
-          "alt": "Molecular and cellular biology research at Raghavan Naturopathy: gene and molecular studies, cell culture, mitochondria, stem cell biology and signalling pathways",
+          "src": "/images/molecular-biology-lab-workstation.webp",
+          "alt": "A researcher in a green gown and cap sits beside a microscope at a laminar flow workstation, with a CO₂ incubator and gas cylinder nearby",
           "fit": "whole"
         }
       ],
@@ -63,6 +63,14 @@
       "heading": "CO₂ Incubator – The Heart of Our Cell Culture Research Infrastructure",
       "navLabel": "CO₂ incubator",
       "layout": "split",
+      "figuresIn": "top",
+      "figures": [
+        {
+          "src": "/images/cell-culture-co2-incubators.webp",
+          "alt": "A researcher in a green gown and cap sits at a microscope in a laminar flow workstation, with two CO₂ incubators behind",
+          "fit": "whole"
+        }
+      ],
       "subsections": [
         {
           "heading": "Creating a Controlled Environment for Living Cells",
@@ -133,6 +141,14 @@
       "heading": "Cell Culture – Studying Living Cells Outside the Human Body",
       "navLabel": "Cell culture",
       "layout": "grid",
+      "figuresIn": "intro",
+      "figures": [
+        {
+          "src": "/images/cell-culture-lab-laminar-flow.webp",
+          "alt": "A researcher in a green gown and cap stands beside two microscopes on a laminar flow workbench in the laboratory",
+          "fit": "whole"
+        }
+      ],
       "subsections": [
         {
           "heading": "Understanding Disease Through Experimental Biology",

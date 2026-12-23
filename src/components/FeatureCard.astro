@@ -20,4 +20,5 @@ const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', '
     {c.head.heading && <h3 class="t-h3 mb-3 text-navy">{c.head.heading}</h3>}
     {c.parts.map((p: any) => <SubBlock lang={lang} sub={p} cols={cols} />)}
   </div>
+  <slot />
 </article>

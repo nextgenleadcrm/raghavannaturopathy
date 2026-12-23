@@ -25,8 +25,8 @@
       "layout": "split",
       "figures": [
         {
-          "src": "/images/ageing-longevity-banner.webp",
-          "alt": "Ageing biology and longevity research at Raghavan Naturopathy: cellular health, mitochondrial health, autophagy, senescence research and healthy ageing",
+          "src": "/images/ageing-patient-care.webp",
+          "alt": "A doctor with a stethoscope attends to a patient lying on a hospital bed while a woman stands by the window",
           "fit": "whole"
         }
       ],
@@ -276,9 +276,8 @@
       ],
       "figures": [
         {
-          "src": "/images/lab-microscope-research.webp",
-          "alt": "A researcher in a lab coat looking through a microscope",
-          "position": "top"
+          "src": "/images/ageing-lab-microscope.webp",
+          "alt": "A researcher in a green gown and cap sits at a microscope in a laboratory workstation"
         }
       ]
     },

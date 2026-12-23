@@ -71,7 +71,7 @@ interface Section {
   below?: Sub[];
   layout?: 'split' | 'grid';
   panel?: 'left' | 'right';
-  figuresIn?: 'panel' | 'text';
+  figuresIn?: 'panel' | 'top' | 'text' | 'intro';
   tone?: 'navy';
 }
 interface Props {
@@ -293,7 +293,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   // Sections with an image: text on the left, images on the right (md and up). Stacks on mobile.
   // On the built site a figure without a photo is left out, so it does not hold a side column open.
   const figs = (s.figures ?? []).filter((f) => f.src || f.video || !import.meta.env.PROD);
-  // Split sections: figures go in the panel (default) or under the text column ("figuresIn": "text").
+  // Split sections: figures go under the panel (default), above it ("figuresIn": "top") or under the text column ("text").
   const textFigs = s.layout === 'split' && s.figuresIn === 'text' ? figs : [];
   const panelFigs = textFigs.length ? [] : figs;
   const hasSide = !!(figs.length || s.image);
@@ -379,6 +379,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           <div class={split.stack
             ? 'flex flex-col gap-4 lg:col-span-2'
             : `flex flex-col gap-4 md:row-span-2 md:row-start-1 ${panelLeft ? 'md:col-start-1' : 'md:col-start-2'} ${split.sticky ? 'md:sticky md:top-28 md:self-start' : ''}`}>
+            {s.figuresIn === 'top' && panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} stack />}
             {split.panels.map((p) => (
               <div class="rounded-2xl bg-sky/50 p-6 max-md:p-5">
                 {p.eyebrow && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.eyebrow}</p>}
@@ -413,11 +414,10 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
                 </>
               ) : one(tbl.rows);
             })()}
-            {panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} stack />}
+            {s.figuresIn !== 'top' && panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} stack />}
           </div>
           {split.stack && split.notes.length > 0 && (
             <div class={`flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy ${split.flow.length ? 'lg:col-start-2 lg:row-start-1' : 'lg:col-span-2 lg:row-start-1'}`}>
-              <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
               <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
             </div>
           )}
@@ -426,7 +426,6 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             <div class={`grid gap-6 md:row-start-2 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}>
               {split.notes.length > 0 && (
                 <div class="flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy">
-                  <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
                   <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
                 </div>
               )}
@@ -441,12 +440,16 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           <div class="flex flex-wrap justify-center gap-4">
             {gridPlan(gridCards).map((g) => g.head
               ? <h3 class="t-h3 mt-4 w-full text-navy">{g.card.head.heading}</h3>
-              : <FeatureCard lang={lang} card={g.card} soft={g.intro} class={g.cls} />)}
+              : g.intro && s.figuresIn === 'intro' && figs.length > 0
+                // "figuresIn": "intro": the photo sits inside the intro card, beside its text (under it below lg).
+                ? <FeatureCard lang={lang} card={g.card} soft class={`${g.cls} max-lg:flex-col lg:items-center lg:gap-8`}>
+                    <div class="lg:w-[44%] lg:shrink-0"><Figures lang={lang} items={figs} stack /></div>
+                  </FeatureCard>
+                : <FeatureCard lang={lang} card={g.card} soft={g.intro} class={g.cls} />)}
           </div>
           {/* Closing lines under the cards ("below", paragraphs only): a note across the grid */}
           {gridNotes.length > 0 && (
             <div class="mt-6 flex gap-3 rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy">
-              <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
               <div>{gridNotes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
             </div>
           )}
@@ -547,7 +550,6 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           <TickList items={p.items} variant="chips" wide={p.items.length > 6} />
           {p.notes.length > 0 && (
             <div class="mt-5 flex gap-3 text-navy">
-              <svg class="mt-1 shrink-0" width="20" height="20" set:html={icon('info')} {...svgAttrs} />
               <div>{p.notes.map((n) => <p class="t-body text-title" set:html={rich(n)} />)}</div>
             </div>
           )}

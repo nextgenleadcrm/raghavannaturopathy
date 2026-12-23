@@ -1,0 +1,80 @@
+---
+// Doctor cards as a sliding row (home page and Our Doctors): swipe, scroll or use the arrows. It never moves by itself.
+// The track is a native scroll-snap list, so without JavaScript it still scrolls; the arrows and dots
+// appear only when the cards do not all fit.
+import DoctorCard from './DoctorCard.astro';
+import type { Lang } from '../i18n';
+import { icon } from '../lib/icons';
+import type { Doctor } from '../lib/doctors';
+
+interface Props {
+  lang: Lang;
+  doctors: Doctor[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  labels: any;
+  // Name of the list for screen readers (the section's heading).
+  label: string;
+  // Heading level of each doctor's name, to fit the page's outline.
+  as?: 'h2' | 'h3';
+}
+const { lang, doctors, labels, label, as = 'h3' } = Astro.props;
+const button = 'flex size-11 cursor-pointer items-center justify-center rounded-full border border-navy bg-surface text-navy transition hover:bg-sky';
+---
+
+<div data-slider class="min-w-0">
+  <ul data-track tabindex="0" aria-label={label} class="relative flex snap-x snap-mandatory justify-center-safe scroll-px-1 gap-5 overflow-x-auto px-1 py-3 [scrollbar-width:none]">
+    {doctors.map((d) => (
+      <li class="flex w-[320px] shrink-0 snap-start max-sm:w-[82%] [&>article]:w-full">
+        <DoctorCard lang={lang} doctor={d} labels={labels} as={as} />
+      </li>
+    ))}
+  </ul>
+  <div data-controls hidden class="mt-2 flex items-center justify-center gap-4">
+    <button type="button" data-prev class={button} aria-label={labels.previous}>
+      <svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
+    </button>
+    <div data-dots class="flex items-center gap-2" aria-hidden="true"></div>
+    <button type="button" data-next class={button} aria-label={labels.next}>
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((slider) => {
+    const track = slider.querySelector<HTMLElement>('[data-track]')!;
+    const controls = slider.querySelector<HTMLElement>('[data-controls]')!;
+    const dots = slider.querySelector<HTMLElement>('[data-dots]')!;
+    // One step is one card plus the gap.
+    const step = () => {
+      const [a, b] = track.children as HTMLCollectionOf<HTMLElement>;
+      return b ? b.offsetLeft - a.offsetLeft : track.clientWidth;
+    };
+    const max = () => track.scrollWidth - track.clientWidth;
+    const count = () => Math.ceil((max() - 2) / step()) + 1;
+    const current = () => (track.scrollLeft >= max() - 2 ? count() - 1 : Math.round(track.scrollLeft / step()));
+
+    const update = () => {
+      controls.hidden = max() <= 2;
+      if (controls.hidden) return;
+      if (dots.children.length !== count()) {
+        dots.replaceChildren(...Array.from({ length: count() }, () => document.createElement('span')));
+      }
+      const now = current();
+      Array.from(dots.children).forEach((dot, i) => {
+        dot.className = `h-2 rounded-full transition-all ${i === now ? 'w-5 bg-navy' : 'w-2 bg-navy/25'}`;
+      });
+    };
+    // Past either end, the arrows wrap around.
+    const move = (by: number) => {
+      const next = (current() + by + count()) % count();
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: Math.min(next * step(), max()), behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    slider.querySelector('[data-prev]')!.addEventListener('click', () => move(-1));
+    slider.querySelector('[data-next]')!.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
+</script>

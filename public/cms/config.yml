@@ -70,6 +70,8 @@ collections:
             fields:
               - { label: "Founder badge", name: founder, widget: string }
               - { label: "View profile link", name: viewProfile, widget: string }
+              - { label: "Previous arrow (read by screen readers)", name: previous, widget: string }
+              - { label: "Next arrow (read by screen readers)", name: next, widget: string }
               - { label: "Back to all doctors link", name: allDoctors, widget: string }
               - { label: "About heading", name: about, widget: string }
               - { label: "Qualifications heading", name: qualifications, widget: string }

@@ -2,7 +2,7 @@
 // Our Doctors page body (/doctors/), in any language. Main URL: src/pages/doctors/index.astro.
 // Text and doctors: src/content/<lang>/pages/doctors.json (src/lib/doctors.ts).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DoctorCard from '../components/DoctorCard.astro';
+import DoctorSlider from '../components/DoctorSlider.astro';
 import MidCta from '../components/MidCta.astro';
 import type { Lang } from '../i18n';
 import { doctorsPage, getDoctors } from '../lib/doctors';
@@ -30,9 +30,9 @@ const doctors = getDoctors(lang);
   </section>
 
   <div class="mx-auto w-full max-w-[1180px] px-6 py-12 max-md:px-4 max-md:py-8">
-    <!-- Cards keep one width and centre, so one doctor or many both look right -->
-    <div class="mb-12 flex flex-wrap justify-center gap-6 max-md:mb-8 [&>article]:w-[300px] max-sm:[&>article]:w-full">
-      {doctors.map((d) => <DoctorCard lang={lang} doctor={d} labels={page.labels} as="h2" />)}
+    <!-- The same sliding row as the home page; the cards centre when they all fit -->
+    <div class="mb-12 max-md:mb-8">
+      <DoctorSlider lang={lang} doctors={doctors} labels={page.labels} label={page.hero.heading} as="h2" />
     </div>
     <MidCta lang={lang} />
   </div>

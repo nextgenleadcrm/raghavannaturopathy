@@ -21,6 +21,8 @@
     "linkLabel": "View all doctors"
   },
   "labels": {
+    "previous": "Previous doctor",
+    "next": "Next doctor",
     "founder": "Founder",
     "viewProfile": "View profile",
     "allDoctors": "All doctors",
@@ -732,6 +734,1473 @@
         "text": "Individuals seeking professional guidance in naturopathic oncology, cancer-related nutritional management, lifestyle medicine and mind-body healthcare can consult Dr. Vivek Chand at Raghavan Naturopathy."
       },
       "note": "Naturopathic oncology consultations should be coordinated with the patient's treating medical oncology team. Naturopathic interventions, nutritional therapies and yoga should not replace medically indicated cancer treatment."
+    },
+    {
+      "slug": "dr-abhilash-kumar",
+      "published": true,
+      "profileHref": "",
+      "founder": false,
+      "name": "Dr. Abhilash Kumar",
+      "credentials": "BNYS, MD (Acupuncture)",
+      "role": "Naturopathic Oncology Consultant & Chief Medical Officer",
+      "clinic": "",
+      "photo": "/images/doctor-portrait.webp",
+      "summary": "Naturopathic oncology, breast cancer biology, cancer metabolism and natural therapeutics.",
+      "bio": [
+        "Dr. Abhilash Kumar is a naturopathic physician with a principal clinical focus on oncology, breast cancer biology, cancer metabolism and natural therapeutics. As Chief Medical Officer and Naturopathic Oncology Consultant at Raghavan Naturopathy Centre, he is dedicated to developing personalised, research-informed healthcare strategies for individuals living with cancer.",
+        "His professional experience includes participation in the care of more than 100 cancer-related patient cases, alongside extensive clinical exposure involving over 7,000 patients across various healthcare disciplines.",
+        "Through his clinical experience, professional mentorship and continuous scientific learning, Dr. Abhilash Kumar has developed a particular interest in understanding cancer at the cellular, molecular and metabolic levels.",
+        "His approach to naturopathic oncology brings together cancer nutrition, metabolic health, medicinal plant research, therapeutic acupuncture and lifestyle medicine, with an emphasis on patient safety, physiological resilience and quality-of-life improvement."
+      ],
+      "qualifications": [
+        "BNYS, Ras Bihari Bose Subharti University, Dehradun",
+        "MD in Acupuncture",
+        "Fellowship in Ozone Therapy"
+      ],
+      "experience": [
+        "Chief Medical Officer and Naturopathic Oncology Consultant, Raghavan Naturopathy Centre",
+        "Patanjali Wellness, Haridwar, Uttarakhand",
+        "Nirvana Naturopathy, Igatpuri, Nashik, Maharashtra",
+        "Goval Ayurveda, Udupi, Karnataka"
+      ],
+      "interests": [
+        {
+          "title": "Naturopathic oncology",
+          "href": "/cancer/"
+        },
+        {
+          "title": "Breast cancer biology",
+          "href": "/cancer/"
+        },
+        {
+          "title": "Cancer metabolism",
+          "href": ""
+        },
+        {
+          "title": "Herbal therapeutics",
+          "href": ""
+        },
+        {
+          "title": "Acupuncture in cancer-related healthcare",
+          "href": ""
+        },
+        {
+          "title": "Neurological health and Parkinson's disease",
+          "href": "/neurology/"
+        }
+      ],
+      "languages": [],
+      "timings": [],
+      "registration": "",
+      "facts": [
+        {
+          "label": "Designation",
+          "value": "Chief Medical Officer and Naturopathic Oncology Consultant"
+        },
+        {
+          "label": "Education",
+          "value": "Ras Bihari Bose Subharti University, Dehradun"
+        },
+        {
+          "label": "Clinical mentorship",
+          "value": "Dr. Devasish Mehar"
+        },
+        {
+          "label": "Current institution",
+          "value": "Raghavan Naturopathy Centre"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Clinical Experience in Naturopathic Oncology",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Oncology forms the central focus of Dr. Abhilash Kumar's professional interests and clinical development."
+            },
+            {
+              "type": "text",
+              "text": "His experience working with cancer patients has contributed to his understanding of the complex biological, nutritional, metabolic and psychological challenges associated with malignancies."
+            },
+            {
+              "type": "text",
+              "text": "Rather than considering cancer solely as an isolated disease, his naturopathic approach recognises the importance of understanding the patient's overall physiological condition, nutritional status, metabolic environment and functional health."
+            },
+            {
+              "type": "text",
+              "text": "His principal areas of oncology interest include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cancer biology and cellular metabolism",
+                "Breast cancer and hormone-related metabolic alterations",
+                "Tumour microenvironment",
+                "Mitochondrial function and cellular energy production",
+                "Cancer nutrition and therapeutic dietary strategies",
+                "Medicinal plants and naturally occurring bioactive compounds",
+                "Oxidative stress and chronic inflammation",
+                "Immune function and physiological resilience",
+                "Cancer-related fatigue and nutritional deficiencies",
+                "Physical functioning and quality-of-life improvement"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His clinical philosophy emphasises the responsible application of naturopathic knowledge alongside established scientific evidence and appropriate oncology treatment."
+            }
+          ]
+        },
+        {
+          "heading": "Breast Cancer Biology and Research Interests",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Breast cancer represents a particularly important area of Dr. Abhilash Kumar's scientific and clinical interests."
+            },
+            {
+              "type": "text",
+              "text": "His research-oriented approach explores the relationship between breast cancer biology, hormonal signalling, cellular metabolism, mitochondrial function and the biochemical environment surrounding cancer cells."
+            },
+            {
+              "type": "text",
+              "text": "Contemporary oncology research increasingly recognises that cancer involves complex interactions between genetic alterations, metabolic pathways, immune responses and the tumour microenvironment."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar maintains a particular interest in the following areas:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Metabolic reprogramming in breast cancer cells",
+                "Hormonal influences on tumour biology",
+                "Glucose utilisation and cellular energy pathways",
+                "Mitochondrial abnormalities in cancer",
+                "Tumour-associated inflammation",
+                "Oxidative stress and cellular signalling",
+                "Medicinal plants and phytochemicals investigated in breast cancer research",
+                "Nutritional interventions and metabolic regulation",
+                "Physical and psychological well-being during cancer care"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His vision is to encourage the scientific evaluation of naturopathic interventions through biological research, clinical observation and measurable patient outcomes."
+            },
+            {
+              "type": "text",
+              "text": "Laboratory findings concerning natural compounds and cancer metabolism are evaluated with recognition that clinical trials are necessary to establish therapeutic effectiveness in humans."
+            }
+          ]
+        },
+        {
+          "heading": "Cancer Metabolism and Naturopathic Medicine",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Cancer metabolism is an important and rapidly evolving area of modern oncology research."
+            },
+            {
+              "type": "text",
+              "text": "Cancer cells frequently demonstrate alterations in energy production, glucose utilisation, nutrient requirements and cellular signalling. These metabolic characteristics have encouraged scientists worldwide to investigate new therapeutic approaches targeting cancer-associated metabolic pathways."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar's professional interests include understanding these developments and evaluating their potential relevance to naturopathic oncology."
+            },
+            {
+              "type": "text",
+              "text": "His areas of interest encompass:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cancer cell bioenergetics",
+                "Mitochondrial biology",
+                "Glucose and insulin signalling",
+                "Metabolic flexibility",
+                "Nutritional biochemistry",
+                "Therapeutic dietary interventions",
+                "Cellular oxidative stress",
+                "Natural compounds and metabolic pathways"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, his approach emphasises individualised nutritional assessment and metabolic health management, taking into consideration the patient's diagnosis, nutritional requirements, ongoing treatment and overall clinical condition."
+            },
+            {
+              "type": "text",
+              "text": "Experimental metabolic interventions are distinguished from established cancer treatments."
+            }
+          ]
+        },
+        {
+          "heading": "Herbal Medicine and Natural Product Research in Oncology",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar has a strong professional interest in medicinal plants, phytochemistry and the scientific investigation of natural compounds relevant to oncology."
+            },
+            {
+              "type": "text",
+              "text": "Natural products have played a significant historical role in pharmaceutical drug discovery, including the development of several established anticancer medicines."
+            },
+            {
+              "type": "text",
+              "text": "His interests extend to understanding how biologically active plant compounds interact with cellular signalling, inflammatory pathways, oxidative processes and metabolic mechanisms."
+            },
+            {
+              "type": "text",
+              "text": "His professional focus includes:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Medicinal plant biology",
+                "Phytochemistry and phytopharmacology",
+                "Plant-derived bioactive compounds",
+                "Natural product-based drug discovery",
+                "Botanical formulation research",
+                "Nutraceuticals and therapeutic nutrition",
+                "Scientific evaluation of herbal medicines",
+                "Herb–drug interactions and clinical safety"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, he advocates a research-informed approach to natural therapeutics, where formulation quality, biological mechanisms, safety and clinical evidence are important considerations."
+            },
+            {
+              "type": "text",
+              "text": "Particular attention is given to potential interactions between herbal formulations and chemotherapy, hormonal therapy, immunotherapy and other prescribed cancer medications."
+            }
+          ]
+        },
+        {
+          "heading": "Professional Mentorship in Naturopathic Oncology",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Clinical Mentorship Under Dr. Devasish Mehar"
+            },
+            {
+              "type": "subheading",
+              "text": "BNYS, MD – Chief Medical Officer, Patanjali Wellness, Haridwar"
+            },
+            {
+              "type": "text",
+              "text": "An important aspect of Dr. Abhilash Kumar's professional development has been his mentorship under Dr. Devasish Mehar, whose reported clinical experience encompasses more than 5,000 cancer-related patient cases."
+            },
+            {
+              "type": "text",
+              "text": "This professional mentorship has served as a significant source of learning and inspiration in Dr. Abhilash Kumar's pursuit of naturopathic oncology."
+            },
+            {
+              "type": "text",
+              "text": "His exposure to experienced practitioners has strengthened his interest in personalised cancer-related healthcare, nutritional interventions, natural therapeutics and the importance of understanding the biological complexity of malignancies."
+            },
+            {
+              "type": "text",
+              "text": "He continues to emphasise professional learning, scientific evaluation and ethical clinical practice as essential components of his development in oncology."
+            }
+          ]
+        },
+        {
+          "heading": "Professional Clinical Experience",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar has gained clinical experience at several naturopathic and wellness institutions across India."
+            },
+            {
+              "type": "subheading",
+              "text": "Patanjali Wellness – Haridwar, Uttarakhand"
+            },
+            {
+              "type": "text",
+              "text": "His experience at Patanjali Wellness contributed to his professional development in naturopathic oncology, neurological health, chronic disease management and multidisciplinary healthcare."
+            },
+            {
+              "type": "subheading",
+              "text": "Nirvana Naturopathy – Igatpuri, Nashik, Maharashtra"
+            },
+            {
+              "type": "text",
+              "text": "His clinical experience at Nirvana Naturopathy provided exposure to therapeutic nutrition, lifestyle medicine, clinical naturopathy and personalised chronic disease management."
+            },
+            {
+              "type": "subheading",
+              "text": "Goval Ayurveda – Udupi, Karnataka"
+            },
+            {
+              "type": "text",
+              "text": "His experience at Goval Ayurveda contributed to his understanding of traditional natural medicine, herbal therapeutics and individualised healthcare."
+            }
+          ]
+        },
+        {
+          "heading": "Clinical Experience at a Glance",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "**100+ cancer-related patient cases.**",
+                "**7,000+ patients across multiple clinical disciplines.**",
+                "**700+ Parkinson's-related patient cases.**"
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                "Professional mentorship in naturopathic oncology",
+                "Clinical experience across multiple healthcare institutions",
+                "Current clinical leadership at Raghavan Naturopathy Centre"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Educational Qualifications and Advanced Therapeutic Training",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar's academic background provides a multidisciplinary foundation for his clinical work in naturopathic oncology and chronic disease management."
+            },
+            {
+              "type": "subheading",
+              "text": "Bachelor of Naturopathy and Yogic Sciences (BNYS)"
+            },
+            {
+              "type": "subheading",
+              "text": "Ras Bihari Bose Subharti University, Dehradun"
+            },
+            {
+              "type": "text",
+              "text": "His undergraduate education provided a foundation in human anatomy, physiology, pathology, biochemistry, clinical naturopathy, therapeutic nutrition, natural medicines and lifestyle medicine."
+            },
+            {
+              "type": "subheading",
+              "text": "MD in Acupuncture"
+            },
+            {
+              "type": "text",
+              "text": "His postgraduate qualification in acupuncture complements his clinical interests in oncology, pain management, neurological health and functional improvement."
+            },
+            {
+              "type": "text",
+              "text": "His understanding of Traditional Chinese Medicine and acupuncture enables him to consider appropriately selected therapeutic interventions for certain cancer-related symptoms, musculoskeletal discomfort and neurological health challenges."
+            },
+            {
+              "type": "subheading",
+              "text": "Fellowship in Ozone Therapy"
+            },
+            {
+              "type": "text",
+              "text": "His Fellowship in Ozone Therapy provides additional academic exposure to oxidative signalling, proposed biological mechanisms and emerging therapeutic research."
+            },
+            {
+              "type": "text",
+              "text": "Ozone therapy is not an established anticancer treatment, and its investigated applications require careful evaluation of clinical evidence and safety."
+            },
+            {
+              "type": "subheading",
+              "text": "Early Education"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar completed his schooling at Kendriya Vidyalaya, Forest Research Institute (FRI), Dehradun, Uttarakhand."
+            }
+          ]
+        },
+        {
+          "heading": "Advanced Acupuncture in Cancer-Related Healthcare",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar's qualification in acupuncture complements his principal clinical focus in naturopathic oncology."
+            },
+            {
+              "type": "text",
+              "text": "Scientific research has investigated acupuncture for selected symptoms experienced by cancer patients, including certain forms of pain, treatment-related nausea and musculoskeletal discomfort."
+            },
+            {
+              "type": "text",
+              "text": "His professional interests include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cancer-related symptom management",
+                "Pain modulation",
+                "Musculoskeletal health",
+                "Nervous system regulation",
+                "Physical functioning",
+                "Neurological rehabilitation",
+                "Stress management and relaxation"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Acupuncture interventions are selected according to individual clinical requirements, with particular consideration of infection risk, blood counts, bleeding risk and ongoing cancer treatment."
+            }
+          ]
+        },
+        {
+          "heading": "Neurological Health and Parkinson's Disease",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In addition to his primary focus on oncology, Dr. Abhilash Kumar has extensive clinical exposure to Parkinson's disease and related neurological conditions."
+            },
+            {
+              "type": "text",
+              "text": "His experience involving more than 700 Parkinson's-related patient cases has contributed to his understanding of neurodegenerative disorders, movement difficulties and functional health challenges."
+            },
+            {
+              "type": "text",
+              "text": "His neurological interests include mitochondrial biology, brain metabolism, neuroinflammation, therapeutic nutrition, acupuncture and physical rehabilitation."
+            },
+            {
+              "type": "text",
+              "text": "His approach focuses on maintaining mobility, nutritional health, physical independence and quality of life alongside appropriate neurological treatment."
+            }
+          ]
+        },
+        {
+          "heading": "Chief Medical Officer at Raghavan Naturopathy Centre",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "As Chief Medical Officer, Dr. Abhilash Kumar contributes to the clinical leadership, patient management and research-oriented healthcare vision of Raghavan Naturopathy."
+            },
+            {
+              "type": "text",
+              "text": "His principal professional focus remains naturopathic oncology, with particular attention to breast cancer biology, cancer metabolism, herbal therapeutics and personalised nutritional healthcare."
+            },
+            {
+              "type": "text",
+              "text": "His leadership priorities include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Developing individualised naturopathic healthcare strategies for cancer patients",
+                "Encouraging scientific evaluation of natural therapeutic interventions",
+                "Promoting research-oriented clinical practice",
+                "Maintaining high standards of patient safety and ethical healthcare",
+                "Encouraging multidisciplinary collaboration",
+                "Evaluating nutritional, metabolic and functional health outcomes",
+                "Advancing continuous professional education",
+                "Improving patient experience and quality of life"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Oncology and Biological Research at Raghavan Naturopathy",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar's scientific interests complement the broader research direction of Raghavan Naturopathy, particularly in the fields of cancer biology, metabolic medicine and natural product research."
+            },
+            {
+              "type": "text",
+              "text": "Areas of institutional research interest relevant to his professional focus include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Molecular and cellular biology",
+                "Cancer cell culture research",
+                "Breast cancer biology",
+                "Cancer metabolism",
+                "Mitochondrial biology",
+                "Naturopathic drug discovery",
+                "Medicinal plant and phytochemical research",
+                "Nutritional biochemistry",
+                "Cellular regeneration and stem cell biology",
+                "Oxidative stress and inflammatory pathways",
+                "Ageing biology and longevity research"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His professional vision is to strengthen the relationship between laboratory science, clinical observation and naturopathic medicine, encouraging the responsible translation of scientific discoveries into healthcare practice."
+            }
+          ]
+        },
+        {
+          "heading": "Areas of Clinical Expertise and Scientific Interest",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Discipline",
+                "Professional focus"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Naturopathic Oncology",
+                    "Primary clinical focus, cancer nutrition and personalised naturopathic healthcare"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Breast Cancer",
+                    "Tumour biology, metabolic alterations and natural product research"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Cancer Metabolism",
+                    "Mitochondrial function, cellular bioenergetics and nutritional biochemistry"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Herbal Therapeutics",
+                    "Medicinal plants, phytochemicals and natural product research"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Cancer Nutrition",
+                    "Nutritional assessment, metabolic health and physiological resilience"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Advanced Acupuncture",
+                    "Pain management and selected cancer-related symptoms"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Neurological Health",
+                    "Parkinson's-related symptoms and functional health"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Ozone Therapy",
+                    "Fellowship training and emerging scientific research"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Clinical Leadership",
+                    "Clinical excellence, patient safety and research-oriented healthcare"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Clinical Philosophy and Vision",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Abhilash Kumar believes that the future of naturopathic oncology depends on a deeper understanding of cancer biology, scientific investigation of natural medicines and the development of personalised healthcare strategies."
+            },
+            {
+              "type": "text",
+              "text": "His philosophy recognises that every cancer patient has distinct biological, nutritional, psychological and physiological requirements."
+            },
+            {
+              "type": "text",
+              "text": "He is committed to a healthcare approach that values scientific knowledge, ethical clinical practice, compassionate patient management and continuous professional development."
+            },
+            {
+              "type": "text",
+              "text": "His vision is to contribute to the advancement of naturopathic oncology by connecting the wisdom of natural medicine with contemporary research in cellular biology, cancer metabolism and therapeutic nutrition."
+            },
+            {
+              "type": "text",
+              "text": "“Healing begins with understanding, progresses through knowledge and finds its purpose in improving lives.”"
+            }
+          ]
+        },
+        {
+          "heading": "Why Consult Dr. Abhilash Kumar for Naturopathic Oncology?",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Principal clinical focus on naturopathic oncology",
+                "Clinical experience involving more than 100 cancer-related patient cases",
+                "Particular research interests in breast cancer biology and cancer metabolism",
+                "Professional mentorship under an experienced naturopathic oncology practitioner",
+                "Knowledge of medicinal plants, phytochemistry and natural therapeutics",
+                "Multidisciplinary qualifications in naturopathy and acupuncture",
+                "Clinical exposure involving more than 7,000 patients",
+                "Chief Medical Officer at Raghavan Naturopathy Centre",
+                "Personalised nutritional and metabolic healthcare",
+                "Commitment to scientific research, ethical healthcare and patient well-being"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Who is Dr. Abhilash Kumar?",
+          "answer": "Dr. Abhilash Kumar is a naturopathic physician, Naturopathic Oncology Consultant and Chief Medical Officer at Raghavan Naturopathy Centre. His primary professional interests include cancer biology, breast cancer, metabolic health and herbal therapeutics."
+        },
+        {
+          "question": "What is Dr. Abhilash Kumar's experience in oncology?",
+          "answer": "His reported professional experience includes participation in the care of more than 100 cancer-related patient cases and mentorship under Dr. Devasish Mehar at Patanjali Wellness, Haridwar."
+        },
+        {
+          "question": "Does Dr. Abhilash Kumar have a particular interest in breast cancer?",
+          "answer": "Yes. Breast cancer biology, tumour metabolism, hormonal signalling, mitochondrial function and medicinal plant research are among his principal scientific interests."
+        },
+        {
+          "question": "What are Dr. Abhilash Kumar's qualifications?",
+          "answer": "He holds a BNYS degree, an MD in Acupuncture and a Fellowship in Ozone Therapy, complemented by clinical experience and professional mentorship in naturopathic oncology."
+        },
+        {
+          "question": "Does he have experience with neurological disorders?",
+          "answer": "Yes. His clinical experience includes more than 700 Parkinson's-related patient cases, with interests in neurological health, therapeutic nutrition, acupuncture and functional improvement."
+        },
+        {
+          "question": "Where can I consult Dr. Abhilash Kumar?",
+          "answer": "Dr. Abhilash Kumar currently practises at Raghavan Naturopathy Centre as Chief Medical Officer and Naturopathic Oncology Consultant."
+        }
+      ],
+      "cta": {
+        "heading": "Consult Dr. Abhilash Kumar at Raghavan Naturopathy",
+        "text": "Individuals seeking professional guidance in naturopathic oncology, cancer nutrition, breast cancer-related healthcare, metabolic medicine and natural therapeutics can consult Dr. Abhilash Kumar at Raghavan Naturopathy Centre."
+      },
+      "note": "Naturopathic oncology consultations should be coordinated with qualified medical oncology specialists. Natural medicines, metabolic interventions and experimental therapies should not replace medically indicated cancer treatment."
+    },
+    {
+      "slug": "dr-rajan-maurya",
+      "published": true,
+      "profileHref": "",
+      "founder": false,
+      "name": "Dr. Rajan Maurya",
+      "credentials": "BNYS (Gold Medalist)",
+      "role": "Naturopathic Nephrology Consultant",
+      "clinic": "",
+      "photo": "/images/doctor-portrait-2.webp",
+      "summary": "Kidney health, chronic kidney disease, renal nutrition and naturopathic medicine.",
+      "bio": [
+        "Dr. Rajan Maurya is a naturopathic physician with a primary clinical focus on nephrology, chronic kidney disease (CKD), renal disorders, therapeutic nutrition and metabolic health. Currently practising as a Naturopathic Nephrology Consultant at Raghavan Naturopathy, he is dedicated to developing personalised, research-informed naturopathic healthcare strategies for individuals living with kidney diseases.",
+        "A Gold Medalist from Shobhit University, Dr. Rajan Maurya combines academic excellence with clinical research experience and professional exposure to kidney healthcare in India and the United Arab Emirates.",
+        "His previous clinical experience at Layan Wellness Center, Abu Dhabi, and HIIMS, Lucknow, has contributed to his understanding of the nutritional, metabolic and physiological challenges associated with renal disorders.",
+        "His professional approach emphasises understanding the biological and lifestyle factors influencing kidney health, with particular attention to nutritional management, metabolic regulation, natural therapeutics and long-term quality-of-life improvement."
+      ],
+      "qualifications": [
+        "BNYS (Gold Medalist), Shobhit University, Gangoh, Saharanpur, Uttar Pradesh",
+        "Fellowship in Clinical Research, Indian Academy for Scientific Writing and Research (IASWAR), Pune",
+        "Certificate Course in Ozone Therapy, National Institute of Naturopathy (NIN), Pune"
+      ],
+      "experience": [
+        "Naturopathic Nephrology Consultant, Raghavan Naturopathy, Purnea, Bihar",
+        "Layan Wellness Center, Khalifa City, Abu Dhabi, United Arab Emirates",
+        "HIIMS, Lucknow, India"
+      ],
+      "interests": [
+        {
+          "title": "Chronic kidney disease",
+          "href": "/kidney/"
+        },
+        {
+          "title": "Diabetic kidney disease",
+          "href": "/diabetes/"
+        },
+        {
+          "title": "Cardiorenal health",
+          "href": "/heart-diseases/"
+        },
+        {
+          "title": "Renal nutrition and therapeutic diet",
+          "href": ""
+        },
+        {
+          "title": "Hypertension-associated kidney disorders",
+          "href": ""
+        },
+        {
+          "title": "Herbal medicine research in renal healthcare",
+          "href": ""
+        },
+        {
+          "title": "Quality-of-life improvement in kidney patients",
+          "href": ""
+        }
+      ],
+      "languages": [],
+      "timings": [],
+      "registration": "",
+      "facts": [
+        {
+          "label": "Designation",
+          "value": "Naturopathic Nephrology Consultant"
+        },
+        {
+          "label": "Education",
+          "value": "BNYS (Gold Medalist), Shobhit University, Gangoh, Saharanpur"
+        },
+        {
+          "label": "Research",
+          "value": "Fellowship in Clinical Research – Naturopathic Management of Renal Disorders"
+        },
+        {
+          "label": "Current institution",
+          "value": "Raghavan Naturopathy, Purnea, Bihar"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Clinical Focus in Naturopathic Nephrology",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Nephrology represents the central focus of Dr. Rajan Maurya's clinical practice and professional research interests."
+            },
+            {
+              "type": "text",
+              "text": "The kidneys play an essential role in maintaining fluid balance, regulating blood pressure, removing metabolic waste, maintaining electrolyte balance and supporting numerous physiological processes."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya's approach to kidney healthcare considers the interconnected relationship between renal function, cardiovascular health, nutrition, cellular metabolism and lifestyle-related risk factors."
+            },
+            {
+              "type": "text",
+              "text": "His principal areas of clinical interest include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Chronic Kidney Disease (CKD)",
+                "Renal insufficiency and impaired kidney function",
+                "Diabetic kidney disease",
+                "Hypertension-associated kidney disorders",
+                "Renal nutrition and therapeutic dietary management",
+                "Metabolic disturbances associated with kidney disease",
+                "Proteinuria and albuminuria",
+                "Fluid and electrolyte balance",
+                "Cardiovascular risk factors in kidney patients",
+                "Herbal medicine research in renal healthcare",
+                "Quality-of-life improvement in individuals living with kidney disease"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His approach encourages personalised assessment and appropriate coordination with medical nephrology specialists according to the severity and nature of the patient's condition."
+            }
+          ]
+        },
+        {
+          "heading": "Chronic Kidney Disease and Naturopathic Management",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Chronic Kidney Disease is a progressive health condition that may affect multiple organ systems. Diabetes, hypertension, cardiovascular disease, genetic factors and certain medications can contribute to its development and progression."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya's professional approach to CKD focuses on identifying modifiable factors that may influence kidney health and overall disease burden."
+            },
+            {
+              "type": "text",
+              "text": "His naturopathic healthcare strategies emphasise:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Individualised renal nutritional assessment",
+                "Appropriate dietary protein management",
+                "Sodium and blood pressure management",
+                "Blood glucose regulation",
+                "Weight and metabolic health management",
+                "Prevention of nutritional deficiencies",
+                "Appropriate physical activity",
+                "Sleep and stress management",
+                "Evaluation of natural medicines and their safety",
+                "Regular assessment of relevant clinical parameters"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Evidence-based dietary and lifestyle interventions can contribute to better management of several risk factors associated with CKD. Their application must be adapted to the patient's stage of kidney disease, laboratory findings and medical requirements."
+            }
+          ]
+        },
+        {
+          "heading": "Understanding Kidney Disease Through Metabolic Health",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya maintains a particular interest in the relationship between metabolic dysfunction and declining renal health."
+            },
+            {
+              "type": "text",
+              "text": "Modern nephrology research recognises the importance of insulin resistance, chronic hyperglycaemia, hypertension, vascular dysfunction and inflammatory processes in the development of several forms of kidney disease."
+            },
+            {
+              "type": "text",
+              "text": "His professional interests include understanding:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Insulin resistance and renal health",
+                "Diabetes-associated kidney damage",
+                "Chronic inflammation and oxidative stress",
+                "Mitochondrial function and cellular energy metabolism",
+                "Renal microvascular health",
+                "Nutritional biochemistry",
+                "Metabolic waste production",
+                "Cardiovascular and renal interactions",
+                "Lifestyle-associated risk factors for kidney disease"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, this metabolic perspective encourages a comprehensive understanding of kidney health rather than focusing exclusively on individual laboratory values."
+            }
+          ]
+        },
+        {
+          "heading": "Renal Nutrition and Therapeutic Dietary Management",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Nutrition is one of the most important components of long-term kidney disease management."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya places considerable emphasis on personalised renal nutrition, recognising that dietary requirements vary according to kidney function, metabolic status, electrolyte levels and the presence of associated medical conditions."
+            },
+            {
+              "type": "text",
+              "text": "His approach to renal nutrition considers:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Appropriate protein intake according to CKD stage",
+                "Individualised sodium management",
+                "Potassium and phosphorus requirements",
+                "Blood glucose management",
+                "Adequate energy intake",
+                "Prevention of protein-energy wasting",
+                "Fluid intake according to clinical requirements",
+                "Maintenance of healthy body composition",
+                "Cardiovascular health and dietary quality"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Rather than recommending a uniform kidney diet for every patient, his approach recognises the importance of developing nutritional strategies based on individual clinical findings."
+            },
+            {
+              "type": "text",
+              "text": "Patients undergoing dialysis may have different protein, fluid and nutritional requirements from individuals with earlier stages of CKD."
+            }
+          ]
+        },
+        {
+          "heading": "Kidney Function Assessment and Clinical Monitoring",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A research-informed approach to renal healthcare requires careful interpretation of relevant clinical investigations."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya's professional interests include understanding the significance of kidney function parameters and their relationship with nutritional and metabolic health."
+            },
+            {
+              "type": "text",
+              "text": "Relevant investigations may include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Serum creatinine",
+                "Estimated Glomerular Filtration Rate (eGFR)",
+                "Blood urea nitrogen and serum urea",
+                "Urine albumin-to-creatinine ratio (UACR)",
+                "Urinary protein levels",
+                "Serum potassium and sodium",
+                "Calcium and phosphorus levels",
+                "Serum bicarbonate",
+                "Haemoglobin and nutritional parameters",
+                "Blood glucose and HbA1c",
+                "Blood pressure measurements",
+                "Lipid profile"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These investigations help inform individualised healthcare planning and identify situations requiring specialist medical assessment."
+            },
+            {
+              "type": "text",
+              "text": "Changes in creatinine or other laboratory parameters must be interpreted within the broader clinical context rather than being considered independent evidence of kidney regeneration."
+            }
+          ]
+        },
+        {
+          "heading": "Herbal Medicine and Natural Product Research in Nephrology",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Herbal therapeutics represents an important area of Dr. Rajan Maurya's professional interest."
+            },
+            {
+              "type": "text",
+              "text": "Medicinal plants contain numerous biologically active compounds that are being investigated for their potential effects on inflammation, oxidative stress, vascular function and metabolic pathways."
+            },
+            {
+              "type": "text",
+              "text": "His research-oriented interests include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Medicinal plant research relevant to kidney health",
+                "Phytochemistry and phytopharmacology",
+                "Natural antioxidants and cellular protection",
+                "Inflammatory pathways associated with renal disorders",
+                "Plant-derived bioactive compounds",
+                "Natural product-based drug discovery",
+                "Herbal formulation quality and safety",
+                "Potential interactions between natural medicines and pharmaceutical drugs"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, the evaluation of herbal medicines emphasises scientific evidence, formulation quality, individual clinical requirements and patient safety."
+            },
+            {
+              "type": "text",
+              "text": "Particular attention is given to the fact that impaired kidney function can alter the body's ability to eliminate certain substances. Some herbal preparations may be nephrotoxic or contain excessive minerals, contaminants or compounds that interact with prescribed medications."
+            },
+            {
+              "type": "text",
+              "text": "Natural medicines must therefore be selected responsibly, with appropriate consideration of kidney function and available clinical evidence."
+            }
+          ]
+        },
+        {
+          "heading": "International Clinical Experience in Naturopathic Nephrology",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Layan Wellness Center – Khalifa City, Abu Dhabi, United Arab Emirates"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya gained international professional experience in naturopathic nephrology at Layan Wellness Center in Abu Dhabi."
+            },
+            {
+              "type": "text",
+              "text": "His work focused on individualised naturopathic healthcare for patients with kidney-related conditions, with particular attention to renal nutrition, lifestyle modification and natural therapeutics."
+            },
+            {
+              "type": "text",
+              "text": "His professional responsibilities included:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Individualised naturopathic assessment of renal health concerns",
+                "Nutritional guidance for individuals with kidney disorders",
+                "Lifestyle and metabolic health management",
+                "Evaluation of naturopathic approaches to renal healthcare",
+                "Exploration of evidence-informed herbal therapeutics",
+                "Personalised strategies for improving patient well-being"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His international clinical exposure contributed to his understanding of diverse patient populations, dietary practices and healthcare requirements."
+            },
+            {
+              "type": "subheading",
+              "text": "HIIMS – Lucknow, India"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya previously worked in naturopathic nephrology at HIIMS, Lucknow, where he gained further clinical experience in the management of kidney-related health conditions."
+            },
+            {
+              "type": "text",
+              "text": "His professional focus included nutritional assessment, personalised dietary management, lifestyle interventions and the application of naturopathic principles in renal healthcare."
+            },
+            {
+              "type": "text",
+              "text": "This experience strengthened his interest in chronic kidney disease, metabolic health and the development of individualised naturopathic healthcare programmes."
+            },
+            {
+              "type": "text",
+              "text": "His professional experience across India and the UAE forms an important foundation for his current clinical practice at Raghavan Naturopathy."
+            }
+          ]
+        },
+        {
+          "heading": "Fellowship in Clinical Research – Naturopathic Management of Renal Disorders",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Indian Academy for Scientific Writing and Research (IASWAR), Pune"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya completed a Fellowship in Clinical Research at the Indian Academy for Scientific Writing and Research, with a particular focus on the naturopathic management of renal disorders."
+            },
+            {
+              "type": "text",
+              "text": "His research experience represents an important aspect of his professional development in naturopathic nephrology."
+            },
+            {
+              "type": "text",
+              "text": "The fellowship involved scientific literature evaluation, research documentation and the examination of available evidence concerning naturopathic approaches to kidney health."
+            },
+            {
+              "type": "text",
+              "text": "His research activities included:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Reviewing scientific literature on chronic kidney disease and renal disorders",
+                "Examining the relationship between nutrition and kidney function",
+                "Evaluating published research on herbal medicines and renal health",
+                "Reviewing clinical parameters relevant to kidney disease",
+                "Exploring dietary and lifestyle interventions",
+                "Studying evidence-informed naturopathic approaches",
+                "Scientific documentation and academic research writing",
+                "Evaluating the clinical relevance of emerging research findings"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "This research background complements his clinical experience and reinforces his commitment to the scientific evaluation of naturopathic healthcare."
+            }
+          ]
+        },
+        {
+          "heading": "Academic Qualifications and Achievements",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Bachelor of Naturopathy and Yogic Sciences (BNYS) – Gold Medalist"
+            },
+            {
+              "type": "subheading",
+              "text": "Shobhit University, Gangoh, Saharanpur, Uttar Pradesh, India"
+            },
+            {
+              "type": "subheading",
+              "text": "Kunwar Shekhar Vijendra Medical College of Naturopathy and Yogic Sciences"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya completed his professional education in naturopathy and yogic sciences at Shobhit University, through Kunwar Shekhar Vijendra Medical College of Naturopathy and Yogic Sciences."
+            },
+            {
+              "type": "text",
+              "text": "He was awarded the university Gold Medal in recognition of his outstanding academic performance during his BNYS education."
+            },
+            {
+              "type": "text",
+              "text": "His academic training provided a foundation in:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Human anatomy and physiology",
+                "Pathology and biochemistry",
+                "Clinical naturopathy",
+                "Nutrition and dietetics",
+                "Natural therapeutics",
+                "Yoga and lifestyle medicine",
+                "Clinical assessment",
+                "Preventive healthcare",
+                "Chronic disease management",
+                "Scientific understanding of disease processes"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His academic journey helped shape his professional interest in kidney physiology, renal nutrition and naturopathic approaches to chronic kidney disease."
+            },
+            {
+              "type": "subheading",
+              "text": "Fellowship in Clinical Research"
+            },
+            {
+              "type": "subheading",
+              "text": "Indian Academy for Scientific Writing and Research (IASWAR), Pune, India"
+            },
+            {
+              "type": "text",
+              "text": "Research focus: Naturopathic Management of Renal Disorders."
+            },
+            {
+              "type": "subheading",
+              "text": "Certificate Course in Ozone Therapy"
+            },
+            {
+              "type": "subheading",
+              "text": "National Institute of Naturopathy (NIN), Pune, India"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya completed additional professional training in ozone therapy at the National Institute of Naturopathy."
+            },
+            {
+              "type": "text",
+              "text": "This qualification provided academic and practical exposure to its proposed biological mechanisms, investigated therapeutic applications and clinical considerations."
+            },
+            {
+              "type": "text",
+              "text": "His interests include understanding oxidative signalling, cellular responses and emerging research concerning ozone therapy."
+            },
+            {
+              "type": "text",
+              "text": "Ozone therapy is not an established treatment for chronic kidney disease or kidney failure, and its proposed renal applications require further clinical validation and careful safety assessment."
+            }
+          ]
+        },
+        {
+          "heading": "Author and Academic Contributions",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "A Textbook of Cardiology by Indian Naturopaths"
+            },
+            {
+              "type": "text",
+              "text": "In addition to his clinical practice and research interests, Dr. Rajan Maurya is an author of A Textbook of Cardiology by Indian Naturopaths."
+            },
+            {
+              "type": "text",
+              "text": "His academic contribution reflects his interest in advancing the scientific understanding of naturopathic medicine and encouraging research-informed clinical practice."
+            },
+            {
+              "type": "text",
+              "text": "Cardiovascular health is particularly relevant to nephrology because the heart and kidneys share several important physiological and metabolic relationships."
+            },
+            {
+              "type": "text",
+              "text": "Hypertension, diabetes, vascular dysfunction and metabolic abnormalities frequently affect both cardiovascular and renal health."
+            },
+            {
+              "type": "text",
+              "text": "His academic interests in cardiology complement his professional focus on nephrology, particularly in understanding:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cardiorenal interactions",
+                "Hypertension and kidney disease",
+                "Cardiovascular complications of CKD",
+                "Vascular health",
+                "Metabolic syndrome",
+                "Nutritional and lifestyle-related cardiovascular risk factors"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Through academic writing and continuous professional learning, he aims to contribute to the development of scientifically informed naturopathic healthcare."
+            }
+          ]
+        },
+        {
+          "heading": "Diabetic Kidney Disease and Hypertension",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Diabetes and hypertension are among the leading causes of chronic kidney disease worldwide."
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya's clinical approach places particular emphasis on the relationship between blood glucose regulation, blood pressure, metabolic health and long-term kidney function."
+            },
+            {
+              "type": "text",
+              "text": "His professional focus includes personalised nutritional strategies, appropriate lifestyle interventions, metabolic risk-factor management and patient education."
+            },
+            {
+              "type": "text",
+              "text": "For individuals with diabetes and kidney disease, healthcare strategies may aim to:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Improve blood glucose management",
+                "Reduce excessive dietary sodium intake",
+                "Maintain appropriate blood pressure",
+                "Improve nutritional status",
+                "Address insulin resistance",
+                "Maintain healthy body composition",
+                "Reduce cardiovascular risk factors",
+                "Improve physical functioning and quality of life"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These interventions are intended to complement established medical treatment, including kidney-protective medications when indicated."
+            }
+          ]
+        },
+        {
+          "heading": "Kidney Regeneration and Emerging Biological Research",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Regenerative biology is an evolving scientific discipline investigating the mechanisms through which cells and tissues respond to injury and participate in repair."
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, research interests in molecular biology, cellular physiology, metabolic medicine and natural product research provide a broader scientific context for exploring kidney disease."
+            },
+            {
+              "type": "text",
+              "text": "Areas of emerging research relevant to Dr. Rajan Maurya's professional interests include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Renal cellular biology",
+                "Mitochondrial dysfunction in kidney disease",
+                "Oxidative stress and renal injury",
+                "Cellular repair mechanisms",
+                "Renal fibrosis",
+                "Stem cell biology",
+                "Inflammatory signalling pathways",
+                "Natural compounds and cellular responses",
+                "Metabolic interventions in chronic disease"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These scientific areas offer opportunities for future investigation into kidney disease mechanisms and potential therapeutic developments."
+            },
+            {
+              "type": "text",
+              "text": "However, clinically proven methods for regenerating severely damaged human kidneys through naturopathic medicines, dietary interventions or experimental regenerative therapies have not yet been established."
+            }
+          ]
+        },
+        {
+          "heading": "Dr. Rajan Maurya at Raghavan Naturopathy",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Naturopathic Nephrology Consultant – Purnea, Bihar"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya currently practises at Raghavan Naturopathy, where his principal clinical focus is kidney health, chronic kidney disease, renal nutrition and metabolic healthcare."
+            },
+            {
+              "type": "text",
+              "text": "His professional background combines academic distinction, international clinical experience, research training and academic authorship."
+            },
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, his approach emphasises:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Personalised kidney health assessment",
+                "Individualised renal nutrition",
+                "Lifestyle and metabolic health management",
+                "Evidence-informed evaluation of herbal medicines",
+                "Understanding clinical and laboratory findings",
+                "Long-term kidney health planning",
+                "Patient education and disease awareness",
+                "Improvement in functional health and quality of life",
+                "Coordination with medical specialists when required"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His professional vision aligns with Raghavan Naturopathy's emphasis on connecting naturopathic medicine with contemporary biological research and responsible clinical practice."
+            }
+          ]
+        },
+        {
+          "heading": "Areas of Clinical Expertise and Research Interest",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Clinical discipline",
+                "Professional focus"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Naturopathic Nephrology",
+                    "Primary clinical focus on kidney health and renal disorders"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Chronic Kidney Disease",
+                    "Personalised nutritional and lifestyle management"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Renal Nutrition",
+                    "Individualised therapeutic dietary strategies"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Diabetic Kidney Disease",
+                    "Blood glucose regulation and metabolic health"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Hypertension and Renal Health",
+                    "Lifestyle-related cardiovascular and renal risk factors"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Herbal Therapeutics",
+                    "Scientific evaluation of medicinal plants and natural compounds"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Clinical Research",
+                    "Naturopathic management of renal disorders"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Cardiorenal Health",
+                    "Relationship between cardiovascular and kidney function"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Regenerative Biology",
+                    "Emerging research in cellular repair and kidney disease"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Ozone Therapy",
+                    "Certificate training and interest in emerging research"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Clinical Philosophy and Vision",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Rajan Maurya believes that effective kidney healthcare begins with understanding the individual beyond the diagnosis."
+            },
+            {
+              "type": "text",
+              "text": "His professional philosophy recognises that kidney disease affects not only renal function but also nutritional health, cardiovascular function, physical independence, emotional well-being and everyday quality of life."
+            },
+            {
+              "type": "text",
+              "text": "His approach is founded on:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Personalised patient assessment",
+                "Scientific understanding of renal disorders",
+                "Evidence-informed naturopathic practice",
+                "Nutritional and metabolic optimisation",
+                "Ethical and responsible healthcare",
+                "Continuous clinical research and professional learning",
+                "Compassionate patient management",
+                "Sustainable long-term health improvement"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "His vision is to make research-informed naturopathic kidney healthcare more accessible while encouraging the responsible scientific evaluation of natural therapeutic interventions."
+            }
+          ]
+        },
+        {
+          "heading": "Why Consult Dr. Rajan Maurya for Kidney Health?",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Primary professional focus on naturopathic nephrology",
+                "BNYS Gold Medalist from Shobhit University",
+                "Fellowship in Clinical Research focused on renal disorders",
+                "International clinical experience in Abu Dhabi, UAE",
+                "Previous naturopathic nephrology experience at HIIMS, Lucknow",
+                "Author of A Textbook of Cardiology by Indian Naturopaths",
+                "Professional interests in chronic kidney disease and renal nutrition",
+                "Research-oriented approach to herbal medicine and metabolic health",
+                "Personalised nutritional and lifestyle healthcare",
+                "Commitment to scientific learning, patient safety and quality-of-life improvement"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Who is Dr. Rajan Maurya?",
+          "answer": "Dr. Rajan Maurya is a BNYS-qualified naturopathic physician, university Gold Medalist, author and Naturopathic Nephrology Consultant currently practising at Raghavan Naturopathy in Purnea, Bihar."
+        },
+        {
+          "question": "What is Dr. Rajan Maurya's primary clinical focus?",
+          "answer": "His primary professional focus is naturopathic nephrology, chronic kidney disease, renal nutrition, metabolic health and evidence-informed natural therapeutics."
+        },
+        {
+          "question": "Does Dr. Rajan Maurya have international clinical experience?",
+          "answer": "Yes. He previously worked in naturopathic nephrology at Layan Wellness Center, Khalifa City, Abu Dhabi, United Arab Emirates. He also gained clinical experience at HIIMS, Lucknow, India."
+        },
+        {
+          "question": "Does Dr. Rajan Maurya have research experience in kidney diseases?",
+          "answer": "Yes. He completed a Fellowship in Clinical Research at IASWAR, Pune, focusing on the naturopathic management of renal disorders, scientific literature evaluation and nutritional and lifestyle interventions."
+        },
+        {
+          "question": "Can naturopathy help individuals with chronic kidney disease?",
+          "answer": "Appropriately selected nutritional and lifestyle interventions can help manage several modifiable risk factors associated with CKD, improve nutritional health and contribute to better quality of life. Their effectiveness depends on the patient's clinical condition and the nature of the intervention."
+        },
+        {
+          "question": "Can naturopathic treatment replace dialysis?",
+          "answer": "No. When dialysis is medically indicated, it should not be discontinued or delayed in favour of naturopathic treatment. Nutritional and lifestyle interventions can be adapted to the requirements of patients receiving dialysis."
+        },
+        {
+          "question": "Does Dr. Rajan Maurya provide personalised kidney diets?",
+          "answer": "His professional focus includes individualised renal nutrition based on kidney function, metabolic health, laboratory parameters and individual nutritional requirements."
+        },
+        {
+          "question": "Where can I consult Dr. Rajan Maurya?",
+          "answer": "Dr. Rajan Maurya currently practises as a Naturopathic Nephrology Consultant at Raghavan Naturopathy, Purnea, Bihar, India."
+        }
+      ],
+      "cta": {
+        "heading": "Book a Kidney Health Consultation with Dr. Rajan Maurya",
+        "text": "Individuals seeking professional guidance regarding chronic kidney disease, renal nutrition, diabetic kidney disease, metabolic health and naturopathic approaches to kidney healthcare can consult Dr. Rajan Maurya at Raghavan Naturopathy."
+      },
+      "note": "Naturopathic nephrology services should be coordinated with qualified medical nephrologists. Natural medicines, dietary interventions and experimental therapies should not replace medically indicated medications, dialysis or kidney transplantation."
     },
     {
       "slug": "new-doctor",

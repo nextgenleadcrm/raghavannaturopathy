@@ -10,7 +10,7 @@ import { t, type Lang } from '../i18n';
 import { getContent, pageUrl } from '../i18n/pages';
 import MidCta from './MidCta.astro';
 import Img from './Img.astro';
-import DoctorCard from './DoctorCard.astro';
+import DoctorSlider from './DoctorSlider.astro';
 import { doctorsPage, getDoctors } from '../lib/doctors';
 
 interface Props {
@@ -23,9 +23,9 @@ const { hero, vision, mission, areas, divisions, commitment, future, closing } =
 const { bookingLabel } = getContent(lang, 'settings');
 
 const two = (i: number) => String(i + 1).padStart(2, '0');
-// "Meet our doctors": up to two doctors from src/content/<lang>/pages/doctors.json; hidden when there are none.
+// "Meet our doctors": the published doctors from src/content/<lang>/pages/doctors.json; hidden when there are none.
 const doctorsText = doctorsPage(lang);
-const doctors = getDoctors(lang).slice(0, 2);
+const doctors = getDoctors(lang);
 ---
 
 <!-- Hero -->
@@ -195,9 +195,9 @@ const doctors = getDoctors(lang).slice(0, 2);
     </ul>
   </section>
 
-  <!-- Our doctors: text beside the doctors' cards, the pair centred; stacked and centred below 1280px -->
+  <!-- Our doctors: text beside the doctors' sliding row, the pair centred; stacked and centred below 1280px -->
   {doctorsText && doctors.length > 0 && (
-    <section data-rise id="doctors" class="grid items-center justify-center gap-7 border-t border-gray-200 py-10 xl:grid-cols-[minmax(0,440px)_auto] xl:gap-14 max-xl:text-center max-md:py-8">
+    <section data-rise id="doctors" class="grid items-center justify-center gap-7 border-t border-gray-200 py-10 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-10 max-xl:text-center max-md:py-8">
       <div class="max-w-[520px] max-xl:mx-auto">
         <span class="mb-3 block text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{doctorsText.home.eyebrow}</span>
         <h2 class="t-h2 mb-4 text-title">{doctorsText.home.heading}</h2>
@@ -207,8 +207,8 @@ const doctors = getDoctors(lang).slice(0, 2);
           <svg width="14" height="14" set:html={icon('arrow')} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" />
         </a>
       </div>
-      <div class="flex flex-wrap justify-center gap-5 [&>article]:w-[270px] max-sm:[&>article]:w-full">
-        {doctors.map((d) => <DoctorCard lang={lang} doctor={d} labels={doctorsText.labels} />)}
+      <div class="w-full min-w-0 max-w-[780px] max-xl:mx-auto">
+        <DoctorSlider lang={lang} doctors={doctors} labels={doctorsText.labels} label={doctorsText.home.heading} />
       </div>
     </section>
   )}

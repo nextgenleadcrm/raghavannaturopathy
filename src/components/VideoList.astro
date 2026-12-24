@@ -1,0 +1,126 @@
+---
+// One YouTube player with a list of videos beside it (under it on phones). A click on a title plays that
+// video in the player; when a video ends, the next one in the list plays.
+// The player is youtube-nocookie.com with rel=0, so YouTube's own "More videos" come only from the channel of
+// the video being played. (YouTube offers no way to remove them altogether.)
+// YouTube's control script loads only when the player comes near the screen. Without it, or without
+// JavaScript, the titles still open their video in the player: they are links aimed at its frame.
+interface Props {
+  // Video ids (the part after "v=") and titles, in playing order.
+  items: { id: string; title: string }[];
+  // Shown under the player, for example a medical caution.
+  note?: string;
+  // Name of the list for screen readers (the section's heading).
+  label: string;
+  // Language of the video titles.
+  titleLang?: string;
+}
+const { items, note, label, titleLang } = Astro.props;
+const embed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1`;
+const frame = `video-${items[0].id}`;
+---
+
+<div data-videos class="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+  <div class="min-w-0">
+    <iframe
+      data-player
+      id={frame}
+      name={frame}
+      src={embed(items[0].id)}
+      title={items[0].title}
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      class="aspect-video w-full rounded-xl border-0 bg-navy shadow-sm"></iframe>
+    {note && <p class="mt-4 max-w-none rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-title">{note}</p>}
+  </div>
+  <ol aria-label={label} class="flex min-w-0 flex-col gap-2">
+    {items.map((v, i) => (
+      <li>
+        <a
+          data-video={v.id}
+          href={`${embed(v.id)}&autoplay=1`}
+          target={frame}
+          aria-current={i === 0 ? 'true' : undefined}
+          class="group/video flex min-h-14 items-center gap-3 rounded-lg border border-gray-200 bg-surface px-3 py-2.5 text-title no-underline shadow-sm transition hover:border-navy/40 aria-[current=true]:border-navy aria-[current=true]:bg-sky/60"
+        >
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky text-navy transition group-hover/video:bg-navy group-hover/video:text-white group-aria-[current=true]/video:bg-navy group-aria-[current=true]/video:text-white">
+            <svg class="ml-0.5 size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>
+          </span>
+          <span lang={titleLang} class="min-w-0 text-[14.5px] font-semibold leading-snug">{v.title}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  // YouTube's official player script, loaded once for the page.
+  let api: Promise<any> | undefined;
+  const loadApi = () =>
+    (api ??= new Promise((resolve) => {
+      const w = window as any;
+      const before = w.onYouTubeIframeAPIReady;
+      w.onYouTubeIframeAPIReady = () => {
+        before?.();
+        resolve(w.YT);
+      };
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      document.head.append(script);
+    }));
+
+  document.querySelectorAll<HTMLElement>('[data-videos]').forEach((root) => {
+    const frame = root.querySelector<HTMLIFrameElement>('[data-player]')!;
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-video]'));
+    let player: any;
+    let now = 0;
+
+    const mark = (i: number) => {
+      now = i;
+      links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      frame.title = links[i].textContent!.trim();
+    };
+
+    links.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        // A new tab or window still works as for any link.
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        mark(i);
+        if (player) {
+          e.preventDefault();
+          player.loadVideoById(a.dataset.video);
+        }
+        // On phones the player is above the list: bring it into view.
+        const top = frame.getBoundingClientRect().top;
+        if (top < 90 || top > window.innerHeight * 0.6) {
+          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: window.scrollY + top - 130, behavior: smooth ? 'smooth' : 'auto' });
+        }
+      }),
+    );
+
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        loadApi().then((YT) => {
+          const p = new YT.Player(frame, {
+            events: {
+              onReady: () => (player = p),
+              onStateChange: (e: any) => {
+                if (e.data !== YT.PlayerState.ENDED || now + 1 >= links.length) return;
+                mark(now + 1);
+                p.loadVideoById(links[now].dataset.video);
+              },
+            },
+          });
+        });
+      },
+      { rootMargin: '300px' },
+    );
+    near.observe(frame);
+  });
+</script>

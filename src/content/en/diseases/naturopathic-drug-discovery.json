@@ -13,10 +13,23 @@
   "title": "Naturopathic Drug Discovery & Natural Product Research – Raghavan Naturopathy",
   "intro": "Nature represents an extraordinary source of biologically active compounds with potential applications in human health. From medicinal plants and botanical extracts to essential nutrients and microbial metabolites, natural substances have contributed significantly to the evolution of modern healthcare. At Raghavan Naturopathy, our approach to naturopathic drug discovery and natural product research brings together traditional therapeutic knowledge, molecular biology, cellular research, nutritional science, metabolic medicine and modern clinical investigation. Our philosophy is that natural healthcare products should evolve through continuous scientific evaluation. Their quality, safety and effectiveness should be assessed through measurable research outcomes, rather than relying exclusively on traditional beliefs, historical usage or commercial claims. We aim to develop a research-oriented framework for health supplements, nutraceuticals and natural formulations that can be responsibly recommended by naturopathic practitioners and other appropriately qualified healthcare professionals.",
   "image": {
-    "src": "/images/lab-microscope-research.webp",
-    "alt": "Research with a microscope in the laboratory"
+    "src": "/images/naturopathic-drug-discovery-lab.webp",
+    "alt": "Two people in white Raghavan Naturopathy lab coats at a bench with herbs, sample jars and a microscope; one holds a leaf sprig with tweezers"
   },
   "heroImage": true,
+  "hero": {
+    "label": "Nature meets science",
+    "photoX": "30%",
+    "title": "Naturopathic Drug Discovery & Natural Product Research",
+    "tagline": "Inspired by nature. Developed through science. Evaluated through research.",
+    "intro": "Nature represents an extraordinary source of biologically active compounds with potential applications in human health.",
+    "topics": [
+      { "id": "medicinal-plants-and-bioactive-compounds", "icon": "leaf", "label": "Medicinal plants" },
+      { "id": "major-areas-of-natural-product", "icon": "compass", "label": "Research areas" },
+      { "id": "advanced-analytical-techniques-in-natural", "icon": "flask", "label": "Analytical techniques" },
+      { "id": "continuous-research-and-clinical-trials", "icon": "clipboard", "label": "Clinical trials" }
+    ]
+  },
   "sections": [
     {
       "id": "natural-product-research-where-traditional",

@@ -38,6 +38,8 @@ export interface Doctor {
   summary?: string;
   bio?: string[];
   qualifications?: string[];
+  // Shown in a highlight panel inside the Qualifications box.
+  awards?: string[];
   experience?: string[];
   interests?: Interest[];
   languages?: string[];

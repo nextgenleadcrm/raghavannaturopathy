@@ -45,9 +45,9 @@ const toc = [
 const hasSide = facts.length > 0 || toc.length > 2;
 
 const lists = [
-  { label: labels.experience, items: d.experience ?? [] },
-  { label: labels.qualifications, items: d.qualifications ?? [] },
-].filter((l) => l.items.length);
+  { label: labels.experience, items: d.experience ?? [], awards: [] as string[], icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>' },
+  { label: labels.qualifications, items: d.qualifications ?? [], awards: d.awards ?? [], icon: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>' },
+].filter((l) => l.items.length || l.awards.length);
 
 const jsonLd = [
   {
@@ -111,7 +111,12 @@ const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', '
           <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
             {lists.map((l) => (
               <section class="rounded-xl border border-gray-200 bg-surface p-5 shadow-sm">
-                <h2 class="t-h3 mb-3 text-navy">{l.label}</h2>
+                <h2 class="t-h3 mb-3 flex items-center gap-2.5 text-navy">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sky">
+                    <svg class="size-[19px]" {...svgAttrs} set:html={l.icon} />
+                  </span>
+                  {l.label}
+                </h2>
                 <ul class="space-y-2">
                   {l.items.map((item) => (
                     <li class="flex gap-2.5 text-[14.5px] leading-snug text-body">
@@ -120,6 +125,15 @@ const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', '
                     </li>
                   ))}
                 </ul>
+                {l.awards.length ? (
+                  <div class="mt-4 rounded-lg bg-sky p-3.5">
+                    <h3 class="mb-1.5 flex items-center gap-1.5 text-[14.5px] font-bold text-navy">
+                      <svg class="size-[18px]" {...svgAttrs}><circle cx="12" cy="8" r="6" /><path d="M8.5 13 7 22l5-3 5 3-1.5-9" /></svg>
+                      {labels.awards}
+                    </h3>
+                    {l.awards.map((a) => <p class="text-[14.5px] leading-snug text-body [&+p]:mt-2">{a}</p>)}
+                  </div>
+                ) : null}
               </section>
             ))}
           </div>

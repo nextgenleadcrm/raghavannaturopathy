@@ -13,10 +13,22 @@
   "title": "Molecular & Cellular Biology – Raghavan Naturopathy",
   "intro": "Understanding human health begins with understanding the fundamental unit of life — the cell. Every physiological process, metabolic disturbance and pathological condition involves complex interactions between molecules, genes, proteins, cellular organelles and biochemical pathways. At Raghavan Naturopathy, our emphasis on molecular and cellular biology reflects our commitment to bringing modern biological research closer to naturopathic healthcare, nutritional science, metabolic medicine and natural therapeutics. Our CO₂ incubator and cell culture infrastructure provide a foundation for investigating cellular behaviour, disease mechanisms, metabolic pathways and the biological properties of natural compounds under controlled laboratory conditions. Through scientific investigation, we aim to strengthen the relationship between natural medicine and experimental biology, with particular emphasis on oncology, endocrinology, neurology and chronic metabolic disorders.",
   "image": {
-    "src": "/images/lab-sample-analysis.webp",
-    "alt": "Analysing a sample in the lab"
+    "src": "/images/molecular-biology-team.webp",
+    "alt": "Six people in lab coats, surgical gowns and a suit around a laboratory bench; one uses a pipette while another points to a DNA sequencing chart on a laptop"
   },
-  "heroImage": true,
+  "heroImage": "banner",
+  "hero": {
+    "label": "Cellular research",
+    "title": "Molecular & Cellular Biology",
+    "tagline": "From molecules to medicine.",
+    "intro": "Understanding human health begins with understanding the fundamental unit of life — the cell.",
+    "topics": [
+      { "id": "cell-culture-studying-living-cells", "icon": "cell", "label": "Cell culture" },
+      { "id": "co-incubator-the-heart-of", "icon": "flask", "label": "CO₂ incubator" },
+      { "id": "mitochondrial-biology-understanding-the-energy", "icon": "zap", "label": "Mitochondria" },
+      { "id": "cellular-ageing-autophagy-and-regenerative", "icon": "refresh", "label": "Ageing and autophagy" }
+    ]
+  },
   "sections": [
     {
       "id": "molecular-cellular-biology-the-foundation",

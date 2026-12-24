@@ -20,6 +20,7 @@ export const icons: Record<string, string> = {
   eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
   check: '<polyline points="20 6 9 17 4 12"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   // Clinical areas on the English Home page (home.json "areas"), one per topic.
   ribbon: '<path d="M15.5 7.5a3.5 3.5 0 1 0-7 0c0 2.4 1.7 4.4 3.6 6.6L16.5 21"/><path d="M15.5 7.5c0 1.8-.9 3.3-2.1 4.8"/><path d="M10.6 15.8 7.5 21"/>',

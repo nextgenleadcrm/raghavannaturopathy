@@ -75,6 +75,7 @@ collections:
               - { label: "Back to all doctors link", name: allDoctors, widget: string }
               - { label: "About heading", name: about, widget: string }
               - { label: "Qualifications heading", name: qualifications, widget: string }
+              - { label: "Award heading", name: awards, widget: string }
               - { label: "Experience heading", name: experience, widget: string }
               - { label: "Special interests heading", name: interests, widget: string }
               - { label: "Languages label", name: languages, widget: string }
@@ -104,6 +105,7 @@ collections:
               - { label: "Short summary (card)", name: summary, widget: text, required: false, hint: "One or two lines" }
               - { label: "About (paragraphs)", name: bio, widget: list, required: false, field: { label: "Paragraph", name: item, widget: text } }
               - { label: "Qualifications and training", name: qualifications, widget: list, required: false, field: { label: "Qualifications and training", name: item, widget: string }, hint: "One per line, for example MD (Medicine), institution, year" }
+              - { label: "Awards", name: awards, widget: list, required: false, field: { label: "Award", name: item, widget: string }, hint: "One sentence per award. Shown inside the Qualifications box." }
               - { label: "Experience", name: experience, widget: list, required: false, field: { label: "Experience", name: item, widget: string }, hint: "One per line" }
               - label: "Special interests"
                 name: interests

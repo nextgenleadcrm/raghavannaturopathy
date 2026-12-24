@@ -85,6 +85,48 @@
       ]
     },
     {
+      "id": "videos",
+      "heading": "Watch: Kidney Care Videos",
+      "navLabel": "Videos",
+      "paragraphs": [
+        "Our videos on kidney care, in Hindi. Choose a title to play it."
+      ],
+      "videos": {
+        "titleLang": "hi",
+        "note": "Do not stop, delay or reduce dialysis without your nephrologist's advice.",
+        "items": [
+          {
+            "id": "pIl5pBPdbd0",
+            "title": "Dialysis क्यों नहीं लेना चाहिए?"
+          },
+          {
+            "id": "oAL-o6naZ94",
+            "title": "किडनी फेल? घबराएं नहीं"
+          },
+          {
+            "id": "Iry_uCvoKac",
+            "title": "किडनी रोगियों के लिए उम्मीद की किरण — सही इलाज से बेहतर जीवन संभव"
+          },
+          {
+            "id": "Pxjvc5FcIvg",
+            "title": "बार-बार Dialysis क्यों?"
+          },
+          {
+            "id": "dpGpMj2cU_g",
+            "title": "शुगर और क्रिएटिनिन के स्तर में सुधार | मरीज ने साझा किया अपना अनुभव!"
+          },
+          {
+            "id": "yNSwg6vy7-c",
+            "title": "बेहतर रिकवरी के बावजूद, नेचुरोपैथी हर जगह क्यों नहीं?"
+          },
+          {
+            "id": "sHBvnP9f5xY",
+            "title": "किडनी की बीमारी में मेटाबोलिक ट्रीटमेंट का अनुभव | Kidney Patient Testimonial"
+          }
+        ]
+      }
+    },
+    {
       "id": "urine-output",
       "heading": "Importance of 400 ml Daily Urine Output in Kidney Failure",
       "navLabel": "Urine output",

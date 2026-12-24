@@ -13,10 +13,22 @@
   "title": "Stem Cell Biology & Regenerative Research – Raghavan Naturopathy",
   "intro": "The human body possesses remarkable biological mechanisms for cellular renewal, tissue maintenance and repair. From the continuous production of blood cells to the regeneration of liver tissue, these processes are fundamental to human survival, recovery and healthy ageing. At Raghavan Naturopathy, our approach to stem cell biology and regenerative research combines naturopathic science, molecular biology, cellular metabolism, nutritional research and experimental laboratory investigations. Our naturopathic doctors are involved in blood sample-based stem cell studies and clinical and laboratory investigations aimed at understanding the biological mechanisms that influence tissue repair, cellular renewal and organ function. Our research interests include exploring potential regenerative pathways associated with the kidneys, liver, bone marrow, nervous system and other vital organs. Through continuous scientific investigation, we aim to develop a deeper understanding of how nutritional, metabolic and biological interventions may influence the body's regenerative environment.",
   "image": {
-    "src": "/images/lab-sample-analysis.webp",
-    "alt": "Analysing a sample in the lab"
+    "src": "/images/cell-culture-lab-laminar-flow.webp",
+    "alt": "A researcher in a green gown and cap stands beside two microscopes on a laminar flow workbench in the laboratory"
   },
   "heroImage": true,
+  "hero": {
+    "label": "Regenerative research",
+    "title": "Stem Cell Biology & Regenerative Research",
+    "tagline": "Understanding cellular repair. Exploring regenerative potential. Advancing healthy longevity.",
+    "intro": "The human body possesses remarkable biological mechanisms for cellular renewal, tissue maintenance and repair.",
+    "topics": [
+      { "id": "major-types-of-stem-cells", "icon": "dna", "label": "Types of stem cells" },
+      { "id": "co-incubator-and-cell-culture", "icon": "cell", "label": "Cell culture" },
+      { "id": "clinical-and-laboratory-investigations", "icon": "microscope", "label": "Laboratory investigations" },
+      { "id": "natural-product-research-and-regenerative", "icon": "leaf", "label": "Natural products" }
+    ]
+  },
   "sections": [
     {
       "id": "understanding-stem-cell-biology",
@@ -29,9 +41,9 @@
       ],
       "figures": [
         {
-          "src": "/images/stem-cell-regenerative-banner.webp",
-          "alt": "Banner for stem cell biology and regenerative research: cellular renewal, tissue repair, organ regeneration and longevity",
-          "position": "top"
+          "src": "/images/stem-cell-lab-centrifuge.webp",
+          "alt": "A researcher in a green gown and cap holds a sample tube beside two open centrifuges on a laboratory bench, with sample racks and a microscope nearby",
+          "fit": "whole"
         }
       ]
     },

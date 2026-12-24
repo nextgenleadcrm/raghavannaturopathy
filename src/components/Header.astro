@@ -260,6 +260,10 @@ const languageClass =
     updateTheme();
     window.addEventListener('scroll', scheduleTheme, { passive: true });
     window.addEventListener('resize', scheduleTheme);
+    // The "On this page" bar (JumpList) hides a moment after a jump back to the top, with no further scroll:
+    // read the colour again when it shows or hides, or the header keeps the bar's white over a navy hero.
+    const jumpBar = document.querySelector('[data-jump-bar]');
+    if (jumpBar) new MutationObserver(scheduleTheme).observe(jumpBar, { attributes: true, attributeFilter: ['hidden'] });
     // No colour fade while the page loads: on a refresh the browser restores the scroll position
     // around the load event, and fading to that section's colour showed as a flash. Colour changes
     // fade (data-animate, CSS below) only once the page has loaded and the position is settled.

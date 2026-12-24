@@ -1,0 +1,201 @@
+---
+// Doctor cards as a spotlight (home page): one card large in the middle, the previous and next ones
+// smaller and faded beside it. Use the arrows, the arrow keys, a swipe, or a click on a side card.
+// It never moves by itself. Without JavaScript the cards are a plain scrolling row.
+import DoctorCard from './DoctorCard.astro';
+import type { Lang } from '../i18n';
+import { icon } from '../lib/icons';
+import type { Doctor } from '../lib/doctors';
+
+interface Props {
+  lang: Lang;
+  doctors: Doctor[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  labels: any;
+  // Name of the list for screen readers (the section's heading).
+  label: string;
+}
+const { lang, doctors, labels, label } = Astro.props;
+const many = doctors.length > 1;
+const button = 'z-10 flex size-11 cursor-pointer items-center justify-center rounded-full border border-navy bg-surface text-navy transition hover:bg-navy hover:text-white';
+---
+
+<div data-spotlight role="group" aria-label={label} class="spotlight">
+  {/* The card text is centred here; on Our Doctors the same card is left-aligned. */}
+  <ul data-stage class="stage py-3 text-center [&_a]:self-center [&_ul]:justify-center">
+    {doctors.map((d) => (
+      <li data-name={d.name} class="[&>article]:w-full">
+        <DoctorCard lang={lang} doctor={d} labels={labels} />
+      </li>
+    ))}
+  </ul>
+  {many && (
+    <>
+      <button type="button" data-prev hidden class={`prev ${button}`} aria-label={labels.previous}>
+        <svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
+      </button>
+      <div data-dots class="dots flex h-11 items-center justify-center gap-2" aria-hidden="true">
+        {doctors.map(() => <span class="h-2 w-2 rounded-full bg-navy/25 transition-all" />)}
+      </div>
+      <button type="button" data-next hidden class={`next ${button}`} aria-label={labels.next}>
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
+      </button>
+    </>
+  )}
+  <p data-status class="sr-only" aria-live="polite"></p>
+</div>
+
+<style>
+  .stage {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+  }
+  .stage > li {
+    display: flex;
+    flex: none;
+    width: 320px;
+    max-width: 78%;
+  }
+  .dots {
+    display: none;
+  }
+
+  /* From here on: with JavaScript (data-ready is set by the script). */
+  .spotlight[data-ready] {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+  }
+  [data-ready] .stage {
+    grid-area: 1 / 2;
+    display: grid;
+    justify-items: center;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  [data-ready] .prev {
+    grid-area: 1 / 1;
+  }
+  [data-ready] .next {
+    grid-area: 1 / 3;
+  }
+  [data-ready] .dots {
+    display: flex;
+    grid-area: 2 / 2;
+  }
+  /* All cards share one grid cell, so the row is as tall as the tallest card and never jumps. */
+  [data-ready] .stage > li {
+    grid-area: 1 / 1;
+    z-index: 0;
+    opacity: 0;
+    transform: scale(0.7);
+    pointer-events: none;
+    transition:
+      transform 0.45s ease,
+      opacity 0.45s ease;
+  }
+  [data-ready] .stage > li[data-pos='now'] {
+    z-index: 2;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  [data-ready] .stage > li:is([data-pos='before'], [data-pos='after']) {
+    z-index: 1;
+    opacity: 0.5;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  [data-ready] .stage > li[data-pos='before'] {
+    transform: translateX(-60%) scale(0.82);
+  }
+  [data-ready] .stage > li[data-pos='after'] {
+    transform: translateX(60%) scale(0.82);
+  }
+  [data-ready] .stage > li:is([data-pos='before'], [data-pos='after']):hover {
+    opacity: 0.8;
+  }
+  /* Phones: the cards use the full width and the arrows sit below, either side of the dots. */
+  @media (max-width: 639px) {
+    .spotlight[data-ready] {
+      grid-template-columns: 1fr auto 1fr;
+      column-gap: 1rem;
+    }
+    [data-ready] .stage {
+      grid-area: 1 / 1 / 2 / 4;
+    }
+    [data-ready] .prev {
+      grid-area: 2 / 1;
+      justify-self: end;
+    }
+    [data-ready] .next {
+      grid-area: 2 / 3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ready] .stage > li {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const cards = Array.from(stage.children) as HTMLElement[];
+    const dots = Array.from(root.querySelector('[data-dots]')?.children ?? []);
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const total = cards.length;
+    let now = 0;
+
+    const draw = () => {
+      cards.forEach((card, i) => {
+        const ahead = (i - now + total) % total;
+        card.dataset.pos = ahead === 0 ? 'now' : ahead === 1 ? 'after' : ahead === total - 1 ? 'before' : 'hidden';
+        // Only the middle card can be used; the card's wrapper still takes the click that brings it forward.
+        (card.firstElementChild as HTMLElement).inert = ahead !== 0;
+      });
+      dots.forEach((dot, i) => {
+        dot.className = `h-2 rounded-full transition-all ${i === now ? 'w-5 bg-navy' : 'w-2 bg-navy/25'}`;
+      });
+    };
+    // Past either end it wraps around.
+    const move = (by: number) => {
+      if (total < 2) return;
+      now = (now + by + total) % total;
+      draw();
+      status.textContent = cards[now].dataset.name ?? '';
+    };
+
+    root.querySelectorAll<HTMLElement>('[data-prev], [data-next]').forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', () => move(b.hasAttribute('data-next') ? 1 : -1));
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      move(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    cards.forEach((card) =>
+      card.addEventListener('click', () => {
+        if (card.dataset.pos === 'after') move(1);
+        else if (card.dataset.pos === 'before') move(-1);
+      }),
+    );
+    // A sideways swipe moves one card; an up or down swipe scrolls the page as usual.
+    let start: Touch | null = null;
+    stage.addEventListener('touchstart', (e) => (start = e.touches.length === 1 ? e.touches[0] : null), { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (!start) return;
+      const x = e.changedTouches[0].clientX - start.clientX;
+      const y = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) move(x < 0 ? 1 : -1);
+    }, { passive: true });
+
+    draw();
+    root.dataset.ready = '';
+  });
+</script>

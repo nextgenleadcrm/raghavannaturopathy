@@ -13,10 +13,22 @@
   "title": "Ageing Biology & Longevity Research – Raghavan Naturopathy",
   "intro": "Ageing is a complex biological process involving gradual changes in cellular function, energy metabolism, tissue regeneration, immune regulation and physiological resilience. Although chronological ageing is inevitable, many factors influencing age-related disease and functional decline are potentially modifiable. At Raghavan Naturopathy, our approach to ageing biology and longevity research brings together traditional naturopathic principles, molecular biology, metabolic medicine, regenerative research, nutritional science and natural product discovery. Our objective is not merely to increase the number of years a person lives, but to improve the quality, functionality and independence experienced throughout those years. Through clinical observations, laboratory investigations, cellular research and continuous scientific evaluation, we aim to contribute to the growing worldwide movement towards healthier human ageing.",
   "image": {
-    "src": "/images/healthy-ageing-longevity.webp",
-    "alt": "Healthy ageing and longevity: a man and a woman jogging, with a healthy-ageing timeline"
+    "src": "/images/healthy-ageing-couple.webp",
+    "alt": "A smiling older woman in a sari with her arms around an older man seated at a table, with green plants and a stone mortar and pestle"
   },
   "heroImage": "banner",
+  "hero": {
+    "label": "Healthy ageing research",
+    "title": "Ageing Biology & Longevity Research",
+    "tagline": "Live longer. Live healthier. Preserve the quality of life.",
+    "intro": "Ageing is a complex biological process, yet many factors influencing age-related disease and functional decline are potentially modifiable.",
+    "topics": [
+      { "id": "the-twelve-hallmarks-of-ageing", "icon": "cell", "label": "Hallmarks of ageing" },
+      { "id": "mitochondrial-biology-the-energy-foundation", "icon": "zap", "label": "Mitochondria" },
+      { "id": "autophagy-and-cellular-renewal", "icon": "refresh", "label": "Autophagy" },
+      { "id": "stem-cell-biology-and-regenerative", "icon": "dna", "label": "Stem cell research" }
+    ]
+  },
   "sections": [
     {
       "id": "naturopathy-a-historical-foundation-for",

@@ -10,7 +10,7 @@ import { t, type Lang } from '../i18n';
 import { getContent, pageUrl } from '../i18n/pages';
 import MidCta from './MidCta.astro';
 import Img from './Img.astro';
-import DoctorSlider from './DoctorSlider.astro';
+import DoctorSpotlight from './DoctorSpotlight.astro';
 import { doctorsPage, getDoctors } from '../lib/doctors';
 
 interface Props {
@@ -195,9 +195,9 @@ const doctors = getDoctors(lang);
     </ul>
   </section>
 
-  <!-- Our doctors: text beside the doctors' sliding row, the pair centred; stacked and centred below 1280px -->
+  <!-- Our doctors: text beside the doctors' spotlight slider, the pair centred; stacked and centred below 1280px -->
   {doctorsText && doctors.length > 0 && (
-    <section data-rise id="doctors" class="grid items-center justify-center gap-7 border-t border-gray-200 py-10 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-10 max-xl:text-center max-md:py-8">
+    <section data-rise id="doctors" class="grid items-center justify-center gap-7 border-t border-gray-200 py-10 max-xl:grid-cols-[minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-10 max-xl:text-center max-md:py-8">
       <div class="max-w-[520px] max-xl:mx-auto">
         <span class="mb-3 block text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{doctorsText.home.eyebrow}</span>
         <h2 class="t-h2 mb-4 text-title">{doctorsText.home.heading}</h2>
@@ -208,7 +208,7 @@ const doctors = getDoctors(lang);
         </a>
       </div>
       <div class="w-full min-w-0 max-w-[780px] max-xl:mx-auto">
-        <DoctorSlider lang={lang} doctors={doctors} labels={doctorsText.labels} label={doctorsText.home.heading} />
+        <DoctorSpotlight lang={lang} doctors={doctors} labels={doctorsText.labels} label={doctorsText.home.heading} />
       </div>
     </section>
   )}

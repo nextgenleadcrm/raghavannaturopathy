@@ -28,6 +28,7 @@
     "allDoctors": "All doctors",
     "about": "About",
     "qualifications": "Qualifications",
+    "awards": "Award",
     "experience": "Experience",
     "interests": "Special interests",
     "languages": "Languages",
@@ -106,7 +107,7 @@
       "credentials": "BNYS, MD (Acupuncture)",
       "role": "Naturopathic Oncology Consultant & Chief Medical Officer",
       "clinic": "",
-      "photo": "/images/doctor-portrait.webp",
+      "photo": "/images/doctor-abhilash-kumar.webp",
       "summary": "Naturopathic oncology, breast cancer biology, cancer metabolism and natural therapeutics.",
       "bio": [
         "Dr. Abhilash Kumar is a naturopathic physician with a principal clinical focus on oncology, breast cancer biology, cancer metabolism and natural therapeutics. As Chief Medical Officer and Naturopathic Oncology Consultant at Raghavan Naturopathy Centre, he is dedicated to developing personalised, research-informed healthcare strategies for individuals living with cancer.",
@@ -1581,13 +1582,21 @@
         "His professional journey combines university-based clinical education, mentorship under experienced medical professionals, scientific research and the application of naturopathic principles in cancer care."
       ],
       "qualifications": [
-        "Bachelor of Naturopathy and Yogic Sciences (BNYS), Swami Vivekananda Yoga Anusandhana Samsthana (S-VYASA), Bengaluru"
+        "Bachelor of Naturopathy and Yogic Sciences (BNYS), Swami Vivekananda Yoga Anusandhana Samsthana (S-VYASA), Bengaluru",
+        "Certificate in Ozone Therapy (Ozone Forum of India, Mumbai)"
+      ],
+      "awards": [
+        "Dr. Vivek Chand received the Health Excellence Award 2026 from Dainik Jagran in recognition of his contributions to naturopathy and oncology care."
       ],
       "experience": [
         "Naturopathic Oncology Consultant, Raghavan Naturopathy",
         "Former Project Research Scientist, ICMR-funded yoga-based cardiac rehabilitation research project, in association with CCDC, Delhi",
         "Specialised clinical training in the Oncology Department at S-VYASA, Bengaluru, during his BNYS internship",
-        "Clinical mentorship under Dr. R. Nagarathna"
+        "NIMHANS, Bengaluru",
+        "Narayana Health, Bengaluru",
+        "Anveshana Research Laboratory, Bengaluru",
+        "SLNS Nature Cure, Hyderabad",
+        "RMO, Greenwoods Nature Cure"
       ],
       "interests": [
         {
@@ -1633,7 +1642,7 @@
         },
         {
           "label": "Research experience",
-          "value": "Former Project Research Scientist – ICMR-Funded Research Project"
+          "value": "Former Project Research Scientist, ICMR-funded yoga-based cardiac rehabilitation research project, in association with CCDC, Delhi"
         },
         {
           "label": "Current institution",
@@ -1654,21 +1663,23 @@
             },
             {
               "type": "text",
-              "text": "His academic training provided a multidisciplinary foundation in:"
+              "text": "His academic training provided a multidisciplinary foundation relevant to Oncology and Integrative Cancer Care, encompassing:"
             },
             {
               "type": "list",
               "items": [
-                "Human anatomy and physiology",
-                "Clinical naturopathy",
-                "Biochemistry and pathology",
-                "Nutrition and dietetics",
-                "Yoga therapeutics",
-                "Lifestyle medicine",
-                "Preventive healthcare",
-                "Mind-body medicine",
-                "Chronic disease management",
-                "Scientific research methodology"
+                "Human anatomy and physiology with a focus on cancer-related systems.",
+                "Fundamentals of oncology and cancer biology.",
+                "Clinical naturopathy and integrative healthcare.",
+                "Biochemistry, pathology, and disease mechanisms.",
+                "Therapeutic nutrition and oncology dietetics.",
+                "Yoga therapy and supportive cancer care.",
+                "Lifestyle medicine and cancer prevention.",
+                "Mind-body medicine and psychosocial support.",
+                "Management of chronic and lifestyle-related conditions.",
+                "Rehabilitation and supportive care for cancer patients.",
+                "Scientific research methodology and evidence-based healthcare.",
+                "Preventive healthcare and health promotion."
               ]
             },
             {
@@ -2201,6 +2212,246 @@
         "text": "Individuals seeking professional guidance in naturopathic oncology, cancer-related nutritional management, lifestyle medicine and mind-body healthcare can consult Dr. Vivek Chand at Raghavan Naturopathy."
       },
       "note": "Naturopathic oncology consultations should be coordinated with the patient's treating medical oncology team. Naturopathic interventions, nutritional therapies and yoga should not replace medically indicated cancer treatment."
+    },
+    {
+      "slug": "dr-sourav-biswas",
+      "published": true,
+      "profileHref": "",
+      "founder": false,
+      "name": "Dr. Sourav Biswas",
+      "credentials": "BNYS",
+      "role": "Senior Naturopathic Nephrology Consultant",
+      "clinic": "",
+      "photo": "/images/doctor-portrait-3.webp",
+      "summary": "Kidney health, chronic kidney disease, diabetes management and integrative naturopathic care.",
+      "bio": [
+        "Dr. Sourav Biswas is a Senior Naturopathic Nephrology Consultant and Diabetes Management Specialist at Raghavan Naturopathy, with a special interest in kidney health, chronic kidney disease (CKD), diabetic nephropathy and metabolic disorders.",
+        "Holding a Bachelor of Naturopathy and Yogic Sciences (BNYS), along with additional training in diabetes management, ozone therapy and acupuncture, Dr. Biswas adopts a holistic, evidence-informed approach to patient care.",
+        "His clinical approach focuses on personalised nutritional guidance, therapeutic lifestyle modifications, yoga, naturopathy and patient education to support kidney health, metabolic well-being and long-term quality of life.",
+        "Originally from Kolkata, West Bengal, Dr. Biswas is committed to promoting integrative healthcare and empowering patients to participate actively in managing their health."
+      ],
+      "qualifications": [
+        "BNYS, Om Shiv Sansthan Yoga and Naturopathy Medical College, Chittorgarh, Rajasthan",
+        "Training in Diabetes Management, Mumbai",
+        "CCOT – Certificate Course in Ozone Therapy, National Institute of Naturopathy (NIN), Pune",
+        "Fellowship in Acupuncture, National Institute of Naturopathy (NIN), Pune"
+      ],
+      "experience": [
+        "Senior Naturopathic Nephrology Consultant, Raghavan Naturopathy",
+        "Resident Medical Officer (RMO), Sai Baba Hospital, Ahilya Nagar, Maharashtra"
+      ],
+      "interests": [
+        {
+          "title": "Chronic Kidney Disease (CKD)",
+          "href": "/kidney/"
+        },
+        {
+          "title": "Diabetic nephropathy",
+          "href": "/kidney/"
+        },
+        {
+          "title": "Diabetes management",
+          "href": "/diabetes/"
+        },
+        {
+          "title": "Hypertension and metabolic disorders",
+          "href": ""
+        },
+        {
+          "title": "Integrative naturopathic healthcare",
+          "href": ""
+        }
+      ],
+      "languages": [],
+      "timings": [],
+      "registration": "",
+      "facts": [
+        {
+          "label": "Designation",
+          "value": "Senior Naturopathic Nephrology Consultant"
+        },
+        {
+          "label": "Specialty",
+          "value": "Diabetes Management"
+        },
+        {
+          "label": "Education",
+          "value": "BNYS, Om Shiv Sansthan Yoga and Naturopathy Medical College, Chittorgarh"
+        },
+        {
+          "label": "Clinical mentorship",
+          "value": "Dr. Rohan Tomke"
+        },
+        {
+          "label": "Current institution",
+          "value": "Raghavan Naturopathy"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Educational Qualifications",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "BNYS – Bachelor of Naturopathy and Yogic Sciences"
+            },
+            {
+              "type": "text",
+              "text": "Om Shiv Sansthan Yoga and Naturopathy Medical College, Chittorgarh, Rajasthan, affiliated with Dr. Sarvepalli Radhakrishnan Rajasthan Ayurved University, Jodhpur."
+            },
+            {
+              "type": "subheading",
+              "text": "Training in Diabetes Management – Mumbai"
+            },
+            {
+              "type": "subheading",
+              "text": "CCOT – Certificate Course in Ozone Therapy – National Institute of Naturopathy (NIN), Pune"
+            },
+            {
+              "type": "subheading",
+              "text": "Fellowship in Acupuncture – National Institute of Naturopathy (NIN), Pune"
+            }
+          ]
+        },
+        {
+          "heading": "Clinical Expertise",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Sourav Biswas offers naturopathic consultations and supportive healthcare in the following areas:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Chronic Kidney Disease (CKD) – Supportive Management",
+                "Diabetic Nephropathy",
+                "Kidney Health Management",
+                "Diabetes Management",
+                "Hypertension Management",
+                "Metabolic Disorders",
+                "Nutritional and Lifestyle Management",
+                "Therapeutic Yoga and Naturopathic Healthcare",
+                "Acupuncture and Complementary Therapies",
+                "Patient Counselling and Health Education"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Professional Experience",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Resident Medical Officer (RMO) – Sai Baba Hospital, Ahilya Nagar, Maharashtra"
+            },
+            {
+              "type": "text",
+              "text": "Dr. Biswas has clinical experience in hospital-based patient care, clinical assessment, patient monitoring, medical documentation and coordination with senior medical specialists."
+            },
+            {
+              "type": "text",
+              "text": "His hospital-based experience contributes to his understanding of chronic health conditions and the importance of coordinated, patient-centred healthcare."
+            }
+          ]
+        },
+        {
+          "heading": "Professional Mentorship",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Biswas has received professional mentorship and clinical guidance under Dr. Rohan Tomke, MBBS, MD (General Medicine), in areas including general medicine, clinical assessment, diabetes management, kidney-related disorders and integrative patient care."
+            }
+          ]
+        },
+        {
+          "heading": "His Approach to Kidney Health and Diabetes Management",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "At Raghavan Naturopathy, Dr. Biswas focuses on the relationship between kidney health, blood sugar levels, blood pressure, nutrition and lifestyle."
+            },
+            {
+              "type": "text",
+              "text": "His approach incorporates:"
+            },
+            {
+              "type": "subheading",
+              "text": "Personalised Naturopathic Care"
+            },
+            {
+              "type": "text",
+              "text": "Individualised supportive healthcare based on the patient's health condition, medical history and lifestyle requirements."
+            },
+            {
+              "type": "subheading",
+              "text": "Kidney Health Support"
+            },
+            {
+              "type": "text",
+              "text": "Supportive care for individuals living with chronic kidney disease and diabetic nephropathy, alongside conventional medical treatment."
+            },
+            {
+              "type": "subheading",
+              "text": "Diabetes and Metabolic Health Management"
+            },
+            {
+              "type": "text",
+              "text": "Nutritional guidance, physical activity, lifestyle modifications and patient education to support blood sugar management and metabolic health."
+            },
+            {
+              "type": "subheading",
+              "text": "Therapeutic Yoga and Lifestyle Modification"
+            },
+            {
+              "type": "text",
+              "text": "Appropriate yoga practices, stress management and healthy daily routines to promote overall well-being."
+            },
+            {
+              "type": "subheading",
+              "text": "Patient Education and Counselling"
+            },
+            {
+              "type": "text",
+              "text": "Helping patients understand their health conditions, develop sustainable habits and make informed healthcare decisions."
+            }
+          ]
+        },
+        {
+          "heading": "Areas of Special Interest",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Chronic Kidney Disease (CKD)",
+                "Diabetic Nephropathy",
+                "Diabetes Management",
+                "Kidney Health and Lifestyle Modification",
+                "Hypertension and Metabolic Disorders",
+                "Integrative Naturopathic Healthcare"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Professional Vision",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dr. Sourav Biswas is dedicated to promoting kidney health, improving diabetes care and supporting individuals with chronic lifestyle-related disorders through evidence-informed naturopathy, personalised lifestyle modification, patient education and integrative healthcare."
+            },
+            {
+              "type": "text",
+              "text": "His vision is to encourage a patient-centred approach that brings together naturopathic principles and appropriate conventional medical care to promote sustainable health and well-being."
+            }
+          ]
+        }
+      ],
+      "faq": [],
+      "cta": {
+        "heading": "Consult Dr. Sourav Biswas at Raghavan Naturopathy",
+        "text": "Take a proactive approach towards better kidney health, diabetes management and holistic well-being with personalised naturopathic guidance."
+      },
+      "note": "Naturopathic consultations are intended to complement conventional medical care. Patients with kidney disease, diabetes or hypertension should continue prescribed treatments and regular follow-ups with their treating medical specialists."
     },
     {
       "slug": "new-doctor",

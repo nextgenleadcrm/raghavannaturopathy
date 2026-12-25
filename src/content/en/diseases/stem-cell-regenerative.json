@@ -13,12 +13,13 @@
   "title": "Stem Cell Biology & Regenerative Research – Raghavan Naturopathy",
   "intro": "The human body possesses remarkable biological mechanisms for cellular renewal, tissue maintenance and repair. From the continuous production of blood cells to the regeneration of liver tissue, these processes are fundamental to human survival, recovery and healthy ageing. At Raghavan Naturopathy, our approach to stem cell biology and regenerative research combines naturopathic science, molecular biology, cellular metabolism, nutritional research and experimental laboratory investigations. Our naturopathic doctors are involved in blood sample-based stem cell studies and clinical and laboratory investigations aimed at understanding the biological mechanisms that influence tissue repair, cellular renewal and organ function. Our research interests include exploring potential regenerative pathways associated with the kidneys, liver, bone marrow, nervous system and other vital organs. Through continuous scientific investigation, we aim to develop a deeper understanding of how nutritional, metabolic and biological interventions may influence the body's regenerative environment.",
   "image": {
-    "src": "/images/cell-culture-lab-laminar-flow.webp",
-    "alt": "A researcher in a green gown and cap stands beside two microscopes on a laminar flow workbench in the laboratory"
+    "src": "/images/stem-cell-research-team.webp",
+    "alt": "Three people in white lab coats at a bench with a microscope, herbs and flasks; the one in the middle holds a pipette over a culture dish"
   },
   "heroImage": true,
   "hero": {
     "label": "Regenerative research",
+    "photoX": "27%",
     "title": "Stem Cell Biology & Regenerative Research",
     "tagline": "Understanding cellular repair. Exploring regenerative potential. Advancing healthy longevity.",
     "intro": "The human body possesses remarkable biological mechanisms for cellular renewal, tissue maintenance and repair.",
@@ -41,8 +42,8 @@
       ],
       "figures": [
         {
-          "src": "/images/stem-cell-lab-centrifuge.webp",
-          "alt": "A researcher in a green gown and cap holds a sample tube beside two open centrifuges on a laboratory bench, with sample racks and a microscope nearby",
+          "src": "/images/stem-cell-lab-microscopes.webp",
+          "alt": "Three people working in a laboratory: one in a green gown and cap looks into a microscope beside a colleague in a white coat, and another works at a second microscope by the window",
           "fit": "whole"
         }
       ]

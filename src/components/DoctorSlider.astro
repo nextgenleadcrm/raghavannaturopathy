@@ -1,7 +1,7 @@
 ---
 // Doctor cards as a sliding row (Our Doctors; the home page uses DoctorSpotlight): swipe, scroll or use the arrows. It never moves by itself.
-// The track is a native scroll-snap list, so without JavaScript it still scrolls; the arrows and dots
-// appear only when the cards do not all fit.
+// The track is a native scroll-snap list, so without JavaScript it still scrolls; the arrows and dots,
+// above the cards, appear only when the cards do not all fit.
 import DoctorCard from './DoctorCard.astro';
 import type { Lang } from '../i18n';
 import { icon } from '../lib/icons';
@@ -22,14 +22,7 @@ const button = 'flex size-11 cursor-pointer items-center justify-center rounded-
 ---
 
 <div data-slider class="min-w-0">
-  <ul data-track tabindex="0" aria-label={label} class="relative flex snap-x snap-mandatory justify-center-safe scroll-px-1 gap-5 overflow-x-auto px-1 py-3 [scrollbar-width:none]">
-    {doctors.map((d) => (
-      <li class="flex w-[320px] shrink-0 snap-start max-sm:w-[82%] [&>article]:w-full">
-        <DoctorCard lang={lang} doctor={d} labels={labels} as={as} />
-      </li>
-    ))}
-  </ul>
-  <div data-controls hidden class="mt-2 flex items-center justify-center gap-4">
+  <div data-controls hidden class="mb-3 flex items-center justify-center gap-4">
     <button type="button" data-prev class={button} aria-label={labels.previous}>
       <svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
     </button>
@@ -38,6 +31,13 @@ const button = 'flex size-11 cursor-pointer items-center justify-center rounded-
       <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
     </button>
   </div>
+  <ul data-track tabindex="0" aria-label={label} class="relative flex snap-x snap-mandatory justify-center-safe scroll-px-1 gap-5 overflow-x-auto px-1 py-3 [scrollbar-width:none]">
+    {doctors.map((d) => (
+      <li class="flex w-[320px] shrink-0 snap-start max-sm:w-[82%] [&>article]:w-full">
+        <DoctorCard lang={lang} doctor={d} labels={labels} as={as} />
+      </li>
+    ))}
+  </ul>
 </div>
 
 <script>

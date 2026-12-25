@@ -1,0 +1,241 @@
+---
+// Page hero on a light background: the text on the left, and a picture on a white disc with a navy circle and
+// a green ring behind it. On phones and tablets the disc sits above the text.
+// DiseasePage.astro uses it for a page whose content has "heroArt": { src, alt }. The picture should be a
+// cutout (transparent WebP) about 1000px wide, trimmed to its edges: the disc shows through around it.
+// Motion: the circles and the picture come in once when the page opens, a light travels round the green ring, and
+// the picture leans towards the mouse. None of it runs for visitors who ask their device for less motion.
+import Img from './Img.astro';
+import { t, type Lang } from '../i18n';
+import { rich } from '../lib/rich';
+
+interface Props {
+  lang: Lang;
+  // The clinic's name, on its own line above the title.
+  brand: string;
+  // Short phrases, shown with ticks under the buttons.
+  labels: string[];
+  title: string;
+  // The introduction: `intro` always shows, `more` opens below it with "Read more".
+  intro: string;
+  more?: string;
+  image: { src: string; alt: string };
+}
+const { lang, brand, labels, title, intro, more, image } = Astro.props;
+---
+
+<!-- bg-page is the solid colour the header reads for its own background (Header.astro); the tint is an image over it. -->
+<section data-hero-split class="hero-split relative overflow-hidden bg-page">
+  <div class="relative mx-auto flex w-full max-w-[1180px] flex-col px-6 pt-5 pb-12 max-md:px-4 lg:min-h-[36rem] lg:flex-row-reverse lg:items-center lg:justify-between lg:py-10">
+    <div class="hero-stage">
+      <span class="hero-ring" aria-hidden="true"></span>
+      <div class="hero-plate">
+        <Img src={image.src} alt={image.alt} sizes="(min-width: 1024px) 440px, 240px" loading="eager" class="hero-art" />
+      </div>
+    </div>
+    <div class="hero-text relative">
+      <p class="hero-brand flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.13em] md:text-[13px]">
+        <span class="h-[3px] w-7 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>{brand}
+      </p>
+      <h1 class="t-display mt-3 mb-4 text-balance text-navy outline-none" tabindex="-1">{title}</h1>
+      {more ? (
+        <details class="group/intro mb-7">
+          <summary class="t-lead cursor-pointer list-none text-body [&::-webkit-details-marker]:hidden">
+            <Fragment set:html={rich(intro)} />{' '}
+            <span class="whitespace-nowrap text-[15px] font-bold text-navy underline underline-offset-4">
+              <span class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
+              <span class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
+            </span>
+          </summary>
+          <p class="t-lead mt-3 text-body" set:html={rich(more)} />
+        </details>
+      ) : (
+        <p class="t-lead mb-7 text-body" set:html={rich(intro)} />
+      )}
+      <!-- The page's buttons -->
+      <div class="flex flex-wrap gap-3"><slot /></div>
+      <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2.5">
+        {labels.map((x) => (
+          <li class="inline-flex items-center gap-2 text-sm font-medium text-body">
+            <span class="hero-tick" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>{x}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-split {
+    background-image: linear-gradient(120deg, #fbfcfe, #e9ecf8);
+  }
+  .hero-brand {
+    color: #3d7a1c;
+  }
+  .hero-tick {
+    display: inline-flex;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #3d7a1c;
+    color: #fff;
+  }
+  /* The stage is the size of the white disc; the navy circle and the green ring are drawn behind it, sized and
+     placed in percent of it, so all three scale together. They take no pointer events (header colour, above). */
+  .hero-stage {
+    position: relative;
+    isolation: isolate;
+    align-self: center;
+    flex: none;
+    width: min(17.5rem, 74vw);
+    aspect-ratio: 1;
+    margin-bottom: 4.25rem;
+    pointer-events: none;
+  }
+  .hero-stage::before {
+    content: "";
+  }
+  .hero-stage::before,
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .hero-stage::before {
+    inset: auto -38% -7%;
+    aspect-ratio: 1;
+    z-index: -1;
+    background-image: linear-gradient(150deg, #3438a3, #23267c);
+  }
+  .hero-ring {
+    inset: auto -45% -13.5%;
+    aspect-ratio: 1;
+    z-index: -2;
+    border: 3px solid #76c04e;
+  }
+  .hero-plate {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-image: radial-gradient(circle, #fff 40%, #eef1fb);
+    box-shadow: 0 18px 44px rgb(15 17 64 / 0.32);
+  }
+  .hero-plate :global(.hero-art) {
+    width: 80%;
+    height: auto;
+    max-height: 76%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 14px rgb(31 33 112 / 0.18));
+  }
+  @media (min-width: 1024px) {
+    .hero-stage {
+      width: clamp(26rem, 41vw, 33.5rem);
+      margin-bottom: 0;
+    }
+    .hero-stage::before {
+      inset: -11% -23.6% -11% 1.6%;
+    }
+    .hero-ring {
+      inset: -16.7% -29.3% -16.7% -4.1%;
+    }
+    .hero-text {
+      width: calc(100% - clamp(26rem, 41vw, 33.5rem) - 4rem);
+    }
+  }
+  @media (min-width: 1280px) {
+    .hero-text h1 {
+      font-size: 50px;
+      line-height: 1.08;
+    }
+  }
+  /* Motion. The entrance uses translate, scale and opacity, and the mouse uses transform, so the two never clash.
+     --mx and --my run from -1 to 1 (the script below); both are 0 at rest and on touch screens. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-stage::before,
+    .hero-ring {
+      transform: translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px));
+      transition: transform 0.25s ease-out;
+      animation: hero-circle-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+    .hero-ring {
+      border-color: rgb(118 192 78 / 0.35);
+      animation-duration: 1.1s;
+      animation-delay: 0.15s;
+    }
+    .hero-ring::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(rgb(118 192 78 / 0) 62%, #76c04e 96%, #d9ffc2);
+      mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+      animation: hero-light 7s linear infinite;
+    }
+    .hero-plate {
+      transform: perspective(900px) rotateX(calc(var(--my, 0) * -9deg)) rotateY(calc(var(--mx, 0) * 9deg));
+      transition: transform 0.25s ease-out;
+      animation: hero-plate-in 0.8s 0.35s cubic-bezier(0.2, 1.2, 0.3, 1) backwards;
+    }
+    .hero-plate :global(.hero-art) {
+      transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px));
+      transition: transform 0.25s ease-out;
+      animation: hero-art-in 0.8s 0.8s cubic-bezier(0.2, 1.3, 0.3, 1) backwards;
+    }
+  }
+  @keyframes hero-circle-in {
+    from {
+      translate: 75% 0;
+      opacity: 0;
+    }
+  }
+  @keyframes hero-plate-in {
+    from {
+      scale: 0.6;
+      opacity: 0;
+    }
+  }
+  @keyframes hero-art-in {
+    from {
+      translate: 0 20px;
+      scale: 0.75;
+      opacity: 0;
+    }
+  }
+  @keyframes hero-light {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  /* Dark mode: a dark background; the disc stays white, because the pictures are drawn for a light one. */
+  @media screen {
+    :global(html[data-theme="dark"]) .hero-split {
+      background-image: linear-gradient(120deg, #0a0a0a, #16172b);
+    }
+    :global(html[data-theme="dark"]) .hero-brand {
+      color: #a9dc88;
+    }
+  }
+</style>
+
+<script>
+  // The picture leans towards the mouse anywhere over the hero (mouse only, never touch).
+  document.querySelectorAll<HTMLElement>('[data-hero-split]').forEach((hero) => {
+    const lean = (x: number, y: number) => {
+      hero.style.setProperty('--mx', x.toFixed(2));
+      hero.style.setProperty('--my', y.toFixed(2));
+    };
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const box = hero.getBoundingClientRect();
+      lean(((e.clientX - box.left) / box.width) * 2 - 1, ((e.clientY - box.top) / box.height) * 2 - 1);
+    });
+    hero.addEventListener('pointerleave', () => lean(0, 0));
+  });
+</script>

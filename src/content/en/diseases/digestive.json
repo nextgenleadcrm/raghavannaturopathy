@@ -9,12 +9,16 @@
     "title": "Digestive Health",
     "description": "Digestive and gut health at Raghavan Naturopathy, Patna: nutritional therapy, gut microbiome wellness, IBS and constipation care, and metabolic support."
   },
-  "eyebrow": "Transforming Digestive Health Through Naturopathy, Microbiome Science and Metabolic Therapy | Nourish Your Gut. Improve Digestion. Strengthen Metabolic Health. Enhance Quality of Life.",
+  "eyebrow": "Microbiome Science | Metabolic Therapy | Nourish Your Gut",
   "title": "Gastroenterology & Gut Health – Raghavan Naturopathy",
   "intro": "The digestive system is far more than an organ system responsible for processing food. It plays a fundamental role in nutrient absorption, immune regulation, hormonal signalling, energy metabolism and communication between the gut and brain. At Raghavan Naturopathy, our comprehensive approach to gastroenterology combines scientific nutritional therapy, gut microbiome wellness, metabolic interventions, evidence-informed herbal medicine, therapeutic yoga and personalised lifestyle management. Our philosophy extends beyond temporary digestive symptom relief. We focus on identifying contributing factors, improving digestive function, maintaining intestinal health and developing sustainable dietary and lifestyle habits.",
   "image": {
     "src": "/images/healthy-food-bowl.webp",
     "alt": "Healthy food bowl"
+  },
+  "heroArt": {
+    "src": "/images/digestive-hero-art.webp",
+    "alt": "The liver, stomach and intestines inside a blue ring, with a bowl of fruit and vegetables, a glass of water, gut bacteria and a leaf around it"
   },
   "sections": [
     {

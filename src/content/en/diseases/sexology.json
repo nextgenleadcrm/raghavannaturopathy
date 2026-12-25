@@ -9,12 +9,16 @@
     "title": "Sexology",
     "description": "Male sexual wellness at Raghavan Naturopathy, Patna: scientific sexual health education, pelvic floor training, evidence-informed herbal medicine, nutrition and allied care, including support for men with diabetes."
   },
-  "eyebrow": "Transform Your Sexual Life Through Nature, Science and Professional Training | Enhance Sexual Wellness. Restore Confidence. Improve Quality of Life.",
+  "eyebrow": "Nature and Science | Professional Training | Confidence and Wellness",
   "title": "Sexology & Male Sexual Wellness – Raghavan Naturopathy",
   "intro": "Sexual health is an essential component of a man's physical, psychological, emotional and social well-being. A satisfying sexual life is not merely about physical performance; it involves healthy blood circulation, hormonal balance, neurological coordination, emotional stability, self-confidence and meaningful relationships. At Raghavan Naturopathy, we offer a comprehensive approach to male sexual wellness that combines scientific sexual health education, personalised therapeutic training, evidence-informed herbal medicine, naturopathic therapies, clinical nutrition and allied healthcare services. Our philosophy extends beyond managing sexual difficulties. We aim to improve overall health, metabolic wellness, emotional balance and quality of life through personalised and sustainable healthcare practices.",
   "image": {
     "src": "/images/yoga-outdoor-stretch.webp",
     "alt": "Gentle outdoor stretching"
+  },
+  "heroArt": {
+    "src": "/images/sexology-hero-art.webp",
+    "alt": "The male symbol with a red heart inside a blue ring, with a heartbeat line, a molecule, speech bubbles and a running figure around it"
   },
   "sections": [
     {

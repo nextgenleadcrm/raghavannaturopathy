@@ -16,6 +16,10 @@
     "src": "/images/healthy-food-bowl.webp",
     "alt": "A balanced plate of fresh vegetables"
   },
+  "heroArt": {
+    "src": "/images/diabetes-hero-art.webp",
+    "alt": "A blood glucose meter showing a green tick, with a heart, a pancreas symbol and crossed-out sugar cubes around it"
+  },
   "notice": "**Medical Disclaimer:** Individual treatment outcomes vary. Naturopathic treatment is not a proven replacement for medically necessary diabetes medications, insulin or specialist healthcare. Patients must not discontinue or modify prescribed treatments without qualified medical supervision. Diabetes remission and medication withdrawal are not guaranteed.",
   "sections": [
     {
@@ -30,8 +34,9 @@
       ],
       "figures": [
         {
-          "src": "/images/doctor-consultation.webp",
-          "alt": "A doctor in a white coat with a stethoscope"
+          "src": "/images/diabetes-care-overview.webp",
+          "alt": "A blood glucose meter surrounded by a balanced meal, running shoes and a dumbbell, a bedroom, a woman meditating, a consultation with a doctor, and hands holding a red heart",
+          "fit": "whole"
         }
       ]
     },
@@ -39,8 +44,9 @@
       "id": "naturopathic-programme",
       "heading": "Naturopathic Diabetes Management at Raghavan Naturopathy",
       "navLabel": "Our programme",
+      "figuresIn": "top",
       "figures": [
-        { "alt": "Naturopathic diabetes management programme" }
+        { "src": "/images/diabetes-management-programme.webp", "alt": "A blood glucose meter with a green tick, surrounded by healthy foods and herbs, a laboratory with a microscope and sample tubes, a pancreas diagram and a modern building", "fit": "whole" }
       ],
       "paragraphs": [
         "Our specialized diabetes management programme combines naturopathic principles with contemporary scientific understanding of glucose metabolism, insulin resistance, therapeutic nutrition and preventive healthcare.",

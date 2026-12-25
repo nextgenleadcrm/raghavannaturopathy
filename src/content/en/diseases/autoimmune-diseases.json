@@ -9,7 +9,7 @@
     "title": "Autoimmune and Rheumatology Care",
     "description": "Rheumatoid arthritis care at Raghavan Naturopathy, Patna: joint health, inflammation, nutrition, therapeutic yoga and safe integration with medical treatment."
   },
-  "eyebrow": "Natural Healing. Holistic Care. Better Joint Health.",
+  "eyebrow": "Holistic Care | Joint Health",
   "title": "Rheumatoid Arthritis Treatment at Raghavan Naturopathy",
   "intro": "Are you struggling with persistent joint pain, morning stiffness, swelling, fatigue or concerns about the long-term side effects of arthritis medicines? At **Raghavan Naturopathy**, our holistic approach to rheumatoid arthritis management focuses on supporting joint health, managing inflammation, improving mobility and enhancing overall quality of life through personalised natural healthcare. Our approach goes beyond symptomatic relief by addressing nutrition, lifestyle, physical activity, stress and other factors that may influence autoimmune health.",
   "image": {
@@ -17,6 +17,10 @@
     "alt": "Doctor reviewing a report on a laptop"
   },
   "notice": "**Medical disclaimer:** Naturopathic therapies are complementary and are not a substitute for prescribed disease-modifying treatment or specialist rheumatological care. Treatment outcomes vary between individuals.",
+  "heroArt": {
+    "src": "/images/autoimmune-hero-art.webp",
+    "alt": "A knee joint inside a blue ring, with the bones of a hand, a bowl of turmeric with ginger, a shield with an immune cell and a stretching figure around it"
+  },
   "sections": [
     {
       "id": "what-is-ra",

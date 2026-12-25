@@ -9,12 +9,16 @@
     "title": "Heart Care",
     "description": "Cardiovascular wellness at Raghavan Naturopathy, Patna: lifestyle-based cardiac care, plant-based nutrition, herbal guidance, rehabilitation and diabetes-related heart health."
   },
-  "eyebrow": "Strengthen Your Heart Through Nature, Science and Lifestyle Medicine",
+  "eyebrow": "Nature | Science | Lifestyle Medicine",
   "title": "Cardiology & Cardiovascular Health – Raghavan Naturopathy",
   "intro": "**Protect Your Heart. Improve Circulation. Restore Vitality. Enhance Quality of Life.** A healthy heart is the foundation of a healthy and active life. Cardiovascular health influences physical endurance, mental well-being, metabolic function, sexual wellness and longevity. At Raghavan Naturopathy, our comprehensive approach to cardiovascular wellness combines scientific nutrition, evidence-informed herbal medicine, therapeutic yoga, physical rehabilitation, stress management and personalised lifestyle modification. Our philosophy extends beyond managing cardiovascular symptoms. We focus on addressing modifiable factors that contribute to heart disease, supporting long-term cardiovascular health and improving quality of life.",
   "image": {
     "src": "/images/yoga-outdoor-stretch.webp",
     "alt": "Gentle outdoor stretching"
+  },
+  "heroArt": {
+    "src": "/images/heart-hero-art.webp",
+    "alt": "A human heart inside a blue ring, with a heartbeat line, a bowl of fruit and vegetables, a blood pressure monitor and a walking figure around it"
   },
   "sections": [
     {

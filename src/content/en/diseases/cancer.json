@@ -9,12 +9,16 @@
     "title": "Cancer Care",
     "description": "Metabolic and naturopathic support for people living with cancer at Raghavan Naturopathy, Patna: nutrition, herbal guidance, yoga rehabilitation and emotional wellness, alongside medical treatment."
   },
-  "eyebrow": "A Comprehensive Naturopathic Approach to Cancer Through Metabolic Science and Natural Medicine | Beyond the Tumour – Caring for the Whole Person.",
+  "eyebrow": "Metabolic Science | Natural Medicine | Caring for the Whole Person",
   "title": "Oncology & Metabolic Cancer Wellness – Raghavan Naturopathy",
   "intro": "Cancer is a complex disease involving genetic alterations, cellular metabolism, mitochondrial function, immune regulation and the surrounding cellular environment. At Raghavan Naturopathy, our approach to oncology extends beyond the tumour to address the nutritional, metabolic, physical and psychological needs of individuals living with cancer. Through scientific nutrition, metabolic wellness, evidence-informed herbal medicine, therapeutic exercise and personalised naturopathic healthcare, we aim to improve physical resilience, functional independence and quality of life.",
   "image": {
     "src": "/images/supportive-care-hands.webp",
     "alt": "Comfort and support"
+  },
+  "heroArt": {
+    "src": "/images/cancer-hero-art.webp",
+    "alt": "A lavender cancer awareness ribbon inside a blue ring, with a heart, a bowl of fruit and vegetables, a DNA strand and a meditating figure around it"
   },
   "sections": [
     {
@@ -26,8 +30,8 @@
       ],
       "figures": [
         {
-          "src": "/images/oncology-cancer-wellness.webp",
-          "alt": "Illustration of the Raghavan Naturopathy building with an Oncology Department entrance, a doctor speaking with an older patient, herbs and spices on a table, and icons for research, genetics, lab tests, cancer awareness, infusion and care around a cancer cell",
+          "src": "/images/cancer-awareness-ribbon.webp",
+          "alt": "Illustration of a pink awareness ribbon and a DNA strand, with cancer cells above body tissue",
           "fit": "whole"
         }
       ],
@@ -146,6 +150,11 @@
         "Our personalised naturopathic programmes aim to help individuals achieve:"
       ],
       "figures": [
+        {
+          "src": "/images/cancer-supportive-wellness.webp",
+          "alt": "Two open hands beneath a pink awareness ribbon, surrounded by pictures of fresh food, herbs, meditation, a forest path, massage stones, lavender oil and restful sleep",
+          "fit": "whole"
+        },
         {
           "src": "/images/oncology-patient-centric.webp",
           "alt": "Banner reading Oncology Department, A Patient-Centric Approach to Cancer Care, with a doctor and a smiling patient in a headscarf, and four labels: Personalized Care Plans, Integrative Therapies, Emotional Support, Holistic Wellness",

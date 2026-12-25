@@ -9,12 +9,16 @@
     "title": "Neurology",
     "description": "Neurological and metabolic brain health at Raghavan Naturopathy, Patna: nutritional and ketogenic therapy where indicated, rehabilitation after stroke, and support for people living with neurological conditions."
   },
-  "eyebrow": "Exploring the Therapeutic Potential of Nutrition, Metabolic Science and Naturopathy in Neurological Disorders | Nourish the Brain. Strengthen Neurological Function. Improve Quality of Life.",
+  "eyebrow": "Nutrition | Metabolic Science | Nourish the Brain",
   "title": "Neurology & Metabolic Brain Health – Raghavan Naturopathy",
   "intro": "The human brain is one of the most metabolically active organs in the body. Its ability to function depends on an adequate energy supply, mitochondrial activity, neurotransmitter regulation, blood circulation and cellular communication. Disturbances in these processes may contribute to neurological dysfunction, cognitive decline and progressive neurodegenerative diseases. At Raghavan Naturopathy, our comprehensive approach to neurological wellness combines scientific nutritional therapy, ketogenic metabolic therapy where clinically indicated, evidence-informed herbal medicine, therapeutic yoga, neurological rehabilitation and allied healthcare services. Our philosophy extends beyond symptom management to address nutritional, metabolic, physical and psychological factors influencing neurological health.",
   "image": {
     "src": "/images/supportive-care-hands.webp",
     "alt": "Comfort and support"
+  },
+  "heroArt": {
+    "src": "/images/neurology-hero-art.webp",
+    "alt": "A human brain inside a blue ring, with a nerve cell, a bowl of walnuts and berries, a crescent moon and a meditating figure around it"
   },
   "sections": [
     {

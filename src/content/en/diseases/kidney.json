@@ -16,6 +16,10 @@
     "src": "/images/clinical-report-review.webp",
     "alt": "Review of a kidney test report"
   },
+  "heroArt": {
+    "src": "/images/kidney-hero-art.webp",
+    "alt": "A pair of kidneys inside a blue ring, with a water drop, a bowl of fruit and vegetables, a test tube and a meditating figure around it"
+  },
   "notice": "**Medical Disclaimer:** Individual treatment outcomes vary. Naturopathy is not a proven substitute for medically necessary dialysis or kidney transplantation. Patients must not discontinue dialysis, modify prescribed medications or undertake restrictive dietary programmes without appropriate medical supervision.",
   "sections": [
     {
@@ -30,8 +34,8 @@
       ],
       "figures": [
         {
-          "src": "/images/kidney-nephrology.webp",
-          "alt": "Banner reading Science-Informed and Patient-Centred Naturopathic Nephrology, with kidney illustrations, a doctor speaking with a patient, and the Raghavan Naturopathy clinic building",
+          "src": "/images/kidney-team-discussion.webp",
+          "alt": "Four members of a clinical team discussing a case around a table, with a kidney diagram on the shelf behind them",
           "fit": "whole",
           "position": "left"
         }
@@ -78,8 +82,8 @@
       ],
       "figures": [
         {
-          "src": "/images/kidney-without-dialysis.webp",
-          "alt": "Banner reading Kidney Disease Management Without Dialysis, with kidney illustrations, a hand holding them, and the labels Preserve Kidney Function, Reduce Toxin Build-up, Control Inflammation and Prevent Complications",
+          "src": "/images/kidney-care-doctor-patient.webp",
+          "alt": "A doctor with a smiling patient giving a thumbs up, beside a symbol of two hands around a pair of kidneys and a crossed-out dialysis machine",
           "fit": "whole"
         }
       ]

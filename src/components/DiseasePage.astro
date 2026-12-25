@@ -19,6 +19,9 @@
 // Opt-in layouts (docs/plan/14-research-page-layout-plan.md); pages that do not set them are unchanged:
 //   page hero: { label, title, tagline?, intro, photoX?, topics? }   the photo-blend hero (HeroBlend.astro) with `image`;
 //                          it replaces title, eyebrow and heroImage at the top, and "Read more" opens the page's intro
+//   page heroArt: { src, alt }   the light hero (HeroSplit.astro): this cutout picture on a white disc beside the text.
+//                          The clinic's name moves from the end of the title to a line above it, the eyebrow
+//                          phrases show with ticks under the buttons, and the intro opens with "Read more"
 //   page heroImage: true   the hero in two columns with `image`; eyebrow phrases after the first caption the photo
 //                  "banner" the same for an image with its own text: shown whole (16:9), no caption
 //   section layout "split" text (sub-headings, paragraphs) in one column; lists with their "…include:" lead,
@@ -43,6 +46,8 @@ import { callLink, waLink } from '../lib/contact';
 import Figures from './Figures.astro';
 import VideoList from './VideoList.astro';
 import HeroBlend from './HeroBlend.astro';
+import HeroSplit from './HeroSplit.astro';
+import { site } from '../config/site';
 import Img from './Img.astro';
 import ContactBar from './ContactBar.astro';
 import JumpList from './JumpList.astro';
@@ -89,6 +94,7 @@ interface Props {
     intro: string;
     image: { src: string; alt: string };
     heroImage?: boolean | 'banner';
+    heroArt?: { src: string; alt: string };
     hero?: { label: string; title: string; tagline?: string; intro: string; topics?: { id: string; icon: string; label: string }[] };
     notice?: string;
     emergency?: { title: string; items: string[] };
@@ -142,11 +148,11 @@ const cards = (subs: Sub[]) =>
 // sentence end outside **bold** marks, and only when the rest is at least INTRO_REST characters.
 const INTRO_MIN = 220;
 const INTRO_REST = 120;
-const splitIntro = (text: string): [string, string] => {
+const splitIntro = (text: string, min = INTRO_MIN): [string, string] => {
   const end = /[.!?।]["”']?\s+/g;
   for (let m; (m = end.exec(text)); ) {
     const at = m.index + m[0].length;
-    if (at < INTRO_MIN) continue;
+    if (at < min) continue;
     const head = text.slice(0, at);
     if ((head.match(/\*\*/g) ?? []).length % 2) continue;
     const rest = text.slice(at).trim();
@@ -154,7 +160,12 @@ const splitIntro = (text: string): [string, string] => {
   }
   return [text, ''];
 };
-const [introHead, introRest] = splitIntro(d.intro ?? '');
+// The light hero (heroArt) has a narrower text column: a shorter start, and bold phrases that open the intro
+// move to the part under "Read more". Its title leaves out the clinic's name, which stands above it.
+const boldLead = d.heroArt ? (d.intro ?? '').match(/^\*\*[^*]+\*\*\s+/)?.[0] ?? '' : '';
+const [introHead, introTail] = splitIntro((d.intro ?? '').slice(boldLead.length), d.heroArt ? 60 : INTRO_MIN);
+const introRest = (boldLead + introTail).trim();
+const artTitle = d.title.replace(new RegExp(`\\s+(?:[–—-]|at)\\s+${site.name}$`), '');
 
 // Split layout: the text flow and the panel column of one section.
 interface Panel { eyebrow?: string; lead?: string; items: (string | Item)[] }
@@ -222,6 +233,9 @@ const isIntroCard = (c: { parts: Sub[] }) =>
 
 const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
 const btnSolid = 'inline-flex items-center rounded bg-white px-5 py-2.5 text-sm font-bold text-navy no-underline shadow-sm transition hover:-translate-y-px hover:bg-sky';
+// The same two buttons on the light hero.
+const btnNavy = 'inline-flex items-center rounded bg-navy px-5 py-2.5 text-sm font-bold text-white no-underline shadow-sm transition hover:-translate-y-px hover:bg-navy-hover hover:text-white';
+const btnNavyOutline = 'inline-flex items-center rounded border border-navy px-5 py-2.5 text-sm font-bold text-navy no-underline hover:bg-sky';
 const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5 py-2.5 text-sm font-bold text-white no-underline hover:bg-white/10';
 ---
 
@@ -232,8 +246,15 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   </HeroBlend>
 )}
 
+{!d.hero && d.heroArt && (
+  <HeroSplit lang={lang} brand={site.name} labels={eyebrows} title={artTitle} intro={introHead} more={introRest} image={d.heroArt}>
+    <a href={waLink(waMessage)} class={btnNavy} target="_blank" rel="noopener noreferrer">{bookingLabel}</a>
+    <a href={callLink} class={btnNavyOutline}>{t(lang, 'common.call')}</a>
+  </HeroSplit>
+)}
+
 <!-- Hero: as on the Home page -->
-{!d.hero && <section class="hero-tex relative overflow-hidden bg-navy">
+{!d.hero && !d.heroArt && <section class="hero-tex relative overflow-hidden bg-navy">
   <div class={`relative mx-auto w-full max-w-[1180px] px-6 py-20 max-md:px-4 max-md:py-12 ${d.heroImage ? 'grid items-center gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:py-16' : ''}`}>
     <div class="max-w-[760px] text-white">
       <ul class="mb-5 flex flex-wrap gap-2">
@@ -471,15 +492,16 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         </>
       ) : hasSide ? (
         <>
-        <!-- Tiles stay in the text column (two across) and the image sits centred beside them, so neither side is left empty -->
-        <div class={`grid gap-10 md:grid-cols-[1.1fr_0.9fr] ${items.length > 0 ? 'md:items-center' : 'md:items-start'}`}>
+        <!-- Tiles stay in the text column (two across) and the image sits centred beside them, so neither side is left empty.
+             "figuresIn": "top" keeps the image level with the first paragraph instead, staying in view beside a long list. -->
+        <div class={`grid gap-10 md:grid-cols-[1.1fr_0.9fr] ${items.length > 0 && s.figuresIn !== 'top' ? 'md:items-center' : 'md:items-start'}`}>
           <div>
             {paraBlock('')}
             {chips && <div class="mt-2"><TickList items={items} variant="chips" narrow /></div>}
             {items.length > 0 && !chips && <div class="mt-2 rounded-2xl border border-gray-200 bg-surface p-5 shadow-sm"><TickList items={items} /></div>}
             {s.subsections?.map((sub) => <SubBlock lang={lang} sub={sub} />)}
           </div>
-          <div class={items.length > 0 ? '' : 'md:sticky md:top-28'}>
+          <div class={items.length > 0 && s.figuresIn !== 'top' ? '' : 'md:sticky md:top-28'}>
             {figs.length > 0 && <Figures lang={lang} items={figs} stack />}
             {s.image && <Img src={s.image.src} alt={s.image.alt} sizes="(min-width: 1200px) 484px, (min-width: 768px) 40vw, 100vw" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
           </div>

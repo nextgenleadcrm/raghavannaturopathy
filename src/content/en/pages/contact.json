@@ -28,6 +28,18 @@
       "doctor": "",
       "address": "Raghavan Naturopathy, Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302",
       "mapQuery": "Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302"
+    },
+    {
+      "name": "Delhi",
+      "clinic": "delhi",
+      "doctor": "",
+      "address": ""
+    },
+    {
+      "name": "Siliguri",
+      "clinic": "siliguri",
+      "doctor": "",
+      "address": ""
     }
   ],
   "phoneHeading": "Phone",

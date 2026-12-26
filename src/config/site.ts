@@ -9,10 +9,14 @@ import settings from '../content/settings.json';
 // Phone numbers per clinic: the one place they are set (src/content/settings.json, one per line, no +91).
 // The footer, the Contact page and the search-engine data all read them from here (PhoneList.astro shows them).
 const lines = (s: string) => s.split('\n').map((n) => n.trim()).filter(Boolean);
-export type ClinicKey = 'patna' | 'purnia';
-export const clinicPhones: Record<ClinicKey, string[]> = {
-  patna: lines(settings.patnaPhones),
-  purnia: lines(settings.purniaPhones),
+export type ClinicKey = 'patna' | 'purnia' | 'delhi' | 'siliguri';
+// Each clinic has its own numbers for kidney and for cancer care.
+export const departments = ['kidney', 'cancer'] as const;
+export const clinicPhones: Record<ClinicKey, Record<(typeof departments)[number], string[]>> = {
+  patna: { kidney: lines(settings.patnaKidneyPhones), cancer: lines(settings.patnaCancerPhones) },
+  purnia: { kidney: lines(settings.purniaKidneyPhones), cancer: lines(settings.purniaCancerPhones) },
+  delhi: { kidney: lines(settings.delhiKidneyPhones), cancer: lines(settings.delhiCancerPhones) },
+  siliguri: { kidney: lines(settings.siliguriKidneyPhones), cancer: lines(settings.siliguriCancerPhones) },
 };
 // "9231421482" -> "92314 21482"
 export const formatPhone = (n: string) => `${n.slice(0, 5)} ${n.slice(5)}`;
@@ -23,6 +27,8 @@ export const telHref = (n: string) => `tel:+91${n}`;
 export const clinicMapCid: Record<ClinicKey, string> = {
   patna: settings.patnaMapCid.trim(),
   purnia: settings.purniaMapCid.trim(),
+  delhi: '',
+  siliguri: '',
 };
 export const directionsHref = (clinic: ClinicKey, address: string) =>
   clinicMapCid[clinic]
@@ -94,18 +100,19 @@ export const socialLinks = [
 
 // Clinic locations for search engines (schema.org MedicalClinic, on Home and Contact; see
 // BaseLayout.astro). Addresses as on the Contact page (src/content/<lang>/pages/contact.json).
+// Delhi and Siliguri are added here when the owner gives their addresses.
 // Opening hours are not added: the owner has not given them (docs/plan/08-site-improvement-plan.md, D6).
 export const clinics = [
   {
     name: 'Raghavan Naturopathy, Patna',
-    telephone: `+91${clinicPhones.patna[0]}`,
+    telephone: `+91${clinicPhones.patna.kidney[0]}`,
     streetAddress: 'Vedant Hospital, House No. 5, Near Bandhan Bank, Devi Asthan Road, New Harni Chak, Anisabad',
     addressLocality: 'Patna',
     postalCode: '800002',
   },
   {
     name: 'Raghavan Naturopathy, Purnia',
-    telephone: clinicPhones.purnia[0] ? `+91${clinicPhones.purnia[0]}` : undefined,
+    telephone: clinicPhones.purnia.kidney[0] ? `+91${clinicPhones.purnia.kidney[0]}` : undefined,
     streetAddress: 'Naka Chawk, Kasba Road, Purnia City',
     addressLocality: 'Purnia',
     postalCode: '854302',

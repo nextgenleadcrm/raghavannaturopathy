@@ -1,7 +1,13 @@
 {
   "whatsappUrl": "https://wa.me/919231421482",
-  "patnaPhones": "9231421482\n9231421483\n9231421484",
-  "purniaPhones": "9231421476\n9231421477\n9231421478",
+  "patnaKidneyPhones": "9231421482\n9231421483",
+  "patnaCancerPhones": "9231421484",
+  "purniaKidneyPhones": "9231421470\n9231421471",
+  "purniaCancerPhones": "9231421472\n9231421473",
+  "delhiKidneyPhones": "9231421474\n9231421475",
+  "delhiCancerPhones": "9231421476\n9231421477",
+  "siliguriKidneyPhones": "9231421478\n9231421479",
+  "siliguriCancerPhones": "9231421480\n9231421481",
   "patnaMapCid": "",
   "purniaMapCid": "9536057431048870368"
 }

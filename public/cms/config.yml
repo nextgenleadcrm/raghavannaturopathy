@@ -28,8 +28,14 @@ collections:
         file: src/content/settings.json
         fields:
           - { label: "WhatsApp link", name: whatsappUrl, widget: string, hint: "https://wa.me/91 followed by the number" }
-          - { label: "Patna clinic phone numbers (one per line, no +91)", name: patnaPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
-          - { label: "Purnia clinic phone numbers (one per line, no +91)", name: purniaPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Patna kidney phone numbers (one per line, no +91)", name: patnaKidneyPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Patna cancer phone numbers (one per line, no +91)", name: patnaCancerPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Purnia kidney phone numbers (one per line, no +91)", name: purniaKidneyPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Purnia cancer phone numbers (one per line, no +91)", name: purniaCancerPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Delhi kidney phone numbers (one per line, no +91)", name: delhiKidneyPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Delhi cancer phone numbers (one per line, no +91)", name: delhiCancerPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Siliguri kidney phone numbers (one per line, no +91)", name: siliguriKidneyPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
+          - { label: "Siliguri cancer phone numbers (one per line, no +91)", name: siliguriCancerPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
           - { label: "Patna Google Maps place id (optional)", name: patnaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
           - { label: "Purnia Google Maps place id (optional)", name: purniaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
 

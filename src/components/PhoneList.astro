@@ -1,19 +1,31 @@
 ---
-// A clinic's phone numbers as tap-to-call links. The numbers come from src/config/site.ts
-// (clinicPhones, set in src/content/settings.json), so the footer and the Contact page always match.
-// Props: clinic ("patna" or "purnia"), linkClass (classes for each number's link), class (for the list).
-import { clinicPhones, formatPhone, telHref, type ClinicKey } from '../config/site';
+// A clinic's phone numbers as tap-to-call links, in one row for kidney care and one for cancer care. The numbers
+// come from src/config/site.ts (clinicPhones, set in src/content/settings.json), so the footer and the Contact
+// page always match. The row labels are in src/content/<lang>/settings.json ("phoneLabels").
+// Props: lang, clinic (ClinicKey), linkClass (classes for each number's link), class (for the block).
+import { clinicPhones, departments, formatPhone, telHref, type ClinicKey } from '../config/site';
+import type { Lang } from '../i18n';
+import { getContent } from '../i18n/pages';
 
 interface Props {
+  lang: Lang;
   clinic: ClinicKey;
   linkClass?: string;
   class?: string;
 }
-const { clinic, linkClass = '', class: cls = '' } = Astro.props;
+const { lang, clinic, linkClass = '', class: cls = '' } = Astro.props;
+const { phoneLabels } = getContent(lang, 'settings');
 ---
 
-<ul class={`flex flex-wrap gap-x-2 gap-y-1 ${cls}`}>
-  {clinicPhones[clinic].map((n) => (
-    <li><a href={telHref(n)} class={linkClass}>{formatPhone(n)}</a></li>
+<div class={`grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1 ${cls}`}>
+  {departments.filter((d) => clinicPhones[clinic][d].length).map((d) => (
+    <>
+      <span class="font-semibold">{phoneLabels[d]}</span>
+      <ul class="flex flex-wrap gap-x-2 gap-y-1" aria-label={phoneLabels[d]}>
+        {clinicPhones[clinic][d].map((n) => (
+          <li><a href={telHref(n)} class={linkClass}>{formatPhone(n)}</a></li>
+        ))}
+      </ul>
+    </>
   ))}
-</ul>
+</div>

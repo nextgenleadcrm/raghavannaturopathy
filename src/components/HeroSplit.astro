@@ -1,6 +1,7 @@
 ---
 // Page hero on a light background: the text on the left, and a picture on a white disc with a navy circle and
-// a green ring behind it. On phones and tablets the disc sits above the text.
+// a green ring behind it. On tablets the disc sits above the text; on phones it is small,
+// in the top right corner beside the clinic's name.
 // DiseasePage.astro uses it for a page whose content has "heroArt": { src, alt }. The picture should be a
 // cutout (transparent WebP) about 1000px wide, trimmed to its edges: the disc shows through around it.
 // Motion: the circles and the picture come in once when the page opens, a light travels round the green ring, and
@@ -30,7 +31,7 @@ const { lang, brand, labels, title, intro, more, image } = Astro.props;
     <div class="hero-stage">
       <span class="hero-ring" aria-hidden="true"></span>
       <div class="hero-plate">
-        <Img src={image.src} alt={image.alt} sizes="(min-width: 1024px) 440px, 240px" loading="eager" class="hero-art" />
+        <Img src={image.src} alt={image.alt} sizes="(min-width: 1024px) 440px, (min-width: 768px) 240px, 120px" loading="eager" class="hero-art" />
       </div>
     </div>
     <div class="hero-text relative">
@@ -92,7 +93,7 @@ const { lang, brand, labels, title, intro, more, image } = Astro.props;
     isolation: isolate;
     align-self: center;
     flex: none;
-    width: min(17.5rem, 74vw);
+    width: 17.5rem;
     aspect-ratio: 1;
     margin-bottom: 4.25rem;
     pointer-events: none;
@@ -133,6 +134,34 @@ const { lang, brand, labels, title, intro, more, image } = Astro.props;
     max-height: 76%;
     object-fit: contain;
     filter: drop-shadow(0 14px 14px rgb(31 33 112 / 0.18));
+  }
+  /* Phones: the disc is in the top right corner. The text moves up beside it, so the clinic's name (two lines)
+     is level with the disc and the title starts just below it. */
+  @media (max-width: 767.98px) {
+    .hero-stage {
+      width: 9.375rem;
+      align-self: flex-end;
+      margin: -4px -4px -6.6rem 0;
+    }
+    .hero-stage::before {
+      inset: -30% -34% -6% -6%;
+    }
+    .hero-ring {
+      inset: -36% -42% -13% -13%;
+    }
+    .hero-text .hero-brand {
+      max-width: 10.3rem;
+      line-height: 1.5;
+    }
+    .hero-text h1 {
+      margin-top: 5.9rem;
+    }
+  }
+  /* The narrowest phones: a smaller disc, so the ring stays clear of the clinic's name. */
+  @media (max-width: 350px) {
+    .hero-stage {
+      width: 7.25rem;
+    }
   }
   @media (min-width: 1024px) {
     .hero-stage {

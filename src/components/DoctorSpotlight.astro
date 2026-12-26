@@ -2,6 +2,8 @@
 // Doctor cards as a spotlight (home page): one card large in the middle, the previous and next ones
 // smaller and faded beside it. Use the arrows, the arrow keys, a swipe, or a click on a side card.
 // It never moves by itself. Without JavaScript the cards are a plain scrolling row.
+// The cards are shorter here than on Our Doctors: a square photo, tighter spacing and a two-line summary.
+// On phones they are compact: a 4:3 photo, then only the name, qualification, role and profile link.
 import DoctorCard from './DoctorCard.astro';
 import type { Lang } from '../i18n';
 import { icon } from '../lib/icons';
@@ -59,6 +61,43 @@ const button = 'z-10 flex size-11 cursor-pointer items-center justify-center rou
   }
   .dots {
     display: none;
+  }
+
+  /* The shorter card (these override the card's own utility classes; DoctorCard.astro is unchanged elsewhere). */
+  .stage :global(.doctor-card__photo) {
+    aspect-ratio: 1;
+  }
+  .stage :global(.doctor-card__body) {
+    padding: 14px 18px;
+  }
+  .stage :global(.doctor-card__summary) {
+    display: -webkit-box;
+    margin-top: 8px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .stage :global(.doctor-card__tags) {
+    margin-top: 8px;
+  }
+  .stage :global(.doctor-card__more) {
+    padding-top: 4px;
+  }
+  @media (max-width: 639px) {
+    .stage :global(.doctor-card__photo) {
+      aspect-ratio: 4 / 3;
+    }
+    .stage :global(.doctor-card__body) {
+      padding-bottom: 6px;
+    }
+    .stage :global(.doctor-card__summary),
+    .stage :global(.doctor-card__tags) {
+      display: none;
+    }
+    .stage :global(.doctor-card__more) {
+      padding-top: 6px;
+    }
   }
 
   /* From here on: with JavaScript (data-ready is set by the script). */

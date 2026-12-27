@@ -72,6 +72,14 @@ export function doctorsPage(lang: Lang): any {
   return isPublished(lang, KEY) ? getContent(lang, KEY) : undefined;
 }
 
+// A section of the Our Doctors page; its buttons use the Patna numbers of the department.
+export interface DoctorGroup {
+  title: string;
+  subtitle?: string;
+  department: 'kidney' | 'cancer';
+  doctors: string[];
+}
+
 // Published doctors, in the file's order (the founder first).
 export function getDoctors(lang: Lang): Doctor[] {
   const page = doctorsPage(lang);

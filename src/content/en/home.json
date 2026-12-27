@@ -181,5 +181,11 @@
   "closing": {
     "name": "Raghavan Naturopathy",
     "tagline": "Advancing natural medicine through scientific discovery, research, and innovation."
+  },
+  "reviewStrip": {
+    "heading": "Loved your visit?",
+    "text": "Share your experience on Google. It helps others find care.",
+    "buttonPatna": "Review Patna clinic",
+    "buttonPurnia": "Review Purnia clinic"
   }
 }

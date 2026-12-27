@@ -6,17 +6,16 @@ import { url } from '../lib/url';
 // The footer tagline once promised to help patients "avoid or delay dialysis and organ
 // transplants" and named team members not listed elsewhere; both were removed pending owner
 // review (docs/plan/01-migration-plan.md).
-import { site, diseaseNav, footerLinks, socialLinks, directionsHref, type ClinicKey } from '../config/site';
+import { site, diseaseNav, footerLinks, socialLinks, directionsHref, researchNav, clinicPhones, departments, formatPhone, telHref, type ClinicKey } from '../config/site';
 import { t, type Lang } from '../i18n';
 import { getContent, isLive, pageUrl } from '../i18n/pages';
-import PhoneList from './PhoneList.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const text = getContent(lang, 'settings');
-// The clinics in the last column, each opening on a tap (the first is open). The footer shows a short address;
+// The clinics, shown as a row of cards (a single list on phones). The footer shows a short address;
 // directions and the Contact page use the full one. Delhi and Siliguri get theirs when the owner gives it.
 const clinicList: { key: ClinicKey; address?: string; short?: string }[] = [
   { key: 'patna', address: text.patnaAddress, short: text.patnaShortAddress },
@@ -40,7 +39,7 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
 
 <footer class="w-full bg-navy text-white">
   <!-- Columns -->
-  <div class="mx-auto grid max-w-[1180px] grid-cols-[0.95fr_1fr_0.8fr_1.75fr] gap-8 px-6 py-11 text-sm leading-relaxed max-lg:grid-cols-2 max-md:px-4 max-sm:gap-7 max-sm:py-8">
+  <div class="mx-auto grid max-w-[1180px] grid-cols-[0.95fr_1fr_1fr_0.8fr] gap-8 px-6 py-11 text-sm leading-relaxed max-lg:grid-cols-2 max-md:px-4 max-sm:gap-7 max-sm:py-8">
     <!-- Brand -->
     <div class="max-sm:col-span-2">
       {/* Logo: public/images/logo.webp, made from logo.png (the existing site's file) at 3x its largest display size. Replace both with the owner's file when supplied. */}
@@ -104,6 +103,16 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
       </ul>
     </nav>
 
+    <!-- Our Research: the four research pages, as Diseases lists its pages -->
+    <nav aria-label={t(lang, 'nav.research')}>
+      <h3 class={headingClass}>{t(lang, 'nav.research')}</h3>
+      <ul class="space-y-1.5">
+        {researchNav.map((item) => (
+          <li><a href={pageUrl(lang, item.href)} class={linkClass}>{t(lang, `nav.${item.key}`)}</a></li>
+        ))}
+      </ul>
+    </nav>
+
     <!-- Links -->
     <nav aria-label={t(lang, 'footer.footerNavLabel')}>
       <h3 class={headingClass}>{t(lang, 'footer.linksHeading')}</h3>
@@ -114,31 +123,34 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
       </ul>
     </nav>
 
-    <!-- Clinics (last column); "Call" buttons jump here (id="patna-clinic", src/lib/contact.ts) -->
-    <div id="patna-clinic" class="scroll-mt-24 max-sm:order-last max-sm:col-span-2">
+    <!-- Clinics: a full-width row below the columns; "Call" buttons jump here (id="patna-clinic", src/lib/contact.ts) -->
+    <div id="patna-clinic" class="clinic scroll-mt-24 col-span-full">
       <h3 class={headingClass}>{t(lang, 'footer.clinicHeading')}</h3>
-      {clinicList.map(({ key, address, short }, i) => (
-        <details class="group border-b border-white/20" open={i === 0}>
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between font-bold text-white [&::-webkit-details-marker]:hidden">
-            {text.clinicNames[key]}
-            <span class="text-lg leading-none" aria-hidden="true">
-              <span class="group-open:hidden">+</span>
-              <span class="hidden group-open:inline">–</span>
-            </span>
-          </summary>
-          <div class="pb-3 text-[13px] text-sky/90">
-            {address && (
-              <address class="mb-2 not-italic">
-                {short}
-                <a href={directionsHref(key, address)} target="_blank" rel="noopener noreferrer" class={`mt-1 block font-semibold ${linkClass}`}>
+      <div class="clinic__list">
+        {clinicList.map(({ key, address, short }) => (
+          <div class="clinic__item text-[13px] text-sky/90">
+            <div class="clinic__top">
+              <h4 class="clinic__name">{text.clinicNames[key]}</h4>
+              {address && (
+                <a href={directionsHref(key, address)} target="_blank" rel="noopener noreferrer" class={`clinic__dir font-semibold ${linkClass}`}>
                   {t(lang, 'footer.directions')} →
                 </a>
-              </address>
-            )}
-            <PhoneList lang={lang} clinic={key} linkClass={linkClass} />
+              )}
+            </div>
+            {address && <address class="clinic__address not-italic">{short}</address>}
+            {departments.filter((d) => clinicPhones[key][d].length).map((d) => (
+              <div class="clinic__row">
+                <span class="clinic__label">{text.phoneLabels[d]}</span>
+                <ul class="clinic__numbers" aria-label={text.phoneLabels[d]}>
+                  {clinicPhones[key][d].map((n) => (
+                    <li><a href={telHref(n)} class={linkClass}>{formatPhone(n)}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </details>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 
@@ -153,3 +165,75 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
     </div>
   </div>
 </footer>
+
+<style>
+  /* Clinics: one list on phones (the Phone B layout), cards from 640px, four across from 1080px. */
+  .clinic__list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .clinic__item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .clinic__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .clinic__name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .clinic__dir {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .clinic__address {
+    display: none;
+    margin: 2px 0 6px;
+    line-height: 1.45;
+  }
+  .clinic__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    align-items: baseline;
+    margin-top: 6px;
+  }
+  .clinic__label {
+    font-weight: 600;
+    color: #fff;
+  }
+  .clinic__numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .clinic__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .clinic__item {
+      padding: 12px;
+      border: 1px solid rgb(255 255 255 / 0.2);
+      border-radius: 10px;
+      background: rgb(255 255 255 / 0.05);
+    }
+    .clinic__address {
+      display: block;
+    }
+  }
+  @media (min-width: 1080px) {
+    .clinic__list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

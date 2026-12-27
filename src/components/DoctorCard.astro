@@ -4,6 +4,7 @@
 // "compact" (disease pages): small round photo beside the name and role.
 // The whole card is clickable: the link's ::after covers the card.
 import Img from './Img.astro';
+import { whatsappHref } from '../config/site';
 import type { Lang } from '../i18n';
 import { doctorHref, initials, type Doctor } from '../lib/doctors';
 
@@ -15,10 +16,14 @@ interface Props {
   variant?: 'full' | 'compact';
   // Heading level of the doctor's name, to fit the page's outline.
   as?: 'h2' | 'h3';
+  // Adds Call and WhatsApp buttons for this number and leaves out the summary and interests.
+  phone?: string;
 }
-const { lang, doctor: d, labels, variant = 'full', as: Name = 'h3' } = Astro.props;
+const { lang, doctor: d, labels, variant = 'full', as: Name = 'h3', phone } = Astro.props;
+const action = 'relative z-10 inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg px-3 text-sm font-bold text-white no-underline transition hover:text-white hover:opacity-85';
 const href = doctorHref(lang, d);
 const focus = 'has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-navy';
+const phoneIcon = '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>';
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6" />';
 ---
 
@@ -55,12 +60,23 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" />';
       {d.credentials && <p class="mt-1 text-[13px] font-bold tracking-wide text-navy">{d.credentials}</p>}
       {d.role && <p class="mt-1 text-[13.5px] leading-snug text-muted">{d.role}</p>}
       {d.clinic && <p class="mt-1 text-[13px] text-muted">{labels.clinic}: {d.clinic}</p>}
-      {d.summary && <p class="doctor-card__summary mt-3 text-[14.5px] leading-relaxed text-body">{d.summary}</p>}
-      {d.interests?.length ? (
+      {!phone && d.summary && <p class="doctor-card__summary mt-3 text-[14.5px] leading-relaxed text-body">{d.summary}</p>}
+      {!phone && d.interests?.length ? (
         <ul class="doctor-card__tags mt-3 flex flex-wrap gap-1.5">
           {d.interests.slice(0, 3).map((i) => <li class="rounded-full bg-surface-alt px-2.5 py-1 text-[12px] font-semibold text-navy">{i.title}</li>)}
         </ul>
       ) : null}
+      {phone && (
+        <div class="mt-auto flex gap-2 pt-4">
+          <a href={`tel:+91${phone}`} class={`${action} bg-navy`} aria-label={`${labels.call} ${d.name}`}>
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+            {labels.call}
+          </a>
+          <a href={`${whatsappHref(phone)}?text=${encodeURIComponent(labels.whatsappMessage.replace('{name}', d.name))}`} class={`${action} bg-[#1f9e4a]`} target="_blank" rel="noopener noreferrer" aria-label={`${labels.whatsapp} ${d.name}`}>
+            {labels.whatsapp}
+          </a>
+        </div>
+      )}
       <a href={href} class="doctor-card__more mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 text-sm font-semibold text-navy no-underline outline-none group-hover:underline after:absolute after:inset-0 after:rounded-2xl after:content-['']">
         {labels.viewProfile}
         <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} />

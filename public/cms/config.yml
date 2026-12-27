@@ -76,6 +76,8 @@ collections:
             fields:
               - { label: "Founder badge", name: founder, widget: string }
               - { label: "View profile link", name: viewProfile, widget: string }
+              - { label: "Call button", name: call, widget: string }
+              - { label: "WhatsApp button", name: whatsapp, widget: string }
               - { label: "Previous arrow (read by screen readers)", name: previous, widget: string }
               - { label: "Next arrow (read by screen readers)", name: next, widget: string }
               - { label: "Back to all doctors link", name: allDoctors, widget: string }
@@ -93,6 +95,16 @@ collections:
               - { label: "On this page label", name: onThisPage, widget: string }
               - { label: "FAQ heading", name: faq, widget: string }
               - { label: "Medical note label", name: note, widget: string }
+          - label: "Groups on the Our Doctors page"
+            name: groups
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "Each group is a section. Its Call and WhatsApp buttons use the Patna numbers of the chosen department."
+            fields:
+              - { label: "Heading", name: title, widget: string }
+              - { label: "Line beside the heading", name: subtitle, widget: string, required: false }
+              - { label: "Phone department", name: department, widget: select, options: [kidney, cancer] }
+              - { label: "Doctors (address names, for example dr-vivek-chand)", name: doctors, widget: list }
           - label: "Doctors"
             name: doctors
             widget: list

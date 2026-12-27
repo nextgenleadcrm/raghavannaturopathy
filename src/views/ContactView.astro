@@ -3,7 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, type Lang } from '../i18n';
 import { getContent } from '../i18n/pages';
-import { directionsHref, mapEmbedSrc, type ClinicKey } from '../config/site';
+import { mapEmbedSrc, type ClinicKey } from '../config/site';
 import PhoneList from '../components/PhoneList.astro';
 
 interface Props {
@@ -17,11 +17,10 @@ const contact = getContent(lang, 'pages/contact');
 const { clinicNames } = getContent(lang, 'settings');
 // Branch buttons: at least 44px tall (tap target).
 const btn = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded px-3 text-sm font-bold no-underline';
-// Each branch shows its own map and "Get directions" link. With the clinic's Google Maps place id
-// (src/config/site.ts, clinicMapCid) they open that exact place; otherwise mapQuery or the address is searched.
+// Each branch shows its own map. With the clinic's Google Maps place id
+// (src/config/site.ts, clinicMapCid) it opens that exact place; otherwise mapQuery or the address is searched.
 type Branch = { clinic: string; mapQuery?: string; address: string };
 const branchMap = (b: Branch) => mapEmbedSrc(b.clinic as ClinicKey, b.mapQuery || b.address);
-const branchLink = (b: Branch) => directionsHref(b.clinic as ClinicKey, b.address);
 const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : contact.mapSrc;
 ---
 
@@ -62,9 +61,25 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
     <div id="contact-details" class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
       {
         contact.branches.map((b, i) => (
-          <article data-city-card={b.clinic} data-current={i === 0 ? '' : undefined} class="max-md:not-data-current:hidden row-span-3 grid grid-rows-subgrid gap-y-4 rounded-xl border border-line bg-surface p-[18px] shadow-sm md:has-[[aria-pressed=true]]:border-navy md:has-[[aria-pressed=true]]:ring-1 md:has-[[aria-pressed=true]]:ring-navy">
+          <article data-city-card={b.clinic} data-current={i === 0 ? '' : undefined} class="max-md:not-data-current:hidden row-span-3 grid grid-rows-subgrid has-[[data-map-select]]:cursor-pointer md:has-[[data-map-select]]:hover:border-navy gap-y-4 rounded-xl border border-line bg-surface p-[18px] shadow-sm md:has-[[aria-pressed=true]]:border-navy transition-[translate,box-shadow] duration-200 motion-reduce:transition-none md:has-[[aria-pressed=true]]:-translate-y-1 md:has-[[aria-pressed=true]]:shadow-[8px_8px_0_var(--color-navy)]">
             <div>
-              <h2 class="t-h3 mb-1 text-title">{b.name}</h2>
+              <h2 class="t-h3 mb-1 text-title">
+                {/* A click anywhere on the card shows the map; this button does the same for keyboards and screen readers. */}
+                {b.address ? (
+                  <button
+                    type="button"
+                    data-map-select
+                    data-map-src={branchMap(b)}
+                    data-map-title={`${b.name}, Google Maps`}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    class="cursor-pointer text-left"
+                  >
+                    {b.name}
+                  </button>
+                ) : (
+                  b.name
+                )}
+              </h2>
               {b.doctor && <p class="mb-1 text-sm font-semibold text-navy">{b.doctor}</p>}
               {b.address && <address class="text-[14px] leading-relaxed text-body not-italic">{b.address}</address>}
               {b.hours && (
@@ -80,41 +95,12 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
               <PhoneList
                 lang={lang}
                 clinic={b.clinic as ClinicKey}
-                class="gap-y-2 text-sm text-body lg:grid-cols-1 lg:[&_ul]:flex-col lg:[&_ul]:gap-1.5"
-                linkClass="flex min-h-11 items-center justify-center whitespace-nowrap rounded border border-line bg-surface-alt px-3 text-sm font-bold text-title no-underline hover:border-navy hover:text-navy"
+                actions
+                class="gap-y-2 text-sm text-body max-[359px]:grid-cols-1 lg:grid-cols-1 lg:[&_ul]:flex-col lg:[&_ul]:gap-1.5"
+                linkClass="flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded border border-line bg-surface-alt px-1.5 text-sm font-bold text-title no-underline hover:border-navy hover:text-navy"
               />
             </div>
 
-            <div class="self-end">
-              <div class="flex flex-wrap gap-2">
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class={`${btn} border border-navy bg-navy text-white hover:bg-navy-hover hover:text-white`}
-                >
-                  {contact.whatsappLabel}
-                </a>
-                {/* No address yet (Delhi, Siliguri): no directions and no map. */}
-                {b.address && (
-                  <a href={branchLink(b)} target="_blank" rel="noopener noreferrer" class={`${btn} border border-navy bg-surface text-navy hover:bg-sky`}>
-                    {t(lang, 'contact.directions')}
-                  </a>
-                )}
-              </div>
-              {b.address && (
-                <button
-                  type="button"
-                  data-map-select
-                  data-map-src={branchMap(b)}
-                  data-map-title={`${b.name}, Google Maps`}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                  class="mt-1 min-h-11 w-full cursor-pointer max-md:hidden text-[13px] font-bold text-navy hover:underline aria-pressed:before:content-['✓_']"
-                >
-                  {t(lang, 'contact.showOnMap')}
-                </button>
-              )}
-            </div>
           </article>
         ))
       }
@@ -136,7 +122,7 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
   </div>
 
   <script>
-    // A clinic card's "Show on map" loads that clinic's map into the frame below and brings it into view.
+    // A click on a clinic card loads that clinic's map into the frame below and brings it into view.
     // On phones the city tabs pick the card shown, and the map follows (no map without an address).
     const frame = document.getElementById('branch-map') as HTMLIFrameElement | null;
     const mapBox = document.getElementById('location');
@@ -152,8 +138,12 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
       buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === btn)));
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+    cards.forEach((card) => {
+      const btn = card.querySelector<HTMLButtonElement>('[data-map-select]');
+      if (!btn) return;
+      card.addEventListener('click', (e) => {
+        // Numbers and WhatsApp icons keep their own action; selecting text is not a click on the card.
+        if ((e.target as Element).closest('a') || window.getSelection()?.toString()) return;
         showMap(btn);
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         frame?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });

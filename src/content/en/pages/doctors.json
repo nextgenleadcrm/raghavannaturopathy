@@ -25,6 +25,8 @@
     "next": "Next doctor",
     "founder": "Founder",
     "viewProfile": "View profile",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
     "allDoctors": "All doctors",
     "about": "About",
     "qualifications": "Qualifications",
@@ -41,6 +43,34 @@
     "faq": "Frequently asked questions",
     "note": "Medical note"
   },
+  "groups": [
+    {
+      "title": "Founder",
+      "subtitle": "Oversees all conditions",
+      "department": "kidney",
+      "doctors": [
+        "dr-vijay-raghavan"
+      ]
+    },
+    {
+      "title": "Cancer",
+      "subtitle": "Oncology consultants",
+      "department": "cancer",
+      "doctors": [
+        "dr-abhilash-kumar",
+        "dr-vivek-chand"
+      ]
+    },
+    {
+      "title": "Kidney & Diabetes",
+      "subtitle": "Nephrology consultants",
+      "department": "kidney",
+      "doctors": [
+        "dr-rajan-maurya",
+        "dr-sourav-biswas"
+      ]
+    }
+  ],
   "doctors": [
     {
       "slug": "dr-vijay-raghavan",

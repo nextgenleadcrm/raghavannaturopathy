@@ -3,6 +3,7 @@
 import { url } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reveal from '../components/Reveal.astro';
+import ReviewStrip from '../components/ReviewStrip.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import Img from '../components/Img.astro';
 import HomeResearch from '../components/HomeResearch.astro';
@@ -333,5 +334,6 @@ const bookingHref = site.whatsappUrl;
   </section>
   </Fragment>
   )}
+<ReviewStrip lang={lang} />
 <Reveal />
 </BaseLayout>

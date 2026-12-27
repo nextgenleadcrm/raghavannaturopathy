@@ -1,0 +1,45 @@
+---
+// Google review strip above the footer on the Home page. Text: src/content/en/home.json (reviewStrip).
+// Links: src/content/settings.json (googleReviewPatna, googleReviewPurnia). Empty link = that button is hidden; no links = the strip is not shown.
+import { site } from '../config/site';
+import { getContent } from '../i18n/pages';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { reviewStrip } = getContent(lang, 'home');
+const buttons = [
+  { href: site.googleReviewPatna, label: reviewStrip.buttonPatna },
+  { href: site.googleReviewPurnia, label: reviewStrip.buttonPurnia },
+].filter((b) => b.href);
+---
+
+{buttons.length > 0 && (
+  <section class="border-t border-line bg-surface-alt" aria-label={reviewStrip.heading}>
+    <div class="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-4 px-6 py-7 max-md:px-4">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-lg font-extrabold shadow-sm" aria-hidden="true">
+          <span class="text-[#4285F4]">G</span>
+        </span>
+        <div>
+          <h2 class="t-h3 text-navy">{reviewStrip.heading}</h2>
+          <p class="text-sm text-body">{reviewStrip.text}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        {buttons.map((b) => (
+          <a
+            href={b.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center rounded bg-navy px-5 text-sm font-bold text-white no-underline hover:bg-navy-hover hover:text-white"
+          >
+            {b.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

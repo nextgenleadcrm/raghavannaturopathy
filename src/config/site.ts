@@ -21,6 +21,7 @@ export const clinicPhones: Record<ClinicKey, Record<(typeof departments)[number]
 // "9231421482" -> "92314 21482"
 export const formatPhone = (n: string) => `${n.slice(0, 5)} ${n.slice(5)}`;
 export const telHref = (n: string) => `tel:+91${n}`;
+export const whatsappHref = (n: string) => `https://wa.me/91${n}`;
 
 // Google Maps place id per clinic (the cid= number in the place's Google Maps link), also set in
 // src/content/settings.json. When set, maps and "Get directions" open that exact place; when empty, they search the address.
@@ -45,6 +46,9 @@ export const site = {
   // This site's domain (src/i18n/site.json: English .com, Hindi .in).
   domain: siteConfig.sites[siteConfig.lang as 'en' | 'hi'],
   whatsappUrl: settings.whatsappUrl,
+  // Google listing links for the review strip on the Home page (src/content/settings.json). Empty = that button hidden; no links = strip hidden.
+  googleReviewPatna: settings.googleReviewPatna,
+  googleReviewPurnia: settings.googleReviewPurnia,
 } as const;
 
 // key: the label's key in src/i18n/<lang>.json, under "nav".

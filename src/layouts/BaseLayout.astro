@@ -24,9 +24,11 @@ interface Props {
   noindex?: boolean;
   // The page starts with a navy section (home, disease pages): the header starts navy too, with no white flash.
   darkTop?: boolean;
+  // Load Devanagari webfont on pages that contain Hindi text even when the site language is English.
+  loadDevanagari?: boolean;
 }
 
-const { lang, path, title, description = '', image, jsonLd = [], noindex = false, darkTop = false } = Astro.props;
+const { lang, path, title, description = '', image, jsonLd = [], noindex = false, darkTop = false, loadDevanagari = false } = Astro.props;
 const settings = getContent(lang, 'settings');
 
 // Link previews (WhatsApp, Facebook, X): Open Graph and Twitter tags (plan F1).
@@ -114,7 +116,7 @@ const header = {
          family and style; preload the upright body and heading files, which every page uses first. -->
     <Font cssVariable="--font-roboto" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-archivo" preload />
-    {lang === 'hi' && <Font cssVariable="--font-devanagari" preload />}
+    {lang === 'hi' || loadDevanagari ? <Font cssVariable="--font-devanagari" preload /> : null}
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={absolute(lang)} />}
     {!noindex && pageLangs.length > 1 && pageLangs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}

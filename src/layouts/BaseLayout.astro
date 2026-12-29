@@ -104,6 +104,8 @@ const header = {
 <!doctype html>
 <html lang={lang} data-i18n-page={resolvedContentKey} data-i18n-base={url('/')}>
   <head>
+    {import.meta.env.GOOGLE_TAG_ID && <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${import.meta.env.GOOGLE_TAG_ID}`}></script>}
+    {import.meta.env.GOOGLE_TAG_ID && <script is:inline set:html={"window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());"}></script>}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Dark mode & saved language: applied before first paint so visitors never see a flash. -->

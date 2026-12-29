@@ -34,6 +34,8 @@ jobs:
         env:
           SITE_TARGET: cloudflare
           SITE_URL: https://raghavannaturopathy.com
+          GOOGLE_SITE_VERIFICATION: zzeqraq34gEcrnqQ0JkHj3UKNxs7j9hTwmPzWj067ZE
+          FACEBOOK_DOMAIN_VERIFICATION: 5jx4j9teoe0o2qfdn5rcknyhvgirav
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

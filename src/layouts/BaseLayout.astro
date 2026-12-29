@@ -142,6 +142,8 @@ const header = {
     <Font cssVariable="--font-archivo" preload />
     <Font cssVariable="--font-devanagari" preload={[{ style: 'normal' }]} />
     <meta name="description" content={description} />
+    {import.meta.env.GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.GOOGLE_SITE_VERIFICATION} />}
+    {import.meta.env.FACEBOOK_DOMAIN_VERIFICATION && <meta name="facebook-domain-verification" content={import.meta.env.FACEBOOK_DOMAIN_VERIFICATION} />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={absolute(lang)} />}
     {!noindex && pageLangs.length > 1 && pageLangs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     {!noindex && pageLangs.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(defaultLang)} />}

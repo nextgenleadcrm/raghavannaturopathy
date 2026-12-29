@@ -1,11 +1,14 @@
 ---
+// Language switch: one tile showing the active language's short code, with a dot.
 interface Props {
   labelHi: string;
   labelEn: string;
+  shortHi: string;
+  shortEn: string;
   class?: string;
 }
 
-const { labelHi, labelEn, class: className = '' } = Astro.props;
+const { labelHi, labelEn, shortHi, shortEn, class: className = '' } = Astro.props;
 ---
 
 <button
@@ -19,13 +22,7 @@ const { labelHi, labelEn, class: className = '' } = Astro.props;
   aria-pressed="false"
   class={className}
 >
-  <svg class="lang-icon-hi size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="9.5" />
-    <path d="M2.5 12h19M12 2.5a13.5 13.5 0 0 1 0 19M12 2.5a13.5 13.5 0 0 0 0 19" opacity="0.35" />
-    <text x="12" y="15.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="11.5" font-weight="800">अ</text>
-  </svg>
-  <svg class="lang-icon-en size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="9.5" />
-    <text x="12" y="15.3" text-anchor="middle" fill="currentColor" stroke="none" font-size="9.5" font-weight="800">EN</text>
-  </svg>
+  <span class="lang-seg-en" data-t="ui:header.langShortEn">{shortEn}</span>
+  <span class="lang-seg-hi" data-t="ui:header.langShortHi">{shortHi}</span>
+  <span class="lang-dot" aria-hidden="true"></span>
 </button>

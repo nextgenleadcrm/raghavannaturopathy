@@ -39,7 +39,9 @@
     "themeToDark": "डार्क मोड चालू करें",
     "themeToLight": "लाइट मोड चालू करें",
     "langToHi": "हिन्दी में देखें",
-    "langToEn": "Switch to English"
+    "langToEn": "Switch to English",
+    "langShortHi": "हि",
+    "langShortEn": "EN"
   },
   "footer": {
     "diseasesHeading": "रोग एवं उपचार",

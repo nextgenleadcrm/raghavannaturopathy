@@ -37,6 +37,8 @@ export interface Props {
     themeToLight: string;
     langToHi: string;
     langToEn: string;
+    langShortHi: string;
+    langShortEn: string;
     diseases: string;
     research: string;
     booking: string;
@@ -66,6 +68,8 @@ const bookButtonClass =
 // light mode; its label says which mode the click switches to. Same button in the top bar and the menu.
 const themeButtonClass =
   'inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-navy transition-colors hover:bg-sky lg:size-9';
+const langButtonClass =
+  'relative inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-[15px] font-bold leading-none text-navy transition-colors hover:bg-sky lg:size-9';
 const languageClass =
   'inline-flex items-center gap-1.5 text-sm font-medium leading-none text-body no-underline transition-colors hover:text-navy';
 ---
@@ -84,7 +88,7 @@ const languageClass =
 
     <!-- Mobile & tablet controls (< 1024px): always-visible language switch beside the burger menu button -->
     <div class="flex shrink-0 items-center gap-2 lg:hidden">
-      <LangToggle labelHi={text.langToHi} labelEn={text.langToEn} class={`${themeButtonClass} cursor-pointer`} />
+      <LangToggle labelHi={text.langToHi} labelEn={text.langToEn} shortHi={text.langShortHi} shortEn={text.langShortEn} class={`${langButtonClass} cursor-pointer`} />
       <!-- Mobile menu button: 44px square (tap target). The icon follows aria-expanded. -->
       <button
         type="button"
@@ -205,7 +209,7 @@ const languageClass =
 
     <!-- Desktop: language icon toggle next to theme toggle + call & booking buttons -->
     <div class="hidden shrink-0 items-center gap-2.5 lg:ml-2 lg:flex lg:border-l lg:border-line lg:pl-6">
-      <LangToggle labelHi={text.langToHi} labelEn={text.langToEn} class={`${themeButtonClass} cursor-pointer`} />
+      <LangToggle labelHi={text.langToHi} labelEn={text.langToEn} shortHi={text.langShortHi} shortEn={text.langShortEn} class={`${langButtonClass} cursor-pointer`} />
       <button
         type="button"
         data-theme-toggle
@@ -386,15 +390,24 @@ const languageClass =
   html[data-theme="dark"] .theme-icon-moon {
     display: none;
   }
-  /* Language toggle icon: shows "अ" when English is active (click for Hindi) and "EN" in Hindi mode. */
-  .lang-icon-en {
+  /* Language switch: one 44px tile showing the active language's code ("EN" or "हि") and a dot for "switch". */
+  .lang-seg-hi {
     display: none;
   }
-  html[data-lang="hi"] .lang-icon-en {
-    display: block;
+  html[data-lang="hi"] .lang-seg-hi {
+    display: inline;
   }
-  html[data-lang="hi"] .lang-icon-hi {
+  html[data-lang="hi"] .lang-seg-en {
     display: none;
+  }
+  .lang-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
   }
   [data-site-header][data-animate] {
     transition: background-color 0.25s ease, border-color 0.25s ease;

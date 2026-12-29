@@ -14,7 +14,7 @@ export const GET: APIRoute = ({ params }) => {
   return new Response(JSON.stringify(bundle), {
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'public, max-age=3600',
+      'cache-control': import.meta.env.DEV ? 'no-store' : 'public, max-age=3600',
     },
   });
 };

@@ -131,6 +131,7 @@ function addHomeBundle(b: I18nBundle) {
     b.text['page:hero.eyebrow'] = home.hero.eyebrow;
     b.text['page:hero.heading'] = home.hero.heading;
     b.text['page:hero.text'] = home.hero.text;
+    if (home.hero.imageAlt) b.attr['page:hero.imageAlt'] = home.hero.imageAlt;
   }
   if (home.vision) {
     b.text['page:vision.heading'] = home.vision.heading;

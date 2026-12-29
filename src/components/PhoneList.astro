@@ -28,7 +28,7 @@ const { phoneLabels } = getContent(lang, 'settings');
       <span data-t={`settings:phoneLabels.${d}`} class="font-semibold">{phoneLabels[d]}</span>
       <ul class="flex flex-wrap gap-x-2 gap-y-1" aria-label={phoneLabels[d]} data-ta={`aria-label=settings:phoneLabels.${d}`}>
         {clinicPhones[clinic][d].map((n) => (
-          <li class={actions ? 'flex items-center gap-1 xl:gap-1.5' : undefined}>
+          <li class={actions ? 'flex flex-1 items-center gap-1 xl:gap-1.5' : undefined}>
             <a href={telHref(n)} class={linkClass}>{formatPhone(n)}</a>
             {actions && (
               <>

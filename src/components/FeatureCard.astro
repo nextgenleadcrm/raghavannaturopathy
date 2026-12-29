@@ -10,9 +10,9 @@ const { lang, card: c, cols = false, soft = false, class: extra = '' } = Astro.p
 const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
 ---
 
-<article class={`feature-card group flex gap-4 rounded-xl p-6 transition max-md:p-5 ${soft ? 'bg-sky/50' : 'border border-gray-200 bg-surface shadow-sm hover:border-navy/30 hover:shadow-md'} ${extra}`}>
+<article class={`feature-card group flex gap-4 rounded-xl p-6 transition max-md:gap-3 max-md:p-4 ${soft ? 'bg-sky/50' : 'border border-gray-200 bg-surface shadow-sm hover:border-navy/30 hover:shadow-md'} ${extra}`}>
   {c.head.icon && (
-    <span class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-alt text-navy transition group-hover:bg-navy group-hover:text-white">
+    <span class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-alt text-navy transition group-hover:bg-navy group-hover:text-white max-md:size-9">
       <svg width="22" height="22" set:html={icon(c.head.icon)} {...svgAttrs} />
     </span>
   )}

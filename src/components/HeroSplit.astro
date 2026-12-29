@@ -149,9 +149,12 @@ const { lang, brand, labels, title, intro, more, image } = Astro.props;
     .hero-ring {
       inset: -36% -42% -13% -13%;
     }
+    /* Two lines tall in every language (the English name wraps to two lines, the Hindi one fits on one),
+       so the heading below starts at the same height in both. */
     .hero-text .hero-brand {
       max-width: 10.3rem;
       line-height: 1.5;
+      min-height: 2.25rem;
     }
     .hero-text h1 {
       margin-top: 5.9rem;

@@ -39,7 +39,9 @@
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode",
     "langToHi": "Switch to Hindi (हिन्दी)",
-    "langToEn": "Switch to English"
+    "langToEn": "Switch to English",
+    "langShortHi": "हि",
+    "langShortEn": "EN"
   },
   "footer": {
     "diseasesHeading": "Diseases",

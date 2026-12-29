@@ -36,6 +36,7 @@ jobs:
           SITE_URL: https://raghavannaturopathy.com
           GOOGLE_SITE_VERIFICATION: zzeqraq34gEcrnqQ0JkHj3UKNxs7j9hTwmPzWj067ZE
           FACEBOOK_DOMAIN_VERIFICATION: 5jx4j9teoe0o2qfdn5rcknyhvgirav
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: a99813c8687c4f4da0c40e3a65bff11a
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

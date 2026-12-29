@@ -312,13 +312,13 @@ html[data-theme="dark"] [class~="shadow-lg"] {
   }
 }
 
-/* Devanagari (Noto Sans Devanagari) sets smaller than Roboto at the same size. On Hindi pages it comes first in
-   the stack (its font faces only cover Devanagari, so Latin still uses Roboto), and font-size-adjust scales every
-   text size by 10% without changing any box, spacing or heading size. 0.704 = 1.1 x the Devanagari x-height (0.64). */
+/* On Hindi pages Devanagari comes first in the stack (its font faces only cover Devanagari, so Latin still uses Roboto).
+   font-size-adjust sets the x-height to the Devanagari x-height (0.64), so Hindi text is drawn at the same size as the
+   English text. Hindi was 10% larger at 0.704 (1.1 x 0.64). */
 html[data-lang="hi"] {
   --font-sans: var(--font-devanagari, "Noto Sans Devanagari"), var(--font-roboto, "Roboto"), system-ui, sans-serif;
   --font-display: var(--font-devanagari, "Noto Sans Devanagari"), var(--font-archivo, "Archivo"), system-ui, sans-serif;
-  font-size-adjust: 0.704;
+  font-size-adjust: 0.64;
 }
 
 /* Pre-paint Hindi FOUC guard & Devanagari reading polish */

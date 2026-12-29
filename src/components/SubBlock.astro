@@ -9,6 +9,7 @@ interface Item { title?: string; text?: string }
 interface Props {
   lang: Lang;
   cols?: boolean;
+  keyPrefix?: string;
   sub: {
     heading?: string;
     paragraphs?: string[];
@@ -16,14 +17,14 @@ interface Props {
     figures?: { src?: string; alt: string }[];
   };
 }
-const { lang, sub, cols = false } = Astro.props;
+const { lang, sub, cols = false, keyPrefix } = Astro.props;
 ---
 
 <div class="mb-4">
-  {sub.heading && <h3 class="t-h3 mb-2 text-title">{sub.heading}</h3>}
-  {sub.paragraphs?.map((p) => (
-    <p class="t-body mb-4 text-body" set:html={rich(p)} />
+  {sub.heading && <h3 data-t={keyPrefix ? `${keyPrefix}.h` : undefined} class="t-h3 mb-2 text-title">{sub.heading}</h3>}
+  {sub.paragraphs?.map((p, pi) => (
+    <p data-th={keyPrefix ? `${keyPrefix}.p.${pi}` : undefined} class="t-body mb-4 text-body" set:html={rich(p)} />
   ))}
-  {sub.items && <div class="mb-4"><TickList items={sub.items} cols={cols} /></div>}
-  {sub.figures && <Figures lang={lang} items={sub.figures} />}
+  {sub.items && <div class="mb-4"><TickList items={sub.items} keyPrefix={keyPrefix ? `${keyPrefix}.it` : undefined} cols={cols} /></div>}
+  {sub.figures && <Figures lang={lang} items={sub.figures} keyPrefix={keyPrefix ? `${keyPrefix}.fig` : undefined} />}
 </div>

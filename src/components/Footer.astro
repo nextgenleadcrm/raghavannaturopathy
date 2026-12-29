@@ -44,19 +44,20 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
     <div class="max-sm:col-span-2">
       {/* Logo: public/images/logo.webp, made from logo.png (the existing site's file) at 3x its largest display size. Replace both with the owner's file when supplied. */}
       <a href={pageUrl(lang, "/")} aria-label={site.brandName} class="inline-flex rounded-lg bg-white p-2 no-underline">
-        <img src={url("/images/logo.webp")} alt={t(lang, 'common.logoAlt')} width="328" height="168" loading="lazy" class="h-14 w-auto" />
+        <img src={url("/images/logo.webp")} alt={t(lang, 'common.logoAlt')} data-ta="alt=ui:common.logoAlt" width="328" height="168" loading="lazy" class="h-14 w-auto" />
       </a>
-      <p class="mt-4 max-w-[260px] text-sky/90">{text.footerTagline}</p>
+      <p data-t="settings:footerTagline" class="mt-4 max-w-[260px] text-sky/90">{text.footerTagline}</p>
       {/* Booking on WhatsApp, as in the header (plan E5). */}
       <a
         href={site.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-t="settings:bookingLabel"
         class="mt-4 inline-flex min-h-11 items-center rounded bg-white px-5 text-sm font-bold text-navy no-underline shadow-sm transition hover:bg-sky"
       >
         {text.bookingLabel}
       </a>
-      <div class="mt-4 flex items-center gap-2.5" aria-label={t(lang, 'footer.socialLabel')}>
+      <div class="mt-4 flex items-center gap-2.5" aria-label={t(lang, 'footer.socialLabel')} data-ta="aria-label=ui:footer.socialLabel">
         {socialLinks.map((s) => (
           <a
             href={url(s.href)}
@@ -94,54 +95,54 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
     </div>
 
     <!-- Diseases -->
-    <nav aria-label={t(lang, 'footer.diseasesNavLabel')}>
-      <h3 class={headingClass}>{t(lang, 'footer.diseasesHeading')}</h3>
+    <nav aria-label={t(lang, 'footer.diseasesNavLabel')} data-ta="aria-label=ui:footer.diseasesNavLabel">
+      <h3 data-t="ui:footer.diseasesHeading" class={headingClass}>{t(lang, 'footer.diseasesHeading')}</h3>
       <ul class="space-y-1.5">
         {diseaseNav.map((item) => (
-          <li><a href={pageUrl(lang, item.href)} class={linkClass}>{t(lang, `nav.${item.key}`)}</a></li>
+          <li><a href={pageUrl(lang, item.href)} data-t={`ui:nav.${item.key}`} class={linkClass}>{t(lang, `nav.${item.key}`)}</a></li>
         ))}
       </ul>
     </nav>
 
     <!-- Our Research: the four research pages, as Diseases lists its pages -->
-    <nav aria-label={t(lang, 'nav.research')}>
-      <h3 class={headingClass}>{t(lang, 'nav.research')}</h3>
+    <nav aria-label={t(lang, 'nav.research')} data-ta="aria-label=ui:nav.research">
+      <h3 data-t="ui:nav.research" class={headingClass}>{t(lang, 'nav.research')}</h3>
       <ul class="space-y-1.5">
         {researchNav.map((item) => (
-          <li><a href={pageUrl(lang, item.href)} class={linkClass}>{t(lang, `nav.${item.key}`)}</a></li>
+          <li><a href={pageUrl(lang, item.href)} data-t={`ui:nav.${item.key}`} class={linkClass}>{t(lang, `nav.${item.key}`)}</a></li>
         ))}
       </ul>
     </nav>
 
     <!-- Links -->
-    <nav aria-label={t(lang, 'footer.footerNavLabel')}>
-      <h3 class={headingClass}>{t(lang, 'footer.linksHeading')}</h3>
+    <nav aria-label={t(lang, 'footer.footerNavLabel')} data-ta="aria-label=ui:footer.footerNavLabel">
+      <h3 data-t="ui:footer.linksHeading" class={headingClass}>{t(lang, 'footer.linksHeading')}</h3>
       <ul class="space-y-1.5">
         {footerLinks.filter((l) => isLive(l.href)).map((l) => (
-          <li><a href={pageUrl(lang, l.href)} class={linkClass}>{t(lang, `nav.${l.key}`)}</a></li>
+          <li><a href={pageUrl(lang, l.href)} data-t={`ui:nav.${l.key}`} class={linkClass}>{t(lang, `nav.${l.key}`)}</a></li>
         ))}
       </ul>
     </nav>
 
     <!-- Clinics: a full-width row below the columns; "Call" buttons jump here (id="patna-clinic", src/lib/contact.ts) -->
     <div id="patna-clinic" class="clinic scroll-mt-24 col-span-full">
-      <h3 class={headingClass}>{t(lang, 'footer.clinicHeading')}</h3>
+      <h3 data-t="ui:footer.clinicHeading" class={headingClass}>{t(lang, 'footer.clinicHeading')}</h3>
       <div class="clinic__list">
         {clinicList.map(({ key, address, short }) => (
           <div class="clinic__item text-[13px] text-sky/90">
             <div class="clinic__top">
-              <h4 class="clinic__name">{text.clinicNames[key]}</h4>
+              <h4 data-t={`settings:clinicNames.${key}`} class="clinic__name">{text.clinicNames[key]}</h4>
               {address && (
-                <a href={directionsHref(key, address)} target="_blank" rel="noopener noreferrer" class={`clinic__dir font-semibold ${linkClass}`}>
+                <a href={directionsHref(key, address)} target="_blank" rel="noopener noreferrer" data-t="ui:footer.directionsArrow" class={`clinic__dir font-semibold ${linkClass}`}>
                   {t(lang, 'footer.directions')} →
                 </a>
               )}
             </div>
-            {address && <address class="clinic__address not-italic">{short}</address>}
+            {address && <address data-t={key === 'patna' ? 'settings:patnaShortAddress' : key === 'purnia' ? 'settings:purniaShortAddress' : undefined} class="clinic__address not-italic">{short}</address>}
             {departments.filter((d) => clinicPhones[key][d].length).map((d) => (
               <div class="clinic__row">
-                <span class="clinic__label">{text.phoneLabels[d]}</span>
-                <ul class="clinic__numbers" aria-label={text.phoneLabels[d]}>
+                <span data-t={`settings:phoneLabels.${d}`} class="clinic__label">{text.phoneLabels[d]}</span>
+                <ul class="clinic__numbers" aria-label={text.phoneLabels[d]} data-ta={`aria-label=settings:phoneLabels.${d}`}>
                   {clinicPhones[key][d].map((n) => (
                     <li><a href={telHref(n)} class={linkClass}>{formatPhone(n)}</a></li>
                   ))}
@@ -157,9 +158,9 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
   <!-- Bottom bar -->
   <div class="border-t border-white/15">
     <div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-2 px-6 py-4 text-xs text-sky/80 max-md:px-4">
-      <p>{text.copyright}</p>
-      <p>{text.developedBy}</p>
-      <p>
+      <p data-t="settings:copyright">{text.copyright}</p>
+      <p data-t="settings:developedBy">{text.developedBy}</p>
+      <p data-t="ui:footer.disclaimer">
         {t(lang, 'footer.disclaimer')}
       </p>
     </div>

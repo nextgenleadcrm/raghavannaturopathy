@@ -2,26 +2,7 @@
   "lang": "en",
   "sites": {
     "en": "https://raghavannaturopathy.com",
-    "hi": "https://raghavannaturopathy.in"
+    "hi": "https://raghavannaturopathy.com"
   },
-  "onlyIn": {
-    "/liver/": [
-      "hi"
-    ],
-    "/ageing-biology-longevity/": [
-      "en"
-    ],
-    "/stem-cell-biology-regenerative/": [
-      "en"
-    ],
-    "/naturopathic-drug-discovery/": [
-      "en"
-    ],
-    "/molecular-cellular-biology/": [
-      "en"
-    ],
-    "/doctors/": [
-      "en"
-    ]
-  }
+  "onlyIn": {}
 }

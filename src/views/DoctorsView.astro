@@ -14,13 +14,14 @@ interface Props {
 const { lang } = Astro.props;
 const page = doctorsPage(lang);
 const doctors = getDoctors(lang);
-const groups = ((page.groups ?? []) as DoctorGroup[]).map((g) => ({
+const groups = ((page.groups ?? []) as DoctorGroup[]).map((g, gi) => ({
   ...g,
+  gi,
   list: doctors.filter((d) => g.doctors.includes(d.slug)),
 }));
 // A published doctor left out of every group still shows, in a last section without a heading.
 const rest = doctors.filter((d) => !groups.some((g) => g.doctors.includes(d.slug)));
-if (rest.length) groups.push({ title: '', department: 'kidney', doctors: [], list: rest });
+if (rest.length) groups.push({ title: '', gi: -1, department: 'kidney', doctors: [], list: rest });
 ---
 
 <BaseLayout lang={lang} path="/doctors/" title={page.meta.title} description={page.meta.description} image={doctors[0]?.photo}>
@@ -30,10 +31,10 @@ if (rest.length) groups.push({ title: '', department: 'kidney', doctors: [], lis
     <div class="relative mx-auto max-w-[760px]">
       <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-navy">
         <span class="size-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
-        {page.hero.eyebrow}
+        <span data-t="page:hero.eyebrow">{page.hero.eyebrow}</span>
       </span>
-      <h1 class="t-display mb-3 text-title">{page.hero.heading}</h1>
-      <p class="t-lead text-body">{page.hero.text}</p>
+      <h1 data-t="page:hero.heading" class="t-display mb-3 text-title">{page.hero.heading}</h1>
+      <p data-t="page:hero.text" class="t-lead text-body">{page.hero.text}</p>
     </div>
   </section>
 
@@ -44,8 +45,8 @@ if (rest.length) groups.push({ title: '', department: 'kidney', doctors: [], lis
         <section class="flex max-w-full flex-col max-sm:w-full">
           {g.title && (
             <div class="mb-5 flex flex-wrap items-baseline gap-x-3 border-b-2 border-line pb-2">
-              <h2 class="t-h2 text-navy">{g.title}</h2>
-              {g.subtitle && <p class="text-sm text-muted">{g.subtitle}</p>}
+              <h2 data-t={g.gi >= 0 ? `doctors:groups.${g.gi}.title` : undefined} class="t-h2 text-navy">{g.title}</h2>
+              {g.subtitle && <p data-t={g.gi >= 0 ? `doctors:groups.${g.gi}.subtitle` : undefined} class="text-sm text-muted">{g.subtitle}</p>}
             </div>
           )}
           <ul class="flex flex-1 flex-wrap gap-5">

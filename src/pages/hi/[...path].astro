@@ -1,21 +1,36 @@
 ---
-// Old addresses of the Hindi pages on this site (/hi/, /hi/kidney/ ...). The Hindi pages moved to their
-// own site, raghavannaturopathy.in, at the main URLs (docs/plan/12-hindi-site-split.md). Each old address
-// redirects to the same page there, so links and search results keep working.
-import MovedPage from '../../components/MovedPage.astro';
+// Legacy /hi/<path>/ addresses now open the matching page directly on this site in Hindi mode.
 import { pages, pageUrl, publishedLangs } from '../../i18n/pages';
 
 export function getStaticPaths() {
   return pages
-    .filter((page) => publishedLangs(page.path).includes('hi'))
+    .filter((page) => publishedLangs(page.path).length > 0)
     .map((page) => ({
-      // "/" -> /hi/, "/kidney/" -> /hi/kidney/
       params: { path: page.path === '/' ? undefined : page.path.slice(1, -1) },
-      props: { to: pageUrl('hi', page.path) },
+      props: { to: pageUrl('en', page.path) },
     }));
 }
 
 const { to } = Astro.props as { to: string };
 ---
 
-<MovedPage to={to} lang="hi" />
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={to} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <title>{to}</title>
+    <script is:inline define:vars={{ to }}>
+      try {
+        localStorage.setItem('rn-lang', 'hi');
+      } catch (e) {}
+      location.replace(to);
+    </script>
+  </head>
+  <body>
+    <p><a href={to}>{to}</a></p>
+  </body>
+</html>

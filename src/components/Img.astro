@@ -11,9 +11,10 @@ interface Props {
   sizes?: string;
   class?: string;
   loading?: 'lazy' | 'eager';
+  'data-ta'?: string;
 }
 
-const { src, alt, sizes = '100vw', class: className, loading = 'lazy' } = Astro.props;
+const { src, alt, sizes = '100vw', class: className, loading = 'lazy', 'data-ta': dataTa } = Astro.props;
 const { width, height, srcset } = imageData(src);
 ---
 
@@ -26,5 +27,6 @@ const { width, height, srcset } = imageData(src);
   height={height}
   loading={loading}
   decoding="async"
+  data-ta={dataTa}
   class={className}
 />

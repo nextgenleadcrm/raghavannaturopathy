@@ -8,12 +8,14 @@ import Footer from '../components/Footer.astro';
 import { site, diseaseNav, researchNav, mainNav, clinics, socialLinks } from '../config/site';
 import { shareImage, DEFAULT_SHARE } from '../lib/img';
 import { defaultLang, group, languages, t, type Lang } from '../i18n';
-import { getContent, isLive, pageUrl, publishedLangs } from '../i18n/pages';
+import { getContent, isLive, pageAt, pageUrl, publishedLangs } from '../i18n/pages';
 
 interface Props {
   lang: Lang;
   // The page's path without the language prefix, for example "/kidney/".
   path: string;
+  // Override bundle key when path is dynamic (e.g. "/doctors/dr-vivek-chand/" -> "doctors/dr-vivek-chand").
+  contentKey?: string;
   title: string;
   description?: string;
   // A photo for link previews (a path in public/images); without it the default share image is used.
@@ -28,8 +30,9 @@ interface Props {
   loadDevanagari?: boolean;
 }
 
-const { lang, path, title, description = '', image, jsonLd = [], noindex = false, darkTop = false, loadDevanagari = false } = Astro.props;
+const { lang, path, contentKey, title, description = '', image, jsonLd = [], noindex = false, darkTop = false, loadDevanagari = false } = Astro.props;
 const settings = getContent(lang, 'settings');
+const resolvedContentKey = contentKey || pageAt(path)?.content || (noindex ? '404' : 'home');
 
 // Link previews (WhatsApp, Facebook, X): Open Graph and Twitter tags (plan F1).
 const fullTitle = `${title} | ${site.name}`;
@@ -72,9 +75,9 @@ const header = {
   logoSrc: url('/images/logo.webp'),
   logoDarkSrc: url('/images/logo-dark.webp'),
   brandName: site.brandName,
-  mainNav: mainNav.filter((n) => isLive(n.href)).map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
-  diseaseNav: diseaseNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
-  researchNav: researchNav.map((n) => ({ label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
+  mainNav: mainNav.filter((n) => isLive(n.href)).map((n) => ({ key: n.key, label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
+  diseaseNav: diseaseNav.map((n) => ({ key: n.key, label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
+  researchNav: researchNav.map((n) => ({ key: n.key, label: t(lang, `nav.${n.key}`), href: pageUrl(lang, n.href) })),
   bookingHref: site.whatsappUrl,
   // No language link on pages outside the page list (the 404 page).
   languages: (noindex ? [] : pageLangs)
@@ -86,6 +89,8 @@ const header = {
     mainNavLabel: t(lang, 'header.mainNavLabel'),
     themeToDark: t(lang, 'header.themeToDark'),
     themeToLight: t(lang, 'header.themeToLight'),
+    langToHi: t(lang, 'header.langToHi'),
+    langToEn: t(lang, 'header.langToEn'),
     diseases: t(lang, 'nav.diseases'),
     research: t(lang, 'nav.research'),
     booking: settings.bookingLabel,
@@ -95,16 +100,33 @@ const header = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-i18n-page={resolvedContentKey} data-i18n-base={url('/')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Dark mode (docs/plan/10-dark-mode-plan.md, step 5): the saved choice is applied here, before the
-         page paints, so a visitor who chose dark does not see a light flash. Same key as the toggle in
-         Header.astro (rn-theme). No saved choice means light, the default. -->
+    <!-- Dark mode & saved language: applied before first paint so visitors never see a flash. -->
     <script is:inline>
       try {
-        if (localStorage.getItem('rn-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        var root = document.documentElement;
+        if (localStorage.getItem('rn-theme') === 'dark') root.dataset.theme = 'dark';
+        if (localStorage.getItem('rn-lang') === 'hi') {
+          root.dataset.lang = 'hi';
+          root.lang = 'hi';
+          var base = root.dataset.i18nBase || '/';
+          var pageKey = root.dataset.i18nPage || '404';
+          var grab = function (u) {
+            return fetch(u)
+              .then(function (r) { return r.ok ? r.json() : {}; })
+              .catch(function () { return {}; });
+          };
+          var boot = {};
+          boot[base + 'i18n/hi/shared.json'] = grab(base + 'i18n/hi/shared.json');
+          boot[base + 'i18n/hi/' + pageKey + '.json'] = grab(base + 'i18n/hi/' + pageKey + '.json');
+          window.__rnHiBoot = boot;
+          setTimeout(function () {
+            root.setAttribute('data-lang-ready', '');
+          }, 800);
+        }
       } catch (e) {}
     </script>
     <!-- Icons from the clinic's lotus mark (scripts/brand-assets.mjs); the old favicon files were Astro's default logo. -->
@@ -116,7 +138,7 @@ const header = {
          family and style; preload the upright body and heading files, which every page uses first. -->
     <Font cssVariable="--font-roboto" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-archivo" preload />
-    {lang === 'hi' || loadDevanagari ? <Font cssVariable="--font-devanagari" preload /> : null}
+    <Font cssVariable="--font-devanagari" preload={[{ style: 'normal' }]} />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={absolute(lang)} />}
     {!noindex && pageLangs.length > 1 && pageLangs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
@@ -144,6 +166,11 @@ const header = {
       <slot />
     </main>
     <Footer lang={lang} />
-    {import.meta.env.PUBLIC_CHAT_ENABLED === 'true' && <ChatWidget client:idle text={group(lang, 'chat')} />}
+    {import.meta.env.PUBLIC_CHAT_ENABLED === 'true' && (
+      <ChatWidget client:idle text={group(lang, 'chat')} hiText={group('hi', 'chat')} />
+    )}
+    <script>
+      import '../scripts/i18n-client';
+    </script>
   </body>
 </html>

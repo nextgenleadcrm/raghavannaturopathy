@@ -27,13 +27,13 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
 <BaseLayout lang={lang} path="/contact/" title={contact.meta.title} description={contact.meta.description}>
   <div class="mx-auto w-full max-w-[1180px] px-6 py-10 max-md:px-4 max-md:py-7">
     <header class="mb-8">
-      <h1 class="t-h1 mb-2 text-navy">{contact.title}</h1>
-      <p class="t-body text-body">
+      <h1 data-t="page:title" class="t-h1 mb-2 text-navy">{contact.title}</h1>
+      <p data-t="page:intro" class="t-body text-body">
         {contact.intro}
       </p>
     </header>
 
-    {contact.heading && <h2 class="t-h2 mb-4 text-navy">{contact.heading}</h2>}
+    {contact.heading && <h2 data-t="page:heading" class="t-h2 mb-4 text-navy">{contact.heading}</h2>}
 
     <!-- One card per clinic. On wide screens all show, their rows (details, numbers, buttons) lined up.
          On phones one city shows at a time, picked with the tabs; its map follows. -->
@@ -49,6 +49,7 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
           <button
             type="button"
             data-city-tab={b.clinic}
+            data-t={`settings:clinicNames.${b.clinic}`}
             aria-pressed={i === 0 ? 'true' : 'false'}
             class="min-h-11 cursor-pointer rounded-full border border-line bg-surface text-sm font-bold text-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
           >
@@ -71,27 +72,29 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
                     data-map-select
                     data-map-src={branchMap(b)}
                     data-map-title={`${b.name}, Google Maps`}
+                    data-t={`page:br.${i}.name`}
+                    data-ta={`data-map-title=page:br.${i}.mapTitle`}
                     aria-pressed={i === 0 ? 'true' : 'false'}
                     class="cursor-pointer text-left"
                   >
                     {b.name}
                   </button>
                 ) : (
-                  b.name
+                  <span data-t={`page:br.${i}.name`}>{b.name}</span>
                 )}
               </h2>
-              {b.doctor && <p class="mb-1 text-sm font-semibold text-navy">{b.doctor}</p>}
-              {b.address && <address class="text-[14px] leading-relaxed text-body not-italic">{b.address}</address>}
+              {b.doctor && <p data-t={`page:br.${i}.doctor`} class="mb-1 text-sm font-semibold text-navy">{b.doctor}</p>}
+              {b.address && <address data-t={`page:br.${i}.address`} class="text-[14px] leading-relaxed text-body not-italic">{b.address}</address>}
               {b.hours && (
                 <p class="mt-2 text-[14px] leading-relaxed text-body">
-                  <span class="font-semibold text-title">{t(lang, 'contact.hours')}:</span> <span class="whitespace-pre-line">{b.hours}</span>
+                  <span data-t="ui:contact.hours" class="font-semibold text-title">{t(lang, 'contact.hours')}:</span> <span data-t={`page:br.${i}.hours`} class="whitespace-pre-line">{b.hours}</span>
                 </p>
               )}
             </div>
 
             {/* The clinic's numbers, from src/config/site.ts (the same list the footer shows). */}
             <div>
-              <h3 class="sr-only">{contact.phoneHeading}</h3>
+              <h3 data-t="page:phoneHeading" class="sr-only">{contact.phoneHeading}</h3>
               <PhoneList
                 lang={lang}
                 clinic={b.clinic as ClinicKey}
@@ -108,11 +111,12 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
 
     <!-- Map -->
     <section id="location" class="mt-5 max-md:mt-3 max-md:data-empty:hidden scroll-mt-24 rounded-xl border border-line bg-surface p-3 shadow-sm">
-      <h2 class="sr-only">{contact.mapHeading}</h2>
+      <h2 data-t="page:mapHeading" class="sr-only">{contact.mapHeading}</h2>
       <iframe
         id="branch-map"
         src={firstMap}
         title={t(lang, 'contact.mapTitle')}
+        data-ta="title=ui:contact.mapTitle"
         class="block h-[360px] w-full rounded-lg border-0 max-md:h-[280px]"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
@@ -158,6 +162,11 @@ const firstMap = contact.branches.length ? branchMap(contact.branches[0]) : cont
         mapBox?.toggleAttribute('data-empty', !btn);
         if (btn) showMap(btn);
       });
+    });
+
+    window.addEventListener('langchange', () => {
+      const active = document.querySelector<HTMLButtonElement>('[data-map-select][aria-pressed="true"]');
+      if (frame && active?.dataset.mapTitle) frame.title = active.dataset.mapTitle;
     });
   </script>
 </BaseLayout>

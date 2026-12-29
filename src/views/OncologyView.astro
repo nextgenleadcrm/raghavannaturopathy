@@ -1,0 +1,567 @@
+---
+// Oncology & Metabolic Cancer Wellness landing page view, parameterized by language for EN <-> HI toggling.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n';
+import { getContent, pageUrl } from '../i18n/pages';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const o = getContent(lang, 'pages/oncology');
+const callHref = 'tel:+917903957730';
+const callDisplay = '+91 79039 57730';
+
+const cardHrefs = [
+  pageUrl(lang, '/molecular-cellular-biology/'),
+  pageUrl(lang, '/cancer/'),
+  pageUrl(lang, '/naturopathic-drug-discovery/'),
+];
+
+const supportiveIcons = [
+  '<path d="M22 12h-4l-3 9L9 3l-3 9H2" />',
+  '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />',
+  '<path d="M9 3h6v4l4 8a5 5 0 0 1-4.5 7h-5A5 5 0 0 1 5 15l4-8V3Z" /><path d="M9 3h6" />',
+  '<circle cx="12" cy="5" r="2" /><path d="m10 22 2-7 2 7" /><path d="M5 12h14" /><path d="m12 7 0 8" />',
+  '<circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><path d="M9 9h.01M15 9h.01" />',
+  '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />',
+];
+
+const refLinks = [
+  { badge: 'NCI', href: 'https://www.cancer.gov/about-nci/organization/dcb/research-portfolio/ccbr' },
+  { badge: 'NCI CCR', href: 'https://ccr.cancer.gov/news/horizons/article/cell-metabolism-and-cancer' },
+  { badge: 'SIO–ASCO · 2023', href: 'https://ascopubs.org/doi/10.1200/JCO.23.00857' },
+  { badge: 'NCI', href: 'https://www.cancer.gov/about-cancer/treatment/cam/diets-supplements' },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  path="/oncology/"
+  title={o.meta.title}
+  description={o.meta.description}
+  image="/images/oncology-cancer-wellness.webp"
+  darkTop={true}
+  loadDevanagari={true}
+>
+  <div class="onc">
+    <!-- 1. Hero Section -->
+    <section id="top" class="hero-tex onc-hero">
+      <div class="onc-container onc-hero__grid">
+        <div class="onc-hero__copy">
+          <span class="onc-eyebrow">
+            <span class="onc-eyebrow__dot" aria-hidden="true"></span>
+            <span data-t="page:hero.eyebrow">{o.hero.eyebrow}</span>
+          </span>
+          <h1 data-t="page:hero.title" class="onc-hero__title">{o.hero.title}</h1>
+          <div class="onc-hero__bar" aria-hidden="true"></div>
+          <p data-t="page:hero.lead" class="onc-hero__lead">{o.hero.lead}</p>
+          <div class="onc-hero__ctas">
+            <a href={callHref} class="onc-btn onc-btn--white">
+              <svg class="onc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span><span data-t="page:hero.callCta">{o.hero.callCta}</span>: {callDisplay}</span>
+            </a>
+            <a href="#consult" data-t="page:hero.consultCta" class="onc-btn onc-btn--outline">
+              {o.hero.consultCta}
+            </a>
+          </div>
+        </div>
+
+        <aside class="onc-hero-card">
+          <div class="onc-hero-card__head">
+            <span data-t="page:hero.visualLabel" class="onc-hero-card__label">{o.hero.visualLabel}</span>
+            <span data-t="page:hero.visualPill" class="onc-hero-card__pill">{o.hero.visualPill}</span>
+          </div>
+
+          <div class="onc-hero-card__svg-box">
+            <svg viewBox="0 0 320 140" class="onc-hero-card__svg" fill="none" aria-hidden="true">
+              <circle cx="88" cy="70" r="42" stroke="#76c04e" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="88" cy="70" r="26" fill="rgba(118,192,78,0.2)" stroke="#dddff1" stroke-width="1.5" />
+              <circle cx="88" cy="70" r="9" fill="#76c04e" />
+              <path d="M138 70 H176" stroke="#dddff1" stroke-width="2" stroke-dasharray="3 3" />
+              <rect x="182" y="28" width="118" height="84" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.32)" />
+              <path d="M202 52 C224 30, 258 92, 280 52" stroke="#76c04e" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M202 90 C224 112, 258 50, 280 90" stroke="#dddff1" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="241" cy="71" r="4" fill="#ffffff" />
+            </svg>
+          </div>
+
+          <ul class="onc-hero-card__list">
+            {o.hero.highlights.map((item: { title: string; text: string }, i: number) => (
+              <li class="onc-hero-card__item">
+                <span class="onc-hero-card__dot" aria-hidden="true"></span>
+                <div>
+                  <strong data-t={`page:hero.highlights.${i}.title`} class="onc-hero-card__item-title">{item.title}</strong>
+                  <span data-t={`page:hero.highlights.${i}.text`} class="onc-hero-card__item-text">{item.text}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Research Priorities -->
+    <section id="research" class="onc-section onc-section--alt">
+      <div class="onc-container">
+        <div class="onc-section__head">
+          <span data-t="page:research.kicker" class="onc-kicker">{o.research.kicker}</span>
+          <h2 data-t="page:research.heading" class="onc-h2">{o.research.heading}</h2>
+          <p data-t="page:research.intro" class="onc-intro">{o.research.intro}</p>
+        </div>
+
+        <div class="onc-grid-3">
+          {o.research.cards.map((card: { num: string; tag: string; title: string; text: string; linkLabel: string }, i: number) => (
+            <article class="onc-card onc-research-card">
+              <div class="onc-research-card__top">
+                <span class="onc-num-badge">{card.num}</span>
+                <span data-t={`page:research.cards.${i}.tag`} class="onc-chip">{card.tag}</span>
+              </div>
+              <h3 data-t={`page:research.cards.${i}.title`} class="onc-card__title">{card.title}</h3>
+              <p data-t={`page:research.cards.${i}.text`} class="onc-card__text">{card.text}</p>
+              <a href={cardHrefs[i]} class="onc-card__link">
+                <span data-t={`page:research.cards.${i}.linkLabel`}>{card.linkLabel}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="onc-note-box">
+          <strong data-t="page:research.noteLabel">{o.research.noteLabel}</strong>{' '}
+          <span data-t="page:research.noteText">{o.research.noteText}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Scientific Validation Pathway -->
+    <section id="validation" class="onc-section">
+      <div class="onc-container onc-validation-grid">
+        <div>
+          <h2 data-t="page:validation.heading" class="onc-h2">{o.validation.heading}</h2>
+          <p data-t="page:validation.p1" class="onc-p">{o.validation.p1}</p>
+          <p data-t="page:validation.p2" class="onc-p">{o.validation.p2}</p>
+          <p data-t="page:validation.note" class="onc-subtle-note">{o.validation.note}</p>
+        </div>
+
+        <div class="onc-card onc-stepper-card">
+          <h3 data-t="page:validation.stepperTitle" class="onc-stepper-card__title">{o.validation.stepperTitle}</h3>
+          <ol class="onc-stepper">
+            <span class="onc-stepper__line" aria-hidden="true"></span>
+            {o.validation.steps.map((step: string, i: number) => (
+              <li class="onc-stepper__item">
+                <span class={`onc-stepper__num ${i === o.validation.steps.length - 1 ? 'onc-stepper__num--green' : ''}`}>
+                  {i + 1}
+                </span>
+                <div
+                  data-t={`page:validation.steps.${i}`}
+                  class={`onc-stepper__label ${i === o.validation.steps.length - 1 ? 'onc-stepper__label--green' : ''}`}
+                >
+                  {step}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Personalised Supportive Oncology -->
+    <section id="support" class="onc-section onc-section--sky">
+      <div class="onc-container">
+        <div class="onc-section__head">
+          <span data-t="page:support.kicker" class="onc-kicker onc-kicker--caps">{o.support.kicker}</span>
+          <h2 data-t="page:support.heading" class="onc-h2">{o.support.heading}</h2>
+          <p data-t="page:support.intro" class="onc-intro">{o.support.intro}</p>
+        </div>
+
+        <div class="onc-grid-support">
+          {o.support.cards.map((item: { title: string; text: string }, i: number) => (
+            <article class="onc-card onc-support-card">
+              <span class="onc-support-card__icon">
+                <svg class="onc-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={supportiveIcons[i % supportiveIcons.length]} />
+              </span>
+              <div>
+                <h3 data-t={`page:support.cards.${i}.title`} class="onc-support-card__title">{item.title}</h3>
+                <p data-t={`page:support.cards.${i}.text`} class="onc-support-card__text">{item.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Consultation with Reports -->
+    <section id="consult" class="onc-section">
+      <div class="onc-container">
+        <div class="onc-card onc-consult-card">
+          <div class="onc-consult-visual">
+            <svg class="onc-consult-visual__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="14" y="8" width="36" height="48" rx="4" />
+              <path d="M24 8v6h16V8" />
+              <path d="M22 26h20M22 34h14M22 42h10" />
+              <circle cx="44" cy="44" r="9" fill="#76c04e" stroke="#231f20" stroke-width="2" />
+              <path d="M40 44l3 3 5-5" stroke="#231f20" stroke-width="2" />
+            </svg>
+            <div>
+              <strong data-t="page:consult.visualTitle" class="onc-consult-visual__title">{o.consult.visualTitle}</strong>
+              <span data-t="page:consult.visualSub" class="onc-consult-visual__sub">{o.consult.visualSub}</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 data-t="page:consult.heading" class="onc-h2">{o.consult.heading}</h2>
+            <p data-t="page:consult.intro" class="onc-muted-p">{o.consult.intro}</p>
+            <div class="onc-consult-steps">
+              {o.consult.steps.map((step: { title: string; text: string }, i: number) => (
+                <div class={`onc-consult-step ${i === 2 ? 'onc-consult-step--green' : ''}`}>
+                  <strong data-t={`page:consult.steps.${i}.title`}>{step.title}</strong>
+                  <span data-t={`page:consult.steps.${i}.text`}>{step.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Scientific References -->
+    <section id="references" class="onc-section onc-section--alt">
+      <div class="onc-container">
+        <div class="onc-section__head onc-section__head--left">
+          <h2 data-t="page:references.heading" class="onc-h2">{o.references.heading}</h2>
+          <p data-t="page:references.intro" class="onc-muted-p">{o.references.intro}</p>
+        </div>
+
+        <div class="onc-grid-refs">
+          {o.references.items.map((ref: { title: string; text: string }, i: number) => (
+            <a href={refLinks[i].href} target="_blank" rel="noopener noreferrer" class="onc-card onc-ref-card">
+              <div>
+                <span class="onc-chip onc-ref-card__badge">{refLinks[i].badge}</span>
+                <h3 data-t={`page:references.items.${i}.title`} class="onc-ref-card__title">{ref.title}</h3>
+                <p data-t={`page:references.items.${i}.text`} class="onc-ref-card__text">{ref.text}</p>
+              </div>
+              <span class="onc-ref-card__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ & 5-Year Survival Study -->
+    <section id="faq" class="onc-section">
+      <div class="onc-container">
+        <h2 data-t="page:faq.heading" class="onc-h2 onc-faq-heading">{o.faq.heading}</h2>
+
+        <div class="onc-faq-list">
+          <details open class="onc-card onc-faq-item">
+            <summary class="onc-faq-item__summary">
+              <span data-t="page:faq.survival.title">{o.faq.survival.title}</span>
+              <svg class="onc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="onc-faq-item__body">
+              <p data-t="page:faq.survival.intro" class="onc-p">{o.faq.survival.intro}</p>
+
+              <div class="onc-survival-table-wrap">
+                <table class="onc-survival-table">
+                  <thead>
+                    <tr>
+                      <th data-t="page:faq.survival.colCountry">{o.faq.survival.colCountry}</th>
+                      <th data-t="page:faq.survival.colContribution">{o.faq.survival.colContribution}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {o.faq.survival.rows.map((r: { country: string; value: string; stat: string }, ri: number) => (
+                      <tr class={ri % 2 ? 'onc-row-alt' : ''}>
+                        <td data-t={`page:faq.survival.rows.${ri}.country`}>{r.country}</td>
+                        <td data-t={`page:faq.survival.rows.${ri}.value`} class="onc-survival-val">{r.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="onc-survival-stats">
+                {o.faq.survival.rows.map((r: { country: string; value: string; stat: string }, ri: number) => (
+                  <div class="onc-stat-card">
+                    <span data-t={`page:faq.survival.rows.${ri}.country`} class="onc-stat-card__country">{r.country}</span>
+                    <span class="onc-stat-card__value">{r.stat}</span>
+                    <span data-t="page:faq.survival.statUnit" class="onc-stat-card__unit">{o.faq.survival.statUnit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+
+          {o.faq.items.map((item: { question: string; answer: string }, qi: number) => (
+            <details open={qi === 0} class="onc-card onc-faq-item">
+              <summary class="onc-faq-item__summary">
+                <span data-t={`page:faq.items.${qi}.question`}>{item.question}</span>
+                <svg class="onc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </summary>
+              <div class="onc-faq-item__body">
+                <p data-t={`page:faq.items.${qi}.answer`} class="onc-p">{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Banner & Medical Disclaimer (white background matching FAQ above) -->
+    <section class="onc-contact">
+      <div class="onc-container">
+        <div class="onc-contact__top">
+          <div>
+            <h2 data-t="page:contact.heading" class="onc-contact__title">{o.contact.heading}</h2>
+            <p data-t="page:contact.sub" class="onc-contact__sub">{o.contact.sub}</p>
+            <p class="onc-contact__addr">
+              <svg class="onc-icon-sm onc-icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span data-t="page:contact.address">{o.contact.address}</span>
+            </p>
+          </div>
+          <a href={callHref} class="onc-btn onc-btn--green">
+            <svg class="onc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span><span data-t="page:hero.callCta">{o.hero.callCta}</span>: {callDisplay}</span>
+          </a>
+        </div>
+
+        <div class="onc-disclaimer">
+          <strong data-t="page:contact.disclaimerTitle">{o.contact.disclaimerTitle}</strong>
+          <p data-t="page:contact.disclaimerText">{o.contact.disclaimerText}</p>
+        </div>
+
+        <div class="onc-footer-links">
+          <a href={pageUrl(lang, '/cancer/')} data-t="page:contact.linkOfficial">{o.contact.linkOfficial}</a>
+          <span class="onc-footer-sep" aria-hidden="true">/</span>
+          <a href="https://www.cancer.gov/about-cancer/treatment/cam/patient" target="_blank" rel="noopener noreferrer" data-t="page:contact.linkNci">
+            {o.contact.linkNci}
+          </a>
+          <span class="onc-footer-sep" aria-hidden="true">/</span>
+          <a href="https://drraghavan.com/cancer-research/" target="_blank" rel="noopener noreferrer" data-t="page:contact.linkSource">
+            {o.contact.linkSource}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Mobile Sticky Bottom Action Bar -->
+    <div class="onc-sticky-bar">
+      <a href={callHref} class="onc-sticky-bar__btn onc-sticky-bar__btn--call">
+        <svg class="onc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span data-t="page:sticky.call">{o.sticky.call}</span>
+      </a>
+      <a href="#consult" data-t="page:sticky.consult" class="onc-sticky-bar__btn onc-sticky-bar__btn--consult">
+        {o.sticky.consult}
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .onc {
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background: var(--color-page);
+  }
+  .onc-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+  .onc-icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
+  .onc-icon-md { width: 20px; height: 20px; flex-shrink: 0; }
+  .onc-icon-green { color: var(--color-brand-green); margin-top: 2px; }
+  .onc-hero { position: relative; overflow: hidden; background-color: var(--color-navy); color: #ffffff; padding: 64px 0; }
+  .onc-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 36px; align-items: center; }
+  .onc-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #dddff1; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+  .onc-eyebrow__dot { width: 8px; height: 8px; border-radius: 999px; background: #76c04e; flex-shrink: 0; }
+  .onc-hero__title { margin: 0 0 16px; font-family: var(--font-display); font-size: 34px; font-weight: 800; line-height: 1.32; color: #ffffff; }
+  .onc-hero__bar { width: 64px; height: 4px; margin-bottom: 18px; border-radius: 999px; background: #76c04e; }
+  .onc-hero__lead { margin: 0 0 26px; font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.92); max-width: 62ch; }
+  .onc-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .onc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; line-height: 1.25; text-decoration: none; transition: transform 0.15s ease, background-color 0.15s ease; box-sizing: border-box; }
+  .onc-btn--white { background: #ffffff; color: #2e3192; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .onc-btn--white:hover { background: #dddff1; transform: translateY(-1px); }
+  .onc-btn--outline { background: rgba(255,255,255,0.06); color: #ffffff; border: 1px solid rgba(255,255,255,0.65); }
+  .onc-btn--outline:hover { background: rgba(255,255,255,0.16); }
+  .onc-btn--green { background: #76c04e; color: #231f20; min-height: 48px; padding: 12px 24px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+  .onc-btn--green:hover { background: #65ad3f; transform: translateY(-1px); }
+  .onc-hero-card { border-radius: 18px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); padding: 18px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .onc-hero-card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 12px; color: #dddff1; }
+  .onc-hero-card__label { font-weight: 600; }
+  .onc-hero-card__pill { display: inline-flex; flex-shrink: 0; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 12px; color: #ffffff; }
+  .onc-hero-card__svg-box { display: flex; align-items: center; justify-content: center; height: 170px; margin-bottom: 14px; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(31,33,112,0.78); }
+  .onc-hero-card__svg { width: 100%; height: 100%; }
+  .onc-hero-card__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .onc-hero-card__item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.1); font-size: 12.5px; line-height: 1.5; }
+  .onc-hero-card__dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 999px; background: #76c04e; flex-shrink: 0; }
+  .onc-hero-card__item-title { display: block; color: #ffffff; font-weight: 700; }
+  .onc-hero-card__item-text { color: rgba(255,255,255,0.88); }
+  .onc-section { padding: 56px 0; }
+  .onc-section--alt { background: var(--color-surface-alt); }
+  .onc-section--sky { background: rgba(221,223,241,0.45); }
+  .onc-section__head { max-width: 840px; margin: 0 auto 36px; text-align: center; }
+  .onc-section__head--left { margin: 0 0 28px; text-align: left; }
+  .onc-kicker { display: inline-block; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--color-navy); }
+  .onc-kicker--caps { text-transform: uppercase; letter-spacing: 0.08em; }
+  .onc-h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1.38; color: var(--color-title); }
+  .onc-intro { margin: 0; font-size: 15.5px; line-height: 1.75; color: var(--color-body); }
+  .onc-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.75; color: var(--color-body); }
+  .onc-p:last-child { margin-bottom: 0; }
+  .onc-muted-p { margin: 0 0 18px; font-size: 14px; line-height: 1.7; color: var(--color-muted); }
+  .onc-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; box-shadow: 0 4px 16px rgba(46,49,146,0.05); box-sizing: border-box; }
+  .onc-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(221,223,241,0.75); color: var(--color-navy); font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .onc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .onc-research-card { display: flex; flex-direction: column; padding: 24px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .onc-research-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(46,49,146,0.1); }
+  .onc-research-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .onc-num-badge { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: #2e3192; color: #ffffff; font-size: 12px; font-weight: 700; }
+  .onc-card__title { margin: 0 0 10px; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--color-navy); }
+  .onc-card__text { flex: 1; margin: 0 0 18px; font-size: 14px; line-height: 1.72; color: var(--color-body); }
+  .onc-card__link { display: inline-flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--color-line); color: var(--color-navy); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color 0.15s ease, background-color 0.15s ease; }
+  .onc-card__link:hover { border-color: var(--color-navy); background: rgba(221,223,241,0.45); }
+  .onc-note-box { margin-top: 22px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--color-line); border-left: 4px solid #2e3192; background: var(--color-surface); font-size: 13px; line-height: 1.7; color: var(--color-muted); }
+  .onc-note-box strong { color: var(--color-title); }
+  .onc-validation-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 36px; align-items: center; }
+  .onc-subtle-note { margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--color-line); background: var(--color-surface-alt); font-size: 13px; line-height: 1.65; color: var(--color-muted); }
+  .onc-stepper-card { padding: 26px; border-radius: 16px; }
+  .onc-stepper-card__title { margin: 0 0 20px; font-size: 17px; font-weight: 700; color: var(--color-navy); }
+  .onc-stepper { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .onc-stepper__line { position: absolute; left: 15px; top: 24px; bottom: 24px; width: 2px; background: var(--color-line); }
+  .onc-stepper__item { position: relative; display: flex; align-items: center; gap: 14px; }
+  .onc-stepper__num { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: #2e3192; color: #ffffff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .onc-stepper__num--green { background: #76c04e; color: #231f20; }
+  .onc-stepper__label { flex: 1; padding: 12px 16px; border-radius: 10px; background: var(--color-surface-alt); border: 1px solid transparent; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--color-title); }
+  .onc-stepper__label--green { border-color: rgba(118,192,78,0.65); }
+  .onc-grid-support { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .onc-support-card { display: flex; align-items: flex-start; gap: 14px; padding: 20px; }
+  .onc-support-card__icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-top: 2px; border-radius: 999px; background: rgba(221,223,241,0.8); color: var(--color-navy); flex-shrink: 0; }
+  .onc-support-card__title { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; line-height: 1.4; color: var(--color-navy); }
+  .onc-support-card__text { margin: 0; font-size: 13.8px; line-height: 1.68; color: var(--color-body); }
+  .onc-consult-card { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 32px; align-items: center; padding: 32px; border-radius: 18px; }
+  .onc-consult-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px 20px; border-radius: 14px; border: 1px solid var(--color-line); background: var(--color-surface-alt); text-align: center; }
+  .onc-consult-visual__icon { width: 76px; height: 76px; color: var(--color-navy); flex-shrink: 0; }
+  .onc-consult-visual__title { display: block; font-size: 15px; font-weight: 700; color: var(--color-title); }
+  .onc-consult-visual__sub { display: block; margin-top: 2px; font-size: 12.5px; color: var(--color-muted); }
+  .onc-consult-steps { display: flex; flex-direction: column; gap: 12px; }
+  .onc-consult-step { padding: 14px 16px; border-radius: 10px; border: 1px solid var(--color-line); border-left: 4px solid #2e3192; background: var(--color-surface-alt); font-size: 14px; line-height: 1.65; }
+  .onc-consult-step--green { border-left-color: #76c04e; }
+  .onc-consult-step strong { display: block; margin-bottom: 2px; color: var(--color-navy); }
+  .onc-grid-refs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .onc-ref-card { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+  .onc-ref-card:hover { border-color: var(--color-navy); transform: translateY(-1px); }
+  .onc-ref-card__badge { border-radius: 6px; margin-bottom: 8px; }
+  .onc-ref-card__title { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: var(--color-navy); }
+  .onc-ref-card__text { margin: 0; font-size: 13px; line-height: 1.6; color: var(--color-muted); }
+  .onc-ref-card__arrow { font-size: 18px; font-weight: 700; color: var(--color-navy); flex-shrink: 0; }
+  .onc-faq-heading { margin-bottom: 22px; }
+  .onc-faq-list { display: flex; flex-direction: column; gap: 14px; }
+  .onc-faq-item__summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--color-navy); }
+  .onc-faq-item__summary::-webkit-details-marker { display: none; }
+  .onc-faq-chevron { width: 20px; height: 20px; flex-shrink: 0; transition: transform 0.2s ease; }
+  .onc-faq-item[open] .onc-faq-chevron { transform: rotate(180deg); }
+  .onc-faq-item__body { padding: 0 22px 20px; }
+  .onc-survival-table-wrap { margin-top: 14px; overflow: hidden; border-radius: 10px; border: 1px solid var(--color-line); }
+  .onc-survival-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+  .onc-survival-table thead { background: #dddff1; color: #2e3192; }
+  .onc-survival-table th, .onc-survival-table td { padding: 12px 16px; border-bottom: 1px solid var(--color-line); }
+  .onc-survival-table tbody tr:last-child td { border-bottom: 0; }
+  .onc-row-alt { background: var(--color-surface-alt); }
+  .onc-survival-val { font-weight: 700; color: var(--color-navy); }
+  .onc-survival-stats { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .onc-stat-card { padding: 14px; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-surface-alt); text-align: center; }
+  .onc-stat-card__country { display: block; font-size: 12px; font-weight: 600; color: var(--color-muted); }
+  .onc-stat-card__value { display: block; margin: 4px 0; font-size: 24px; font-weight: 800; color: var(--color-navy); }
+  .onc-stat-card__unit { display: block; font-size: 12px; color: var(--color-muted); }
+  .onc-contact { padding: 48px 0; background: var(--color-page); color: var(--color-body); border-top: 1px solid var(--color-line); }
+  .onc-contact__top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--color-line); }
+  .onc-contact__title { margin: 0 0 8px; font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1.38; color: var(--color-title); }
+  .onc-contact__sub { margin: 0; font-size: 14.5px; color: var(--color-body); }
+  .onc-contact__addr { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--color-muted); }
+  .onc-disclaimer { padding: 16px 18px; border-radius: 12px; border: 1px solid var(--color-line); border-left: 4px solid #2e3192; background: var(--color-surface-alt); font-size: 12.5px; line-height: 1.7; color: var(--color-body); }
+  .onc-disclaimer strong { display: block; margin-bottom: 4px; color: var(--color-title); }
+  .onc-disclaimer p { margin: 0; }
+  .onc-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; font-size: 12.5px; }
+  .onc-footer-links a { color: var(--color-navy); font-weight: 600; text-decoration: underline; }
+  .onc-footer-links a:hover { color: var(--color-navy-hover); }
+  .onc-footer-sep { color: var(--color-muted); }
+  .onc-sticky-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; border-top: 1px solid var(--color-line); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 -6px 20px rgba(0,0,0,0.08); }
+  .onc-sticky-bar__btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .onc-sticky-bar__btn--call { background: #76c04e; color: #231f20; }
+  .onc-sticky-bar__btn--consult { background: #2e3192; color: #ffffff; }
+
+  @media (max-width: 1023px) {
+    .onc-hero__grid { grid-template-columns: 1fr; gap: 28px; }
+    .onc-grid-3, .onc-grid-support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .onc-validation-grid, .onc-consult-card { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .onc { padding-bottom: 68px; }
+    .onc-container { padding: 0 16px; }
+    .onc-hero { padding: 28px 0 34px; }
+    .onc-hero__title { font-size: 22px; line-height: 1.42; }
+    .onc-hero__lead { font-size: 14px; line-height: 1.72; }
+    .onc-hero__ctas { flex-direction: column; gap: 10px; }
+    .onc-hero__ctas .onc-btn { width: 100%; }
+    .onc-hero-card { padding: 16px; }
+    .onc-hero-card__head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .onc-hero-card__svg-box { height: 132px; }
+    .onc-section { padding: 36px 0; }
+    .onc-section__head { text-align: left; margin-bottom: 24px; }
+    .onc-h2 { font-size: 20px; line-height: 1.42; }
+    .onc-intro { font-size: 14px; line-height: 1.7; }
+    .onc-grid-3, .onc-grid-support, .onc-grid-refs { grid-template-columns: 1fr; gap: 14px; }
+    .onc-research-card, .onc-stepper-card { padding: 18px; }
+    .onc-support-card { padding: 16px; }
+    .onc-consult-card { padding: 18px; gap: 18px; }
+    .onc-consult-visual { flex-direction: row; text-align: left; padding: 14px; }
+    .onc-consult-visual__icon { width: 52px; height: 52px; }
+    .onc-faq-item__summary { padding: 14px 16px; font-size: 14.5px; }
+    .onc-faq-item__body { padding: 0 16px 16px; }
+    .onc-survival-table-wrap { display: none; }
+    .onc-survival-stats { display: grid; }
+    .onc-contact { padding: 36px 0; }
+    .onc-contact__top { flex-direction: column; align-items: stretch; gap: 16px; }
+    .onc-contact__title { font-size: 20px; }
+    .onc-contact__top .onc-btn { width: 100%; }
+    .onc-footer-links { gap: 8px; }
+    .onc-footer-links a { padding: 6px 12px; border-radius: 999px; background: var(--color-surface-alt); border: 1px solid var(--color-line); text-decoration: none; }
+    .onc-footer-sep { display: none; }
+    .onc-sticky-bar { display: grid; }
+  }
+
+  :global(html[data-theme='dark']) .onc-section--sky { background: #141522; }
+  :global(html[data-theme='dark']) .onc-chip { background: #1e2038; color: #c5c8f8; }
+  :global(html[data-theme='dark']) .onc-support-card__icon { background: #1e2038; color: #8b8feb; }
+  :global(html[data-theme='dark']) .onc-survival-table thead { background: #1e2038; color: #c5c8f8; }
+  :global(html[data-theme='dark']) .onc-card__title,
+  :global(html[data-theme='dark']) .onc-card__link,
+  :global(html[data-theme='dark']) .onc-kicker,
+  :global(html[data-theme='dark']) .onc-stepper-card__title,
+  :global(html[data-theme='dark']) .onc-support-card__title,
+  :global(html[data-theme='dark']) .onc-consult-step strong,
+  :global(html[data-theme='dark']) .onc-consult-visual__icon,
+  :global(html[data-theme='dark']) .onc-ref-card__title,
+  :global(html[data-theme='dark']) .onc-ref-card__arrow,
+  :global(html[data-theme='dark']) .onc-faq-item__summary,
+  :global(html[data-theme='dark']) .onc-survival-val,
+  :global(html[data-theme='dark']) .onc-stat-card__value,
+  :global(html[data-theme='dark']) .onc-footer-links a { color: #8b8feb; }
+  :global(html[data-theme='dark']) .onc-sticky-bar { background: rgba(13,13,18,0.96); border-top-color: #333333; }
+</style>

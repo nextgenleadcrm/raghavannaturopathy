@@ -17,7 +17,17 @@ function getSessionId(): string {
   return id;
 }
 
-export default function ChatWidget({ text }: { text: Record<string, string> }) {
+export default function ChatWidget({
+  text: enText,
+  hiText,
+}: {
+  text: Record<string, string>;
+  hiText?: Record<string, string>;
+}) {
+  const [activeLang, setActiveLang] = useState<'en' | 'hi'>(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.lang === 'hi' ? 'hi' : 'en',
+  );
+  const text = activeLang === 'hi' && hiText ? hiText : enText;
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([{ role: 'bot', text: text.greeting }]);
   const [input, setInput] = useState('');
@@ -25,21 +35,34 @@ export default function ChatWidget({ text }: { text: Record<string, string> }) {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const sync = () => {
+      const next = document.documentElement.dataset.lang === 'hi' ? 'hi' : 'en';
+      setActiveLang(next);
+      const dict = next === 'hi' && hiText ? hiText : enText;
+      setMessages((prev) =>
+        prev.length === 1 && prev[0].role === 'bot' ? [{ role: 'bot', text: dict.greeting }] : prev,
+      );
+    };
+    window.addEventListener('langchange', sync);
+    return () => window.removeEventListener('langchange', sync);
+  }, [enText, hiText]);
+
+  useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, busy]);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
-    const text = input.trim();
-    if (!text || busy) return;
+    const userMsg = input.trim();
+    if (!userMsg || busy) return;
     setInput('');
-    setMessages((m) => [...m, { role: 'user', text }]);
+    setMessages((m) => [...m, { role: 'user', text: userMsg }]);
     setBusy(true);
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ message: text, sessionId: getSessionId() }),
+        body: JSON.stringify({ message: userMsg, sessionId: getSessionId() }),
       });
       const data = await res.json().catch(() => ({}));
       setMessages((m) => [

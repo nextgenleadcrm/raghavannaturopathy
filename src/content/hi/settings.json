@@ -1,0 +1,24 @@
+{
+  "_translation": {
+    "status": "approved",
+    "reviewed": "Hindi settings matching src/content/en/settings.json"
+  },
+  "patnaAddress": "राघवन नेचुरोपैथी, वेदांत हॉस्पिटल, मकान सं. 5, बंधन बैंक के पास, देवी स्थान रोड, न्यू हरनी चक, अनीसाबाद, पटना – 800002",
+  "purniaAddress": "राघवन नेचुरोपैथी, नाका चौक, कसबा रोड, पूर्णिया सिटी, पूर्णिया, बिहार 854302",
+  "patnaShortAddress": "वेदांत हॉस्पिटल, अनीसाबाद, पटना – 800002",
+  "purniaShortAddress": "नाका चौक, कसबा रोड, पूर्णिया – 854302",
+  "clinicNames": {
+    "patna": "पटना",
+    "purnia": "पूर्णिया",
+    "delhi": "दिल्ली",
+    "siliguri": "सिलीगुड़ी"
+  },
+  "phoneLabels": {
+    "kidney": "किडनी",
+    "cancer": "कैंसर"
+  },
+  "footerTagline": "पटना, बिहार में एक मेटाबॉलिक एवं प्राकृतिक चिकित्सा केंद्र।",
+  "copyright": "© 2026 राघवन नेचुरोपैथी।",
+  "developedBy": "Knowva Systems द्वारा विकसित एवं अनुरक्षित",
+  "bookingLabel": "अपॉइंटमेंट बुक करें"
+}

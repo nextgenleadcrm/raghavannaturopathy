@@ -7,18 +7,19 @@ import { t, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
   message?: string;
+  waKey?: string;
 }
-const { lang, message } = Astro.props;
+const { lang, message, waKey } = Astro.props;
 ---
 
 <div
   id="contact-bar"
   class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-gray-200 bg-surface p-3 shadow-[0_-4px_12px_rgba(46,49,146,0.08)] transition-transform duration-200 md:hidden"
 >
-  <a href={callLink} class="flex flex-1 items-center justify-center rounded-md border border-navy px-3 py-3 text-sm font-bold text-navy no-underline">
+  <a href={callLink} data-t="ui:common.call" class="flex flex-1 items-center justify-center rounded-md border border-navy px-3 py-3 text-sm font-bold text-navy no-underline">
     {t(lang, 'common.call')}
   </a>
-  <a href={waLink(message)} target="_blank" rel="noopener noreferrer" class="flex flex-1 items-center justify-center rounded-md bg-brand-green px-3 py-3 text-sm font-bold text-title no-underline">
+  <a href={waLink(message)} target="_blank" rel="noopener noreferrer" data-t="ui:common.whatsapp" data-ta={waKey ? `href=${waKey}` : undefined} class="flex flex-1 items-center justify-center rounded-md bg-brand-green px-3 py-3 text-sm font-bold text-title no-underline">
     {t(lang, 'common.whatsapp')}
   </a>
 </div>

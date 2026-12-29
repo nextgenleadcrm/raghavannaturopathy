@@ -1,4 +1,5 @@
 ---
+import LangToggle from './LangToggle.astro';
 // Sticky top header: static markup plus a small script (below) for the mobile menu and the
 // Diseases dropdown. It replaced the React version (Header.tsx) to drop about 200 KB of JavaScript
 // from every page (docs/plan/08-site-improvement-plan.md, B1).
@@ -8,6 +9,7 @@
 // All text and links come in as props from BaseLayout, already in the page's language
 // and with the site's base path, so this file holds no visible text.
 export interface HeaderLink {
+  key?: string;
   label: string;
   href: string;
 }
@@ -33,6 +35,8 @@ export interface Props {
     mainNavLabel: string;
     themeToDark: string;
     themeToLight: string;
+    langToHi: string;
+    langToEn: string;
     diseases: string;
     research: string;
     booking: string;
@@ -55,9 +59,9 @@ const linkClass = (active: boolean) =>
     active ? 'border-navy text-navy' : 'border-transparent text-body hover:border-navy/40 hover:text-navy'
   }`;
 const callButtonClass =
-  'inline-flex h-9 items-center justify-center gap-2 rounded-md border border-navy px-4 text-sm font-semibold leading-none text-navy no-underline transition-colors hover:bg-sky';
+  'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-navy px-4 text-sm font-semibold leading-none text-navy no-underline transition-colors hover:bg-sky';
 const bookButtonClass =
-  'inline-flex h-9 items-center justify-center gap-2 rounded-md bg-navy px-4 text-sm font-semibold leading-none text-white no-underline transition-colors hover:bg-navy-hover hover:text-white';
+  'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-navy px-4 text-sm font-semibold leading-none text-white no-underline transition-colors hover:bg-navy-hover hover:text-white';
 // Light/dark toggle (docs/plan/10-dark-mode-plan.md, step 4). It shows the sun in dark mode and the moon in
 // light mode; its label says which mode the click switches to. Same button in the top bar and the menu.
 const themeButtonClass =
@@ -73,38 +77,44 @@ const languageClass =
   class="sticky top-0 z-50 w-full border-b border-line"
 >
   <div class="relative mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-2 md:px-6">
-    <a href={homeHref} aria-label={brandName} class="site-header__logo inline-grid shrink-0 items-center no-underline">
-      <img data-logo src={logoSrc} alt={text.logoAlt} width="328" height="168" class="h-10 w-auto" />
-      <img data-logo-dark src={logoDarkSrc} alt={text.logoAlt} width="984" height="505" class="h-10 w-auto" />
+    <a href={homeHref} aria-label={brandName} data-ta="aria-label=ui:common.logoAlt" class="site-header__logo inline-grid shrink-0 items-center no-underline">
+      <img data-logo src={logoSrc} alt={text.logoAlt} data-ta="alt=ui:common.logoAlt" width="328" height="168" class="h-10 w-auto" />
+      <img data-logo-dark src={logoDarkSrc} alt={text.logoAlt} data-ta="alt=ui:common.logoAlt" width="984" height="505" class="h-10 w-auto" />
     </a>
 
-    <!-- Mobile menu button: 44px square (tap target). The icon follows aria-expanded. -->
-    <button
-      type="button"
-      data-menu-toggle
-      aria-label={text.menu}
-      aria-expanded="false"
-      aria-controls="main-nav"
-      class="group/menu inline-flex size-11 items-center justify-center rounded-md border border-line text-navy lg:hidden"
-    >
-      <svg class="size-[22px] group-aria-expanded/menu:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
-      </svg>
-      <svg class="hidden size-[22px] group-aria-expanded/menu:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <line x1="6" y1="6" x2="18" y2="18" />
-        <line x1="18" y1="6" x2="6" y2="18" />
-      </svg>
-    </button>
+    <!-- Mobile & tablet controls (< 1024px): always-visible language switch beside the burger menu button -->
+    <div class="flex shrink-0 items-center gap-2 lg:hidden">
+      <LangToggle labelHi={text.langToHi} labelEn={text.langToEn} class={`${themeButtonClass} cursor-pointer`} />
+      <!-- Mobile menu button: 44px square (tap target). The icon follows aria-expanded. -->
+      <button
+        type="button"
+        data-menu-toggle
+        aria-label={text.menu}
+        data-ta="aria-label=ui:header.menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        class="group/menu inline-flex size-11 items-center justify-center rounded-md border border-line text-navy"
+      >
+        <svg class="size-[22px] group-aria-expanded/menu:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg class="hidden size-[22px] group-aria-expanded/menu:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
 
     <!-- Open on mobile when the script sets data-open; always shown from lg (1024px) up: the full menu needs about 885px, so tablets held upright get the button. -->
     <nav
       id="main-nav"
       aria-label={text.mainNavLabel}
+      data-ta="aria-label=ui:header.mainNavLabel"
       class="absolute inset-x-0 top-full hidden flex-col gap-1 border-t border-line px-4 pt-3 pb-5 shadow-[0_12px_24px_rgba(46,49,146,0.08)] data-[open]:flex lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-end lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
     >
-      <a href={mainNav[0].href} aria-current={isActive(mainNav[0].href) ? 'page' : undefined} class={`${linkClass(isActive(mainNav[0].href))} py-2.5 lg:py-1`}>
+      <a href={mainNav[0].href} aria-current={isActive(mainNav[0].href) ? 'page' : undefined} data-t={mainNav[0].key ? `ui:nav.${mainNav[0].key}` : undefined} class={`${linkClass(isActive(mainNav[0].href))} py-2.5 lg:py-1`}>
         {mainNav[0].label}
       </a>
 
@@ -117,7 +127,7 @@ const languageClass =
           aria-controls="diseases-menu"
           class={`${linkClass(diseaseActive)} w-full cursor-pointer bg-transparent py-2.5 lg:w-auto lg:py-1`}
         >
-          <span>{text.diseases}</span>
+          <span data-t="ui:nav.diseases">{text.diseases}</span>
           <svg class="size-2.5 transition-transform duration-200 group-data-[open]/dd:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="2.5 4.5 6 8 9.5 4.5" />
           </svg>
@@ -129,6 +139,7 @@ const languageClass =
               <a
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
+                data-t={item.key ? `ui:nav.${item.key}` : undefined}
                 class={`block whitespace-nowrap px-3.5 py-2 text-sm no-underline hover:bg-sky/60 ${isActive(item.href) ? 'font-semibold text-navy' : 'text-body'}`}
               >
                 {item.label}
@@ -147,7 +158,7 @@ const languageClass =
           aria-controls="research-menu"
           class={`${linkClass(false)} w-full cursor-pointer bg-transparent py-2.5 lg:w-auto lg:py-1`}
         >
-          <span>{text.research}</span>
+          <span data-t="ui:nav.research">{text.research}</span>
           <svg class="size-2.5 transition-transform duration-200 group-data-[open]/rd:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="2.5 4.5 6 8 9.5 4.5" />
           </svg>
@@ -155,7 +166,7 @@ const languageClass =
         <div id="research-menu" class="hidden w-full pl-3 group-data-[open]/rd:block lg:absolute lg:left-0 lg:top-full lg:w-auto lg:pt-2 lg:pl-0 lg:group-hover/rd:block">
           <div class="lg:min-w-[260px] lg:rounded-md lg:border lg:border-line lg:bg-surface lg:py-1.5 lg:shadow-[0_12px_28px_rgba(46,49,146,0.14)]">
             {researchNav.map((item) => (
-              <a href={item.href} class="block whitespace-nowrap px-3.5 py-2 text-sm text-body no-underline hover:bg-sky/60">
+              <a href={item.href} data-t={item.key ? `ui:nav.${item.key}` : undefined} class="block whitespace-nowrap px-3.5 py-2 text-sm text-body no-underline hover:bg-sky/60">
                 {item.label}
               </a>
             ))}
@@ -164,14 +175,21 @@ const languageClass =
       </div>
 
       {mainNav.slice(1).map((item) => (
-        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class={`${linkClass(inSection(item.href))} py-2.5 lg:py-1`}>
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} data-t={item.key ? `ui:nav.${item.key}` : undefined} class={`${linkClass(inSection(item.href))} py-2.5 lg:py-1`}>
           {item.label}
         </a>
       ))}
 
-      <!-- Mobile: both actions inside the menu, and the theme button -->
+      <!-- Mobile: actions inside the menu, plus the theme button (language switch sits outside in the top bar) -->
       <div class="mt-3 flex flex-col gap-2.5 lg:hidden">
-        <button type="button" data-theme-toggle data-label-dark={text.themeToDark} data-label-light={text.themeToLight} class={`${themeButtonClass} self-start`}>
+        <button
+          type="button"
+          data-theme-toggle
+          data-label-dark={text.themeToDark}
+          data-label-light={text.themeToLight}
+          data-ta="data-label-dark=ui:header.themeToDark;data-label-light=ui:header.themeToLight"
+          class={`${themeButtonClass} self-start cursor-pointer`}
+        >
           <svg class="theme-icon-moon size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
           </svg>
@@ -180,14 +198,22 @@ const languageClass =
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
           </svg>
         </button>
-        <a href={bookingHref} target="_blank" rel="noopener noreferrer" class={bookButtonClass}>{text.booking}</a>
-        <a href="#patna-clinic" class={callButtonClass}>{text.call}</a>
+        <a href={bookingHref} target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" class={bookButtonClass}>{text.booking}</a>
+        <a href="#patna-clinic" data-t="ui:common.call" class={callButtonClass}>{text.call}</a>
       </div>
     </nav>
 
-    <!-- Desktop: both actions always visible in the top bar -->
+    <!-- Desktop: language icon toggle next to theme toggle + call & booking buttons -->
     <div class="hidden shrink-0 items-center gap-2.5 lg:ml-2 lg:flex lg:border-l lg:border-line lg:pl-6">
-      <button type="button" data-theme-toggle data-label-dark={text.themeToDark} data-label-light={text.themeToLight} class={themeButtonClass}>
+      <LangToggle labelHi={text.langToHi} labelEn={text.langToEn} class={`${themeButtonClass} cursor-pointer`} />
+      <button
+        type="button"
+        data-theme-toggle
+        data-label-dark={text.themeToDark}
+        data-label-light={text.themeToLight}
+        data-ta="data-label-dark=ui:header.themeToDark;data-label-light=ui:header.themeToLight"
+        class={`${themeButtonClass} cursor-pointer`}
+      >
         <svg class="theme-icon-moon size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
         </svg>
@@ -196,8 +222,8 @@ const languageClass =
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
         </svg>
       </button>
-      <a href="#patna-clinic" class={callButtonClass}>{text.call}</a>
-      <a href={bookingHref} target="_blank" rel="noopener noreferrer" class={bookButtonClass}>{text.booking}</a>
+      <a href="#patna-clinic" data-t="ui:common.call" class={callButtonClass}>{text.call}</a>
+      <a href={bookingHref} target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" class={bookButtonClass}>{text.booking}</a>
     </div>
   </div>
 </header>
@@ -322,6 +348,12 @@ const languageClass =
     }),
   );
 
+  // Refresh localized theme-toggle labels and header height when language switches.
+  window.addEventListener('langchange', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark');
+    scheduleTheme();
+  });
+
   dropdowns.forEach((dropdown) => {
     const dropButton = dropdown.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
     if (!dropButton) return;
@@ -352,6 +384,16 @@ const languageClass =
     display: block;
   }
   html[data-theme="dark"] .theme-icon-moon {
+    display: none;
+  }
+  /* Language toggle icon: shows "अ" when English is active (click for Hindi) and "EN" in Hindi mode. */
+  .lang-icon-en {
+    display: none;
+  }
+  html[data-lang="hi"] .lang-icon-en {
+    display: block;
+  }
+  html[data-lang="hi"] .lang-icon-hi {
     display: none;
   }
   [data-site-header][data-animate] {
@@ -418,11 +460,19 @@ const languageClass =
     color: rgb(255 255 255 / 0.9);
   }
   [data-site-header][data-theme="dark"] [data-menu-toggle],
-  [data-site-header][data-theme="dark"] [data-theme-toggle] {
+  [data-site-header][data-theme="dark"] [data-theme-toggle],
+  [data-site-header][data-theme="dark"] [data-lang-toggle] {
     border-color: rgb(255 255 255 / 0.3);
   }
-  [data-site-header][data-theme="dark"] [data-theme-toggle] {
+  [data-site-header][data-theme="dark"] [data-theme-toggle],
+  [data-site-header][data-theme="dark"] [data-lang-toggle] {
     color: rgb(255 255 255 / 0.9);
+  }
+  [data-site-header][data-theme="dark"] [data-menu-toggle]:hover,
+  [data-site-header][data-theme="dark"] [data-theme-toggle]:hover,
+  [data-site-header][data-theme="dark"] [data-lang-toggle]:hover {
+    background-color: rgb(255 255 255 / 0.14);
+    color: #ffffff;
   }
   [data-site-header][data-theme="dark"] #main-nav > a:hover,
   [data-site-header][data-theme="dark"] #main-nav > [data-dropdown] > button:hover {

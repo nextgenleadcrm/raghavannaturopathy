@@ -1,0 +1,110 @@
+{
+  "_translation": {
+    "status": "approved",
+    "reviewed": "Hindi interface text for same-site language switcher"
+  },
+  "nav": {
+    "home": "होम",
+    "about": "परिचय",
+    "contact": "संपर्क",
+    "diseases": "रोग",
+    "research": "अनुसंधान",
+    "doctors": "चिकित्सक",
+    "researchStemCell": "स्टेम सेल व पुनर्योजी जीवविज्ञान",
+    "researchDrugDiscovery": "प्राकृतिक औषधि खोज",
+    "researchMolecular": "मॉलिक्यूलर व सेल्युलर बायोलॉजी",
+    "researchAgeing": "एजिंग व दीर्घायु अनुसंधान",
+    "privacyPolicy": "गोपनीयता नीति",
+    "medicalDisclaimer": "चिकित्सकीय अस्वीकरण",
+    "diabetes": "मधुमेह (Endocrinology)",
+    "kidney": "किडनी (Nephrology)",
+    "liver": "लिवर स्वास्थ्य",
+    "autoimmune": "गठिया व प्रतिरक्षा (Autoimmune)",
+    "cancer": "कैंसर (Oncology)",
+    "heart": "हृदय रोग (Cardiology)",
+    "neurology": "न्यूरोलॉजी (Neurology)",
+    "sexology": "सेक्सोलॉजी (Sexology)",
+    "digestive": "पाचन व यकृत (Gastroenterology)"
+  },
+  "common": {
+    "call": "कॉल करें",
+    "whatsapp": "व्हाट्सऐप",
+    "photoNeeded": "फ़ोटो आवश्यक",
+    "logoAlt": "राघवन नेचुरोपैथी",
+    "backToTop": "ऊपर जाएँ"
+  },
+  "header": {
+    "menu": "मेनू",
+    "mainNavLabel": "मुख्य नेविगेशन",
+    "themeToDark": "डार्क मोड चालू करें",
+    "themeToLight": "लाइट मोड चालू करें",
+    "langToHi": "हिन्दी में देखें",
+    "langToEn": "Switch to English"
+  },
+  "footer": {
+    "diseasesHeading": "रोग एवं उपचार",
+    "clinicHeading": "हमारे क्लिनिक",
+    "linksHeading": "लिंक्स",
+    "disclaimer": "यह जानकारी किसी चिकित्सक की सलाह का विकल्प नहीं है।",
+    "socialLabel": "सोशल मीडिया लिंक्स",
+    "diseasesNavLabel": "रोग",
+    "footerNavLabel": "फ़ुटर",
+    "directions": "दिशा-निर्देश"
+  },
+  "midCta": {
+    "heading": "कोई प्रश्न है?",
+    "text": "अपनी रिपोर्ट साथ लाएँ और अपॉइंटमेंट बुक करें।"
+  },
+  "jumpList": {
+    "heading": "इस पृष्ठ पर"
+  },
+  "diseasePage": {
+    "whatsappMessage": "नमस्ते, मुझे {title} के बारे में परामर्श चाहिए।",
+    "readMore": "और पढ़ें",
+    "readLess": "कम दिखाएँ",
+    "showReferences": "सभी {n} संदर्भ देखें",
+    "hideReferences": "संदर्भ छिपाएँ"
+  },
+  "home": {
+    "alt": {
+      "clinicalReport": "क्लिनिकल रिपोर्ट की समीक्षा",
+      "labSample": "प्रयोगशाला में नमूने का विश्लेषण",
+      "microscope": "प्रयोगशाला में माइक्रोस्कोप से अनुसंधान",
+      "foodBowl": "ताज़ी सब्ज़ियों और फलों की थाली",
+      "doctorReport": "रिपोर्ट की समीक्षा करते चिकित्सक",
+      "consultation": "चिकित्सक के साथ परामर्श",
+      "botanical": "स्टेथोस्कोप और प्राकृतिक जड़ी-बूटियों के साथ स्वास्थ्य देखभाल"
+    },
+    "ratneshName": "नेचुरोपैथ रत्नेश",
+    "vijayName": "नेचुरोपैथ विजय राघवन",
+    "centrePhoto": "राघवन नेचुरोपैथी पटना सत्र"
+  },
+  "contact": {
+    "mapTitle": "गूगल मैप्स पर राघवन नेचुरोपैथी, वेदांत हॉस्पिटल, पटना",
+    "directions": "दिशा-निर्देश",
+    "hours": "खुलने का समय",
+    "callClinic": "कॉल करें",
+    "showOnMap": "मानचित्र पर देखें"
+  },
+  "chat": {
+    "greeting": "नमस्ते! मैं राघवन नेचुरोपैथी सहायक हूँ। आप हिन्दी या अंग्रेज़ी में पूछ सकते हैं। यह सामान्य जानकारी है, चिकित्सकीय सलाह नहीं। कोई भी दवा या उपचार बदलने से पहले अपने डॉक्टर से बात करें। आपात स्थिति में तुरंत निकटतम अस्पताल जाएँ।",
+    "error": "कृपया कुछ समय बाद पुनः प्रयास करें।",
+    "connectionError": "कनेक्शन में समस्या है। कृपया कुछ समय बाद पुनः प्रयास करें।",
+    "panelLabel": "राघवन चैट",
+    "title": "राघवन सहायक",
+    "closeLabel": "चैट बंद करें",
+    "typing": "उत्तर लिखा जा रहा है…",
+    "inputLabel": "अपना प्रश्न लिखें",
+    "placeholder": "अपना प्रश्न लिखें…",
+    "send": "भेजें",
+    "close": "बंद करें",
+    "open": "प्रश्न पूछें"
+  },
+  "notFound": {
+    "title": "पृष्ठ नहीं मिला",
+    "text": "आप जिस पृष्ठ को खोज रहे हैं वह शायद हटाया या बदला गया है। नीचे दिए गए लिंक मदद कर सकते हैं।",
+    "home": "होम पेज पर जाएँ",
+    "contact": "संपर्क करें",
+    "diseases": "हमारे प्रमुख क्षेत्र"
+  }
+}

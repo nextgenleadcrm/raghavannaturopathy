@@ -22,24 +22,24 @@ const many = doctors.length > 1;
 const button = 'z-10 flex size-11 cursor-pointer items-center justify-center rounded-full border border-navy bg-surface text-navy transition hover:bg-navy hover:text-white';
 ---
 
-<div data-spotlight role="group" aria-label={label} class="spotlight">
+<div data-spotlight role="group" aria-label={label} data-ta="aria-label=doctors:home.heading" class="spotlight">
   {/* The card text is centred here; on Our Doctors the same card is left-aligned. */}
   <ul data-stage class="stage py-3 text-center [&_a]:self-center [&_ul]:justify-center">
     {doctors.map((d) => (
-      <li data-name={d.name} class="[&>article]:w-full">
+      <li data-name={d.name} data-ta={`data-name=doctors:card.${d.slug}.name`} class="[&>article]:w-full">
         <DoctorCard lang={lang} doctor={d} labels={labels} />
       </li>
     ))}
   </ul>
   {many && (
     <>
-      <button type="button" data-prev hidden class={`prev ${button}`} aria-label={labels.previous}>
+      <button type="button" data-prev hidden class={`prev ${button}`} aria-label={labels.previous} data-ta="aria-label=doctors:labels.previous">
         <svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
       </button>
       <div data-dots class="dots flex h-11 items-center justify-center gap-2" aria-hidden="true">
         {doctors.map(() => <span class="h-2 w-2 rounded-full bg-navy/25 transition-all" />)}
       </div>
-      <button type="button" data-next hidden class={`next ${button}`} aria-label={labels.next}>
+      <button type="button" data-next hidden class={`next ${button}`} aria-label={labels.next} data-ta="aria-label=doctors:labels.next">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
       </button>
     </>
@@ -236,5 +236,8 @@ const button = 'z-10 flex size-11 cursor-pointer items-center justify-center rou
 
     draw();
     root.dataset.ready = '';
+    window.addEventListener('langchange', () => {
+      if (cards[now]) status.textContent = cards[now].dataset.name ?? '';
+    });
   });
 </script>

@@ -1,8 +1,6 @@
 # Decap CMS configuration for /cms.
-# The English site (docs/plan/12-hindi-site-split.md): the Hindi text and its CMS entries moved to the
-# Hindi site (raghavannaturopathy-in). The English text has no CMS entries yet (plan 12, D2), except the
-# doctors (Our Doctors page). The shared phone numbers and WhatsApp link are edited here too; change them on
-# the Hindi site as well.
+# Bilingual (English & Hindi) content lives in this single repository under src/content/en/ and src/content/hi/,
+# with shared clinic phone numbers and map IDs in src/content/settings.json.
 # Editing a field commits the change to the GitHub repo; Cloudflare Pages then rebuilds the site.
 # Login needs a GitHub OAuth app and an auth endpoint (see docs/plan/01-migration-plan.md, Phase 4).
 # Until then, set base_url to the deployed site and auth_endpoint to the OAuth route.
@@ -38,15 +36,54 @@ collections:
           - { label: "Siliguri cancer phone numbers (one per line, no +91)", name: siliguriCancerPhones, widget: text, hint: "Shown in the footer and on the Contact page" }
           - { label: "Patna Google Maps place id (optional)", name: patnaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
           - { label: "Purnia Google Maps place id (optional)", name: purniaMapCid, widget: string, required: false, hint: "The cid= number in the clinic's Google Maps link. Maps and Get directions then open that exact place; leave empty to search the address." }
+      - name: settings-en
+        label: "Clinic addresses & footer (English)"
+        file: src/content/en/settings.json
+        fields: &locale_settings_fields
+          - label: "Translation record"
+            name: _translation
+            widget: object
+            collapsed: true
+            required: false
+            fields:
+              - { label: "Status", name: status, widget: string, default: "approved" }
+              - { label: "Source hash", name: sourceHash, widget: string, required: false }
+              - { label: "Reviewed", name: reviewed, widget: string, required: false }
+          - { label: "Patna full address", name: patnaAddress, widget: string }
+          - { label: "Purnia full address", name: purniaAddress, widget: string }
+          - { label: "Patna short address", name: patnaShortAddress, widget: string }
+          - { label: "Purnia short address", name: purniaShortAddress, widget: string }
+          - label: "Clinic city names"
+            name: clinicNames
+            widget: object
+            fields:
+              - { label: "Patna", name: patna, widget: string }
+              - { label: "Purnia", name: purnia, widget: string }
+              - { label: "Delhi", name: delhi, widget: string }
+              - { label: "Siliguri", name: siliguri, widget: string }
+          - label: "Department phone labels"
+            name: phoneLabels
+            widget: object
+            fields:
+              - { label: "Kidney", name: kidney, widget: string }
+              - { label: "Cancer", name: cancer, widget: string }
+          - { label: "Footer tagline", name: footerTagline, widget: string }
+          - { label: "Copyright line", name: copyright, widget: string }
+          - { label: "Developed by line", name: developedBy, widget: string }
+          - { label: "Booking button label", name: bookingLabel, widget: string }
+      - name: settings-hi
+        label: "Clinic addresses & footer (Hindi)"
+        file: src/content/hi/settings.json
+        fields: *locale_settings_fields
 
   - name: doctors
     label: "Doctors"
     description: "The Our Doctors page (/doctors/), each doctor's profile page, the Meet our doctors strip on the home page and the Doctors for this condition box on disease pages."
     files:
       - name: doctors
-        label: "Doctors (English site)"
+        label: "Doctors (English)"
         file: src/content/en/pages/doctors.json
-        fields:
+        fields: &doctors_fields
           - { label: "Translation record", name: _translation, widget: hidden }
           - label: "Page title and description (search results)"
             name: meta
@@ -185,3 +222,7 @@ collections:
                   - { label: "Heading", name: heading, widget: string, required: false }
                   - { label: "Text", name: text, widget: text, required: false }
               - { label: "Medical note", name: note, widget: text, required: false, hint: "Shown in a disclaimer card at the end of the profile" }
+      - name: doctors-hi
+        label: "Doctors (Hindi)"
+        file: src/content/hi/pages/doctors.json
+        fields: *doctors_fields

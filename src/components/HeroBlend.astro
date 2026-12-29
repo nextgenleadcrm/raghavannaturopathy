@@ -31,28 +31,28 @@ const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'strok
 
 <section class="hero-blend relative overflow-hidden bg-navy">
   <div class="hero-photo" style={hero.photoX ? `--photo-x: ${hero.photoX}` : undefined}>
-    <Img src={image.src} alt={image.alt} sizes="(min-width: 1024px) 62vw, 100vw" loading="eager" class="size-full object-cover" />
+    <Img src={image.src} alt={image.alt} data-ta="alt=page:heroImgAlt" sizes="(min-width: 1024px) 62vw, 100vw" loading="eager" class="size-full object-cover" />
   </div>
   <div class:list={['relative mx-auto w-full max-w-[1180px] px-6 pt-6 max-md:px-4 lg:flex lg:min-h-[35rem] lg:items-center lg:pt-16', topics.length ? 'pb-20 lg:pb-28' : 'pb-12 lg:pb-16']}>
     <div class="text-white lg:max-w-[560px]">
       <p class="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.14em]">
-        <span class="h-[3px] w-7 shrink-0 rounded bg-brand-green" aria-hidden="true"></span>{hero.label}
+        <span class="h-[3px] w-7 shrink-0 rounded bg-brand-green" aria-hidden="true"></span><span data-t="page:hero.label">{hero.label}</span>
       </p>
-      <h1 class="t-display mt-4 mb-4 text-balance outline-none lg:text-[50px] lg:leading-[1.08]" tabindex="-1">{hero.title}</h1>
-      {hero.tagline && <p class="mb-3.5 text-lg font-medium leading-snug text-[#c9ecb5] lg:text-[19px]">{sentences.map((x) => <><span class="inline-block">{x}</span>{' '}</>)}</p>}
+      <h1 data-t="page:hero.title" class="t-display mt-4 mb-4 text-balance outline-none lg:text-[50px] lg:leading-[1.08]" tabindex="-1">{hero.title}</h1>
+      {hero.tagline && <p data-t="page:hero.tagline" class="mb-3.5 text-lg font-medium leading-snug text-[#c9ecb5] lg:text-[19px]">{sentences.map((x) => <><span class="inline-block">{x}</span>{' '}</>)}</p>}
       {more ? (
         <details class="group/intro mb-7 lg:max-w-[480px]">
           <summary class="t-lead cursor-pointer list-none text-white/90 [&::-webkit-details-marker]:hidden">
-            {hero.intro}{' '}
+            <span data-t="page:hero.intro">{hero.intro}</span>{' '}
             <span class="whitespace-nowrap text-[15px] font-bold text-sky underline underline-offset-4 hover:text-white">
-              <span class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
-              <span class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
+              <span data-t="ui:diseasePage.readMore" class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
+              <span data-t="ui:diseasePage.readLess" class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
             </span>
           </summary>
-          <p class="t-lead mt-3 text-white/90 [&_strong]:text-white" set:html={rich(more)} />
+          <p data-th="page:hero.more" class="t-lead mt-3 text-white/90 [&_strong]:text-white" set:html={rich(more)} />
         </details>
       ) : (
-        <p class="t-lead mb-7 text-white/90 lg:max-w-[480px]">{hero.intro}</p>
+        <p data-t="page:hero.intro" class="t-lead mb-7 text-white/90 lg:max-w-[480px]">{hero.intro}</p>
       )}
       <!-- The page's buttons -->
       <div class="flex flex-wrap gap-3"><slot /></div>
@@ -63,13 +63,13 @@ const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'strok
 {topics.length > 0 && (
   <div class="relative mx-auto -mt-12 w-full max-w-[1180px] px-6 max-md:px-4">
     <ul class="grid grid-cols-2 overflow-hidden rounded-2xl border border-gray-200 bg-surface p-2 shadow-[0_18px_44px_rgb(31_33_112_/_0.18)] lg:grid-cols-4">
-      {topics.map((x) => (
+      {topics.map((x, ti) => (
         <li class="topic">
           <a href={`#${x.id}`} class="group/topic flex h-full min-h-16 items-center gap-3 rounded-xl px-3 py-3 text-title no-underline transition hover:bg-surface-alt max-sm:flex-col max-sm:items-start max-sm:gap-2 lg:px-4 lg:py-4">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky text-navy">
               <svg class="size-5" {...svg} set:html={icon(x.icon)} />
             </span>
-            <span class="min-w-0 flex-1 text-[15px] font-bold leading-snug">{x.label}</span>
+            <span data-t={`page:hero.topic.${ti}`} class="min-w-0 flex-1 text-[15px] font-bold leading-snug">{x.label}</span>
             <svg class="size-4 shrink-0 text-navy transition group-hover/topic:translate-x-0.5 max-sm:hidden" {...svg} set:html={icon('arrow')} />
           </a>
         </li>

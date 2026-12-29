@@ -9,12 +9,15 @@ import { icon } from '../lib/icons';
 interface Item { title?: string; text?: string }
 interface Props {
   items: (string | Item)[];
+  keyPrefix?: string;
+  itemKeys?: string[];
   variant?: 'rows' | 'chips' | 'compact';
   cols?: boolean;
   wide?: boolean;
   narrow?: boolean;
 }
-const { items, variant = 'rows', cols = false, wide = false, narrow = false } = Astro.props;
+const { items, keyPrefix, itemKeys, variant = 'rows', cols = false, wide = false, narrow = false } = Astro.props;
+const kFor = (idx: number) => itemKeys?.[idx] ?? (keyPrefix ? `${keyPrefix}.${idx}` : undefined);
 
 const itemHtml = (i: string | Item) =>
   typeof i === 'string' ? rich(i) : i.title ? rich(`**${i.title}:** ${i.text ?? ''}`) : rich(i.text ?? '');
@@ -23,34 +26,34 @@ const tick = icon('check');
 
 {variant === 'compact' ? (
   <ul class={`grid gap-x-6 rounded-xl bg-surface px-5 py-1.5 shadow-sm ${wide ? 'sm:grid-cols-2 lg:grid-cols-3' : cols ? 'sm:grid-cols-2' : ''}`}>
-    {items.map((i) => (
+    {items.map((i, idx) => (
       <li class="flex items-start gap-2.5 border-b border-line py-2.5 last:border-b-0">
         <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-white" aria-hidden="true">
           <svg width="11" height="11" set:html={tick} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </span>
-        <span class="text-[14.5px] font-medium leading-snug text-title" set:html={itemHtml(i)} />
+        <span data-th={kFor(idx)} class="text-[14.5px] font-medium leading-snug text-title" set:html={itemHtml(i)} />
       </li>
     ))}
   </ul>
 ) : variant === 'chips' ? (
   <ul class={`grid gap-3 ${narrow ? 'sm:grid-cols-2' : wide ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
-    {items.map((i) => (
+    {items.map((i, idx) => (
       <li class="flex items-center gap-3 rounded-lg border border-gray-200 bg-surface px-4 py-3 shadow-sm">
         <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky text-navy" aria-hidden="true">
           <svg width="13" height="13" set:html={tick} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </span>
-        <span class="text-[14.5px] font-medium leading-snug text-title" set:html={itemHtml(i)} />
+        <span data-th={kFor(idx)} class="text-[14.5px] font-medium leading-snug text-title" set:html={itemHtml(i)} />
       </li>
     ))}
   </ul>
 ) : (
   <ul class={`grid gap-2.5 ${cols ? 'md:grid-cols-2' : ''}`}>
-    {items.map((i) => (
+    {items.map((i, idx) => (
       <li class="flex items-start gap-3 rounded-lg bg-surface-alt px-4 py-3">
         <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-navy text-white" aria-hidden="true">
           <svg width="13" height="13" set:html={tick} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </span>
-        <span class="text-[14.5px] leading-snug text-title" set:html={itemHtml(i)} />
+        <span data-th={kFor(idx)} class="text-[14.5px] leading-snug text-title" set:html={itemHtml(i)} />
       </li>
     ))}
   </ul>

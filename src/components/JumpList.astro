@@ -9,7 +9,7 @@ import { t, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
-  items: { id: string; label: string }[];
+  items: { id: string; label: string; key?: string }[];
 }
 const { lang, items } = Astro.props;
 const heading = t(lang, 'jumpList.heading');
@@ -19,14 +19,14 @@ const chip =
 const chevron = '<path d="m6 9 6 6 6-6"/>';
 ---
 
-<nav aria-label={heading} data-jump class="mb-4 rounded-xl border border-gray-200 bg-surface shadow-sm">
+<nav aria-label={heading} data-ta="aria-label=ui:jumpList.heading" data-jump class="mb-4 rounded-xl border border-gray-200 bg-surface shadow-sm">
   <details class="group/jl">
     <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
-      <span class="text-sm font-bold uppercase tracking-wide text-navy">{heading} <span class="font-semibold text-navy/50">({items.length})</span></span>
+      <span class="text-sm font-bold uppercase tracking-wide text-navy"><span data-t="ui:jumpList.heading">{heading}</span> <span class="font-semibold text-navy/50">({items.length})</span></span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-navy transition group-open/jl:rotate-180" set:html={chevron} />
     </summary>
     <ul class="flex flex-wrap gap-2 px-5 pb-5">
-      {items.map((i) => <li><a href={`#${i.id}`} data-jump-link={i.id} class={chip}>{i.label}</a></li>)}
+      {items.map((i) => <li><a href={`#${i.id}`} data-jump-link={i.id} data-t={i.key} class={chip}>{i.label}</a></li>)}
     </ul>
   </details>
 </nav>
@@ -35,14 +35,14 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
 <div data-jump-bar hidden class="fixed inset-x-0 top-[var(--header-h,61px)] z-40 border-b border-line bg-surface/95 shadow-sm backdrop-blur">
   <div class="relative mx-auto flex max-w-[1180px] items-center px-6 max-md:px-4">
     <button type="button" data-jump-toggle aria-expanded="false" aria-controls="jump-panel" class="group/tg flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-3 text-left">
-      <span class="shrink-0 text-xs font-bold uppercase tracking-wide text-navy/60">{heading}</span>
+      <span data-t="ui:jumpList.heading" class="shrink-0 text-xs font-bold uppercase tracking-wide text-navy/60">{heading}</span>
       <span data-jump-current class="truncate text-sm font-semibold text-navy"></span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ml-auto shrink-0 text-navy transition group-aria-expanded/tg:rotate-180" set:html={chevron} />
     </button>
     <ul id="jump-panel" hidden class="absolute inset-x-6 top-full max-h-[60vh] overflow-y-auto rounded-b-xl border border-t-0 border-line bg-surface p-3 shadow-lg max-md:inset-x-2">
       {items.map((i) => (
         <li>
-          <a href={`#${i.id}`} data-jump-link={i.id} class="block rounded-md px-3 py-2.5 text-sm font-semibold text-navy no-underline hover:bg-sky aria-[current=true]:bg-navy aria-[current=true]:text-white">{i.label}</a>
+          <a href={`#${i.id}`} data-jump-link={i.id} data-t={i.key} class="block rounded-md px-3 py-2.5 text-sm font-semibold text-navy no-underline hover:bg-sky aria-[current=true]:bg-navy aria-[current=true]:text-white">{i.label}</a>
         </li>
       ))}
     </ul>
@@ -56,6 +56,7 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
   hidden
   aria-label={backToTop}
   title={backToTop}
+  data-ta="aria-label=ui:common.backToTop;title=ui:common.backToTop"
   class="fixed right-5 bottom-6 z-40 flex size-12 cursor-pointer items-center justify-center rounded-full bg-navy text-white shadow-lg ring-2 ring-white transition hover:bg-navy-hover max-md:bottom-24"
 >
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
@@ -144,6 +145,10 @@ const chevron = '<path d="m6 9 6 6 6-6"/>';
       { passive: true },
     );
     update();
+    window.addEventListener('langchange', () => {
+      if (active) current.textContent = links.find((a) => a.dataset.jumpLink === active)?.textContent?.trim() ?? '';
+      setHeaderH();
+    });
   }
 
   toTop?.addEventListener('click', () => {

@@ -9,11 +9,13 @@ import { icon } from '../lib/icons';
 
 interface Props {
   label?: string;
+  labelKey?: string;
   paragraphs: string[];
+  paragraphKeys?: string[];
   heading?: boolean;
   class?: string;
 }
-const { label, paragraphs, heading = false, class: cls = '' } = Astro.props;
+const { label, labelKey, paragraphs, paragraphKeys = [], heading = false, class: cls = '' } = Astro.props;
 const svgAttrs = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
 const Label = heading ? 'h2' : 'p';
 ---
@@ -23,7 +25,7 @@ const Label = heading ? 'h2' : 'p';
     <svg width="20" height="20" set:html={icon('shield')} {...svgAttrs} />
   </span>
   <div class="min-w-0 flex-1">
-    {label && <Label class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">{label}</Label>}
-    {paragraphs.map((p) => <p class="t-body mb-2 max-w-none! text-body last:mb-0" set:html={rich(p)} />)}
+    {label && <Label data-t={labelKey} class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">{label}</Label>}
+    {paragraphs.map((p, i) => <p data-th={paragraphKeys[i]} class="t-body mb-2 max-w-none! text-body last:mb-0" set:html={rich(p)} />)}
   </div>
 </aside>

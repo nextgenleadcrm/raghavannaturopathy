@@ -31,36 +31,36 @@ const { lang, brand, labels, title, intro, more, image } = Astro.props;
     <div class="hero-stage">
       <span class="hero-ring" aria-hidden="true"></span>
       <div class="hero-plate">
-        <Img src={image.src} alt={image.alt} sizes="(min-width: 1024px) 440px, (min-width: 768px) 240px, 120px" loading="eager" class="hero-art" />
+        <Img src={image.src} alt={image.alt} data-ta="alt=page:heroArtAlt" sizes="(min-width: 1024px) 440px, (min-width: 768px) 240px, 120px" loading="eager" class="hero-art" />
       </div>
     </div>
     <div class="hero-text relative">
       <p class="hero-brand flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.13em] md:text-[13px]">
-        <span class="h-[3px] w-7 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>{brand}
+        <span class="h-[3px] w-7 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span><span data-t="ui:common.logoAlt">{brand}</span>
       </p>
-      <h1 class="t-display mt-3 mb-4 text-balance text-navy outline-none" tabindex="-1">{title}</h1>
+      <h1 data-t="page:artTitle" class="t-display mt-3 mb-4 text-balance text-navy outline-none" tabindex="-1">{title}</h1>
       {more ? (
         <details class="group/intro mb-7">
           <summary class="t-lead cursor-pointer list-none text-body [&::-webkit-details-marker]:hidden">
-            <Fragment set:html={rich(intro)} />{' '}
+            <span data-th="page:introHead"><Fragment set:html={rich(intro)} /></span>{' '}
             <span class="whitespace-nowrap text-[15px] font-bold text-navy underline underline-offset-4">
-              <span class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
-              <span class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
+              <span data-t="ui:diseasePage.readMore" class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
+              <span data-t="ui:diseasePage.readLess" class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
             </span>
           </summary>
-          <p class="t-lead mt-3 text-body" set:html={rich(more)} />
+          <p data-th="page:introRest" class="t-lead mt-3 text-body" set:html={rich(more)} />
         </details>
       ) : (
-        <p class="t-lead mb-7 text-body" set:html={rich(intro)} />
+        <p data-th="page:intro" class="t-lead mb-7 text-body" set:html={rich(intro)} />
       )}
       <!-- The page's buttons -->
       <div class="flex flex-wrap gap-3"><slot /></div>
       <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2.5">
-        {labels.map((x) => (
+        {labels.map((x, li) => (
           <li class="inline-flex items-center gap-2 text-sm font-medium text-body">
             <span class="hero-tick" aria-hidden="true">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            </span>{x}
+            </span><span data-t={`page:eb.${li}`}>{x}</span>
           </li>
         ))}
       </ul>

@@ -1,0 +1,196 @@
+{
+  "_translation": {
+    "status": "approved",
+    "origin": "own",
+    "source": "English adaptation of Raghavan-Naturopathy-Oncology-Hindi.docx.md"
+  },
+  "meta": {
+    "title": "Oncology & Metabolic Cancer Wellness",
+    "description": "At Raghavan Naturopathy, molecular biology, cancer metabolism, and natural bioactive compound research come together with supportive cancer wellness."
+  },
+  "hero": {
+    "eyebrow": "Oncology & Metabolic Cancer Wellness",
+    "title": "Bridging modern biology and naturopathic research in holistic supportive oncology.",
+    "lead": "At Raghavan Naturopathy, research in molecular biology, cancer metabolism, and natural medicinal compounds is integrated with holistic health services. Our aim is to support patients' health and quality of life alongside standard cancer treatment through research-informed supportive care and personalised wellness guidance.",
+    "callCta": "Call Now",
+    "consultCta": "Consult with your reports",
+    "visualLabel": "Molecular Biology — Cellular & Metabolic Research",
+    "visualPill": "Illustrative research graphic",
+    "highlights": [
+      {
+        "title": "Molecular & Cellular Biology",
+        "text": "Study of cells and disease mechanisms"
+      },
+      {
+        "title": "Metabolic Science",
+        "text": "Energy metabolism and nutritional science"
+      },
+      {
+        "title": "Natural Product Research",
+        "text": "Scientific evaluation of natural compounds"
+      }
+    ]
+  },
+  "research": {
+    "kicker": "Our Research Priorities",
+    "heading": "From Cellular Research to Holistic Care",
+    "intro": "At Raghavan Naturopathy, scientific study in cellular research, molecular biology, and cancer metabolism is connected with naturopathy and personalised wellness services. Our goal is to support overall health and quality of life for patients through modern science and research-informed complementary care.",
+    "cards": [
+      {
+        "num": "01",
+        "tag": "CO₂ Incubator",
+        "title": "Molecular & Cellular Research — Molecular & Cellular Biology",
+        "text": "The centre's CO₂ incubator and cell-culture facility support laboratory investigation of cellular behaviour, gene expression, mitochondria, and biological processes.",
+        "linkLabel": "Read about cellular research"
+      },
+      {
+        "num": "02",
+        "tag": "Energy Pathways",
+        "title": "Cancer Metabolism",
+        "text": "Studying tumour energy utilisation, glucose- and glutamine-related pathways, and mitochondrial function is an active field of cancer biology research.",
+        "linkLabel": "Read oncology overview"
+      },
+      {
+        "num": "03",
+        "tag": "Bioactive Research",
+        "title": "Natural Compound Discovery — Naturopathic Drug Discovery",
+        "text": "Identification, standardisation, cellular responses, and potential toxicity assessment of bioactive compounds derived from medicinal plants are central to our research.",
+        "linkLabel": "Read natural product research"
+      }
+    ],
+    "noteLabel": "Research clarification:",
+    "noteText": "Research and proven medical treatment are different. Findings observed on cells in a laboratory do not prove effectiveness in treating cancer in humans. Appropriate clinical studies are essential to establish the benefits and safety of any new intervention."
+  },
+  "validation": {
+    "heading": "Natural product discovery is a scientific process",
+    "p1": "Discovering bioactive substances can make valuable contributions to modern medicine. Being from a natural source alone is not proof of safety or an anti-cancer effect.",
+    "p2": "Proper testing and independent review at every stage of research are essential before clinical use.",
+    "note": "This describes the standard research pathway and is not a claim that any product of the centre is proven or approved.",
+    "stepperTitle": "General Pathway of Scientific Validation",
+    "steps": [
+      "Compound identification and standardisation",
+      "Cellular and preclinical studies",
+      "Safety and toxicity evaluation",
+      "Controlled human trials and regulatory review"
+    ]
+  },
+  "support": {
+    "kicker": "Personalised Supportive Oncology",
+    "heading": "Individualised & Holistic Health Management in Cancer Care",
+    "intro": "At Raghavan Naturopathy, emphasis is placed on personalised complementary care and holistic health management tailored to each cancer patient's health status, nutritional needs, and metabolic profile—aiming to support quality of life alongside standard cancer treatment.",
+    "cards": [
+      {
+        "title": "Personalised Metabolic Wellness",
+        "text": "Health consultation addressing nutritional status, blood sugar, and body composition needs."
+      },
+      {
+        "title": "Scientific Nutrition Guidance",
+        "text": "Individualised dietary guidance aimed at maintaining adequate nutrition, muscle mass, and physical strength."
+      },
+      {
+        "title": "Natural Product Consultation",
+        "text": "Review of scientific evidence, potential drug interactions, and safety; not a substitute for cancer treatment."
+      },
+      {
+        "title": "Exercise & Rehabilitation",
+        "text": "Physical activity, mobility, and functional support aligned with health status and medical advice."
+      },
+      {
+        "title": "Mind-Body Wellness",
+        "text": "Guidance on relaxation, breathing practices, and suitable yoga for stress and emotional well-being."
+      },
+      {
+        "title": "Post-Treatment Survivorship Care",
+        "text": "Nutrition, rehabilitation, and health-supportive daily habits alongside regular medical follow-up."
+      }
+    ]
+  },
+  "consult": {
+    "visualTitle": "Keep your reports ready",
+    "visualSub": "Illustrative consultation & report review graphic",
+    "heading": "Consult with your reports",
+    "intro": "Discuss your current treatment, health status, and the suitability of supportive care during an individual consultation.",
+    "steps": [
+      {
+        "title": "1. Reach out",
+        "text": "Ask on the helpline about timings, consultation fees, and availability."
+      },
+      {
+        "title": "2. Bring reports, medication list, and treatment details",
+        "text": "Share complete information about your oncology treatment during the consultation."
+      },
+      {
+        "title": "3. Discuss safe supportive options",
+        "text": "Consult your oncologist for approval before starting any new medicine, supplement, diet, or exercise."
+      }
+    ]
+  },
+  "references": {
+    "heading": "Scientific References & Guidelines",
+    "intro": "Understand the evidence and limits of cancer biology and supportive care from international scientific sources. These are not independent proof of the centre's therapeutic efficacy.",
+    "items": [
+      {
+        "title": "National Cancer Institute — Cancer Cell Biology Research",
+        "text": "Cancer cell biology, stress responses, and energy metabolism"
+      },
+      {
+        "title": "NCI Center for Cancer Research — Cell Metabolism and Cancer",
+        "text": "Tumour metabolic pathways and potential therapeutic targets"
+      },
+      {
+        "title": "SIO–ASCO Guideline · Journal of Clinical Oncology (2023)",
+        "text": "Guidelines on selected integrative approaches for anxiety and depression symptoms in cancer"
+      },
+      {
+        "title": "National Cancer Institute — Diets, Supplements, and Cancer",
+        "text": "Information on diet, supplements, and potential drug interactions"
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "survival": {
+      "title": "5-Year Survival Rate Contribution of Chemotherapy in Cancer",
+      "intro": "A 2004 study by Morgan, Ward, and Barton published in Clinical Oncology analysed the estimated additional contribution of cytotoxic chemotherapy to 5-year survival across 22 major adult malignancies.",
+      "colCountry": "Country",
+      "colContribution": "Estimated additional contribution of chemotherapy to 5-year survival rate",
+      "statUnit": "percentage point contribution",
+      "rows": [
+        {
+          "country": "Australia",
+          "value": "2.3 percentage points",
+          "stat": "2.3%"
+        },
+        {
+          "country": "USA",
+          "value": "2.1 percentage points",
+          "stat": "2.1%"
+        }
+      ]
+    },
+    "items": [
+      {
+        "question": "Q: How can naturopathy informed by cancer metabolism research support cancer patients?",
+        "answer": "Answer: At Raghavan Naturopathy, special attention is given to personalised nutrition, lifestyle, and holistic health management alongside scientific understanding of modern cellular and molecular biology and cancer metabolism research. Its goal is to support physical health, mental balance, and quality of life. It is supportive care coordinated alongside proven cancer treatment, not a proven cure or substitute for standard cancer therapy."
+      },
+      {
+        "question": "How can I check consultation availability?",
+        "answer": "Contact the helpline to confirm timings, location, fees, and available services."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Guidance rooted in scientific evidence, personalised health management.",
+    "sub": "Contact us to learn more about oncology and metabolic wellness consultations.",
+    "address": "Naka Chawk, Kasba Road, Purnia City, Bihar – 854302",
+    "disclaimerTitle": "Important Medical Notice",
+    "disclaimerText": "This page is for research and supportive healthcare information only. Naturopathy, diet, natural products, or supplements are not a substitute for proven cancer treatments. Do not alter surgery, chemotherapy, radiation, immunotherapy, or other prescribed therapy without consulting your oncologist. In an emergency, visit the nearest hospital.",
+    "linkOfficial": "Official Oncology Page",
+    "linkNci": "NCI Integrative Medicine Info",
+    "linkSource": "Contact Source"
+  },
+  "sticky": {
+    "call": "Call Now",
+    "consult": "Report Consultation"
+  }
+}

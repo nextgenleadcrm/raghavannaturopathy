@@ -1,0 +1,46 @@
+{
+  "_translation": {
+    "status": "approved",
+    "reviewed": "Hindi translation matching src/content/en/pages/contact.json"
+  },
+  "meta": {
+    "title": "संपर्क करें",
+    "description": "पटना (वेदांत हॉस्पिटल, अनीसाबाद) या पूर्णिया में राघवन नेचुरोपैथी से फ़ोन या व्हाट्सऐप द्वारा संपर्क करें। हमारे नेचुरोपैथ दल के साथ अपॉइंटमेंट बुक करें।"
+  },
+  "title": "संपर्क करें",
+  "intro": "किसी भी प्रश्न, अपॉइंटमेंट या परामर्श के लिए नीचे दिए गए नंबर या व्हाट्सऐप पर सीधे संपर्क करें।",
+  "heading": "",
+  "whatsappLabel": "व्हाट्सऐप",
+  "whatsappUrl": "https://wa.me/919231421484",
+  "branches": [
+    {
+      "name": "पटना हॉस्पिटल",
+      "clinic": "patna",
+      "doctor": "नेचुरोपैथ विजय राघवन",
+      "address": "वेदांत हॉस्पिटल, मकान सं. 5, बंधन बैंक के पास, देवी स्थान रोड, न्यू हरनी चक, अनीसाबाद, पटना – 800002",
+      "mapQuery": "Vedant Hospital, New Harni Chak, Anisabad, Patna -800002"
+    },
+    {
+      "name": "पूर्णिया हॉस्पिटल",
+      "clinic": "purnia",
+      "doctor": "",
+      "address": "राघवन नेचुरोपैथी, नाका चौक, कसबा रोड, पूर्णिया सिटी, पूर्णिया, बिहार 854302",
+      "mapQuery": "Naka Chawk, Kasba Road, Purnia City, Purnia, Bihar 854302"
+    },
+    {
+      "name": "दिल्ली",
+      "clinic": "delhi",
+      "doctor": "",
+      "address": ""
+    },
+    {
+      "name": "सिलीगुड़ी",
+      "clinic": "siliguri",
+      "doctor": "",
+      "address": ""
+    }
+  ],
+  "phoneHeading": "फ़ोन",
+  "mapHeading": "स्थान मानचित्र",
+  "mapSrc": "https://maps.google.com/maps?q=Vedant%20Hospital,%20New%20Harni%20Chak,%20Anisabad,%20Patna%20-800002&t=&z=14&ie=UTF8&iwloc=&output=embed"
+}

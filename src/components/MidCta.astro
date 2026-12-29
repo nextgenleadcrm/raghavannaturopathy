@@ -10,21 +10,24 @@ interface Props {
   message?: string;
   heading?: string;
   text?: string;
+  headingKey?: string;
+  textKey?: string;
+  waKey?: string;
 }
-const { lang, message, heading, text } = Astro.props;
+const { lang, message, heading, text, headingKey = 'ui:midCta.heading', textKey = 'ui:midCta.text', waKey } = Astro.props;
 const { bookingLabel } = getContent(lang, 'settings');
 ---
 
 <aside class="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-sky bg-surface-alt px-6 py-5">
   <div>
-    <p class="text-lg font-bold text-title">{heading || t(lang, 'midCta.heading')}</p>
-    <p class="max-w-[720px] text-sm text-body">{text || t(lang, 'midCta.text')}</p>
+    <p data-t={headingKey} class="text-lg font-bold text-title">{heading || t(lang, 'midCta.heading')}</p>
+    <p data-t={textKey} class="max-w-[720px] text-sm text-body">{text || t(lang, 'midCta.text')}</p>
   </div>
   <div class="flex flex-wrap gap-3">
-    <a href={waLink(message)} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded bg-navy px-4 py-2 text-sm font-bold text-white no-underline hover:bg-navy-hover">
+    <a href={waLink(message)} target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" data-ta={waKey ? `href=${waKey}` : undefined} class="inline-flex items-center rounded bg-navy px-4 py-2 text-sm font-bold text-white no-underline hover:bg-navy-hover">
       {bookingLabel}
     </a>
-    <a href={callLink} class="inline-flex items-center rounded border border-navy px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-navy/5">
+    <a href={callLink} data-t="ui:common.call" class="inline-flex items-center rounded border border-navy px-4 py-2 text-sm font-bold text-navy no-underline hover:bg-navy/5">
       {t(lang, 'common.call')}
     </a>
   </div>

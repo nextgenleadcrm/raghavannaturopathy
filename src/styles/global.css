@@ -306,7 +306,19 @@ html[data-theme="dark"] [class~="shadow-lg"] {
     color: #13201a;
   }
   [data-theme-toggle],
+  [data-lang-toggle],
   [data-menu-toggle] {
     display: none !important;
   }
+}
+
+/* Pre-paint Hindi FOUC guard & Devanagari reading polish */
+html[data-lang="hi"]:not([data-lang-ready]) [data-t],
+html[data-lang="hi"]:not([data-lang-ready]) [data-th],
+html[data-lang="hi"]:not([data-lang-ready]) [data-th] * {
+  color: transparent !important;
+}
+html[data-lang="hi"] .t-body,
+html[data-lang="hi"] .t-lead {
+  line-height: 1.78;
 }

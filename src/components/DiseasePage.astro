@@ -56,6 +56,14 @@ import SubBlock from './SubBlock.astro';
 import FeatureCard from './FeatureCard.astro';
 import TickList from './TickList.astro';
 import Reveal from './Reveal.astro';
+import {
+  artTitleOf,
+  parseNotice,
+  splitClosingSections,
+  splitEyebrows,
+  splitIntro,
+  stripColon,
+} from '../lib/disease-format';
 import DisclaimerCard from './DisclaimerCard.astro';
 
 interface Item { title?: string; text?: string }
@@ -66,6 +74,7 @@ interface Sub {
   paragraphs?: string[];
   items?: (string | Item)[];
   figures?: { src?: string; video?: string; alt: string; position?: 'left' | 'center' | 'right'; fit?: 'crop' | 'whole' }[];
+  _key?: string;
 }
 interface Section {
   id: string;
@@ -114,19 +123,14 @@ const { bookingLabel } = getContent(lang, 'settings');
 const waMessage = t(lang, 'diseasePage.whatsappMessage', { title: d.title });
 
 // Eyebrow: phrases separated by "|" show as separate labels.
-const eyebrows = d.eyebrow.split('|').map((s) => s.trim()).filter(Boolean);
+const eyebrows = splitEyebrows(d.eyebrow);
 
 // Disclaimer: a leading "**Label:**" becomes the card's label.
-const noticeParts = d.notice?.match(/^\*\*([^*]+?):\*\*\s*([\s\S]*)$/);
-const noticeLabel = noticeParts?.[1];
-const noticeText = noticeParts ? noticeParts[2] : d.notice;
+const { label: noticeLabel, text: noticeText } = parseNotice(d.notice);
 
 // The closing section moves into the navy band at the end.
-const last = d.sections[d.sections.length - 1];
-const closing = last && ['first-step', 'begin'].includes(last.id) ? last : undefined;
-const sections = closing ? d.sections.slice(0, -1) : d.sections;
-const closingName = closing?.below?.[0]?.paragraphs?.[0]?.replace(/\*\*/g, '');
-const closingTagline = closing?.below?.flatMap((b) => b.paragraphs ?? []).slice(1) ?? [];
+const { closing, sections, closingName, closingTagline } = splitClosingSections(d.sections as any);
+const closingIdx = closing ? d.sections.length - 1 : -1;
 
 // The mid-page call-to-action goes after the comparison table when there is one, otherwise halfway down.
 const midIndex = sections.findIndex((s) => s.id === 'comparison');
@@ -135,62 +139,76 @@ const midAt = midIndex >= 0 ? midIndex : Math.floor(sections.length / 2) - 1;
 // Six or more short items show as tiles.
 const asChips = (items: (string | Item)[]) => items.length >= 6 && items.every((i) => typeof i === 'string' && i.length <= 50);
 
-// Cards: a subsection without a heading joins the card before it.
-const cards = (subs: Sub[]) =>
-  subs.reduce<{ head: Sub; parts: Sub[] }[]>((acc, s) => {
-    if (!s.heading && acc.length) acc[acc.length - 1].parts.push(s);
-    else acc.push({ head: s, parts: [{ ...s, heading: undefined }] });
+// Cards: a subsection without a heading joins the card before it, keeping each part's source JSON key.
+const cards = (subs: Sub[], si: number) =>
+  subs.reduce<{ head: Sub; headKey?: string; parts: Sub[] }[]>((acc, s, ji) => {
+    const key = `page:s.${si}.sub.${ji}`;
+    const part: Sub = { ...s, heading: undefined, _key: key };
+    if (!s.heading && acc.length) acc[acc.length - 1].parts.push(part);
+    else acc.push({ head: s, headKey: s.heading ? `${key}.h` : undefined, parts: [part] });
     return acc;
   }, []);
 
 // Long hero intros (docs/plan/08-site-improvement-plan.md, C3): the first sentences, up to about
 // INTRO_MIN characters, always show; the rest opens in place with "Read more". The split is only at a
 // sentence end outside **bold** marks, and only when the rest is at least INTRO_REST characters.
-const INTRO_MIN = 220;
-const INTRO_REST = 120;
-const splitIntro = (text: string, min = INTRO_MIN): [string, string] => {
-  const end = /[.!?।]["”']?\s+/g;
-  for (let m; (m = end.exec(text)); ) {
-    const at = m.index + m[0].length;
-    if (at < min) continue;
-    const head = text.slice(0, at);
-    if ((head.match(/\*\*/g) ?? []).length % 2) continue;
-    const rest = text.slice(at).trim();
-    return rest.length >= INTRO_REST ? [head.trim(), rest] : [text, ''];
-  }
-  return [text, ''];
-};
-// The light hero (heroArt) has a narrower text column: a shorter start, and bold phrases that open the intro
-// move to the part under "Read more". Its title leaves out the clinic's name, which stands above it.
 const boldLead = d.heroArt ? (d.intro ?? '').match(/^\*\*[^*]+\*\*\s+/)?.[0] ?? '' : '';
-const [introHead, introTail] = splitIntro((d.intro ?? '').slice(boldLead.length), d.heroArt ? 60 : INTRO_MIN);
+const [introHead, introTail] = splitIntro((d.intro ?? '').slice(boldLead.length), d.heroArt ? 60 : undefined);
 const introRest = (boldLead + introTail).trim();
-const artTitle = d.title.replace(new RegExp(`\\s+(?:[–—-]|at)\\s+${site.name}$`), '');
+const artTitle = artTitleOf(d.title);
 
 // Split layout: the text flow and the panel column of one section.
-interface Panel { eyebrow?: string; lead?: string; items: (string | Item)[] }
-const colonLead = (ps: string[]) => (ps.length && ps[ps.length - 1].trim().endsWith(':') ? ps.pop()!.trim().replace(/:$/, '') : undefined);
-const splitParts = (s: Section) => {
-  const flow: { h3?: string; p?: string }[] = [];
+interface Panel { eyebrow?: string; eyebrowKey?: string; lead?: string; leadKey?: string; items: (string | Item)[]; itemKeys: string[] }
+const colonLead = (ps: { text: string; key: string; leadKey: string }[]) => {
+  if (ps.length && ps[ps.length - 1].text.trim().endsWith(':')) {
+    const last = ps.pop()!;
+    return { text: stripColon(last.text), key: last.leadKey };
+  }
+  return undefined;
+};
+const splitParts = (s: Section, si: number) => {
+  const flow: { h3?: string; h3Key?: string; p?: string; pKey?: string }[] = [];
   const panels: Panel[] = [];
-  const add = (heading: string | undefined, paragraphs: string[] = [], items: (string | Item)[] = []) => {
-    const ps = [...paragraphs];
+  const add = (
+    heading: string | undefined,
+    hKey: string | undefined,
+    paragraphs: string[] = [],
+    pPrefix: string,
+    items: (string | Item)[] = [],
+    iPrefix: string,
+  ) => {
+    const ps = paragraphs.map((text, pi) => ({
+      text,
+      key: `${pPrefix}.p.${pi}`,
+      leadKey: `${pPrefix}.pLead.${pi}`,
+    }));
     if (items.length) {
       // The "…include:" line before a list goes with the list. A heading stays in the text when text is left under
       // it; otherwise it heads the panel.
       const lead = colonLead(ps);
       const headInFlow = !!heading && ps.length > 0;
-      panels.push({ eyebrow: !headInFlow && lead ? heading : undefined, lead: lead ?? (headInFlow ? undefined : heading), items });
-      if (headInFlow) flow.push({ h3: heading });
-    } else if (heading) flow.push({ h3: heading });
-    ps.forEach((p) => flow.push({ p }));
+      const itemKeys = items.map((_, ii) => `${iPrefix}.${ii}`);
+      panels.push({
+        eyebrow: !headInFlow && lead ? heading : undefined,
+        eyebrowKey: !headInFlow && lead ? hKey : undefined,
+        lead: lead?.text ?? (headInFlow ? undefined : heading),
+        leadKey: lead ? lead.key : headInFlow ? undefined : hKey,
+        items,
+        itemKeys,
+      });
+      if (headInFlow) flow.push({ h3: heading, h3Key: hKey });
+    } else if (heading) flow.push({ h3: heading, h3Key: hKey });
+    ps.forEach((p) => flow.push({ p: p.text, pKey: p.key }));
   };
-  add(undefined, s.paragraphs, s.items);
-  s.subsections?.forEach((sub) => add(sub.heading, sub.paragraphs, sub.items));
-  const notes = s.below?.flatMap((b) => b.paragraphs ?? []) ?? [];
+  add(undefined, undefined, s.paragraphs, `page:s.${si}`, s.items, `page:s.${si}.it`);
+  s.subsections?.forEach((sub, ji) =>
+    add(sub.heading, sub.heading ? `page:s.${si}.sub.${ji}.h` : undefined, sub.paragraphs, `page:s.${si}.sub.${ji}`, sub.items, `page:s.${si}.sub.${ji}.it`),
+  );
+  const notes =
+    s.below?.flatMap((b, bi) => (b.paragraphs ?? []).map((text, pi) => ({ text, key: `page:s.${si}.bel.${bi}.p.${pi}` }))) ?? [];
   // Rough heights (px) to balance the two columns: about 70 characters a line, 28px a line.
   const textH = (t: string) => Math.ceil(t.length / 70) * 28 + 16;
-  const flowH = flow.reduce((n, f) => n + (f.h3 ? 44 : textH(f.p!)), 0) + notes.reduce((n, p) => n + textH(p), notes.length ? 48 : 0);
+  const flowH = flow.reduce((n, f) => n + (f.h3 ? 44 : textH(f.p!)), 0) + notes.reduce((n, p) => n + textH(p.text), notes.length ? 48 : 0);
   // Short items go two across in a panel, longer ones one per row.
   const twoAcross = (items: (string | Item)[]) => items.every((i) => typeof i === 'string' && i.length <= 30);
   const asideH =
@@ -208,7 +226,7 @@ const banner = d.heroImage === 'banner';
 // spans two columns, or the full row when that leaves a fuller last row (or a sub-heading follows it).
 const third = 'w-full md:w-[calc(50%_-_0.5rem)] lg:w-[calc((100%_-_2rem)/3)]';
 const quarter = 'w-full md:w-[calc(50%_-_0.5rem)] lg:w-[calc((100%_-_3rem)/4)]';
-const gridPlan = (cs: { head: Sub; parts: Sub[] }[]) => {
+const gridPlan = (cs: { head: Sub; headKey?: string; parts: Sub[] }[]) => {
   const isHead = (c: { parts: Sub[] }) => !c.parts.some((p) => p.paragraphs?.length || p.items?.length || p.figures?.length);
   // The first card introduces the grid: its text ends in ":", a sub-heading follows it, or the others are numbered and it is not.
   const numbered = (c: { head: Sub }) => /^(\d+\.|stage \d)/i.test(c.head.heading ?? '');
@@ -241,15 +259,15 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 {d.hero && (
   <HeroBlend lang={lang} hero={d.hero} image={d.image} more={d.intro}>
-    <a href={waLink(waMessage)} class={btnSolid} target="_blank" rel="noopener noreferrer">{bookingLabel}</a>
-    <a href={callLink} class={btnOutline}>{t(lang, 'common.call')}</a>
+    <a href={waLink(waMessage)} class={btnSolid} target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" data-ta="href=page:waHref">{bookingLabel}</a>
+    <a href={callLink} data-t="ui:common.call" class={btnOutline}>{t(lang, 'common.call')}</a>
   </HeroBlend>
 )}
 
 {!d.hero && d.heroArt && (
   <HeroSplit lang={lang} brand={site.name} labels={eyebrows} title={artTitle} intro={introHead} more={introRest} image={d.heroArt}>
-    <a href={waLink(waMessage)} class={btnNavy} target="_blank" rel="noopener noreferrer">{bookingLabel}</a>
-    <a href={callLink} class={btnNavyOutline}>{t(lang, 'common.call')}</a>
+    <a href={waLink(waMessage)} class={btnNavy} target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" data-ta="href=page:waHref">{bookingLabel}</a>
+    <a href={callLink} data-t="ui:common.call" class={btnNavyOutline}>{t(lang, 'common.call')}</a>
   </HeroSplit>
 )}
 
@@ -261,38 +279,38 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         {eyebrows.map((e, k) => (
           <li class={`inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-sky ${d.heroImage && !banner && k > 0 ? 'md:hidden' : ''}`}>
             <span class="size-1.5 rounded-full bg-sky" aria-hidden="true"></span>
-            {e}
+            <span data-t={`page:eb.${k}`}>{e}</span>
           </li>
         ))}
       </ul>
-      <h1 class="t-display mb-4 outline-none" tabindex="-1">{d.title}</h1>
+      <h1 data-t="page:title" class="t-display mb-4 outline-none" tabindex="-1">{d.title}</h1>
       <div class="mb-5 h-1 w-16 rounded bg-sky/70" aria-hidden="true"></div>
       <!-- A long intro: the first sentences are the summary, so they always show; "Read more" opens the rest below them (no script). -->
       {introRest ? (
         <details class="group/intro mb-8">
           <summary class="t-lead cursor-pointer list-none text-white/85 [&::-webkit-details-marker]:hidden [&_strong]:text-white">
-            <Fragment set:html={rich(introHead)} />{' '}
+            <span data-th="page:introHead"><Fragment set:html={rich(introHead)} /></span>{' '}
             <span class="whitespace-nowrap text-[15px] font-bold text-sky underline underline-offset-4 hover:text-white">
-              <span class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
-              <span class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
+              <span data-t="ui:diseasePage.readMore" class="group-open/intro:hidden">{t(lang, 'diseasePage.readMore')}</span>
+              <span data-t="ui:diseasePage.readLess" class="hidden group-open/intro:inline">{t(lang, 'diseasePage.readLess')}</span>
             </span>
           </summary>
-          <p class="t-lead mt-3 text-white/85 [&_strong]:text-white" set:html={rich(introRest)} />
+          <p data-th="page:introRest" class="t-lead mt-3 text-white/85 [&_strong]:text-white" set:html={rich(introRest)} />
         </details>
       ) : (
-        <p class="t-lead mb-8 text-white/85 [&_strong]:text-white" set:html={rich(d.intro)} />
+        <p data-th="page:intro" class="t-lead mb-8 text-white/85 [&_strong]:text-white" set:html={rich(d.intro)} />
       )}
       <div class="flex flex-wrap gap-3">
-        <a href={waLink(waMessage)} class={btnSolid} target="_blank" rel="noopener noreferrer">{bookingLabel}</a>
-        <a href={callLink} class={btnOutline}>{t(lang, 'common.call')}</a>
+        <a href={waLink(waMessage)} class={btnSolid} target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" data-ta="href=page:waHref">{bookingLabel}</a>
+        <a href={callLink} data-t="ui:common.call" class={btnOutline}>{t(lang, 'common.call')}</a>
       </div>
     </div>
     <!-- heroImage: on desktop the page photo beside the text, the later eyebrow phrases as its caption (labels on phones) -->
     {d.heroImage && (
       <figure class="relative m-0 hidden overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.35)] ring-1 ring-white/20 md:block">
-        <Img src={d.image.src} alt={d.image.alt} sizes="(min-width: 1200px) 500px, 42vw" loading="eager" class={`w-full object-cover ${banner ? 'aspect-video' : 'aspect-[4/3]'}`} />
+        <Img src={d.image.src} alt={d.image.alt} data-ta="alt=page:heroImgAlt" sizes="(min-width: 1200px) 500px, 42vw" loading="eager" class={`w-full object-cover ${banner ? 'aspect-video' : 'aspect-[4/3]'}`} />
         {eyebrows.length > 1 && !banner && (
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1d1f63]/95 via-[#1d1f63]/70 to-transparent px-6 pt-14 pb-5 text-[13px] font-bold uppercase leading-relaxed tracking-[0.1em] text-white">
+          <figcaption data-t="page:ebCaption" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1d1f63]/95 via-[#1d1f63]/70 to-transparent px-6 pt-14 pb-5 text-[13px] font-bold uppercase leading-relaxed tracking-[0.1em] text-white">
             {eyebrows.slice(1).join(' ')}
           </figcaption>
         )}
@@ -305,10 +323,10 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
   {d.emergency && (
     <section id="emergency" class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
-      <p class="font-bold">{d.emergency.title}</p>
+      <p data-t="page:em.title" class="font-bold">{d.emergency.title}</p>
       <ul class="mt-2 flex flex-wrap gap-2">
-        {d.emergency.items.map((s) => (
-          <li class="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-red-900">{s}</li>
+        {d.emergency.items.map((s, ei) => (
+          <li data-t={`page:em.it.${ei}`} class="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-red-900">{s}</li>
         ))}
       </ul>
     </section>
@@ -316,12 +334,12 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
   {d.callout && (
     <section id="medicines" class="mb-8 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-amber-950">
-      <p class="font-bold">{d.callout.title}</p>
-      <p class="t-body mt-1">{d.callout.text}</p>
+      <p data-t="page:callout.title" class="font-bold">{d.callout.title}</p>
+      <p data-t="page:callout.text" class="t-body mt-1">{d.callout.text}</p>
     </section>
   )}
 
-  <JumpList lang={lang} items={d.sections.map((s) => ({ id: s.id, label: s.navLabel || s.heading }))} />
+  <JumpList lang={lang} items={d.sections.map((s, si) => ({ id: s.id, label: s.navLabel || s.heading, key: `page:s.${si}.nav` }))} />
 </div>
 
 <!-- Sections, in the order of the live page: alternating white and grey bands -->
@@ -343,18 +361,31 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   const isFaq = s.id === 'faq';
   const isRefs = /reference/.test(s.id);
   // A card with a long list of short items keeps its text; the list moves to a full-width strip under the cards.
-  const panels: { title?: string; lead?: string; items: (string | Item)[]; notes: string[]; solo?: boolean }[] = [];
+  const panels: { title?: string; titleKey?: string; lead?: string; leadKey?: string; items: (string | Item)[]; itemKeys: string[]; notes: { text: string; key: string }[]; solo?: boolean }[] = [];
   const hasBody = (p: Sub) => !!(p.paragraphs?.length || p.items?.length || p.figures?.length);
-  const subCards = (!hasSide && !isFaq && !s.layout && s.subsections?.length ? cards(s.subsections) : []).map((c) => {
+  const subCards = (!hasSide && !isFaq && !s.layout && s.subsections?.length ? cards(s.subsections, i) : []).map((c) => {
     const k = c.parts.findIndex((p) => p.items && asChips(p.items));
     if (k < 0) return c;
     const lp = c.parts[k];
+    const lpPrefix = lp._key!;
     const ps = [...(lp.paragraphs ?? [])];
-    const lead = ps.length > 1 && ps[ps.length - 1].trim().endsWith(':') ? ps.pop() : undefined;
-    const rest = { head: c.head, parts: [...c.parts.slice(0, k), { ...lp, paragraphs: ps, items: undefined }] };
+    const hasLead = ps.length > 1 && ps[ps.length - 1].trim().endsWith(':');
+    const leadIdx = ps.length - 1;
+    const lead = hasLead ? ps.pop() : undefined;
+    const rest = { head: c.head, headKey: c.headKey, parts: [...c.parts.slice(0, k), { ...lp, paragraphs: ps, items: undefined }] };
     // When nothing is left in the card, it would show only a heading: the strip below carries that heading and the card is dropped.
     const solo = !rest.parts.some(hasBody);
-    panels.push({ title: c.head.heading, lead: lead?.replace(/:\s*$/, ''), items: lp.items ?? [], notes: c.parts.slice(k + 1).flatMap((p) => p.paragraphs ?? []), solo });
+    const notes = c.parts.slice(k + 1).flatMap((p) => (p.paragraphs ?? []).map((text, pi) => ({ text, key: `${p._key}.p.${pi}` })));
+    panels.push({
+      title: c.head.heading,
+      titleKey: c.headKey,
+      lead: lead?.replace(/:\s*$/, ''),
+      leadKey: hasLead ? `${lpPrefix}.pLead.${leadIdx}` : undefined,
+      items: lp.items ?? [],
+      itemKeys: (lp.items ?? []).map((_, ii) => `${lpPrefix}.it.${ii}`),
+      notes,
+      solo,
+    });
     return rest;
   }).filter((c) => c.parts.some(hasBody));
   // Two columns of cards: each card goes under the shorter column (estimated by text length), so neither column has a gap.
@@ -368,17 +399,19 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   });
   // One card, or two columns of very different heights: stack the cards full width (lists in two columns) instead of leaving a gap.
   const stackCards = subCards.length === 1 || (subCards.length > 1 && Math.min(...colH) * 1.8 < Math.max(...colH));
-  const paraBlock = (cls: string) => paras.map((p) => <p class={`t-body mb-4 break-inside-avoid text-body ${cls}`} set:html={rich(p)} />);
-  const split = s.layout === 'split' ? splitParts(s) : undefined;
+  const paraBlock = (cls: string) => paras.map((p, pi) => <p data-th={`page:s.${i}.p.${pi}`} class={`t-body mb-4 break-inside-avoid text-body ${cls}`} set:html={rich(p)} />);
+  const split = s.layout === 'split' ? splitParts(s, i) : undefined;
   const panelLeft = splitSide.get(s.id) === 'left';
-  const gridCards = s.layout === 'grid' && s.subsections?.length ? cards(s.subsections) : [];
-  const gridNotes = gridCards.length && s.below?.every((b) => !b.heading && !b.items?.length) ? s.below.flatMap((b) => b.paragraphs ?? []) : [];
+  const gridCards = s.layout === 'grid' && s.subsections?.length ? cards(s.subsections, i) : [];
+  const gridNotes = gridCards.length && s.below?.every((b) => !b.heading && !b.items?.length)
+    ? s.below.flatMap((b, bi) => (b.paragraphs ?? []).map((text, pi) => ({ text, key: `page:s.${i}.bel.${bi}.p.${pi}` })))
+    : [];
   const navy = s.tone === 'navy';
   // The "disclaimer" section shows as the same navy accent card as the disclaimer under the hero.
   if (s.id === 'disclaimer') return (
   <section id={s.id} data-rise class={`scroll-mt-32 py-10 max-md:py-8 ${i % 2 ? 'bg-surface-alt' : 'bg-surface'}`}>
     <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
-      <DisclaimerCard label={s.heading} paragraphs={paras} heading />
+      <DisclaimerCard label={s.heading} labelKey={`page:s.${i}.heading`} paragraphs={paras} paragraphKeys={paras.map((_, pi) => `page:s.${i}.p.${pi}`)} heading />
     </div>
   </section>
   );
@@ -388,7 +421,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
     <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
       <!-- Section number: helps on long pages (plan E2); decorative, so hidden from screen readers -->
       <div class="flex items-start justify-between gap-6">
-        <h2 class={`t-h2 max-w-[860px] ${navy ? 'text-white' : 'text-title'}`}>{s.heading}</h2>
+        <h2 data-t={`page:s.${i}.heading`} class={`t-h2 max-w-[860px] ${navy ? 'text-white' : 'text-title'}`}>{s.heading}</h2>
         <p class={`flex shrink-0 items-center gap-2 pt-2 text-xs font-bold tracking-[0.18em] ${navy ? 'text-white/55' : 'text-navy/45'}`} aria-hidden="true">
           {String(i + 1).padStart(2, '0')}<span class={`h-px w-8 ${navy ? 'bg-white/30' : 'bg-navy/25'}`}></span>
         </p>
@@ -396,7 +429,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
       <div class={`mt-3 mb-7 h-1 w-14 rounded ${navy ? 'bg-sky' : 'bg-navy'}`} aria-hidden="true"></div>
 
       {s.notice && (
-        <p class="t-body mb-6 rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 font-semibold text-title" set:html={rich(s.notice)} />
+        <p data-th={`page:s.${i}.notice`} class="t-body mb-6 rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 font-semibold text-title" set:html={rich(s.notice)} />
       )}
 
       {split ? (
@@ -408,34 +441,34 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
               ? `[&>p]:max-w-none [&>p:last-child]:mb-0 ${split.notes.length ? 'lg:col-start-1 lg:row-start-1' : 'lg:col-span-2'}`
               : `[&>p:last-child]:mb-0 md:row-start-1 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}>
               {split.flow.map((f) => f.h3
-                ? <h3 class="t-h3 mt-7 mb-3 text-navy first:mt-0">{f.h3}</h3>
-                : <p class="t-body mb-4 text-body" set:html={rich(f.p!)} />)}
+                ? <h3 data-t={f.h3Key} class="t-h3 mt-7 mb-3 text-navy first:mt-0">{f.h3}</h3>
+                : <p data-th={f.pKey} class="t-body mb-4 text-body" set:html={rich(f.p!)} />)}
             </div>
           )}
           <div class={split.stack
             ? 'flex flex-col gap-4 lg:col-span-2'
             : `flex flex-col gap-4 md:row-span-2 md:row-start-1 ${panelLeft ? 'md:col-start-1' : 'md:col-start-2'} ${split.sticky ? 'md:sticky md:top-28 md:self-start' : ''}`}>
-            {s.figuresIn === 'top' && panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} stack />}
+            {s.figuresIn === 'top' && panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} keyPrefix={`page:s.${i}.fig`} stack />}
             {split.panels.map((p) => (
               <div class="rounded-2xl bg-sky/50 p-6 max-md:p-5">
-                {p.eyebrow && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.eyebrow}</p>}
-                {p.lead && <p class="mb-4 text-[16px] font-bold leading-snug text-navy">{p.lead}</p>}
-                <TickList items={p.items} variant="compact" cols={split.stack || split.twoAcross(p.items)} wide={split.stack} />
+                {p.eyebrow && <p data-t={p.eyebrowKey} class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.eyebrow}</p>}
+                {p.lead && <p data-t={p.leadKey} class="mb-4 text-[16px] font-bold leading-snug text-navy">{p.lead}</p>}
+                <TickList items={p.items} itemKeys={p.itemKeys} variant="compact" cols={split.stack || split.twoAcross(p.items)} wide={split.stack} />
               </div>
             ))}
             {s.table && (() => {
               const tbl = s.table!;
               const half = Math.ceil(tbl.rows.length / 2);
-              const one = (rows: string[][], cls = '') => (
+              const one = (rows: string[][], rowOffset: number, cls = '') => (
                 <div class={`overflow-x-auto rounded-xl border border-line bg-surface shadow-sm ${cls}`}>
                   <table class="w-full border-collapse text-left text-[15px] text-body">
                     <thead>
-                      <tr class="bg-navy">{tbl.headers.map((h) => <th class="px-4 py-3 font-bold text-white">{h}</th>)}</tr>
+                      <tr class="bg-navy">{tbl.headers.map((h, hi) => <th data-t={`page:s.${i}.tbl.h.${hi}`} class="px-4 py-3 font-bold text-white">{h}</th>)}</tr>
                     </thead>
                     <tbody>
-                      {rows.map((r) => (
+                      {rows.map((r, ri) => (
                         <tr class="border-t border-line align-top even:bg-surface-alt/60">
-                          {r.map((c, ci) => <td class={`px-4 py-2.5 ${ci === 0 ? 'font-semibold text-title' : ''}`} set:html={rich(c)} />)}
+                          {r.map((c, ci) => <td data-th={`page:s.${i}.tbl.r.${rowOffset + ri}.${ci}`} class={`px-4 py-2.5 ${ci === 0 ? 'font-semibold text-title' : ''}`} set:html={rich(c)} />)}
                         </tr>
                       ))}
                     </tbody>
@@ -445,16 +478,16 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
               // A stacked two-column table: in two halves side by side on wide screens (one table below that).
               return split.stack && tbl.headers.length === 2 && tbl.rows.length > 5 ? (
                 <>
-                  {one(tbl.rows, 'lg:hidden')}
-                  <div class="hidden items-start gap-4 lg:grid lg:grid-cols-2">{one(tbl.rows.slice(0, half))}{one(tbl.rows.slice(half))}</div>
+                  {one(tbl.rows, 0, 'lg:hidden')}
+                  <div class="hidden items-start gap-4 lg:grid lg:grid-cols-2">{one(tbl.rows.slice(0, half), 0)}{one(tbl.rows.slice(half), half)}</div>
                 </>
-              ) : one(tbl.rows);
+              ) : one(tbl.rows, 0);
             })()}
-            {s.figuresIn !== 'top' && panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} stack />}
+            {s.figuresIn !== 'top' && panelFigs.length > 0 && <Figures lang={lang} items={panelFigs} keyPrefix={`page:s.${i}.fig`} stack />}
           </div>
           {split.stack && split.notes.length > 0 && (
             <div class={`flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy ${split.flow.length ? 'lg:col-start-2 lg:row-start-1' : 'lg:col-span-2 lg:row-start-1'}`}>
-              <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+              <div>{split.notes.map((n) => <p data-th={n.key} class="t-body mb-3 text-title last:mb-0" set:html={rich(n.text)} />)}</div>
             </div>
           )}
           {/* Beside the text: the note, then the figures set under the text, in one column so the row follows the text. */}
@@ -462,10 +495,10 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             <div class={`grid gap-6 md:row-start-2 ${panelLeft ? 'md:col-start-2' : 'md:col-start-1'}`}>
               {split.notes.length > 0 && (
                 <div class="flex gap-3 self-start rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy">
-                  <div>{split.notes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+                  <div>{split.notes.map((n) => <p data-th={n.key} class="t-body mb-3 text-title last:mb-0" set:html={rich(n.text)} />)}</div>
                 </div>
               )}
-              {textFigs.length > 0 && <Figures lang={lang} items={textFigs} stack />}
+              {textFigs.length > 0 && <Figures lang={lang} items={textFigs} keyPrefix={`page:s.${i}.fig`} stack />}
             </div>
           )}
         </div>
@@ -475,18 +508,18 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           {paras.length > 0 && <div class="mb-6">{paraBlock('')}</div>}
           <div class="flex flex-wrap justify-center gap-4">
             {gridPlan(gridCards).map((g) => g.head
-              ? <h3 class="t-h3 mt-4 w-full text-navy">{g.card.head.heading}</h3>
+              ? <h3 data-t={g.card.headKey} class="t-h3 mt-4 w-full text-navy">{g.card.head.heading}</h3>
               : g.intro && s.figuresIn === 'intro' && figs.length > 0
                 // "figuresIn": "intro": the photo sits inside the intro card, beside its text (under it below lg).
                 ? <FeatureCard lang={lang} card={g.card} soft class={`${g.cls} max-lg:flex-col lg:items-center lg:gap-8`}>
-                    <div class="lg:w-[44%] lg:shrink-0"><Figures lang={lang} items={figs} stack /></div>
+                    <div class="lg:w-[44%] lg:shrink-0"><Figures lang={lang} items={figs} keyPrefix={`page:s.${i}.fig`} stack /></div>
                   </FeatureCard>
                 : <FeatureCard lang={lang} card={g.card} soft={g.intro} class={g.cls} />)}
           </div>
           {/* Closing lines under the cards ("below", paragraphs only): a note across the grid */}
           {gridNotes.length > 0 && (
             <div class="mt-6 flex gap-3 rounded-xl border-l-4 border-navy bg-sky/40 px-5 py-4 text-navy">
-              <div>{gridNotes.map((n) => <p class="t-body mb-3 text-title last:mb-0" set:html={rich(n)} />)}</div>
+              <div>{gridNotes.map((n) => <p data-th={n.key} class="t-body mb-3 text-title last:mb-0" set:html={rich(n.text)} />)}</div>
             </div>
           )}
         </>
@@ -497,13 +530,13 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         <div class={`grid gap-10 md:grid-cols-[1.1fr_0.9fr] ${items.length > 0 && s.figuresIn !== 'top' ? 'md:items-center' : 'md:items-start'}`}>
           <div>
             {paraBlock('')}
-            {chips && <div class="mt-2"><TickList items={items} variant="chips" narrow /></div>}
-            {items.length > 0 && !chips && <div class="mt-2 rounded-2xl border border-gray-200 bg-surface p-5 shadow-sm"><TickList items={items} /></div>}
-            {s.subsections?.map((sub) => <SubBlock lang={lang} sub={sub} />)}
+            {chips && <div class="mt-2"><TickList items={items} keyPrefix={`page:s.${i}.it`} variant="chips" narrow /></div>}
+            {items.length > 0 && !chips && <div class="mt-2 rounded-2xl border border-gray-200 bg-surface p-5 shadow-sm"><TickList items={items} keyPrefix={`page:s.${i}.it`} /></div>}
+            {s.subsections?.map((sub, ji) => <SubBlock lang={lang} sub={sub} keyPrefix={`page:s.${i}.sub.${ji}`} />)}
           </div>
           <div class={items.length > 0 && s.figuresIn !== 'top' ? '' : 'md:sticky md:top-28'}>
-            {figs.length > 0 && <Figures lang={lang} items={figs} stack />}
-            {s.image && <Img src={s.image.src} alt={s.image.alt} sizes="(min-width: 1200px) 484px, (min-width: 768px) 40vw, 100vw" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
+            {figs.length > 0 && <Figures lang={lang} items={figs} keyPrefix={`page:s.${i}.fig`} stack />}
+            {s.image && <Img src={s.image.src} alt={s.image.alt} data-ta={`alt=page:s.${i}.imgAlt`} sizes="(min-width: 1200px) 484px, (min-width: 768px) 40vw, 100vw" class="h-64 w-full rounded-xl object-cover shadow-sm" />}
           </div>
         </div>
         </>
@@ -512,7 +545,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
         <div class="grid gap-10 md:grid-cols-2 md:items-start">
           <div>{paraBlock('')}</div>
           <div class="rounded-2xl border border-gray-200 bg-surface p-5 shadow-sm">
-            <TickList items={items} />
+            <TickList items={items} keyPrefix={`page:s.${i}.it`} />
           </div>
         </div>
       ) : (
@@ -522,15 +555,15 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             // mobile, open on desktop (data-desktop-open, see JumpList.astro).
             <details data-desktop-open open class="group/refs">
             <summary class="mb-4 inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-navy/30 bg-surface px-4 text-sm font-bold text-navy hover:bg-sky [&::-webkit-details-marker]:hidden">
-              <span class="group-open/refs:hidden">{t(lang, 'diseasePage.showReferences').replace('{n}', String(paras.length))}</span>
-              <span class="hidden group-open/refs:inline">{t(lang, 'diseasePage.hideReferences')}</span>
+              <span data-t={`page:s.${i}.refsShow`} class="group-open/refs:hidden">{t(lang, 'diseasePage.showReferences').replace('{n}', String(paras.length))}</span>
+              <span data-t="ui:diseasePage.hideReferences" class="hidden group-open/refs:inline">{t(lang, 'diseasePage.hideReferences')}</span>
               <svg width="16" height="16" {...svgAttrs} stroke-width="2.5" class="transition group-open/refs:rotate-180"><path d="m6 9 6 6 6-6" /></svg>
             </summary>
             <ol class="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
               {paras.map((p, n) => (
                 <li class="flex min-w-0 items-start gap-3 rounded-lg border border-gray-200 bg-surface px-4 py-3 shadow-sm">
                   <span class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-navy/10 text-xs font-bold text-navy">{n + 1}</span>
-                  <span class="min-w-0 text-[14.5px] leading-relaxed text-body [overflow-wrap:anywhere]" set:html={rich(p)} />
+                  <span data-th={`page:s.${i}.p.${n}`} class="min-w-0 text-[14.5px] leading-relaxed text-body [overflow-wrap:anywhere]" set:html={rich(p)} />
                 </li>
               ))}
             </ol>
@@ -539,11 +572,17 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             paras.length >= 4 ? (
               // Long text: two cards side by side (first half left, second half right), reading order kept
               <div class="grid items-start gap-6 md:grid-cols-2">
-                {[paras.slice(0, Math.ceil(paras.length / 2)), paras.slice(Math.ceil(paras.length / 2))].map((col) => (
-                  <div class="rounded-2xl border border-gray-200 bg-surface p-6 shadow-sm max-md:p-5">
-                    {col.map((p) => <p class="t-body mb-4 last:mb-0 text-body" set:html={rich(p)} />)}
-                  </div>
-                ))}
+                {(() => {
+                  const splitAt = Math.ceil(paras.length / 2);
+                  return [
+                    { rows: paras.slice(0, splitAt), offset: 0 },
+                    { rows: paras.slice(splitAt), offset: splitAt },
+                  ].map((col) => (
+                    <div class="rounded-2xl border border-gray-200 bg-surface p-6 shadow-sm max-md:p-5">
+                      {col.rows.map((p, pi) => <p data-th={`page:s.${i}.p.${col.offset + pi}`} class="t-body mb-4 last:mb-0 text-body" set:html={rich(p)} />)}
+                    </div>
+                  ));
+                })()}
               </div>
             ) : (
               <div>{paraBlock('')}</div>
@@ -551,9 +590,9 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           ))}
           {items.length > 0 && (
             <div class="mt-2 mb-4">
-              {chips ? <TickList items={items} variant="chips" /> : (
+              {chips ? <TickList items={items} keyPrefix={`page:s.${i}.it`} variant="chips" /> : (
                 <div class="rounded-2xl border border-gray-200 bg-surface p-5 shadow-sm">
-                  <TickList items={items} cols />
+                  <TickList items={items} keyPrefix={`page:s.${i}.it`} cols />
                 </div>
               )}
             </div>
@@ -582,12 +621,12 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
       {panels.map((p) => (
         <div class="mt-5 rounded-2xl bg-sky/50 p-6 max-md:p-5">
-          {p.title && !(p.solo && !p.lead) && <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.title}</p>}
-          {(p.lead || (p.solo && p.title)) && <h3 class="t-h3 mb-4 text-navy">{p.lead ?? p.title}</h3>}
-          <TickList items={p.items} variant="chips" wide={p.items.length > 6} />
+          {p.title && !(p.solo && !p.lead) && <p data-t={p.titleKey} class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-navy/70">{p.title}</p>}
+          {(p.lead || (p.solo && p.title)) && <h3 data-t={p.lead ? p.leadKey : p.titleKey} class="t-h3 mb-4 text-navy">{p.lead ?? p.title}</h3>}
+          <TickList items={p.items} itemKeys={p.itemKeys} variant="chips" wide={p.items.length > 6} />
           {p.notes.length > 0 && (
             <div class="mt-5 flex gap-3 text-navy">
-              <div>{p.notes.map((n) => <p class="t-body text-title" set:html={rich(n)} />)}</div>
+              <div>{p.notes.map((n) => <p data-th={n.key} class="t-body text-title" set:html={rich(n.text)} />)}</div>
             </div>
           )}
         </div>
@@ -595,25 +634,25 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
       {isFaq && s.subsections && (
         <div class="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-surface shadow-sm">
-          {s.subsections.map((q) => (
+          {s.subsections.map((q, qi) => (
             <details class="faq group" name="faq">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-[16px] font-bold text-title hover:bg-surface-alt max-md:px-5">
-                <span>{q.heading}</span>
+                <span data-t={`page:s.${i}.sub.${qi}.h`}>{q.heading}</span>
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-alt text-navy transition group-open:rotate-180 group-open:bg-navy group-open:text-white">
                   <svg width="16" height="16" set:html={icon('chevron')} {...svgAttrs} stroke-width="2.5" />
                 </span>
               </summary>
               <div class="px-6 pb-2 max-md:px-5">
-                <SubBlock lang={lang} sub={{ ...q, heading: undefined }} />
+                <SubBlock lang={lang} sub={{ ...q, heading: undefined }} keyPrefix={`page:s.${i}.sub.${qi}`} />
               </div>
             </details>
           ))}
         </div>
       )}
 
-      {s.videos && s.videos.items.length > 0 && <VideoList {...s.videos} label={s.heading} />}
+      {s.videos && s.videos.items.length > 0 && <VideoList {...s.videos} label={s.heading} labelKey={`page:s.${i}.heading`} keyPrefix={`page:s.${i}.vid`} />}
 
-      {!split && !gridNotes.length && s.below?.map((sub) => <div class="mt-4"><SubBlock lang={lang} sub={sub} /></div>)}
+      {!split && !gridNotes.length && s.below?.map((sub, bi) => <div class="mt-4"><SubBlock lang={lang} sub={sub} keyPrefix={`page:s.${i}.bel.${bi}`} /></div>)}
 
       {!split && s.table && s.tableStyle === 'live' && (
         <>
@@ -621,14 +660,14 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
             <table class="w-full border-collapse text-left text-[15px] text-body">
               <thead>
                 <tr class="bg-navy">
-                  {s.table.headers.map((h) => <th class="border-r border-white/20 px-4 py-3 text-center font-bold text-white last:border-r-0">{h}</th>)}
+                  {s.table.headers.map((h, hi) => <th data-t={`page:s.${i}.tbl.h.${hi}`} class="border-r border-white/20 px-4 py-3 text-center font-bold text-white last:border-r-0">{h}</th>)}
                 </tr>
               </thead>
               <tbody>
-                {s.table.rows.map((r) => (
+                {s.table.rows.map((r, ri) => (
                   <tr class="border-t border-line align-top even:bg-surface-alt/60">
                     {r.map((c, ci) => (
-                      <td class={`border-r border-line px-4 py-3 last:border-r-0 ${ci === 0 ? 'font-bold text-title' : ''}`} set:html={rich(c)} />
+                      <td data-th={`page:s.${i}.tbl.r.${ri}.${ci}`} class={`border-r border-line px-4 py-3 last:border-r-0 ${ci === 0 ? 'font-bold text-title' : ''}`} set:html={rich(c)} />
                     ))}
                   </tr>
                 ))}
@@ -637,14 +676,14 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           </div>
           <!-- Phones: each row becomes a card, so nothing needs sideways scrolling -->
           <div class="mt-8 mb-4 space-y-3 md:hidden">
-            {s.table.rows.map((r) => (
+            {s.table.rows.map((r, ri) => (
               <div class="rounded-xl border border-line bg-surface p-4">
-                <p class="mb-2 font-bold text-title" set:html={rich(r[0])} />
+                <p data-th={`page:s.${i}.tbl.r.${ri}.0`} class="mb-2 font-bold text-title" set:html={rich(r[0])} />
                 <dl class="space-y-2 text-[15px] text-body">
                   {r.slice(1).map((c, ci) => (
                     <div>
-                      <dt class="text-xs font-bold text-navy">{s.table!.headers[ci + 1]}</dt>
-                      <dd set:html={rich(c)} />
+                      <dt data-t={`page:s.${i}.tbl.h.${ci + 1}`} class="text-xs font-bold text-navy">{s.table!.headers[ci + 1]}</dt>
+                      <dd data-th={`page:s.${i}.tbl.r.${ri}.${ci + 1}`} set:html={rich(c)} />
                     </div>
                   ))}
                 </dl>
@@ -658,13 +697,13 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
           <table class="w-full border-collapse text-left t-body text-body">
             <thead>
               <tr class="bg-navy">
-                {s.table.headers.map((h) => <th class="px-4 py-3 font-bold text-white">{h}</th>)}
+                {s.table.headers.map((h, hi) => <th data-t={`page:s.${i}.tbl.h.${hi}`} class="px-4 py-3 font-bold text-white">{h}</th>)}
               </tr>
             </thead>
             <tbody>
-              {s.table.rows.map((r) => (
+              {s.table.rows.map((r, ri) => (
                 <tr class="border-t border-line align-top even:bg-surface-alt/60">
-                  {r.map((c) => <td class="px-4 py-3" set:html={rich(c)} />)}
+                  {r.map((c, ci) => <td data-th={`page:s.${i}.tbl.r.${ri}.${ci}`} class="px-4 py-3" set:html={rich(c)} />)}
                 </tr>
               ))}
             </tbody>
@@ -675,7 +714,7 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   </section>
   {i === midAt && (
     <div class="mx-auto w-full max-w-[1180px] px-6 pt-10 max-md:px-4">
-      <MidCta lang={lang} message={waMessage} />
+      <MidCta lang={lang} message={waMessage} waKey="page:waHref" />
     </div>
   )}
   </>
@@ -687,11 +726,11 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
   <div class="mx-auto w-full max-w-[1180px] px-6 max-md:px-4">
     {closing && (
       <div id={closing.id} class="scroll-mt-24">
-        <h2 class="t-h1 mx-auto mb-10 max-w-[760px] text-center text-title">{closing.heading}</h2>
+        <h2 data-t={`page:s.${closingIdx}.heading`} class="t-h1 mx-auto mb-10 max-w-[760px] text-center text-title">{closing.heading}</h2>
         <div class={`grid gap-6 ${closing.paragraphs && closing.paragraphs.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-[1000px]'}`}>
-          {closing.paragraphs?.map((p) => (
+          {closing.paragraphs?.map((p, pi) => (
             <div class="border-t border-navy/20 pt-5">
-              <p class="t-body text-body" set:html={rich(p)} />
+              <p data-th={`page:s.${closingIdx}.p.${pi}`} class="t-body text-body" set:html={rich(p)} />
             </div>
           ))}
         </div>
@@ -699,23 +738,23 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
     )}
     {doctorsText && pageDoctors.length > 0 && (
       <div class={`rounded-xl border border-sky bg-surface-alt p-6 max-md:p-5 ${closing ? 'mt-10' : ''}`}>
-        <h2 class="t-h3 mb-4 text-title">{doctorsText.labels.diseaseHeading}</h2>
+        <h2 data-t="doctors:labels.diseaseHeading" class="t-h3 mb-4 text-title">{doctorsText.labels.diseaseHeading}</h2>
         <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3 max-sm:grid-cols-1">
           {pageDoctors.map((doc) => <DoctorCard lang={lang} doctor={doc} labels={doctorsText.labels} variant="compact" />)}
         </div>
       </div>
     )}
     {d.notice && (
-      <DisclaimerCard label={noticeLabel} paragraphs={[noticeText ?? '']} class="mt-10 mb-10 shadow-[0_12px_32px_rgba(46,49,146,0.12)]" />
+      <DisclaimerCard label={noticeLabel} labelKey={noticeLabel ? 'page:noticeLabel' : undefined} paragraphs={[noticeText ?? '']} paragraphKeys={['page:noticeText']} class="mt-10 mb-10 shadow-[0_12px_32px_rgba(46,49,146,0.12)]" />
     )}
     <div class={`flex flex-wrap items-center justify-between gap-6 rounded-xl bg-surface p-7 shadow-sm ring-1 ring-navy/10 max-md:p-5 ${closing ? 'mt-10' : ''}`}>
       <div class="max-w-[640px]">
-        <h2 class="t-h3 mb-2 text-title">{d.consultation.heading}</h2>
-        <p class="t-body text-body">{d.consultation.intro}</p>
+        <h2 data-t="page:consult.heading" class="t-h3 mb-2 text-title">{d.consultation.heading}</h2>
+        <p data-t="page:consult.intro" class="t-body text-body">{d.consultation.intro}</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href={waLink(waMessage)} class="inline-flex items-center rounded bg-navy px-5 py-2.5 text-sm font-bold text-white no-underline shadow-sm transition hover:-translate-y-px hover:bg-navy-hover" target="_blank" rel="noopener noreferrer">{bookingLabel}</a>
-        <a href={callLink} class="inline-flex items-center rounded border border-navy px-5 py-2.5 text-sm font-bold text-navy no-underline hover:bg-navy hover:text-white">{t(lang, 'common.call')}</a>
+        <a href={waLink(waMessage)} class="inline-flex items-center rounded bg-navy px-5 py-2.5 text-sm font-bold text-white no-underline shadow-sm transition hover:-translate-y-px hover:bg-navy-hover" target="_blank" rel="noopener noreferrer" data-t="settings:bookingLabel" data-ta="href=page:waHref">{bookingLabel}</a>
+        <a href={callLink} data-t="ui:common.call" class="inline-flex items-center rounded border border-navy px-5 py-2.5 text-sm font-bold text-navy no-underline hover:bg-navy hover:text-white">{t(lang, 'common.call')}</a>
       </div>
     </div>
   </div>
@@ -723,12 +762,12 @@ const btnOutline = 'inline-flex items-center rounded border border-white/60 px-5
 
 {closingName && (
   <section data-rise class="px-6 py-7 text-center max-md:px-4 max-md:py-7">
-    <p class="mx-auto mb-2 text-sm font-extrabold uppercase tracking-[0.2em] text-navy">{closingName}</p>
-    {closingTagline.map((p) => <p class="t-lead mx-auto max-w-[900px] text-justify italic text-body [text-align-last:center]" set:html={rich(p)} />)}
+    <p data-t="page:closingName" class="mx-auto mb-2 text-sm font-extrabold uppercase tracking-[0.2em] text-navy">{closingName}</p>
+    {closingTagline.map((p, ti) => <p data-th={`page:closingTag.${ti}`} class="t-lead mx-auto max-w-[900px] text-justify italic text-body [text-align-last:center]" set:html={rich(p)} />)}
   </section>
 )}
 
-<ContactBar lang={lang} message={waMessage} />
+<ContactBar lang={lang} message={waMessage} waKey="page:waHref" />
 <Reveal />
 
 <style>

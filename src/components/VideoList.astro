@@ -14,8 +14,10 @@ interface Props {
   label: string;
   // Language of the video titles.
   titleLang?: string;
+  keyPrefix?: string;
+  labelKey?: string;
 }
-const { items, note, label, titleLang } = Astro.props;
+const { items, note, label, titleLang, keyPrefix, labelKey } = Astro.props;
 const embed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1`;
 const frame = `video-${items[0].id}`;
 ---
@@ -33,9 +35,9 @@ const frame = `video-${items[0].id}`;
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen
       class="aspect-video w-full rounded-xl border-0 bg-navy shadow-sm"></iframe>
-    {note && <p class="mt-4 max-w-none rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-title">{note}</p>}
+    {note && <p data-t={keyPrefix ? `${keyPrefix}.note` : undefined} class="mt-4 max-w-none rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-title">{note}</p>}
   </div>
-  <ol aria-label={label} class="flex min-w-0 flex-col gap-2">
+  <ol aria-label={label} data-ta={labelKey ? `aria-label=${labelKey}` : undefined} class="flex min-w-0 flex-col gap-2">
     {items.map((v, i) => (
       <li>
         <a
@@ -48,7 +50,7 @@ const frame = `video-${items[0].id}`;
           <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky text-navy transition group-hover/video:bg-navy group-hover/video:text-white group-aria-[current=true]/video:bg-navy group-aria-[current=true]/video:text-white">
             <svg class="ml-0.5 size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>
           </span>
-          <span lang={titleLang} class="min-w-0 text-[14.5px] font-semibold leading-snug">{v.title}</span>
+          <span lang={titleLang} data-t={keyPrefix ? `${keyPrefix}.${i}` : undefined} class="min-w-0 text-[14.5px] font-semibold leading-snug">{v.title}</span>
         </a>
       </li>
     ))}
@@ -122,5 +124,8 @@ const frame = `video-${items[0].id}`;
       { rootMargin: '300px' },
     );
     near.observe(frame);
+    window.addEventListener('langchange', () => {
+      if (links[now]) frame.title = links[now].textContent!.trim();
+    });
   });
 </script>

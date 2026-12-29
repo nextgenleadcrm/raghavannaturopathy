@@ -17,23 +17,24 @@ const buttons = [
 ---
 
 {buttons.length > 0 && (
-  <section class="border-t border-line bg-surface-alt" aria-label={reviewStrip.heading}>
+  <section class="border-t border-line bg-surface-alt" aria-label={reviewStrip.heading} data-ta="aria-label=reviewStrip:heading">
     <div class="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-4 px-6 py-7 max-md:px-4">
       <div class="flex items-center gap-4">
         <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-lg font-extrabold shadow-sm" aria-hidden="true">
           <span class="text-[#4285F4]">G</span>
         </span>
         <div>
-          <h2 class="t-h3 text-navy">{reviewStrip.heading}</h2>
-          <p class="text-sm text-body">{reviewStrip.text}</p>
+          <h2 data-t="reviewStrip:heading" class="t-h3 text-navy">{reviewStrip.heading}</h2>
+          <p data-t="reviewStrip:text" class="text-sm text-body">{reviewStrip.text}</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-3">
-        {buttons.map((b) => (
+        {buttons.map((b, i) => (
           <a
             href={b.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-t={i === 0 && site.googleReviewPatna ? 'reviewStrip:buttonPatna' : 'reviewStrip:buttonPurnia'}
             class="inline-flex min-h-11 items-center rounded bg-navy px-5 text-sm font-bold text-white no-underline hover:bg-navy-hover hover:text-white"
           >
             {b.label}

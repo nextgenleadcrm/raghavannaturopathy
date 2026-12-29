@@ -6,9 +6,10 @@ import { t, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
   label: string;
+  labelKey?: string;
   class?: string;
 }
-const { lang, label, class: className = '' } = Astro.props;
+const { lang, label, labelKey, class: className = '' } = Astro.props;
 const needed = t(lang, 'common.photoNeeded');
 // Shown only on the dev server, so the owner sees which photos are missing; the built site leaves it out.
 const show = !import.meta.env.PROD;
@@ -17,6 +18,8 @@ const show = !import.meta.env.PROD;
 {show && <div
   role="img"
   aria-label={`${needed}: ${label}`}
+  data-t={labelKey}
+  data-ta={labelKey ? `aria-label=${labelKey}` : undefined}
   class={`flex items-center justify-center rounded-xl border-2 border-dashed border-navy/30 bg-surface-alt p-4 text-center text-xs font-medium text-navy ${className}`}
 >
   {needed}: {label}

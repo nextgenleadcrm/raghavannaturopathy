@@ -18,25 +18,25 @@ const disclaimer = getContent(lang, 'pages/disclaimer');
 <BaseLayout lang={lang} path="/medical-disclaimer/" title={disclaimer.meta.title} description={disclaimer.meta.description}>
   <article class="mx-auto w-full max-w-[1180px] px-6 py-10 text-[15px] leading-relaxed text-body max-md:px-4 max-md:py-7 md:text-base md:leading-[1.75]">
     {disclaimer.draft && (
-      <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div data-th="page:draft" class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
         <Fragment set:html={rich(disclaimer.draft)} />
       </div>
     )}
 
-    <h1 class="t-h1 mb-2 text-navy">{disclaimer.title}</h1>
-    <p class="mb-8 text-sm text-gray-500">{disclaimer.lastUpdatedLabel} {disclaimer.lastUpdated}</p>
+    <h1 data-t="page:title" class="t-h1 mb-2 text-navy">{disclaimer.title}</h1>
+    <p class="mb-8 text-sm text-gray-500"><span data-t="page:lastUpdatedLabel">{disclaimer.lastUpdatedLabel}</span> <span data-t="page:lastUpdated">{disclaimer.lastUpdated}</span></p>
 
     <div class="mb-8 rounded-lg border-l-4 border-red-600 bg-red-50 px-5 py-4 text-red-900">
-      <p class="mb-2 font-bold">{disclaimer.emergency.title}</p>
-      <p>{disclaimer.emergency.text}</p>
+      <p data-t="page:em.title" class="mb-2 font-bold">{disclaimer.emergency.title}</p>
+      <p data-t="page:em.text">{disclaimer.emergency.text}</p>
     </div>
 
     {
-      disclaimer.sections.map((s) => (
+      disclaimer.sections.map((s, si) => (
         <section class="mb-8">
-          <h2 class="t-h2 mb-3 text-navy">{s.heading}</h2>
-          {s.before?.map((p) => (
-            <p class="mb-3">
+          <h2 data-t={`page:s.${si}.heading`} class="t-h2 mb-3 text-navy">{s.heading}</h2>
+          {s.before?.map((p, bi) => (
+            <p data-th={`page:s.${si}.b.${bi}`} class="mb-3">
               <Fragment set:html={rich(p)} />
             </p>
           ))}
@@ -45,10 +45,10 @@ const disclaimer = getContent(lang, 'pages/disclaimer');
     }
 
     <section class="mb-2">
-      <h2 class="t-h2 mb-3 text-navy">{disclaimer.questions.heading}</h2>
+      <h2 data-t="page:q.heading" class="t-h2 mb-3 text-navy">{disclaimer.questions.heading}</h2>
       <p>
-        {disclaimer.questions.text}
-        <a href={site.whatsappUrl} class="font-semibold text-navy underline underline-offset-4" target="_blank" rel="noopener noreferrer">{disclaimer.questions.phone}</a>.
+        <span data-t="page:q.text">{disclaimer.questions.text}</span>
+        <a href={site.whatsappUrl} data-t="page:q.phone" class="font-semibold text-navy underline underline-offset-4" target="_blank" rel="noopener noreferrer">{disclaimer.questions.phone}</a>.
       </p>
     </section>
   </article>

@@ -5,6 +5,7 @@ import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import ChatWidget from '../components/ChatWidget.tsx';
 import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { site, diseaseNav, researchNav, mainNav, clinics, socialLinks } from '../config/site';
 import { shareImage, DEFAULT_SHARE } from '../lib/img';
 import { defaultLang, group, languages, t, type Lang } from '../i18n';
@@ -173,6 +174,7 @@ const header = {
       <slot />
     </main>
     <Footer lang={lang} />
+    <WhatsAppFloat lang={lang} />
     {import.meta.env.PUBLIC_CHAT_ENABLED === 'true' && (
       <ChatWidget client:idle text={group(lang, 'chat')} hiText={group('hi', 'chat')} />
     )}

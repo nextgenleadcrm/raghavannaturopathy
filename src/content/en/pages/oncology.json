@@ -1,196 +1,195 @@
 {
   "_translation": {
-    "status": "approved",
+    "status": "draft",
     "origin": "own",
-    "source": "English adaptation of Raghavan-Naturopathy-Oncology-Hindi.docx.md"
+    "source": "Owner document \"Welcome to Science of Naturopathy for Cancer Care\""
   },
   "meta": {
-    "title": "Oncology & Metabolic Cancer Wellness",
-    "description": "At Raghavan Naturopathy, molecular biology, cancer metabolism, and natural bioactive compound research come together with supportive cancer wellness."
+    "title": "Naturopathy for Cancer Care",
+    "description": "A personalised, research-oriented approach to naturopathic supportive cancer care at Raghavan Naturopathy."
   },
   "hero": {
-    "eyebrow": "Oncology & Metabolic Cancer Wellness",
-    "title": "Bridging modern biology and naturopathic research in holistic supportive oncology.",
-    "lead": "At Raghavan Naturopathy, research in molecular biology, cancer metabolism, and natural medicinal compounds is integrated with holistic health services. Our aim is to support patients' health and quality of life alongside standard cancer treatment through research-informed supportive care and personalised wellness guidance.",
+    "label": "Cancer Care",
+    "title": "Welcome to Science of Naturopathy for Cancer Care",
+    "tagline": "Nature Inspires. Science Explores. Compassion Heals the Human Spirit.",
+    "lead": "Discover a personalised, research-oriented approach to naturopathic cancer care at Raghavan Naturopathy.",
     "callCta": "Call Now",
-    "consultCta": "Consult with your reports",
-    "visualLabel": "Molecular Biology — Cellular & Metabolic Research",
-    "visualPill": "Illustrative research graphic",
-    "highlights": [
-      {
-        "title": "Molecular & Cellular Biology",
-        "text": "Study of cells and disease mechanisms"
-      },
-      {
-        "title": "Metabolic Science",
-        "text": "Energy metabolism and nutritional science"
-      },
-      {
-        "title": "Natural Product Research",
-        "text": "Scientific evaluation of natural compounds"
-      }
-    ]
+    "bookCta": "Book Your Appointment",
+    "imageAlt": "Two doctors reviewing information on a laptop at the Raghavan Naturopathy cancer research centre"
+  },
+  "welcome": {
+    "paragraphs": [
+      "A cancer diagnosis can change the way you experience life. It brings questions, uncertainties, emotional challenges and concerns about your future. At Raghavan Naturopathy, we believe that every cancer patient deserves to be heard, understood and treated with dignity and compassion.",
+      "Our vision is to explore the science of naturopathy for cancer care, with a dedicated focus on patient well-being, personalised supportive care, nutrition, lifestyle management and continuous scientific research."
+    ],
+    "highlight": "You are more than your diagnosis. Your comfort, strength, emotional well-being and quality of life matter.",
+    "step": "Take the first step towards personalised cancer supportive care."
+  },
+  "approach": {
+    "heading": "Naturopathic Cancer Care – A Personalised Approach",
+    "tagline": "Understanding Cancer. Supporting Life. Exploring New Possibilities.",
+    "paragraphs": [
+      "Every individual experiences cancer differently. The type of cancer, stage of the disease, nutritional requirements, physical condition and personal circumstances can influence a patient's everyday well-being.",
+      "At Raghavan Naturopathy, our cancer care consultations aim to understand these individual needs and explore suitable naturopathic supportive care options."
+    ],
+    "listLabel": "Our approach focuses on:",
+    "list": [
+      "Personalised naturopathy consultations for cancer patients",
+      "Cancer nutrition and lifestyle guidance",
+      "Physical and emotional well-being",
+      "Healthy sleep and relaxation practices",
+      "Stress management",
+      "Supporting everyday comfort and quality of life",
+      "Patient education and informed healthcare decisions"
+    ],
+    "imageAlt": "A doctor explaining a medical report to a patient and a family member during a consultation"
   },
   "research": {
-    "kicker": "Our Research Priorities",
-    "heading": "From Cellular Research to Holistic Care",
-    "intro": "At Raghavan Naturopathy, scientific study in cellular research, molecular biology, and cancer metabolism is connected with naturopathy and personalised wellness services. Our goal is to support overall health and quality of life for patients through modern science and research-informed complementary care.",
-    "cards": [
+    "heading": "Advancing the Science of Cancer Care Through Research",
+    "tagline": "Research Today. Hope for Tomorrow.",
+    "paragraphs": [
+      "At Raghavan Naturopathy, our vision extends beyond individual consultations. We are committed to continuous scientific exploration and a deeper understanding of cancer biology and human health.",
+      "Our researchers and well-qualified research team are working continuously to explore new possibilities for improving the lives and well-being of cancer patients.",
+      "Our Molecular Biology Research Team and Naturopathic Drug Discovery & Natural Product Research Team pursue scientific questions related to cancer biology, natural products and potential avenues for future healthcare research."
+    ],
+    "listLabel": "Our research vision includes:",
+    "list": [
+      "Understanding the molecular and cellular mechanisms associated with cancer",
+      "Exploring biologically active natural compounds",
+      "Investigating natural products through scientific research",
+      "Advancing knowledge in naturopathic drug discovery",
+      "Exploring factors associated with cancer risk and prevention",
+      "Investigating potential approaches to supporting patient well-being and quality of life"
+    ],
+    "closing": "We believe that meaningful scientific progress requires curiosity, dedication, responsible investigation and rigorous evaluation.",
+    "note": "Our ongoing research represents a commitment to discovering new knowledge, not a guarantee of clinical treatment outcomes.",
+    "imageAlt": "A doctor discussing care with a patient and a companion in a research laboratory"
+  },
+  "types": {
+    "heading": "Cancer Types – Who Can Consult Us?",
+    "intro": "We welcome patients with different types of cancer to discuss their individual supportive care needs through a personalised naturopathic cancer consultation.",
+    "groups": [
       {
-        "num": "01",
-        "tag": "CO₂ Incubator",
-        "title": "Molecular & Cellular Research — Molecular & Cellular Biology",
-        "text": "The centre's CO₂ incubator and cell-culture facility support laboratory investigation of cellular behaviour, gene expression, mitochondria, and biological processes.",
-        "linkLabel": "Read about cellular research"
+        "title": "Breast and Gynaecological Cancer Care",
+        "items": [
+          "Breast cancer",
+          "Cervical cancer",
+          "Ovarian cancer",
+          "Uterine and endometrial cancer"
+        ]
       },
       {
-        "num": "02",
-        "tag": "Energy Pathways",
-        "title": "Cancer Metabolism",
-        "text": "Studying tumour energy utilisation, glucose- and glutamine-related pathways, and mitochondrial function is an active field of cancer biology research.",
-        "linkLabel": "Read oncology overview"
+        "title": "Digestive System and Abdominal Cancer Care",
+        "items": [
+          "Gallbladder cancer",
+          "Liver cancer",
+          "Bile duct cancer",
+          "Pancreatic cancer",
+          "Stomach or gastric cancer",
+          "Oesophageal cancer",
+          "Colon and colorectal cancer",
+          "Rectal cancer",
+          "Intestinal cancer"
+        ]
       },
       {
-        "num": "03",
-        "tag": "Bioactive Research",
-        "title": "Natural Compound Discovery — Naturopathic Drug Discovery",
-        "text": "Identification, standardisation, cellular responses, and potential toxicity assessment of bioactive compounds derived from medicinal plants are central to our research.",
-        "linkLabel": "Read natural product research"
+        "title": "Lung, Head and Neck Cancer Care",
+        "items": [
+          "Lung cancer",
+          "Oral or mouth cancer",
+          "Throat cancer",
+          "Laryngeal cancer",
+          "Nasopharyngeal cancer",
+          "Salivary gland cancer",
+          "Thyroid cancer"
+        ]
+      },
+      {
+        "title": "Blood Cancer Care",
+        "items": [
+          "Leukaemia",
+          "Lymphoma",
+          "Multiple myeloma",
+          "Other haematological cancers"
+        ]
+      },
+      {
+        "title": "Kidney, Bladder and Reproductive Organ Cancer Care",
+        "items": [
+          "Kidney or renal cancer",
+          "Bladder cancer",
+          "Prostate cancer",
+          "Testicular cancer"
+        ]
+      },
+      {
+        "title": "Other Cancer Types",
+        "items": [
+          "Brain cancer and brain tumours",
+          "Bone cancer",
+          "Skin cancer",
+          "Other solid tumours"
+        ]
       }
     ],
-    "noteLabel": "Research clarification:",
-    "noteText": "Research and proven medical treatment are different. Findings observed on cells in a laboratory do not prove effectiveness in treating cancer in humans. Appropriate clinical studies are essential to establish the benefits and safety of any new intervention."
+    "closing": "Whether you have recently received a cancer diagnosis, are living with advanced cancer or are navigating recovery, you are welcome to contact us to discuss your supportive care requirements."
   },
-  "validation": {
-    "heading": "Natural product discovery is a scientific process",
-    "p1": "Discovering bioactive substances can make valuable contributions to modern medicine. Being from a natural source alone is not proof of safety or an anti-cancer effect.",
-    "p2": "Proper testing and independent review at every stage of research are essential before clinical use.",
-    "note": "This describes the standard research pathway and is not a claim that any product of the centre is proven or approved.",
-    "stepperTitle": "General Pathway of Scientific Validation",
-    "steps": [
-      "Compound identification and standardisation",
-      "Cellular and preclinical studies",
-      "Safety and toxicity evaluation",
-      "Controlled human trials and regulatory review"
-    ]
-  },
-  "support": {
-    "kicker": "Personalised Supportive Oncology",
-    "heading": "Individualised & Holistic Health Management in Cancer Care",
-    "intro": "At Raghavan Naturopathy, emphasis is placed on personalised complementary care and holistic health management tailored to each cancer patient's health status, nutritional needs, and metabolic profile—aiming to support quality of life alongside standard cancer treatment.",
-    "cards": [
-      {
-        "title": "Personalised Metabolic Wellness",
-        "text": "Health consultation addressing nutritional status, blood sugar, and body composition needs."
-      },
-      {
-        "title": "Scientific Nutrition Guidance",
-        "text": "Individualised dietary guidance aimed at maintaining adequate nutrition, muscle mass, and physical strength."
-      },
-      {
-        "title": "Natural Product Consultation",
-        "text": "Review of scientific evidence, potential drug interactions, and safety; not a substitute for cancer treatment."
-      },
-      {
-        "title": "Exercise & Rehabilitation",
-        "text": "Physical activity, mobility, and functional support aligned with health status and medical advice."
-      },
-      {
-        "title": "Mind-Body Wellness",
-        "text": "Guidance on relaxation, breathing practices, and suitable yoga for stress and emotional well-being."
-      },
-      {
-        "title": "Post-Treatment Survivorship Care",
-        "text": "Nutrition, rehabilitation, and health-supportive daily habits alongside regular medical follow-up."
-      }
-    ]
-  },
-  "consult": {
-    "visualTitle": "Keep your reports ready",
-    "visualSub": "Illustrative consultation & report review graphic",
-    "heading": "Consult with your reports",
-    "intro": "Discuss your current treatment, health status, and the suitability of supportive care during an individual consultation.",
-    "steps": [
-      {
-        "title": "1. Reach out",
-        "text": "Ask on the helpline about timings, consultation fees, and availability."
-      },
-      {
-        "title": "2. Bring reports, medication list, and treatment details",
-        "text": "Share complete information about your oncology treatment during the consultation."
-      },
-      {
-        "title": "3. Discuss safe supportive options",
-        "text": "Consult your oncologist for approval before starting any new medicine, supplement, diet, or exercise."
-      }
-    ]
-  },
-  "references": {
-    "heading": "Scientific References & Guidelines",
-    "intro": "Understand the evidence and limits of cancer biology and supportive care from international scientific sources. These are not independent proof of the centre's therapeutic efficacy.",
-    "items": [
-      {
-        "title": "National Cancer Institute — Cancer Cell Biology Research",
-        "text": "Cancer cell biology, stress responses, and energy metabolism"
-      },
-      {
-        "title": "NCI Center for Cancer Research — Cell Metabolism and Cancer",
-        "text": "Tumour metabolic pathways and potential therapeutic targets"
-      },
-      {
-        "title": "SIO–ASCO Guideline · Journal of Clinical Oncology (2023)",
-        "text": "Guidelines on selected integrative approaches for anxiety and depression symptoms in cancer"
-      },
-      {
-        "title": "National Cancer Institute — Diets, Supplements, and Cancer",
-        "text": "Information on diet, supplements, and potential drug interactions"
-      }
-    ]
+  "why": {
+    "heading": "Why Choose Raghavan Naturopathy for Cancer Care?",
+    "list": [
+      "Research-oriented approach to naturopathic cancer care",
+      "Dedicated scientific research teams",
+      "Personalised cancer wellness consultations",
+      "Patient-centred nutrition and lifestyle guidance",
+      "Commitment to molecular biology and natural product research",
+      "Compassionate attention to individual needs",
+      "Continuous learning and scientific exploration"
+    ],
+    "closing": "Your Life. Your Well-being. Our Commitment.",
+    "imageAlt": "A doctor listening to a patient and a companion in a consulting room"
   },
   "faq": {
     "heading": "Frequently Asked Questions",
-    "survival": {
-      "title": "5-Year Survival Rate Contribution of Chemotherapy in Cancer",
-      "intro": "A 2004 study by Morgan, Ward, and Barton published in Clinical Oncology analysed the estimated additional contribution of cytotoxic chemotherapy to 5-year survival across 22 major adult malignancies.",
-      "colCountry": "Country",
-      "colContribution": "Estimated additional contribution of chemotherapy to 5-year survival rate",
-      "statUnit": "percentage point contribution",
-      "rows": [
-        {
-          "country": "Australia",
-          "value": "2.3 percentage points",
-          "stat": "2.3%"
-        },
-        {
-          "country": "USA",
-          "value": "2.1 percentage points",
-          "stat": "2.1%"
-        }
-      ]
-    },
     "items": [
       {
-        "question": "Q: How can naturopathy informed by cancer metabolism research support cancer patients?",
-        "answer": "Answer: At Raghavan Naturopathy, special attention is given to personalised nutrition, lifestyle, and holistic health management alongside scientific understanding of modern cellular and molecular biology and cancer metabolism research. Its goal is to support physical health, mental balance, and quality of life. It is supportive care coordinated alongside proven cancer treatment, not a proven cure or substitute for standard cancer therapy."
+        "question": "What is naturopathic cancer treatment?",
+        "answer": "Patients searching for naturopathic cancer treatment are often interested in natural approaches to managing their overall health and well-being. At Raghavan Naturopathy, our naturopathic approach focuses on supportive care, nutrition, lifestyle guidance and individual wellness needs. Naturopathy has not been proven to cure cancer or replace medically recommended cancer treatment."
       },
       {
-        "question": "How can I check consultation availability?",
-        "answer": "Contact the helpline to confirm timings, location, fees, and available services."
+        "question": "Can I consult Raghavan Naturopathy for a specific type of cancer?",
+        "answer": "Yes. Patients with breast cancer, lung cancer, liver cancer, gallbladder cancer, blood cancer, pancreatic cancer, oral cancer and other cancer types are welcome to discuss their individual supportive care needs with our team."
+      },
+      {
+        "question": "What happens during a cancer care consultation?",
+        "answer": "A personalised consultation provides an opportunity to discuss your health history, existing medical reports, nutritional requirements, lifestyle concerns and supportive care goals."
+      },
+      {
+        "question": "Can patients with advanced cancer book a consultation?",
+        "answer": "Patients with advanced or metastatic cancer may contact us to explore appropriate supportive care options, with a focus on comfort, personal well-being and quality of life."
+      },
+      {
+        "question": "Is cancer research being conducted at Raghavan Naturopathy?",
+        "answer": "Our research teams are dedicated to scientific exploration in molecular biology, naturopathic drug discovery and natural product research, with the long-term vision of contributing to improvements in cancer care and patient well-being."
       }
     ]
   },
-  "contact": {
-    "heading": "Guidance rooted in scientific evidence, personalised health management.",
-    "sub": "Contact us to learn more about oncology and metabolic wellness consultations.",
-    "address": "Naka Chawk, Kasba Road, Purnia City, Bihar – 854302",
-    "disclaimerTitle": "Important Medical Notice",
-    "disclaimerText": "This page is for research and supportive healthcare information only. Naturopathy, diet, natural products, or supplements are not a substitute for proven cancer treatments. Do not alter surgery, chemotherapy, radiation, immunotherapy, or other prescribed therapy without consulting your oncologist. In an emergency, visit the nearest hospital.",
-    "linkOfficial": "Official Oncology Page",
-    "linkNci": "NCI Integrative Medicine Info",
-    "linkSource": "Contact Source"
+  "journey": {
+    "heading": "Begin Your Cancer Care Journey With Us",
+    "paragraphs": [
+      "Living with cancer can bring difficult moments, but your diagnosis should never diminish your dignity, individuality or hope for a meaningful life.",
+      "At Raghavan Naturopathy, we welcome the opportunity to listen to you, understand your concerns and help you explore personalised naturopathic supportive care.",
+      "Discover our approach. Meet our team. Learn about our research. Take the next step towards prioritising your well-being."
+    ],
+    "ctaHeading": "Book Your Naturopathic Cancer Care Consultation Today",
+    "ctaText": "Call Raghavan Naturopathy or book your appointment to discuss your individual health needs.",
+    "allClinics": "All clinic phone numbers",
+    "name": "Raghavan Naturopathy",
+    "motto": "Where Nature Meets Molecular Science, Research Inspires Hope and Compassion Guides Care.",
+    "dedication": "Dedicated to Research. Committed to Patient Well-being.",
+    "safetyTitle": "Patient safety:",
+    "safetyText": "Naturopathic supportive care is not a proven cure for cancer. Do not discontinue or delay medically recommended cancer treatment."
   },
-  "sticky": {
-    "call": "Call Now",
-    "consult": "Report Consultation"
+  "labels": {
+    "whatsappMessage": "Hello, I would like to book a cancer care consultation."
   }
 }

@@ -75,6 +75,7 @@
       "published": true,
       "profileHref": "/about/",
       "founder": true,
+      "hideContact": true,
       "name": "डॉ. विजय राघवन",
       "credentials": "MBBS, MD",
       "role": "संस्थापक – राघवन नेचुरोपैथी",
@@ -128,6 +129,8 @@
     },
     {
       "slug": "dr-abhilash-kumar",
+      "phone": "9231421476",
+      "hideCall": true,
       "published": true,
       "profileHref": "",
       "founder": false,
@@ -770,6 +773,7 @@
     },
     {
       "slug": "dr-rajan-maurya",
+      "hideCall": true,
       "published": true,
       "profileHref": "",
       "founder": false,
@@ -1595,6 +1599,7 @@
     },
     {
       "slug": "dr-vivek-chand",
+      "hideCall": true,
       "published": true,
       "profileHref": "",
       "founder": false,
@@ -2243,6 +2248,7 @@
     },
     {
       "slug": "dr-sourav-biswas",
+      "hideCall": true,
       "published": true,
       "profileHref": "",
       "founder": false,
@@ -2483,6 +2489,7 @@
     },
     {
       "slug": "new-doctor",
+      "hideCall": true,
       "published": false,
       "profileHref": "",
       "founder": false,

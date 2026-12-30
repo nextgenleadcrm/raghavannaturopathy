@@ -104,13 +104,11 @@ const linkClass = 'text-sky/90 no-underline transition hover:text-white hover:un
       </ul>
     </nav>
 
-    <!-- Our Research: the four research pages, as Diseases lists its pages -->
-    <nav aria-label={t(lang, 'nav.research')} data-ta="aria-label=ui:nav.research">
-      <h3 data-t="ui:nav.research" class={headingClass}>{t(lang, 'nav.research')}</h3>
+    <!-- Landing Page -->
+    <nav aria-label={text.footerLandingHeading} data-ta="aria-label=settings:footerLandingHeading">
+      <h3 data-t="settings:footerLandingHeading" class={headingClass}>{text.footerLandingHeading}</h3>
       <ul class="space-y-1.5">
-        {researchNav.map((item) => (
-          <li><a href={pageUrl(lang, item.href)} data-t={`ui:nav.${item.key}`} class={linkClass}>{t(lang, `nav.${item.key}`)}</a></li>
-        ))}
+        <li><a href={pageUrl(lang, '/oncology/')} data-t="settings:footerLandingCancer" class={linkClass}>{text.footerLandingCancer}</a></li>
       </ul>
     </nav>
 

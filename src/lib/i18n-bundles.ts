@@ -1,6 +1,6 @@
 // Builds static translation bundles served at /i18n/hi/*.json for same-URL language switching.
 // Runs at build time (and on demand in astro dev) directly from src/i18n/hi.json and src/content/hi/.
-import { site, clinicPhones, departments, formatPhone } from '../config/site';
+import { site, clinicPhones, departments, formatPhone, whatsappHref } from '../config/site';
 import { rich } from './rich';
 import {
   artTitleOf,
@@ -321,6 +321,7 @@ function addOncologyBundle(b: I18nBundle) {
     if (k.startsWith('meta.')) continue;
     b.text[`page:${k}`] = v;
   }
+  b.attr['page:waHref'] = `${whatsappHref(clinicPhones.patna.cancer[0])}?text=${encodeURIComponent(o.labels.whatsappMessage)}`;
 }
 
 function addDoctorBundle(b: I18nBundle, slug: string) {

@@ -390,15 +390,22 @@ const languageClass =
   html[data-theme="dark"] .theme-icon-moon {
     display: none;
   }
-  /* Language switch: one 44px tile showing the active language's code ("EN" or "हि") and a dot for "switch". */
-  .lang-seg-hi {
+  /* Language switch: one 44px tile showing the language it switches to ("हि" on English pages, "EN" on Hindi pages) and a dot for "switch". */
+  .lang-seg-en {
     display: none;
-  }
-  html[data-lang="hi"] .lang-seg-hi {
-    display: inline;
   }
   html[data-lang="hi"] .lang-seg-en {
+    display: inline;
+  }
+  html[data-lang="hi"] .lang-seg-hi {
     display: none;
+  }
+  /* The EN code is Latin, set in Roboto; the Hindi page's font-size-adjust would enlarge it, so it is turned off here. */
+  html[data-lang="hi"] [data-lang-toggle] {
+    font-size-adjust: none;
+  }
+  html[data-lang="hi"] .lang-seg-en {
+    font-family: var(--font-roboto, "Roboto"), Arial, sans-serif;
   }
   .lang-dot {
     position: absolute;

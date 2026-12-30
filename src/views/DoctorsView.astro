@@ -52,7 +52,7 @@ if (rest.length) groups.push({ title: '', gi: -1, department: 'kidney', doctors:
           <ul class="flex flex-1 flex-wrap gap-5">
             {g.list.map((d) => (
               <li class="flex w-[300px] max-sm:w-full [&>article]:w-full">
-                <DoctorCard lang={lang} doctor={d} labels={page.labels} as="h3" phone={clinicPhones.patna[g.department]?.[0]} />
+                <DoctorCard lang={lang} doctor={d} labels={page.labels} as="h3" phone={d.phone ?? clinicPhones.patna[g.department]?.[0]} hideContact={d.hideContact} hideCall={d.hideCall} />
               </li>
             ))}
           </ul>

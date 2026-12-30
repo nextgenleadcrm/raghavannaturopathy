@@ -29,6 +29,12 @@ export interface Doctor {
   slug: string;
   published: boolean;
   profileHref?: string;
+  // Leaves out the Call and WhatsApp buttons on the doctors list.
+  hideContact?: boolean;
+  // Leaves out only the Call button on the doctors list.
+  hideCall?: boolean;
+  // Own number for this doctor's Call and WhatsApp buttons (10 digits, no +91). Empty = the clinic's number.
+  phone?: string;
   founder?: boolean;
   name: string;
   credentials?: string;

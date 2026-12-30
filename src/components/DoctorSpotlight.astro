@@ -1,13 +1,12 @@
 ---
-// Doctor cards as a spotlight (home page): one card large in the middle, the previous and next ones
-// smaller and faded beside it. Use the arrows, the arrow keys, a swipe, or a click on a side card.
-// It never moves by itself. Without JavaScript the cards are a plain scrolling row.
-// The cards are shorter here than on Our Doctors: a square photo, tighter spacing and a two-line summary.
-// On phones they are compact: a 4:3 photo, then only the name, qualification, role and profile link.
-import DoctorCard from './DoctorCard.astro';
+// Doctors on the home page (option C): one feature panel at a time, a wide photo with the details beside it,
+// and a row of small photos underneath to choose a doctor. The arrows, the arrow keys and a swipe also move
+// between doctors. It never moves by itself. Without JavaScript the panels are shown one after another.
+// On phones the photo sits above the details and the arrows are hidden (the row of photos and swipe remain).
+import Img from './Img.astro';
 import type { Lang } from '../i18n';
 import { icon } from '../lib/icons';
-import type { Doctor } from '../lib/doctors';
+import { doctorHref, initials, type Doctor } from '../lib/doctors';
 
 interface Props {
   lang: Lang;
@@ -19,162 +18,288 @@ interface Props {
 }
 const { lang, doctors, labels, label } = Astro.props;
 const many = doctors.length > 1;
-const button = 'z-10 flex size-11 cursor-pointer items-center justify-center rounded-full border border-navy bg-surface text-navy transition hover:bg-navy hover:text-white';
+const button = 'z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-navy bg-surface text-navy transition hover:bg-navy hover:text-white';
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
 ---
 
 <div data-spotlight role="group" aria-label={label} data-ta="aria-label=doctors:home.heading" class="spotlight">
-  {/* The card text is centred here; on Our Doctors the same card is left-aligned. */}
-  <ul data-stage class="stage py-3 text-center [&_a]:self-center [&_ul]:justify-center">
-    {doctors.map((d) => (
-      <li data-name={d.name} data-ta={`data-name=doctors:card.${d.slug}.name`} class="[&>article]:w-full">
-        <DoctorCard lang={lang} doctor={d} labels={labels} />
-      </li>
-    ))}
-  </ul>
-  {many && (
-    <>
-      <button type="button" data-prev hidden class={`prev ${button}`} aria-label={labels.previous} data-ta="aria-label=doctors:labels.previous">
+  <div class="spotlight__row">
+    {many && (
+      <button type="button" data-prev hidden class={`spotlight__arrow ${button} ${focus}`} aria-label={labels.previous} data-ta="aria-label=doctors:labels.previous">
         <svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
       </button>
-      <div data-dots class="dots flex h-11 items-center justify-center gap-2" aria-hidden="true">
-        {doctors.map(() => <span class="h-2 w-2 rounded-full bg-navy/25 transition-all" />)}
-      </div>
-      <button type="button" data-next hidden class={`next ${button}`} aria-label={labels.next} data-ta="aria-label=doctors:labels.next">
+    )}
+
+    <ul data-stage class="stage">
+      {doctors.map((d) => {
+        const k = `doctors:card.${d.slug}`;
+        const href = doctorHref(lang, d);
+        return (
+          <li data-name={d.name} class="panel-slot">
+            <article class={`panel group relative ${focus}`}>
+              <div class="panel__photo">
+                {d.photo ? (
+                  <Img src={d.photo} alt={d.name} data-ta={`alt=${k}.name`} sizes="(min-width: 768px) 300px, 100vw" />
+                ) : (
+                  <span class="panel__initials" aria-hidden="true">{initials(d.name)}</span>
+                )}
+                {d.founder && <span data-t="doctors:labels.founder" class="panel__badge">{labels.founder}</span>}
+              </div>
+              <div class="panel__body">
+                <h3 class="panel__name">
+                  <a href={href} data-t={`${k}.name`} class="panel__link no-underline outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-navy">{d.name}</a>
+                </h3>
+                {d.credentials && <p data-t={`${k}.credentials`} class="panel__cred">{d.credentials}</p>}
+                {d.role && <p data-t={`${k}.role`} class="panel__role">{d.role}</p>}
+                {d.summary && <p data-t={`${k}.summary`} class="panel__summary">{d.summary}</p>}
+                {d.interests?.length ? (
+                  <ul class="panel__tags">
+                    {d.interests.slice(0, 3).map((it, ii) => <li data-t={`${k}.int.${ii}`} class="panel__tag">{it.title}</li>)}
+                  </ul>
+                ) : null}
+                <span class="panel__more">
+                  <span data-t="doctors:labels.viewProfile">{labels.viewProfile}</span>
+                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
+                </span>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+
+    {many && (
+      <button type="button" data-next hidden class={`spotlight__arrow ${button} ${focus}`} aria-label={labels.next} data-ta="aria-label=doctors:labels.next">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon('arrow')} />
       </button>
-    </>
+    )}
+  </div>
+
+  {many && (
+    <div data-thumbs class="thumbs" role="group" aria-label={label}>
+      {doctors.map((d, i) => (
+        <button type="button" data-thumb={i} class={`thumb ${focus}`} aria-label={d.name} data-ta={`aria-label=doctors:card.${d.slug}.name`}>
+          {d.photo ? (
+            <Img src={d.photo} alt="" sizes="56px" />
+          ) : (
+            <span class="thumb__initials" aria-hidden="true">{initials(d.name)}</span>
+          )}
+        </button>
+      ))}
+    </div>
   )}
   <p data-status class="sr-only" aria-live="polite"></p>
 </div>
 
 <style>
+  .spotlight {
+    width: 100%;
+  }
+  .spotlight__row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
   .stage {
+    flex: 1;
+    min-width: 0;
     display: flex;
+    flex-direction: column;
     gap: 1.25rem;
-    overflow-x: auto;
   }
-  .stage > li {
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    overflow: hidden;
+    border: 1px solid var(--color-line, #e5e7eb);
+    border-radius: 16px;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 4px 16px rgb(46 49 146 / 0.06);
+  }
+  .panel__photo {
+    position: relative;
+    min-height: 260px;
+    background: linear-gradient(160deg, var(--color-sky, #dddff1) 0%, var(--color-mist, #eef0f8) 100%);
+  }
+  .panel__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .panel__initials {
+    position: absolute;
+    inset: 0;
     display: flex;
-    flex: none;
-    width: 320px;
-    max-width: 78%;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--color-navy, #2e3192);
   }
-  .dots {
+  .panel__badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    border-radius: 999px;
+    background: var(--color-navy, #2e3192);
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .panel__body {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+    text-align: left;
+  }
+  .panel__name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--color-title, #13201a);
+  }
+  .panel__link {
+    color: inherit;
+  }
+  .panel__cred {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-navy, #2e3192);
+  }
+  .panel__role {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--color-muted, #6b7280);
+  }
+  .panel__summary {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-body, #374151);
+  }
+  .panel__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .panel__tag {
+    border-radius: 999px;
+    background: var(--color-surface-alt, #f4f5fb);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-navy, #2e3192);
+  }
+  .panel__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-navy, #2e3192);
+  }
+  .thumbs {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .thumb {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+    background: var(--color-sky, #dddff1);
+  }
+  .thumb[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--color-navy, #2e3192);
+  }
+  .thumb :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .thumb__initials {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-navy, #2e3192);
+  }
+  .spotlight__arrow {
     display: none;
   }
 
-  /* The shorter card (these override the card's own utility classes; DoctorCard.astro is unchanged elsewhere). */
-  .stage :global(.doctor-card__photo) {
-    aspect-ratio: 1;
+  /* With JavaScript (data-ready): one panel shows at a time; the others sit in the same place, hidden. */
+  .spotlight[data-ready] .stage {
+    display: grid;
   }
-  .stage :global(.doctor-card__body) {
-    padding: 14px 18px;
+  .spotlight[data-ready] .panel-slot {
+    grid-area: 1 / 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
   }
-  .stage :global(.doctor-card__summary) {
-    display: -webkit-box;
-    margin-top: 8px;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+  .spotlight[data-ready] .panel-slot[data-pos='now'] {
+    opacity: 1;
+    pointer-events: auto;
   }
-  .stage :global(.doctor-card__tags) {
-    margin-top: 8px;
+  .spotlight[data-ready] .spotlight__arrow {
+    display: flex;
   }
-  .stage :global(.doctor-card__more) {
-    padding-top: 4px;
-  }
-  @media (max-width: 639px) {
-    .stage :global(.doctor-card__photo) {
-      aspect-ratio: 4 / 3;
-    }
-    .stage :global(.doctor-card__body) {
-      padding-bottom: 6px;
-    }
-    .stage :global(.doctor-card__summary),
-    .stage :global(.doctor-card__tags) {
-      display: none;
-    }
-    .stage :global(.doctor-card__more) {
-      padding-top: 6px;
-    }
+  .spotlight[data-ready] .thumbs {
+    display: flex;
   }
 
-  /* From here on: with JavaScript (data-ready is set by the script). */
-  .spotlight[data-ready] {
-    position: relative;
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    align-items: center;
-  }
-  [data-ready] .stage {
-    grid-area: 1 / 2;
-    display: grid;
-    justify-items: center;
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-  [data-ready] .prev {
-    grid-area: 1 / 1;
-  }
-  [data-ready] .next {
-    grid-area: 1 / 3;
-  }
-  [data-ready] .dots {
-    display: flex;
-    grid-area: 2 / 2;
-  }
-  /* All cards share one grid cell, so the row is as tall as the tallest card and never jumps. */
-  [data-ready] .stage > li {
-    grid-area: 1 / 1;
-    z-index: 0;
-    opacity: 0;
-    transform: scale(0.7);
-    pointer-events: none;
-    transition:
-      transform 0.45s ease,
-      opacity 0.45s ease;
-  }
-  [data-ready] .stage > li[data-pos='now'] {
-    z-index: 2;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  [data-ready] .stage > li:is([data-pos='before'], [data-pos='after']) {
-    z-index: 1;
-    opacity: 0.5;
-    cursor: pointer;
-    pointer-events: auto;
-  }
-  [data-ready] .stage > li[data-pos='before'] {
-    transform: translateX(-60%) scale(0.82);
-  }
-  [data-ready] .stage > li[data-pos='after'] {
-    transform: translateX(60%) scale(0.82);
-  }
-  [data-ready] .stage > li:is([data-pos='before'], [data-pos='after']):hover {
-    opacity: 0.8;
-  }
-  /* Phones: the cards use the full width and the arrows sit below, either side of the dots. */
-  @media (max-width: 639px) {
-    .spotlight[data-ready] {
-      grid-template-columns: 1fr auto 1fr;
-      column-gap: 1rem;
+  @media (max-width: 767px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr);
     }
-    [data-ready] .stage {
-      grid-area: 1 / 1 / 2 / 4;
+    .panel__photo {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
     }
-    [data-ready] .prev {
-      grid-area: 2 / 1;
-      justify-self: end;
+    .panel__body {
+      padding: 18px 18px 20px;
     }
-    [data-ready] .next {
-      grid-area: 2 / 3;
+    .panel__name {
+      font-size: 19px;
+    }
+    .spotlight[data-ready] .spotlight__arrow {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-ready] .stage > li {
+    .spotlight[data-ready] .panel-slot,
+    .thumb {
       transition: none;
     }
   }
@@ -184,46 +309,38 @@ const button = 'z-10 flex size-11 cursor-pointer items-center justify-center rou
   document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((root) => {
     const stage = root.querySelector<HTMLElement>('[data-stage]')!;
     const cards = Array.from(stage.children) as HTMLElement[];
-    const dots = Array.from(root.querySelector('[data-dots]')?.children ?? []);
+    const thumbs = Array.from(root.querySelectorAll<HTMLElement>('[data-thumb]'));
     const status = root.querySelector<HTMLElement>('[data-status]')!;
     const total = cards.length;
     let now = 0;
 
     const draw = () => {
       cards.forEach((card, i) => {
-        const ahead = (i - now + total) % total;
-        card.dataset.pos = ahead === 0 ? 'now' : ahead === 1 ? 'after' : ahead === total - 1 ? 'before' : 'hidden';
-        // Only the middle card can be used; the card's wrapper still takes the click that brings it forward.
-        (card.firstElementChild as HTMLElement).inert = ahead !== 0;
+        card.dataset.pos = i === now ? 'now' : 'hidden';
+        const panel = card.querySelector<HTMLElement>('article');
+        if (panel) panel.inert = i !== now;
       });
-      dots.forEach((dot, i) => {
-        dot.className = `h-2 rounded-full transition-all ${i === now ? 'w-5 bg-navy' : 'w-2 bg-navy/25'}`;
-      });
+      thumbs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === now)));
     };
-    // Past either end it wraps around.
-    const move = (by: number) => {
+    const go = (i: number) => {
       if (total < 2) return;
-      now = (now + by + total) % total;
+      now = (i + total) % total;
       draw();
       status.textContent = cards[now].dataset.name ?? '';
     };
+    const move = (by: number) => go(now + by);
 
     root.querySelectorAll<HTMLElement>('[data-prev], [data-next]').forEach((b) => {
       b.hidden = false;
       b.addEventListener('click', () => move(b.hasAttribute('data-next') ? 1 : -1));
     });
+    thumbs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.thumb))));
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       move(e.key === 'ArrowRight' ? 1 : -1);
     });
-    cards.forEach((card) =>
-      card.addEventListener('click', () => {
-        if (card.dataset.pos === 'after') move(1);
-        else if (card.dataset.pos === 'before') move(-1);
-      }),
-    );
-    // A sideways swipe moves one card; an up or down swipe scrolls the page as usual.
+    // A sideways swipe moves one doctor; an up or down swipe scrolls the page as usual.
     let start: Touch | null = null;
     stage.addEventListener('touchstart', (e) => (start = e.touches.length === 1 ? e.touches[0] : null), { passive: true });
     stage.addEventListener('touchend', (e) => {

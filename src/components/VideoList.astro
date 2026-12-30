@@ -22,8 +22,8 @@ const embed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?rel=
 const frame = `video-${items[0].id}`;
 ---
 
-<div data-videos class="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-  <div class="min-w-0">
+<div data-videos class="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto]">
+  <div class="min-w-0 lg:col-start-1 lg:row-start-1">
     <iframe
       data-player
       id={frame}
@@ -35,9 +35,11 @@ const frame = `video-${items[0].id}`;
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen
       class="aspect-video w-full rounded-xl border-0 bg-navy shadow-sm"></iframe>
-    {note && <p data-t={keyPrefix ? `${keyPrefix}.note` : undefined} class="mt-4 max-w-none rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-title">{note}</p>}
   </div>
-  <ol aria-label={label} data-ta={labelKey ? `aria-label=${labelKey}` : undefined} class="flex min-w-0 flex-col gap-2">
+  {note && <p data-t={keyPrefix ? `${keyPrefix}.note` : undefined} class="mt-4 max-w-none rounded-lg border-l-4 border-navy bg-sky/50 px-4 py-3 text-[15px] font-semibold leading-relaxed text-title lg:col-start-1 lg:row-start-2">{note}</p>}
+  {/* On desktop the list is as tall as the player (its box is absolute, so it does not change the row) and scrolls. */}
+  <div class="relative min-w-0 lg:col-start-2 lg:row-start-1 lg:self-stretch">
+  <ol aria-label={label} data-ta={labelKey ? `aria-label=${labelKey}` : undefined} class="flex min-w-0 flex-col gap-2 lg:absolute lg:inset-0 lg:overflow-y-auto lg:pr-2 lg:[scrollbar-width:thin]">
     {items.map((v, i) => (
       <li>
         <a
@@ -45,16 +47,21 @@ const frame = `video-${items[0].id}`;
           href={`${embed(v.id)}&autoplay=1`}
           target={frame}
           aria-current={i === 0 ? 'true' : undefined}
-          class="group/video flex min-h-14 items-center gap-3 rounded-lg border border-gray-200 bg-surface px-3 py-2.5 text-title no-underline shadow-sm transition hover:border-navy/40 aria-[current=true]:border-navy aria-[current=true]:bg-sky/60"
+          class="group/video flex min-h-14 items-center gap-3 rounded-lg border border-gray-200 bg-surface p-2 pr-3 text-title no-underline shadow-sm transition hover:border-navy/40 aria-[current=true]:border-navy aria-[current=true]:bg-sky/60"
         >
-          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky text-navy transition group-hover/video:bg-navy group-hover/video:text-white group-aria-[current=true]/video:bg-navy group-aria-[current=true]/video:text-white">
-            <svg class="ml-0.5 size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>
+          <span class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-navy/10">
+            {/* Preview picture, saved in public/images/videos; loads only when the list comes near the screen. */}
+            <img src={`/images/videos/${v.id}.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+            <span class="absolute left-1/2 top-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow transition group-hover/video:bg-navy group-hover/video:text-white group-aria-[current=true]/video:bg-navy group-aria-[current=true]/video:text-white">
+              <svg class="ml-0.5 size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z" /></svg>
+            </span>
           </span>
           <span lang={titleLang} data-t={keyPrefix ? `${keyPrefix}.${i}` : undefined} class="min-w-0 text-[14.5px] font-semibold leading-snug">{v.title}</span>
         </a>
       </li>
     ))}
   </ol>
+  </div>
 </div>
 
 <script>

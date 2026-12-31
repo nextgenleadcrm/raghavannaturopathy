@@ -70,6 +70,7 @@ collections:
           - { label: "Footer tagline", name: footerTagline, widget: string }
           - { label: "Footer: Landing Page heading", name: footerLandingHeading, widget: string }
           - { label: "Footer: cancer care page link", name: footerLandingCancer, widget: string }
+          - { label: "Footer: kidney care page link", name: footerLandingKidney, widget: string }
           - { label: "Copyright line", name: copyright, widget: string }
           - { label: "Developed by line", name: developedBy, widget: string }
           - { label: "Booking button label", name: bookingLabel, widget: string }

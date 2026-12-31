@@ -324,6 +324,16 @@ function addOncologyBundle(b: I18nBundle) {
   b.attr['page:waHref'] = `${whatsappHref(clinicPhones.patna.cancer[0])}?text=${encodeURIComponent(o.labels.whatsappMessage)}`;
 }
 
+function addNephrologyBundle(b: I18nBundle) {
+  const n = getContent('hi', 'pages/nephrology');
+  b._meta = { title: `${n.meta.title} | ${site.name}`, description: n.meta.description ?? '' };
+  for (const [k, v] of Object.entries(flattenDict(n))) {
+    if (k.startsWith('meta.')) continue;
+    b.text[`page:${k}`] = v;
+  }
+  b.attr['page:waHref'] = `${whatsappHref(clinicPhones.patna.kidney[0])}?text=${encodeURIComponent(n.labels.whatsappMessage)}`;
+}
+
 function addDoctorBundle(b: I18nBundle, slug: string) {
   const page = getContent('hi', 'pages/doctors');
   const d = (page.doctors as Doctor[]).find((x) => x.slug === slug);
@@ -546,6 +556,7 @@ export function buildBundle(slug: string): I18nBundle {
   else if (slug === 'pages/privacy' && hasContent('hi', 'pages/privacy')) addPrivacyBundle(b);
   else if (slug === 'pages/disclaimer' && hasContent('hi', 'pages/disclaimer')) addDisclaimerBundle(b);
   else if (slug === 'pages/oncology' && hasContent('hi', 'pages/oncology')) addOncologyBundle(b);
+  else if (slug === 'pages/nephrology' && hasContent('hi', 'pages/nephrology')) addNephrologyBundle(b);
   else if (slug === 'pages/doctors' && hasContent('hi', 'pages/doctors')) {
     const docs = getContent('hi', 'pages/doctors');
     b._meta = { title: `${docs.meta.title} | ${site.name}`, description: docs.meta.description ?? '' };

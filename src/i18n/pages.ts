@@ -1,7 +1,7 @@
 // The site's pages, their content files, and published status inside this single repository.
 import { langs, siteLang, siteUrl, sourceLang, uiApproved, type Lang } from './index';
 
-export type View = 'home' | 'about' | 'contact' | 'privacy' | 'disclaimer' | 'disease' | 'doctors' | 'oncology';
+export type View = 'home' | 'about' | 'contact' | 'privacy' | 'disclaimer' | 'disease' | 'doctors' | 'oncology' | 'nephrology';
 
 export interface Page {
   path: string;
@@ -16,6 +16,7 @@ export const pages: Page[] = [
   { path: '/privacy-policy/', content: 'pages/privacy', view: 'privacy' },
   { path: '/medical-disclaimer/', content: 'pages/disclaimer', view: 'disclaimer' },
   { path: '/oncology/', content: 'pages/oncology', view: 'oncology' },
+  { path: '/nephrology/', content: 'pages/nephrology', view: 'nephrology' },
   { path: '/doctors/', content: 'pages/doctors', view: 'doctors' },
   { path: '/kidney/', content: 'diseases/kidney', view: 'disease' },
   { path: '/diabetes/', content: 'diseases/diabetes', view: 'disease' },

@@ -1,0 +1,107 @@
+{
+  "_translation": {
+    "status": "draft",
+    "origin": "own",
+    "source": "Owner document \"Welcome to the Science of Naturopathy for Kidney Care\""
+  },
+  "meta": {
+    "title": "Naturopathy for Kidney Care",
+    "description": "A research-oriented approach to naturopathic supportive kidney care at Raghavan Naturopathy."
+  },
+  "hero": {
+    "label": "Kidney Care",
+    "title": "Welcome to the Science of Naturopathy for Kidney Care",
+    "tagline": "Renewed Hope. Better Well-being. A Healthier Tomorrow.",
+    "lead": "Discover a research-oriented approach to naturopathic kidney care at Raghavan Naturopathy.",
+    "callCta": "Call Now",
+    "bookCta": "Book Your Appointment",
+    "imageAlt": "A man with open arms and closed eyes outdoors, beside an illustration of two kidneys held in cupped hands"
+  },
+  "welcome": {
+    "paragraphs": [
+      "Living with kidney disease can be physically exhausting, emotionally challenging and financially demanding. The burden of repeated dialysis, uncertainty surrounding kidney transplantation and concerns about long-term health can significantly affect the quality of life of patients and their families."
+    ],
+    "highlight": "At Raghavan Naturopathy, we believe that every kidney patient deserves hope, compassionate care, personalised attention and an opportunity to lead a better life."
+  },
+  "care": {
+    "heading": "Naturopathic Kidney Care – Beyond the Burden of Kidney Disease",
+    "tagline": "Inspired by Nature. Driven by Science. Dedicated to Kidney Health.",
+    "paragraphs": [
+      "For many kidney patients, freedom from dialysis is a deeply desired goal. The challenges of frequent dialysis sessions, dietary restrictions, financial expenses and dependence on medical procedures can make everyday life difficult.",
+      "Kidney transplantation also brings uncertainties, including donor availability, waiting periods, financial commitments and long-term health considerations.",
+      "At Raghavan Naturopathy, our approach focuses on supporting overall health, understanding individual patient needs and exploring opportunities to improve quality of life through naturopathic care."
+    ],
+    "listHeading": "Why Explore Naturopathy for Kidney Care?",
+    "listLabel": "Our patient-centred approach focuses on:",
+    "list": [
+      "Personalised naturopathic care",
+      "Kidney-appropriate nutrition and lifestyle guidance",
+      "Supporting physical and emotional well-being",
+      "Promoting healthy metabolic habits",
+      "Understanding modifiable risk factors associated with kidney disease",
+      "Supporting kidney disease prevention and long-term health",
+      "Improving everyday well-being and quality of life"
+    ],
+    "vision": "Our Vision: Less Suffering. Better Living. Greater Hope."
+  },
+  "research": {
+    "heading": "Advancing Kidney Care Through Scientific Research",
+    "tagline": "From Molecular Biology to Natural Product Discovery",
+    "paragraphs": [
+      "At Raghavan Naturopathy, research is an essential part of our vision for the future of kidney care.",
+      "Our well-qualified researchers, Molecular Biology Research Team and Naturopathic Drug Discovery & Natural Product Research Team are working continuously to explore new scientific possibilities aimed at making the lives of kidney patients better."
+    ],
+    "listLabel": "Our research interests include:",
+    "list": [
+      "Molecular mechanisms associated with kidney disease",
+      "Natural product research and bioactive compounds",
+      "Naturopathic drug discovery",
+      "Cellular mechanisms associated with kidney injury",
+      "Scientific exploration of kidney disease prevention",
+      "Investigating potential approaches to preserving kidney function",
+      "Exploring future possibilities for reducing the burden of kidney disease"
+    ],
+    "closing": "Our long-term research vision is to contribute towards the prevention, improved management and eventual eradication of preventable kidney disease through scientific advancement and natural product research.",
+    "motto": "Research Today. Hope for Tomorrow.",
+    "imageAlt": "Two doctors in white coats looking at a kidney image on a tablet in a research laboratory"
+  },
+  "future": {
+    "heading": "Towards a Future With Less Dependence on Dialysis",
+    "paragraphs": [
+      "The aspiration to live without dialysis motivates scientific research across the world. At Raghavan Naturopathy, we recognise this aspiration and the importance of investigating new possibilities for kidney health.",
+      "Our commitment is to scientific exploration, responsible naturopathic care and the continuous pursuit of knowledge that may contribute to a better future for kidney patients."
+    ],
+    "note": "Freedom from dialysis cannot be guaranteed through naturopathy, and dialysis should never be discontinued without a nephrologist's assessment.",
+    "imageAlt": "Poster: Researching a future with less dependence on dialysis. Research-oriented approach, personalised naturopathic care, kidney-appropriate nutrition and lifestyle guidance, and overall well-being support"
+  },
+  "why": {
+    "heading": "Why Choose Raghavan Naturopathy?",
+    "list": [
+      "Research-oriented naturopathic kidney care",
+      "Dedicated multidisciplinary research teams",
+      "Molecular biology and natural product research",
+      "Personalised and patient-centred care",
+      "Commitment to kidney disease prevention",
+      "Continuous scientific exploration",
+      "Compassionate attention to patient well-being"
+    ]
+  },
+  "journey": {
+    "heading": "Give Yourself an Opportunity to Live Better",
+    "paragraphs": [
+      "Kidney disease should not take away your hope for a meaningful and fulfilling life.",
+      "Whether you have been recently diagnosed with kidney disease, are undergoing dialysis or are concerned about your long-term kidney health, we welcome you to discover our approach to naturopathic supportive care.",
+      "Take the first step towards understanding your health and exploring personalised care options."
+    ],
+    "ctaHeading": "Your Kidneys. Your Life. Our Commitment to Research and Care.",
+    "ctaText": "Connect with Raghavan Naturopathy to discuss your kidney health concerns and learn more about our research-oriented naturopathic care.",
+    "allClinics": "See all clinics and phone numbers",
+    "name": "Raghavan Naturopathy",
+    "motto": "Where Nature Meets Molecular Science, Research Inspires Hope and Compassion Guides Care.",
+    "safetyTitle": "Important:",
+    "safetyText": "Naturopathy has not been proven to reverse kidney failure or replace necessary dialysis or transplantation. Research objectives do not represent established treatment outcomes."
+  },
+  "labels": {
+    "whatsappMessage": "I want to book an appointment for kidney care."
+  }
+}

@@ -1,0 +1,145 @@
+---
+// "Naturopathy for Kidney Care" landing page (/nephrology/), in the order of the owner's document.
+// Text: src/content/<lang>/pages/nephrology.json. Phone and WhatsApp use the Patna kidney number
+// from src/content/settings.json. Styles are shared with OncologyView (src/styles/landing.css).
+import '../styles/landing.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import HeroBlend from '../components/HeroBlend.astro';
+import type { Lang } from '../i18n';
+import { getContent, pageUrl } from '../i18n/pages';
+import { clinicPhones, formatPhone, telHref, whatsappHref } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const n = getContent(lang, 'pages/nephrology');
+
+const phone = clinicPhones.patna.kidney[0];
+const callHref = telHref(phone);
+const callDisplay = `+91 ${formatPhone(phone)}`;
+const bookHref = `${whatsappHref(phone)}?text=${encodeURIComponent(n.labels.whatsappMessage)}`;
+
+const half = '(max-width: 1023px) 100vw, 560px';
+---
+
+<BaseLayout
+  lang={lang}
+  path="/nephrology/"
+  title={n.meta.title}
+  description={n.meta.description}
+  image="/images/nephrology-kidney-care.webp"
+  darkTop={true}
+  loadDevanagari={true}
+>
+  <div class="onc">
+    <HeroBlend
+      lang={lang}
+      hero={{ label: n.hero.label, title: n.hero.title, tagline: n.hero.tagline, intro: n.hero.lead }}
+      image={{ src: '/images/nephrology-kidney-care.webp', alt: n.hero.imageAlt }}
+    >
+      <a href={callHref} class="onc-btn onc-btn--white">
+        <span data-t="page:hero.callCta">{n.hero.callCta}</span>: {callDisplay}
+      </a>
+      <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:hero.bookCta" class="onc-btn onc-btn--outline">{n.hero.bookCta}</a>
+    </HeroBlend>
+
+    <section class="onc-section">
+      <div class="onc-container onc-narrow">
+        {n.welcome.paragraphs.map((p: string, i: number) => <p data-t={`page:welcome.paragraphs.${i}`} class="onc-p">{p}</p>)}
+        <p data-t="page:welcome.highlight" class="onc-highlight">{n.welcome.highlight}</p>
+        <p class="onc-note">
+          <strong data-t="page:journey.safetyTitle">{n.journey.safetyTitle}</strong>{' '}
+          <span data-t="page:journey.safetyText">{n.journey.safetyText}</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="onc-section onc-section--alt">
+      <div class="onc-container onc-split">
+        <div>
+          <h2 data-t="page:care.heading" class="onc-h2">{n.care.heading}</h2>
+          <p data-t="page:care.tagline" class="onc-tagline">{n.care.tagline}</p>
+          {n.care.paragraphs.map((p: string, i: number) => <p data-t={`page:care.paragraphs.${i}`} class="onc-p">{p}</p>)}
+        </div>
+        <div class="onc-card onc-panel">
+          <h2 data-t="page:care.listHeading" class="onc-h2">{n.care.listHeading}</h2>
+          <p data-t="page:care.listLabel" class="onc-label">{n.care.listLabel}</p>
+          <ul class="onc-list">
+            {n.care.list.map((item: string, i: number) => <li data-t={`page:care.list.${i}`}>{item}</li>)}
+          </ul>
+          <p data-t="page:care.vision" class="onc-highlight">{n.care.vision}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="onc-section">
+      <div class="onc-container onc-split">
+        <div class="onc-photo-col">
+          <Img src="/images/nephrology-research-centre.webp" alt={n.research.imageAlt} data-ta="alt=page:research.imageAlt" sizes={half} class="onc-photo" />
+          <p data-t="page:research.closing" class="onc-highlight">{n.research.closing}</p>
+          <p data-t="page:research.motto" class="onc-step">{n.research.motto}</p>
+        </div>
+        <div>
+          <h2 data-t="page:research.heading" class="onc-h2">{n.research.heading}</h2>
+          <p data-t="page:research.tagline" class="onc-tagline">{n.research.tagline}</p>
+          {n.research.paragraphs.map((p: string, i: number) => <p data-t={`page:research.paragraphs.${i}`} class="onc-p">{p}</p>)}
+          <p data-t="page:research.listLabel" class="onc-label">{n.research.listLabel}</p>
+          <ul class="onc-tiles">
+            {n.research.list.map((item: string, i: number) => <li data-t={`page:research.list.${i}`} class="onc-tile">{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="onc-section onc-section--alt">
+      <div class="onc-container onc-split">
+        <Img src="/images/nephrology-less-dialysis.webp" alt={n.future.imageAlt} data-ta="alt=page:future.imageAlt" sizes={half} class="onc-photo" />
+        <div>
+          <h2 data-t="page:future.heading" class="onc-h2">{n.future.heading}</h2>
+          {n.future.paragraphs.map((p: string, i: number) => <p data-t={`page:future.paragraphs.${i}`} class="onc-p">{p}</p>)}
+          <p data-t="page:future.note" class="onc-note">{n.future.note}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="onc-section">
+      <div class="onc-container onc-narrow">
+        <h2 data-t="page:why.heading" class="onc-h2">{n.why.heading}</h2>
+        <ul class="onc-tiles">
+          {n.why.list.map((item: string, i: number) => <li data-t={`page:why.list.${i}`} class="onc-tile">{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="consult" class="onc-section onc-section--alt">
+      <div class="onc-container onc-narrow">
+        <h2 data-t="page:journey.heading" class="onc-h2">{n.journey.heading}</h2>
+        {n.journey.paragraphs.map((p: string, i: number) => <p data-t={`page:journey.paragraphs.${i}`} class="onc-p">{p}</p>)}
+
+        <div class="onc-cta-box">
+          <h3 data-t="page:journey.ctaHeading">{n.journey.ctaHeading}</h3>
+          <p data-t="page:journey.ctaText">{n.journey.ctaText}</p>
+          <div class="onc-ctas">
+            <a href={callHref} class="onc-btn onc-btn--white">
+              <span><span data-t="page:hero.callCta">{n.hero.callCta}</span>: {callDisplay}</span>
+            </a>
+            <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:hero.bookCta" class="onc-btn onc-btn--outline">{n.hero.bookCta}</a>
+          </div>
+          <a href={pageUrl(lang, '/contact/')} data-t="page:journey.allClinics" class="onc-cta-box__link">{n.journey.allClinics}</a>
+        </div>
+
+        <div class="onc-signoff">
+          <strong data-t="page:journey.name">{n.journey.name}</strong>
+          <p data-t="page:journey.motto">{n.journey.motto}</p>
+        </div>
+
+        <p class="onc-note">
+          <strong data-t="page:journey.safetyTitle">{n.journey.safetyTitle}</strong>{' '}
+          <span data-t="page:journey.safetyText">{n.journey.safetyText}</span>
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

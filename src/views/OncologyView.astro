@@ -85,18 +85,11 @@ const typeIcons: (string | null)[] = ['breast', 'colon', 'lungs', 'blood', 'kidn
     <section class="onc-section">
       <div class="onc-container onc-split">
         <div class="onc-photo-col">
-          <Img src="/images/oncology-research-consultation.webp" alt={o.research.imageAlt} data-ta="alt=page:research.imageAlt" sizes={half} class="onc-photo" />
-          <p data-t="page:research.closing" class="onc-p onc-gap-top">{o.research.closing}</p>
-          <p data-t="page:research.note" class="onc-note">{o.research.note}</p>
+          <Img src="/images/oncology-research-doctor.webp" alt={o.research.imageAlt} data-ta="alt=page:research.imageAlt" sizes="350px" class="onc-photo onc-photo--portrait" />
         </div>
         <div>
           <h2 data-t="page:research.heading" class="onc-h2">{o.research.heading}</h2>
-          <p data-t="page:research.tagline" class="onc-tagline">{o.research.tagline}</p>
           {o.research.paragraphs.map((p: string, i: number) => <p data-t={`page:research.paragraphs.${i}`} class="onc-p">{p}</p>)}
-          <p data-t="page:research.listLabel" class="onc-label">{o.research.listLabel}</p>
-          <ul class="onc-tiles">
-            {o.research.list.map((item: string, i: number) => <li data-t={`page:research.list.${i}`} class="onc-tile">{item}</li>)}
-          </ul>
         </div>
       </div>
     </section>
@@ -126,19 +119,6 @@ const typeIcons: (string | null)[] = ['breast', 'colon', 'lungs', 'blood', 'kidn
           ))}
         </div>
         <p data-t="page:types.closing" class="onc-closing">{o.types.closing}</p>
-      </div>
-    </section>
-
-    <section class="onc-section">
-      <div class="onc-container onc-split">
-        <Img src="/images/oncology-patient-consultation.webp" alt={o.why.imageAlt} data-ta="alt=page:why.imageAlt" sizes={half} class="onc-photo" />
-        <div>
-          <h2 data-t="page:why.heading" class="onc-h2">{o.why.heading}</h2>
-          <ul class="onc-list">
-            {o.why.list.map((item: string, i: number) => <li data-t={`page:why.list.${i}`}>{item}</li>)}
-          </ul>
-          <p data-t="page:why.closing" class="onc-highlight">{o.why.closing}</p>
-        </div>
       </div>
     </section>
 

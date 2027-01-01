@@ -88,3 +88,6 @@ html[data-theme='dark'] .onc-faq summary { color: #8b8feb; }
 
 /* Space between a photo and the text under it. */
 .onc-gap-top { margin-top: 18px; }
+
+/* A tall portrait photo: shown at a set height so it does not fill the column. */
+.onc-photo--portrait { width: auto; height: 420px; max-width: 100%; margin-left: auto; margin-right: auto; }

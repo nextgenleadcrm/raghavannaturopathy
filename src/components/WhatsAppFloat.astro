@@ -15,12 +15,12 @@ const whatsapp = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-
   href={waLink(t(lang, 'common.callMeMessage'))}
   target="_blank"
   rel="noopener noreferrer"
-  class="wa-float fixed bottom-6 right-5 z-40 flex min-h-12 items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-5 text-sm font-bold text-title no-underline transition hover:-translate-y-0.5 max-md:bottom-24"
+  class="wa-float fixed bottom-6 right-5 z-40 flex min-h-12 items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-5 text-sm font-bold text-title no-underline transition hover:-translate-y-0.5 max-md:bottom-24 max-md:pr-1.5"
 >
   <span class="wa-badge" aria-hidden="true">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d={whatsapp} fill="#ffffff" /></svg>
   </span>
-  <span data-t="ui:common.callMe">{t(lang, 'common.callMe')}</span>
+  <span data-t="ui:common.callMe" class="max-md:sr-only">{t(lang, 'common.callMe')}</span>
 </a>
 
 <style>

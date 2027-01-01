@@ -75,3 +75,16 @@ html[data-theme='dark'] .onc-tagline,
 html[data-theme='dark'] .onc-step,
 html[data-theme='dark'] .onc-card__title,
 html[data-theme='dark'] .onc-faq summary { color: #8b8feb; }
+
+/* Doctor cards on the cancer page: as many across as fit, one column on phones. */
+.onc-doctors { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .onc-doctors { grid-template-columns: 1fr; } }
+
+/* Cancer page: the doctors list beside the approach points, in one panel. Stacks on phones. */
+.onc-combo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 28px; border: 1px solid var(--color-line); border-radius: 16px; background: var(--color-surface); }
+.onc-combo__doctors { display: flex; flex-direction: column; gap: 10px; }
+.onc-combo__doctors .onc-card__title { margin: 0 0 4px; }
+@media (max-width: 767px) { .onc-combo { grid-template-columns: 1fr; padding: 20px; gap: 24px; } }
+
+/* Space between a photo and the text under it. */
+.onc-gap-top { margin-top: 18px; }

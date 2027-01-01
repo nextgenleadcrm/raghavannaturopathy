@@ -18,29 +18,24 @@
     "imageAlt": "A doctor explaining a medical report to a patient and a family member during a consultation"
   },
   "welcome": {
-    "paragraphs": [
-      "A cancer diagnosis can change the way you experience life. It brings questions, uncertainties, emotional challenges and concerns about your future. At Raghavan Naturopathy, we believe that every cancer patient deserves to be heard, understood and treated with dignity and compassion.",
-      "Our vision is to explore the science of naturopathy for cancer care, with a dedicated focus on patient well-being, personalised supportive care, nutrition, lifestyle management and continuous scientific research."
-    ],
-    "highlight": "You are more than your diagnosis. Your comfort, strength, emotional well-being and quality of life matter.",
-    "step": "Take the first step towards personalised cancer supportive care."
+    "heading": "Why Choose Raghavan Naturopathy?",
+    "list": [
+      "Our treatment has been tried and tested on patients.",
+      "All Raghavan Naturopathy doctors work with Dr. Vijay Raghavan to keep improving treatment.",
+      "For better results, we include a treatment at Raghavan Naturopathy only after a comparative study of the treatments available worldwide.",
+      "Better treatments are developed through the continuous efforts of a dedicated scientific research team.",
+      "Our research centre has excellent equipment, such as CO₂ incubators and laminar flow hoods, for better molecular biology experiments.",
+      "Our doctors and research team keep learning and stay engaged in scientific discovery.",
+      "If a better therapy is developed in the future, we will apply it in our centres without delay."
+    ]
   },
   "approach": {
-    "heading": "Naturopathic Cancer Care – A Personalised Approach",
-    "tagline": "Understanding Cancer. Supporting Life. Exploring New Possibilities.",
-    "paragraphs": [
-      "Every individual experiences cancer differently. The type of cancer, stage of the disease, nutritional requirements, physical condition and personal circumstances can influence a patient's everyday well-being.",
-      "At Raghavan Naturopathy, our cancer care consultations aim to understand these individual needs and explore suitable naturopathic supportive care options."
-    ],
-    "listLabel": "Our approach focuses on:",
+    "heading": "Our Doctors",
     "list": [
-      "Personalised naturopathy consultations for cancer patients",
-      "Cancer nutrition and lifestyle guidance",
-      "Physical and emotional well-being",
-      "Healthy sleep and relaxation practices",
-      "Stress management",
-      "Supporting everyday comfort and quality of life",
-      "Patient education and informed healthcare decisions"
+      "Our doctors hold BNYS degrees from some of India's finest institutions. BNYS is the highest medical education in naturopathy.",
+      "Our doctors have been trained in the treatment developed through Dr. Vijay Raghavan's years of experience and research.",
+      "Our doctors have also studied Thomas Seyfried's work on metabolic treatment of cancer.",
+      "Our doctors keep up with the latest research in cancer treatment."
     ],
     "imageAlt": "Two doctors reviewing information on a laptop at the Raghavan Naturopathy cancer research centre"
   },

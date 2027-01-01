@@ -9,12 +9,18 @@ import HeroBlend from '../components/HeroBlend.astro';
 import type { Lang } from '../i18n';
 import { getContent, pageUrl } from '../i18n/pages';
 import { clinicPhones, formatPhone, telHref, whatsappHref } from '../config/site';
+import DoctorCard from '../components/DoctorCard.astro';
+import { doctorsFor, doctorsPage } from '../lib/doctors';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const o = getContent(lang, 'pages/oncology');
+
+// Doctors who list the cancer page ("/cancer/") among their interests.
+const doctorsText = doctorsPage(lang);
+const cancerDoctors = doctorsFor(lang, '/cancer/');
 
 const phone = clinicPhones.patna.cancer[0];
 const callHref = telHref(phone);
@@ -49,24 +55,29 @@ const typeIcons: (string | null)[] = ['breast', 'colon', 'lungs', 'blood', 'kidn
     </HeroBlend>
 
     <section class="onc-section">
-      <div class="onc-container onc-narrow">
-        {o.welcome.paragraphs.map((p: string, i: number) => <p data-t={`page:welcome.paragraphs.${i}`} class="onc-p">{p}</p>)}
-        <p data-t="page:welcome.highlight" class="onc-highlight">{o.welcome.highlight}</p>
-        <p data-t="page:welcome.step" class="onc-step">{o.welcome.step}</p>
+      <div class="onc-container">
+        <h2 data-t="page:welcome.heading" class="onc-h2">{o.welcome.heading}</h2>
+        <ul class="onc-list">
+          {o.welcome.list.map((item: string, i: number) => <li data-t={`page:welcome.list.${i}`}>{item}</li>)}
+        </ul>
       </div>
     </section>
 
     <section class="onc-section onc-section--alt">
-      <div class="onc-container onc-split">
-        <Img src="/images/oncology-research-centre.webp" alt={o.approach.imageAlt} data-ta="alt=page:approach.imageAlt" sizes={half} class="onc-photo" />
-        <div>
-          <h2 data-t="page:approach.heading" class="onc-h2">{o.approach.heading}</h2>
-          <p data-t="page:approach.tagline" class="onc-tagline">{o.approach.tagline}</p>
-          {o.approach.paragraphs.map((p: string, i: number) => <p data-t={`page:approach.paragraphs.${i}`} class="onc-p">{p}</p>)}
-          <p data-t="page:approach.listLabel" class="onc-label">{o.approach.listLabel}</p>
-          <ul class="onc-list">
-            {o.approach.list.map((item: string, i: number) => <li data-t={`page:approach.list.${i}`}>{item}</li>)}
-          </ul>
+      <div class="onc-container">
+        <div class="onc-combo">
+          <div>
+            <h2 data-t="page:approach.heading" class="onc-h2">{o.approach.heading}</h2>
+            <ul class="onc-list">
+              {o.approach.list.map((item: string, i: number) => <li data-t={`page:approach.list.${i}`}>{item}</li>)}
+            </ul>
+          </div>
+          {cancerDoctors.length > 0 && (
+            <div class="onc-combo__doctors">
+              <h3 data-t="doctors:labels.diseaseHeading" class="onc-card__title">{doctorsText.labels.diseaseHeading}</h3>
+              {cancerDoctors.map((doc) => <DoctorCard lang={lang} doctor={doc} labels={doctorsText.labels} variant="compact" />)}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -75,7 +86,7 @@ const typeIcons: (string | null)[] = ['breast', 'colon', 'lungs', 'blood', 'kidn
       <div class="onc-container onc-split">
         <div class="onc-photo-col">
           <Img src="/images/oncology-research-consultation.webp" alt={o.research.imageAlt} data-ta="alt=page:research.imageAlt" sizes={half} class="onc-photo" />
-          <p data-t="page:research.closing" class="onc-p">{o.research.closing}</p>
+          <p data-t="page:research.closing" class="onc-p onc-gap-top">{o.research.closing}</p>
           <p data-t="page:research.note" class="onc-note">{o.research.note}</p>
         </div>
         <div>
@@ -132,7 +143,7 @@ const typeIcons: (string | null)[] = ['breast', 'colon', 'lungs', 'blood', 'kidn
     </section>
 
     <section id="faq" class="onc-section onc-section--alt">
-      <div class="onc-container onc-narrow">
+      <div class="onc-container">
         <h2 data-t="page:faq.heading" class="onc-h2">{o.faq.heading}</h2>
         {o.faq.items.map((item: { question: string; answer: string }, i: number) => (
           <details open={i === 0} class="onc-card onc-faq">
@@ -144,7 +155,7 @@ const typeIcons: (string | null)[] = ['breast', 'colon', 'lungs', 'blood', 'kidn
     </section>
 
     <section id="consult" class="onc-section">
-      <div class="onc-container onc-narrow">
+      <div class="onc-container">
         <h2 data-t="page:journey.heading" class="onc-h2">{o.journey.heading}</h2>
         {o.journey.paragraphs.map((p: string, i: number) => <p data-t={`page:journey.paragraphs.${i}`} class="onc-p">{p}</p>)}
 

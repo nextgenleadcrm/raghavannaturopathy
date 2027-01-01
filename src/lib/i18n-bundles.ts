@@ -321,6 +321,8 @@ function addOncologyBundle(b: I18nBundle) {
     if (k.startsWith('meta.')) continue;
     b.text[`page:${k}`] = v;
   }
+  // The page shows hero.lead under the key page:hero.intro (HeroBlend.astro).
+  b.text['page:hero.intro'] = o.hero.lead;
   b.attr['page:waHref'] = `${whatsappHref(clinicPhones.patna.cancer[0])}?text=${encodeURIComponent(o.labels.whatsappMessage)}`;
 }
 
@@ -331,6 +333,8 @@ function addNephrologyBundle(b: I18nBundle) {
     if (k.startsWith('meta.')) continue;
     b.text[`page:${k}`] = v;
   }
+  // The page shows hero.lead under the key page:hero.intro (HeroBlend.astro).
+  b.text['page:hero.intro'] = n.hero.lead;
   b.attr['page:waHref'] = `${whatsappHref(clinicPhones.patna.kidney[0])}?text=${encodeURIComponent(n.labels.whatsappMessage)}`;
 }
 

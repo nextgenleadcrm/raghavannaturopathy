@@ -9,13 +9,13 @@
     "description": "A personalised, research-oriented approach to naturopathic supportive cancer care at Raghavan Naturopathy."
   },
   "hero": {
-    "label": "Cancer Care",
-    "title": "Welcome to Science of Naturopathy for Cancer Care",
-    "tagline": "Nature Inspires. Science Explores. Compassion Heals the Human Spirit.",
-    "lead": "Discover a personalised, research-oriented approach to naturopathic cancer care at Raghavan Naturopathy.",
+    "label": "Cancer treatment",
+    "title": "Right treatment, patience and trust are essential in cancer care.",
+    "tagline": "We are grateful to the cancer patients who trusted us and got well. Because of them, we are now set to expand cancer treatment across India.",
+    "lead": "Only after studying the comparative research on treatments available worldwide do we include them at Raghavan Naturopathy. This is how we make sure you receive the best possible treatment.",
     "callCta": "Call Now",
     "bookCta": "Book Your Appointment",
-    "imageAlt": "A doctor explaining a medical report to a patient and a family member during a consultation"
+    "imageAlt": "A doctor in a white coat discussing a personalised naturopathy treatment plan with a patient in a consultation room"
   },
   "welcome": {
     "heading": "Why Choose Raghavan Naturopathy?",
@@ -132,37 +132,41 @@
     "closing": "Your Life. Your Well-being. Our Commitment.",
     "imageAlt": "A doctor listening to a patient and a companion in a consulting room"
   },
+  "trust": {
+    "items": [
+      "More than 100 success stories of cancer patients",
+      "Internationally approved treatment protocols",
+      "100s of educational videos on YouTube",
+      "Presence in Delhi, Siliguri, Patna and Purnia"
+    ]
+  },
   "faq": {
     "heading": "Frequently Asked Questions",
     "items": [
       {
         "question": "What is naturopathic cancer treatment?",
-        "answer": "Patients searching for naturopathic cancer treatment are often interested in natural approaches to managing their overall health and well-being. At Raghavan Naturopathy, our naturopathic approach focuses on supportive care, nutrition, lifestyle guidance and individual wellness needs. Naturopathy has not been proven to cure cancer or replace medically recommended cancer treatment."
+        "answer": "Naturopathy is a system of medicine in which cancer is treated through medicines and diet charts. Abroad it is called metabolic treatment. In recent years, people who have adopted this treatment have been getting encouraging results. It can bring comfort to the patient even in stage 4 of cancer."
       },
       {
-        "question": "Can I consult Raghavan Naturopathy for a specific type of cancer?",
-        "answer": "Yes. Patients with breast cancer, lung cancer, liver cancer, gallbladder cancer, blood cancer, pancreatic cancer, oral cancer and other cancer types are welcome to discuss their individual supportive care needs with our team."
+        "question": "Is every type of cancer treated at Raghavan Naturopathy?",
+        "answer": "Yes. Patients with breast cancer, lung cancer, liver cancer, gallbladder cancer, blood cancer, pancreatic cancer, oral cancer and other types of cancer can consult us."
       },
       {
-        "question": "What happens during a cancer care consultation?",
-        "answer": "A personalised consultation provides an opportunity to discuss your health history, existing medical reports, nutritional requirements, lifestyle concerns and supportive care goals."
-      },
-      {
-        "question": "Can patients with advanced cancer book a consultation?",
-        "answer": "Patients with advanced or metastatic cancer may contact us to explore appropriate supportive care options, with a focus on comfort, personal well-being and quality of life."
+        "question": "Can patients with advanced-stage cancer also consult us?",
+        "answer": "Patients with advanced-stage or metastatic cancer (cancer that has spread to other parts of the body) may contact us. Our main aim is to provide comfort to the patient and to help improve their overall health and quality of life."
       },
       {
         "question": "Is cancer research being conducted at Raghavan Naturopathy?",
-        "answer": "Our research teams are dedicated to scientific exploration in molecular biology, naturopathic drug discovery and natural product research, with the long-term vision of contributing to improvements in cancer care and patient well-being."
+        "answer": "Our research teams are dedicated to scientific research in molecular biology, the discovery of naturopathy-based medicines and natural products. Our long-term aim is to contribute to improving cancer treatment and to the overall health and quality of life of patients."
       }
     ]
   },
   "journey": {
-    "heading": "Begin Your Cancer Care Journey With Us",
+    "heading": "We Stand With You in the Fight Against Cancer",
     "paragraphs": [
-      "Living with cancer can bring difficult moments, but your diagnosis should never diminish your dignity, individuality or hope for a meaningful life.",
-      "At Raghavan Naturopathy, we welcome the opportunity to listen to you, understand your concerns and help you explore personalised naturopathic supportive care.",
-      "Discover our approach. Meet our team. Learn about our research. Take the next step towards prioritising your well-being."
+      "Living with cancer can sometimes be challenging, but a cancer diagnosis should never diminish your self-respect, personal identity or hope of living a meaningful life.",
+      "At Raghavan Naturopathy, we are ready to listen to you, understand your concerns and guide you on supportive options from natural medicine suited to your personal health needs.",
+      "Learn about our approach to medicine. Meet our team. Get information about our research. Move forward with your better health and quality of life as your priority."
     ],
     "ctaHeading": "Book Your Naturopathic Cancer Care Consultation Today",
     "ctaText": "Call Raghavan Naturopathy or book your appointment to discuss your individual health needs.",

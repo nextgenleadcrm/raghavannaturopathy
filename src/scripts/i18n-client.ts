@@ -222,7 +222,11 @@ export function initI18n() {
     saved = null;
   }
 
-  const initial: ActiveLang = saved === 'hi' ? 'hi' : 'en';
+  // A shared link can set the language: ?lang=hi opens the page in Hindi, ?lang=en in English.
+  // It is not saved, so the visitor's own choice on the site is kept.
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  const wanted = fromUrl === 'hi' || fromUrl === 'en' ? fromUrl : saved;
+  const initial: ActiveLang = wanted === 'hi' ? 'hi' : 'en';
   if (initial === 'hi') {
     void setActiveLang('hi', false);
   } else {

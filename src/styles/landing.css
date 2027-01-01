@@ -91,3 +91,24 @@ html[data-theme='dark'] .onc-faq summary { color: #8b8feb; }
 
 /* A tall portrait photo: shown at a set height so it does not fill the column. */
 .onc-photo--portrait { width: auto; height: 420px; max-width: 100%; margin-left: auto; margin-right: auto; }
+
+/* Trust strip under the types section: four purple cards with a white text box. */
+.onc-trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.onc-trust__card { background: #EEF5E9; border: 1px solid #D5E3C8; border-radius: 14px; overflow: hidden; }
+.onc-trust__head { height: 72px; display: flex; align-items: center; justify-content: center; }
+.onc-trust__head svg { width: 42px; height: 42px; fill: #0E5A1B; stroke: none; }
+.onc-trust__head svg .k { fill: #ffffff; }
+.onc-trust__head svg .m { fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; }
+.onc-trust__text { margin: 0 12px 12px; background: #ffffff; border-radius: 10px; padding: 14px 16px; min-height: 96px; color: #1a1a1a; font-size: 15px; line-height: 1.45; }
+
+/* Cancer hero: the photo keeps a fixed height on desktop, so switching language does not resize it. */
+@media (min-width: 1024px) {
+  .onc-hero .hero-photo { bottom: auto; height: 35rem; }
+}
+/* Cancer hero: the photo fades out on all four sides, so no edge shows against the blue. */
+.onc-hero .hero-photo {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}

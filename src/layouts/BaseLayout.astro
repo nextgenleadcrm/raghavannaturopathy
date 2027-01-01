@@ -114,7 +114,9 @@ const header = {
       try {
         var root = document.documentElement;
         if (localStorage.getItem('rn-theme') === 'dark') root.dataset.theme = 'dark';
-        if (localStorage.getItem('rn-lang') === 'hi') {
+        var urlLang = new URLSearchParams(location.search).get('lang');
+        var wantHi = urlLang === 'hi' || (urlLang !== 'en' && localStorage.getItem('rn-lang') === 'hi');
+        if (wantHi) {
           root.dataset.lang = 'hi';
           root.lang = 'hi';
           var base = root.dataset.i18nBase || '/';

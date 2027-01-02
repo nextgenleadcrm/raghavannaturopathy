@@ -314,7 +314,15 @@ function addDisclaimerBundle(b: I18nBundle) {
   }
 }
 
+// The care landing pages show the contact page's clinic addresses.
+function addClinicAddresses(b: I18nBundle) {
+  getContent('hi', 'pages/contact').branches.forEach((br: { clinic: string; address: string }) => {
+    if (br.address) b.text[`page:address.${br.clinic}`] = br.address;
+  });
+}
+
 function addOncologyBundle(b: I18nBundle) {
+  addClinicAddresses(b);
   const o = getContent('hi', 'pages/oncology');
   b._meta = { title: `${o.meta.title} | ${site.name}`, description: o.meta.description ?? '' };
   for (const [k, v] of Object.entries(flattenDict(o))) {
@@ -333,8 +341,7 @@ function addNephrologyBundle(b: I18nBundle) {
     if (k.startsWith('meta.')) continue;
     b.text[`page:${k}`] = v;
   }
-  // The page shows hero.lead under the key page:hero.intro (HeroBlend.astro).
-  b.text['page:hero.intro'] = n.hero.lead;
+  addClinicAddresses(b);
   b.attr['page:waHref'] = `${whatsappHref(clinicPhones.patna.kidney[0])}?text=${encodeURIComponent(n.labels.whatsappMessage)}`;
 }
 

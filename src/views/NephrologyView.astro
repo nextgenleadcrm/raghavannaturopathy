@@ -1,14 +1,18 @@
 ---
-// "Naturopathy for Kidney Care" landing page (/nephrology/), in the order of the owner's document.
-// Text: src/content/<lang>/pages/nephrology.json. Phone and WhatsApp use the Patna kidney number
-// from src/content/settings.json. Styles are shared with OncologyView (src/styles/landing.css).
-import '../styles/landing.css';
+// "Naturopathy for Kidney Care" landing page (/nephrology/), in the design of the cancer page.
+// Text: src/content/<lang>/pages/nephrology.json. The hero buttons use the Patna kidney number
+// from src/content/settings.json. Sections and styles shared with OncologyView are the Care* components.
+import '../styles/care-landing.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Img from '../components/Img.astro';
-import HeroBlend from '../components/HeroBlend.astro';
+import CareDoctors from '../components/CareDoctors.astro';
+import CareSteps from '../components/CareSteps.astro';
+import CareClinics from '../components/CareClinics.astro';
+import CareBooking from '../components/CareBooking.astro';
 import type { Lang } from '../i18n';
 import { getContent, pageUrl } from '../i18n/pages';
 import { clinicPhones, formatPhone, telHref, whatsappHref } from '../config/site';
+import { icon } from '../lib/icons';
 
 interface Props {
   lang: Lang;
@@ -21,7 +25,11 @@ const callHref = telHref(phone);
 const callDisplay = `+91 ${formatPhone(phone)}`;
 const bookHref = `${whatsappHref(phone)}?text=${encodeURIComponent(n.labels.whatsappMessage)}`;
 
-const half = '(max-width: 1023px) 100vw, 560px';
+// Icons of the "Why choose" cards, in the order of why.list.
+const whyIcons = ['clipboard', 'users', 'flask', 'compass', 'shield', 'microscope', 'heart'];
+// Icons of the strip under the hero, in the order of trust.items.
+const trustIcons = ['users', 'leaf', 'dna', 'compass'];
+const line = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' } as const;
 ---
 
 <BaseLayout
@@ -30,116 +38,132 @@ const half = '(max-width: 1023px) 100vw, 560px';
   title={n.meta.title}
   description={n.meta.description}
   image="/images/nephrology-kidney-care.webp"
-  darkTop={true}
   loadDevanagari={true}
 >
-  <div class="onc">
-    <HeroBlend
-      lang={lang}
-      hero={{ label: n.hero.label, title: n.hero.title, tagline: n.hero.tagline, intro: n.hero.lead }}
-      image={{ src: '/images/nephrology-kidney-care.webp', alt: n.hero.imageAlt }}
-    >
-      <a href={callHref} class="onc-btn onc-btn--white">
-        <span data-t="page:hero.callCta">{n.hero.callCta}</span>: {callDisplay}
-      </a>
-      <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:hero.bookCta" class="onc-btn onc-btn--outline">{n.hero.bookCta}</a>
-    </HeroBlend>
-
-    <section class="onc-section">
-      <div class="onc-container onc-narrow">
-        {n.welcome.paragraphs.map((p: string, i: number) => <p data-t={`page:welcome.paragraphs.${i}`} class="onc-p">{p}</p>)}
-        <p data-t="page:welcome.highlight" class="onc-highlight">{n.welcome.highlight}</p>
-        <p class="onc-note">
-          <strong data-t="page:journey.safetyTitle">{n.journey.safetyTitle}</strong>{' '}
-          <span data-t="page:journey.safetyText">{n.journey.safetyText}</span>
-        </p>
+  <div class="onc onc--landing">
+    <section class="onc-hero">
+      <div class="onc-wrap onc-hero__grid">
+        <div>
+          <p data-t="page:hero.label" class="onc-label">{n.hero.label}</p>
+          <h1 class="onc-h1"><span data-t="page:hero.titleLead">{n.hero.titleLead}</span>{' '}<span data-t="page:hero.titleAccent" class="onc-accent">{n.hero.titleAccent}</span></h1>
+          <p data-t="page:hero.tagline" class="onc-hero__text">{n.hero.tagline}</p>
+          <p data-t="page:hero.lead" class="onc-hero__text">{n.hero.lead}</p>
+          <div class="onc-ctas">
+            <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:hero.bookCta" class="onc-btn onc-btn--solid">{n.hero.bookCta}</a>
+            <a href={callHref} class="onc-btn onc-btn--line"><span data-t="page:hero.callCta">{n.hero.callCta}</span> {callDisplay}</a>
+          </div>
+          <p class="onc-safety"><strong data-t="page:journey.safetyTitle">{n.journey.safetyTitle}</strong>{' '}<span data-t="page:journey.safetyText">{n.journey.safetyText}</span></p>
+        </div>
+        <div class="onc-hero__visual">
+          <Img src="/images/nephrology-kidney-care.webp" alt={n.hero.imageAlt} data-ta="alt=page:hero.imageAlt" sizes="(min-width: 900px) 540px, 100vw" loading="eager" />
+          <div class="onc-hero__tag">
+            <strong data-t="page:heroTag.title">{n.heroTag.title}</strong>
+            <span data-t="page:heroTag.text">{n.heroTag.text}</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="onc-section onc-section--alt">
-      <div class="onc-container onc-split">
-        <div>
-          <h2 data-t="page:care.heading" class="onc-h2">{n.care.heading}</h2>
-          <p data-t="page:care.tagline" class="onc-tagline">{n.care.tagline}</p>
-          {n.care.paragraphs.map((p: string, i: number) => <p data-t={`page:care.paragraphs.${i}`} class="onc-p">{p}</p>)}
-        </div>
-        <div class="onc-card onc-panel">
-          <h2 data-t="page:care.listHeading" class="onc-h2">{n.care.listHeading}</h2>
-          <p data-t="page:care.listLabel" class="onc-label">{n.care.listLabel}</p>
-          <ul class="onc-list">
-            {n.care.list.map((item: string, i: number) => <li data-t={`page:care.list.${i}`}>{item}</li>)}
-          </ul>
-          <p data-t="page:care.vision" class="onc-highlight">{n.care.vision}</p>
-        </div>
-      </div>
+    <section class="onc-trust">
+      <ul class="onc-wrap onc-trust__grid">
+        {n.trust.items.map((item: string, i: number) => (
+          <li>
+            <span class="onc-round" aria-hidden="true"><svg {...line} set:html={icon(trustIcons[i] ?? 'check')} /></span>
+            <span data-t={`page:trust.items.${i}`}>{item}</span>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="onc-section">
-      <div class="onc-container onc-split">
-        <div class="onc-photo-col">
-          <Img src="/images/nephrology-research-centre.webp" alt={n.research.imageAlt} data-ta="alt=page:research.imageAlt" sizes={half} class="onc-photo" />
-          <p data-t="page:research.closing" class="onc-highlight">{n.research.closing}</p>
-          <p data-t="page:research.motto" class="onc-step">{n.research.motto}</p>
-        </div>
-        <div>
-          <h2 data-t="page:research.heading" class="onc-h2">{n.research.heading}</h2>
-          <p data-t="page:research.tagline" class="onc-tagline">{n.research.tagline}</p>
-          {n.research.paragraphs.map((p: string, i: number) => <p data-t={`page:research.paragraphs.${i}`} class="onc-p">{p}</p>)}
-          <p data-t="page:research.listLabel" class="onc-label">{n.research.listLabel}</p>
-          <ul class="onc-tiles">
-            {n.research.list.map((item: string, i: number) => <li data-t={`page:research.list.${i}`} class="onc-tile">{item}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="onc-section onc-section--alt">
-      <div class="onc-container onc-split">
-        <Img src="/images/nephrology-less-dialysis.webp" alt={n.future.imageAlt} data-ta="alt=page:future.imageAlt" sizes={half} class="onc-photo" />
-        <div>
-          <h2 data-t="page:future.heading" class="onc-h2">{n.future.heading}</h2>
-          {n.future.paragraphs.map((p: string, i: number) => <p data-t={`page:future.paragraphs.${i}`} class="onc-p">{p}</p>)}
-          <p data-t="page:future.note" class="onc-note">{n.future.note}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="onc-section">
-      <div class="onc-container onc-narrow">
-        <h2 data-t="page:why.heading" class="onc-h2">{n.why.heading}</h2>
-        <ul class="onc-tiles">
-          {n.why.list.map((item: string, i: number) => <li data-t={`page:why.list.${i}`} class="onc-tile">{item}</li>)}
+      <div class="onc-wrap">
+        <p data-t="page:why.label" class="onc-label">{n.why.label}</p>
+        <h2 class="onc-h2"><span data-t="page:why.titleLead">{n.why.titleLead}</span>{' '}<span data-t="page:why.titleAccent" class="onc-accent">{n.why.titleAccent}</span></h2>
+        <ul class="onc-why">
+          {n.why.list.map((item: string, i: number) => (
+            <li class="onc-card">
+              <span class="onc-tile" aria-hidden="true"><svg {...line} set:html={icon(whyIcons[i] ?? 'check')} /></span>
+              <span data-t={`page:why.list.${i}`}>{item}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
 
-    <section id="consult" class="onc-section onc-section--alt">
-      <div class="onc-container onc-narrow">
-        <h2 data-t="page:journey.heading" class="onc-h2">{n.journey.heading}</h2>
-        {n.journey.paragraphs.map((p: string, i: number) => <p data-t={`page:journey.paragraphs.${i}`} class="onc-p">{p}</p>)}
-
-        <div class="onc-cta-box">
-          <h3 data-t="page:journey.ctaHeading">{n.journey.ctaHeading}</h3>
-          <p data-t="page:journey.ctaText">{n.journey.ctaText}</p>
+    <section class="onc-section onc-section--pale">
+      <div class="onc-wrap onc-split">
+        <div>
+          <p data-t="page:care.label" class="onc-label">{n.care.label}</p>
+          <h2 class="onc-h2"><span data-t="page:care.titleLead">{n.care.titleLead}</span>{' '}<span data-t="page:care.titleAccent" class="onc-accent">{n.care.titleAccent}</span></h2>
+          <p data-t="page:care.tagline" class="onc-lead">{n.care.tagline}</p>
+          <p data-t="page:welcome.paragraphs.0">{n.welcome.paragraphs[0]}</p>
+          {n.care.paragraphs.map((p: string, i: number) => <p data-t={`page:care.paragraphs.${i}`}>{p}</p>)}
+          <p data-t="page:welcome.highlight" class="onc-caveat">{n.welcome.highlight}</p>
+        </div>
+        <div class="onc-card onc-panel">
+          <h3 data-t="page:care.listHeading">{n.care.listHeading}</h3>
+          <p data-t="page:care.listLabel">{n.care.listLabel}</p>
+          <ul class="onc-checks">
+            {n.care.list.map((item: string, i: number) => (
+              <li>
+                <span class="onc-round" aria-hidden="true"><svg {...line} set:html={icon('check')} /></span>
+                <span data-t={`page:care.list.${i}`}>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p data-t="page:care.vision" class="onc-highlight">{n.care.vision}</p>
           <div class="onc-ctas">
-            <a href={callHref} class="onc-btn onc-btn--white">
-              <span><span data-t="page:hero.callCta">{n.hero.callCta}</span>: {callDisplay}</span>
-            </a>
-            <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:hero.bookCta" class="onc-btn onc-btn--outline">{n.hero.bookCta}</a>
+            <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:hero.bookCta" class="onc-btn onc-btn--solid">{n.hero.bookCta}</a>
+            <a href={callHref} class="onc-btn onc-btn--line"><span data-t="page:hero.callCta">{n.hero.callCta}</span> {callDisplay}</a>
           </div>
-          <a href={pageUrl(lang, '/contact/')} data-t="page:journey.allClinics" class="onc-cta-box__link">{n.journey.allClinics}</a>
         </div>
-
-        <div class="onc-signoff">
-          <strong data-t="page:journey.name">{n.journey.name}</strong>
-          <p data-t="page:journey.motto">{n.journey.motto}</p>
-        </div>
-
-        <p class="onc-note">
-          <strong data-t="page:journey.safetyTitle">{n.journey.safetyTitle}</strong>{' '}
-          <span data-t="page:journey.safetyText">{n.journey.safetyText}</span>
-        </p>
       </div>
     </section>
+
+    <CareDoctors lang={lang} page="pages/nephrology" interest="/kidney/" />
+
+    <section class="onc-science">
+      <div class="onc-wrap onc-science__grid">
+        <div>
+          <figure class="onc-science__figure onc-science__figure--wide">
+            <Img src="/images/nephrology-research-centre.webp" alt={n.research.imageAlt} data-ta="alt=page:research.imageAlt" sizes="(min-width: 1024px) 460px, 100vw" />
+          </figure>
+          <p data-t="page:research.motto" class="onc-science__motto">{n.research.motto}</p>
+        </div>
+        <div>
+          <p data-t="page:research.label" class="onc-label">{n.research.label}</p>
+          <h2 class="onc-h2"><span data-t="page:research.titleLead">{n.research.titleLead}</span>{' '}<span data-t="page:research.titleAccent" class="onc-accent">{n.research.titleAccent}</span></h2>
+          <p data-t="page:research.tagline">{n.research.tagline}</p>
+          {n.research.paragraphs.map((p: string, i: number) => <p data-t={`page:research.paragraphs.${i}`}>{p}</p>)}
+          <p data-t="page:research.listLabel">{n.research.listLabel}</p>
+          <ul class="onc-science__points">
+            {n.research.list.map((item: string, i: number) => (
+              <li>
+                <span class="onc-round" aria-hidden="true"><svg {...line} set:html={icon('check')} /></span>
+                <span data-t={`page:research.list.${i}`}>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p data-t="page:research.closing" class="onc-science__note">{n.research.closing}</p>
+          <a href={pageUrl(lang, '/about/')} data-t="page:research.button" class="onc-btn onc-btn--solid">{n.research.button}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="onc-section">
+      <div class="onc-wrap onc-split">
+        <Img src="/images/nephrology-less-dialysis.webp" alt={n.future.imageAlt} data-ta="alt=page:future.imageAlt" sizes="(min-width: 1024px) 540px, 100vw" />
+        <div>
+          <p data-t="page:future.label" class="onc-label">{n.future.label}</p>
+          <h2 class="onc-h2"><span data-t="page:future.titleLead">{n.future.titleLead}</span>{' '}<span data-t="page:future.titleAccent" class="onc-accent">{n.future.titleAccent}</span></h2>
+          {n.future.paragraphs.map((p: string, i: number) => <p data-t={`page:future.paragraphs.${i}`}>{p}</p>)}
+          <p data-t="page:future.note" class="onc-caveat">{n.future.note}</p>
+        </div>
+      </div>
+    </section>
+
+    <CareSteps lang={lang} page="pages/nephrology" />
+    <CareClinics lang={lang} page="pages/nephrology" department="kidney" />
+    <CareBooking lang={lang} page="pages/nephrology" department="kidney" bookHref={bookHref} />
   </div>
 </BaseLayout>

@@ -1,0 +1,49 @@
+---
+// Doctor cards of a care landing page.
+// Used by the cancer and kidney landing pages; styles in src/styles/care-landing.css.
+import Img from './Img.astro';
+import type { Lang } from '../i18n';
+import { getContent } from '../i18n/pages';
+import { doctorHref, doctorsFor, initials } from '../lib/doctors';
+
+interface Props {
+  lang: Lang;
+  page: 'pages/oncology' | 'pages/nephrology';
+  /** Doctors who list this page among their interests, e.g. "/cancer/". */
+  interest: string;
+}
+const { lang, page, interest } = Astro.props;
+const o = getContent(lang, page);
+const doctors = doctorsFor(lang, interest);
+---
+
+<section class="onc-section">
+  <div class="onc-wrap">
+    <div class="onc-head">
+      <div>
+        <p data-t="page:approach.label" class="onc-label">{o.approach.label}</p>
+        <h2 class="onc-h2"><span data-t="page:approach.titleLead">{o.approach.titleLead}</span>{' '}<span data-t="page:approach.titleAccent" class="onc-accent">{o.approach.titleAccent}</span></h2>
+      </div>
+      <p data-t="page:approach.intro">{o.approach.intro}</p>
+    </div>
+    <div class={`onc-team${doctors.length > 2 ? ' onc-team--three' : ''}`}>
+      {doctors.map((d) => {
+        const k = `doctors:card.${d.slug}`;
+        return (
+          <article class="onc-doc">
+            <div class="onc-doc__photo">
+              {d.photo ? <Img src={d.photo} alt={d.name} data-ta={`alt=${k}.name`} sizes="560px" /> : <span aria-hidden="true">{initials(d.name)}</span>}
+            </div>
+            <div class="onc-doc__body">
+              {d.credentials && <p data-t={`${k}.credentials`} class="onc-doc__badge">{d.credentials}</p>}
+              <h3 id={`doc-${d.slug}-name`} data-t={`${k}.name`}>{d.name}</h3>
+              {d.role && <p data-t={`${k}.role`}>{d.role}</p>}
+              {/* The link covers the whole card. */}
+              <a href={doctorHref(lang, d)} id={`doc-${d.slug}-link`} aria-labelledby={`doc-${d.slug}-link doc-${d.slug}-name`} data-t="page:approach.profileCta" class="onc-link onc-doc__link">{o.approach.profileCta}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

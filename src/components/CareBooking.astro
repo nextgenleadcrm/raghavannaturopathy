@@ -1,0 +1,65 @@
+---
+// Closing section of a care landing page: message and clinic booking box.
+// Used by the cancer and kidney landing pages; styles in src/styles/care-landing.css.
+import type { Lang } from '../i18n';
+import { getContent, pageUrl } from '../i18n/pages';
+import { clinicPhones, formatPhone, telHref, type ClinicKey } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  page: 'pages/oncology' | 'pages/nephrology';
+  department: 'cancer' | 'kidney';
+  /** WhatsApp link with the page's ready-made message. */
+  bookHref: string;
+}
+const { lang, page, department, bookHref } = Astro.props;
+const o = getContent(lang, page);
+const clinicNames = getContent(lang, 'settings').clinicNames as Record<ClinicKey, string>;
+const branches = getContent(lang, 'pages/contact').branches as { clinic: ClinicKey; address: string }[];
+---
+
+<section id="consult" class="onc-book">
+  <div class="onc-wrap onc-book__grid">
+    <div>
+      <p data-t="page:journey.label" class="onc-label">{o.journey.label}</p>
+      <h2 class="onc-h2"><span data-t="page:journey.titleLead">{o.journey.titleLead}</span>{' '}<span data-t="page:journey.titleAccent" class="onc-accent">{o.journey.titleAccent}</span></h2>
+      {o.journey.paragraphs.map((p: string, i: number) => <p data-t={`page:journey.paragraphs.${i}`}>{p}</p>)}
+      <div class="onc-book__sign">
+        <strong data-t="page:journey.name">{o.journey.name}</strong>
+        <p data-t="page:journey.motto">{o.journey.motto}</p>
+        {o.journey.dedication && <p data-t="page:journey.dedication">{o.journey.dedication}</p>}
+      </div>
+    </div>
+    <div class="onc-book__box">
+      <h3 data-t="page:journey.ctaHeading">{o.journey.ctaHeading}</h3>
+      <p data-t="page:journey.ctaText">{o.journey.ctaText}</p>
+      <label for="onc-clinic" data-t="page:booking.clinicLabel">{o.booking.clinicLabel}</label>
+      <select id="onc-clinic">
+        {branches.map((b) => <option value={b.clinic} data-t={`settings:clinicNames.${b.clinic}`}>{clinicNames[b.clinic]}</option>)}
+      </select>
+      {branches.map((b, i) => (
+        <div data-clinic={b.clinic} hidden={i > 0}>
+          <div class="onc-book__result">
+            <strong data-t={`settings:clinicNames.${b.clinic}`}>{clinicNames[b.clinic]}</strong>
+            {b.address ? <span data-t={`page:address.${b.clinic}`}>{b.address}</span> : <span data-t="page:clinics.noAddress">{o.clinics.noAddress}</span>}
+          </div>
+          <a href={telHref(clinicPhones[b.clinic][department][0])} class="onc-btn onc-btn--solid"><span data-t="page:booking.callClinic">{o.booking.callClinic}</span> +91 {formatPhone(clinicPhones[b.clinic][department][0])}</a>
+        </div>
+      ))}
+      <a href={bookHref} target="_blank" rel="noopener noreferrer" data-ta="href=page:waHref" data-t="page:booking.whatsapp" class="onc-btn onc-btn--wa">{o.booking.whatsapp}</a>
+      <a href={pageUrl(lang, '/contact/')} data-t="page:journey.allClinics" class="onc-link onc-book__all">{o.journey.allClinics}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Booking box: show the chosen clinic's address and number.
+  const select = document.querySelector<HTMLSelectElement>('#onc-clinic');
+  const show = () => {
+    document.querySelectorAll<HTMLElement>('[data-clinic]').forEach((el) => {
+      el.hidden = el.dataset.clinic !== select?.value;
+    });
+  };
+  select?.addEventListener('change', show);
+  show();
+</script>

@@ -1,0 +1,43 @@
+---
+// Clinic cards with the phone numbers of one department; addresses from pages/contact.json.
+// Used by the cancer and kidney landing pages; styles in src/styles/care-landing.css.
+import type { Lang } from '../i18n';
+import { getContent, pageUrl } from '../i18n/pages';
+import { clinicPhones, directionsHref, formatPhone, telHref, type ClinicKey } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  page: 'pages/oncology' | 'pages/nephrology';
+  department: 'cancer' | 'kidney';
+}
+const { lang, page, department } = Astro.props;
+const o = getContent(lang, page);
+const clinicNames = getContent(lang, 'settings').clinicNames as Record<ClinicKey, string>;
+const branches = getContent(lang, 'pages/contact').branches as { clinic: ClinicKey; address: string }[];
+---
+
+<section class="onc-section onc-section--ivory">
+  <div class="onc-wrap">
+    <div class="onc-head">
+      <div>
+        <p data-t="page:clinics.label" class="onc-label">{o.clinics.label}</p>
+        <h2 class="onc-h2"><span data-t="page:clinics.titleLead">{o.clinics.titleLead}</span>{' '}<span data-t="page:clinics.titleAccent" class="onc-accent">{o.clinics.titleAccent}</span></h2>
+      </div>
+      <p data-t="page:clinics.intro">{o.clinics.intro}</p>
+    </div>
+    <div class="onc-clinics">
+      {branches.map((b) => (
+        <article class="onc-card onc-clinic">
+          <h3 data-t={`settings:clinicNames.${b.clinic}`}>{clinicNames[b.clinic]}</h3>
+          {b.address ? <p data-t={`page:address.${b.clinic}`}>{b.address}</p> : <p data-t="page:clinics.noAddress">{o.clinics.noAddress}</p>}
+          {clinicPhones[b.clinic][department].map((n) => <a href={telHref(n)} class="onc-clinic__phone">+91 {formatPhone(n)}</a>)}
+          {b.address ? (
+            <a href={directionsHref(b.clinic, b.address)} target="_blank" rel="noopener noreferrer" data-t="page:clinics.directions" class="onc-link">{o.clinics.directions}</a>
+          ) : (
+            <a href={pageUrl(lang, '/contact/')} data-t="page:clinics.info" class="onc-link">{o.clinics.info}</a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

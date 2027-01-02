@@ -1,0 +1,32 @@
+---
+// The three "next step" circles of a care landing page.
+// Used by the cancer and kidney landing pages; styles in src/styles/care-landing.css.
+import type { Lang } from '../i18n';
+import { getContent } from '../i18n/pages';
+
+interface Props {
+  lang: Lang;
+  page: 'pages/oncology' | 'pages/nephrology';
+}
+const { lang, page } = Astro.props;
+const o = getContent(lang, page);
+---
+
+<section class="onc-section">
+  <div class="onc-wrap">
+    <div class="onc-center">
+      <p data-t="page:steps.label" class="onc-label">{o.steps.label}</p>
+      <h2 class="onc-h2"><span data-t="page:steps.titleLead">{o.steps.titleLead}</span>{' '}<span data-t="page:steps.titleAccent" class="onc-accent">{o.steps.titleAccent}</span></h2>
+      <p data-t="page:steps.intro">{o.steps.intro}</p>
+    </div>
+    <ol class="onc-steps">
+      {o.steps.items.map((st: { title: string; text: string }, i: number) => (
+        <li>
+          <span class="onc-steps__number" aria-hidden="true">{i + 1}</span>
+          <h3 data-t={`page:steps.items.${i}.title`}>{st.title}</h3>
+          <p data-t={`page:steps.items.${i}.text`}>{st.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

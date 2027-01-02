@@ -13,9 +13,11 @@
     "title": "Right treatment, patience and trust are essential in cancer care.",
     "tagline": "We are grateful to the cancer patients who trusted us and got well. Because of them, we are now set to expand cancer treatment across India.",
     "lead": "Only after studying the comparative research on treatments available worldwide do we include them at Raghavan Naturopathy. This is how we make sure you receive the best possible treatment.",
-    "callCta": "Call Now",
-    "bookCta": "Book Your Appointment",
-    "imageAlt": "A doctor in a white coat discussing a personalised naturopathy treatment plan with a patient in a consultation room"
+    "callCta": "Call",
+    "bookCta": "Book your consultation",
+    "imageAlt": "A doctor in a white coat discussing a personalised naturopathy treatment plan with a patient in a consultation room",
+    "titleLead": "Right treatment, patience and trust are essential",
+    "titleAccent": "in cancer care."
   },
   "welcome": {
     "heading": "Why Choose Raghavan Naturopathy?",
@@ -27,7 +29,10 @@
       "Our research centre has excellent equipment, such as CO₂ incubators and laminar flow hoods, for better molecular biology experiments.",
       "Our doctors and research team keep learning and stay engaged in scientific discovery.",
       "If a better therapy is developed in the future, we will apply it in our centres without delay."
-    ]
+    ],
+    "label": "Our approach",
+    "titleLead": "Why Choose",
+    "titleAccent": "Raghavan Naturopathy?"
   },
   "approach": {
     "heading": "Our Doctors",
@@ -37,7 +42,12 @@
       "Our doctors have also studied Thomas Seyfried's work on metabolic treatment of cancer.",
       "Our doctors keep up with the latest research in cancer treatment."
     ],
-    "imageAlt": "Two doctors reviewing information on a laptop at the Raghavan Naturopathy cancer research centre"
+    "imageAlt": "Two doctors reviewing information on a laptop at the Raghavan Naturopathy cancer research centre",
+    "label": "Meet your care team",
+    "titleLead": "People behind",
+    "titleAccent": "your care.",
+    "intro": "Meet Raghavan Naturopathy's practitioners who consult with cancer patients. Our team holds naturopathy qualifications and continues to study new research.",
+    "profileCta": "View practitioner profile"
   },
   "research": {
     "heading": "Committed to Bringing a New Direction to Cancer Treatment",
@@ -47,76 +57,63 @@
     ],
     "closing": "We believe that meaningful scientific progress requires curiosity, dedication, responsible investigation and rigorous evaluation.",
     "note": "Our ongoing research represents a commitment to discovering new knowledge, not a guarantee of clinical treatment outcomes.",
-    "imageAlt": "A doctor in a white coat and a dark blue waistcoat with a stethoscope, against a plain background"
+    "imageAlt": "Dr. Vijay Raghavan in a yellow kurta and blue waistcoat, with a stethoscope",
+    "label": "Science & discovery",
+    "titleLead": "Where nature meets",
+    "titleAccent": "molecular science.",
+    "intro": "Dr. Vijay Raghavan and the Raghavan research team are committed to ongoing scientific study and the development of supportive care knowledge.",
+    "points": [
+      {
+        "title": "Molecular & cellular biology",
+        "text": "Research into cellular processes and cancer biology."
+      },
+      {
+        "title": "Natural product research",
+        "text": "Studying naturopathic compounds and drug discovery."
+      },
+      {
+        "title": "Dedicated research facilities",
+        "text": "The centre reports laboratory equipment including CO₂ incubators and laminar flow hoods."
+      }
+    ],
+    "disclaimer": "Laboratory research is exploratory and does not establish clinical effectiveness against cancer.",
+    "button": "Learn about Raghavan",
+    "personName": "Dr. Vijay Raghavan",
+    "personRole": "Clinical and research mentor"
   },
   "types": {
     "heading": "Cancer Types – Who Can Consult Us?",
     "intro": "We welcome patients with different types of cancer to discuss their individual supportive care needs through a personalised naturopathic cancer consultation.",
     "groups": [
       {
-        "title": "Breast and Gynaecological Cancer Care",
-        "items": [
-          "Breast cancer",
-          "Cervical cancer",
-          "Ovarian cancer",
-          "Uterine and endometrial cancer"
-        ]
+        "title": "Breast & gynaecological",
+        "text": "Breast, cervical, ovarian, uterine and endometrial cancer."
       },
       {
-        "title": "Digestive System and Abdominal Cancer Care",
-        "items": [
-          "Gallbladder cancer",
-          "Liver cancer",
-          "Bile duct cancer",
-          "Pancreatic cancer",
-          "Stomach or gastric cancer",
-          "Oesophageal cancer",
-          "Colon and colorectal cancer",
-          "Rectal cancer",
-          "Intestinal cancer"
-        ]
+        "title": "Digestive & abdominal",
+        "text": "Gallbladder, liver, bile duct, pancreatic, gastric, oesophageal, colorectal and intestinal cancer."
       },
       {
-        "title": "Lung, Head and Neck Cancer Care",
-        "items": [
-          "Lung cancer",
-          "Oral or mouth cancer",
-          "Throat cancer",
-          "Laryngeal cancer",
-          "Nasopharyngeal cancer",
-          "Salivary gland cancer",
-          "Thyroid cancer"
-        ]
+        "title": "Lung, head & neck",
+        "text": "Lung, oral, throat, laryngeal, nasopharyngeal, salivary gland and thyroid cancer."
       },
       {
-        "title": "Blood Cancer Care",
-        "items": [
-          "Leukaemia",
-          "Lymphoma",
-          "Multiple myeloma",
-          "Other haematological cancers"
-        ]
+        "title": "Blood cancers",
+        "text": "Leukaemia, lymphoma, multiple myeloma and other haematological cancers."
       },
       {
-        "title": "Kidney, Bladder and Reproductive Organ Cancer Care",
-        "items": [
-          "Kidney or renal cancer",
-          "Bladder cancer",
-          "Prostate cancer",
-          "Testicular cancer"
-        ]
+        "title": "Urological & reproductive",
+        "text": "Kidney, bladder, prostate and testicular cancer."
       },
       {
-        "title": "Other Cancer Types",
-        "items": [
-          "Brain cancer and brain tumours",
-          "Bone cancer",
-          "Skin cancer",
-          "Other solid tumours"
-        ]
+        "title": "Other cancer types",
+        "text": "Brain and other solid tumours, bone and skin cancer."
       }
     ],
-    "closing": "Whether you have recently received a cancer diagnosis, are living with advanced cancer or are navigating recovery, you are welcome to contact us to discuss your supportive care requirements."
+    "closing": "Whether you have recently received a cancer diagnosis, are living with advanced cancer or are navigating recovery, you are welcome to contact us to discuss your supportive care requirements.",
+    "label": "Who can consult us?",
+    "titleLead": "Cancer Types –",
+    "titleAccent": "Who Can Consult Us?"
   },
   "why": {
     "heading": "Why Choose Raghavan Naturopathy for Cancer Care?",
@@ -159,7 +156,12 @@
         "question": "Is cancer research being conducted at Raghavan Naturopathy?",
         "answer": "Our research teams are dedicated to scientific research in molecular biology, the discovery of naturopathy-based medicines and natural products. Our long-term aim is to contribute to improving cancer treatment and to the overall health and quality of life of patients."
       }
-    ]
+    ],
+    "label": "Frequently asked questions",
+    "titleLead": "Frequently Asked",
+    "titleAccent": "Questions",
+    "intro": "We understand the importance of clear, informed decisions about your health.",
+    "ask": "Ask our team"
   },
   "journey": {
     "heading": "We Stand With You in the Fight Against Cancer",
@@ -175,9 +177,50 @@
     "motto": "Where Nature Meets Molecular Science, Research Inspires Hope and Compassion Guides Care.",
     "dedication": "Dedicated to Research. Committed to Patient Well-being.",
     "safetyTitle": "Patient safety:",
-    "safetyText": "Naturopathic supportive care is not a proven cure for cancer. Do not discontinue or delay medically recommended cancer treatment."
+    "safetyText": "Naturopathic supportive care is not a proven cure for cancer. Do not discontinue or delay medically recommended cancer treatment.",
+    "label": "Book a consultation",
+    "titleLead": "We Stand With You in the",
+    "titleAccent": "Fight Against Cancer"
   },
   "labels": {
     "whatsappMessage": "Hello, I would like to book a cancer care consultation."
+  },
+  "steps": {
+    "label": "Your next step",
+    "titleLead": "Start with a",
+    "titleAccent": "conversation.",
+    "intro": "Taking the first step should feel simple, comfortable and clear.",
+    "items": [
+      {
+        "title": "Contact a clinic",
+        "text": "Call your nearest location or use our appointment WhatsApp."
+      },
+      {
+        "title": "Discuss your needs",
+        "text": "Talk about your health, medical history and current treatment."
+      },
+      {
+        "title": "Explore supportive care",
+        "text": "Consider appropriate options together with your treating oncology team."
+      }
+    ]
+  },
+  "clinics": {
+    "label": "Our clinics",
+    "titleLead": "Care, closer to",
+    "titleAccent": "home.",
+    "intro": "Contact our cancer-care teams to confirm appointment availability and clinic details.",
+    "noAddress": "Contact the team for address and appointment availability.",
+    "directions": "Get directions",
+    "info": "Clinic information"
+  },
+  "booking": {
+    "clinicLabel": "Preferred clinic",
+    "callClinic": "Call clinic:",
+    "whatsapp": "Book via WhatsApp"
+  },
+  "heroTag": {
+    "title": "Here to listen. Here to support.",
+    "text": "Your health and well-being come first."
   }
 }

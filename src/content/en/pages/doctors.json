@@ -137,24 +137,23 @@
       "profileHref": "",
       "founder": false,
       "name": "Dr. Abhilash Kumar",
-      "credentials": "BNYS, MD (Acupuncture)",
-      "role": "Naturopathic Oncology Consultant & Chief Medical Officer",
+      "credentials": "BNYS",
+      "role": "Naturopathic Oncology Consultant",
       "clinic": "",
       "photo": "/images/doctor-abhilash-kumar-2.webp",
       "summary": "Naturopathic oncology, breast cancer biology, cancer metabolism and natural therapeutics.",
       "bio": [
-        "Dr. Abhilash Kumar is a naturopathic physician with a principal clinical focus on oncology, breast cancer biology, cancer metabolism and natural therapeutics. As Chief Medical Officer and Naturopathic Oncology Consultant at Raghavan Naturopathy Centre, he is dedicated to developing personalised, research-informed healthcare strategies for individuals living with cancer.",
+        "Dr. Abhilash Kumar is a naturopathic physician with a principal clinical focus on oncology, breast cancer biology, cancer metabolism and natural therapeutics. As a Naturopathic Oncology Consultant at Raghavan Naturopathy Centre, he is dedicated to developing personalised, research-informed healthcare strategies for individuals living with cancer.",
         "His professional experience includes participation in the care of more than 100 cancer-related patient cases, alongside extensive clinical exposure involving over 7,000 patients across various healthcare disciplines.",
         "Through his clinical experience, professional mentorship and continuous scientific learning, Dr. Abhilash Kumar has developed a particular interest in understanding cancer at the cellular, molecular and metabolic levels.",
         "His approach to naturopathic oncology brings together cancer nutrition, metabolic health, medicinal plant research, therapeutic acupuncture and lifestyle medicine, with an emphasis on patient safety, physiological resilience and quality-of-life improvement."
       ],
       "qualifications": [
         "BNYS, Ras Bihari Bose Subharti University, Dehradun",
-        "MD in Acupuncture",
         "Fellowship in Ozone Therapy"
       ],
       "experience": [
-        "Chief Medical Officer and Naturopathic Oncology Consultant, Raghavan Naturopathy Centre",
+        "Naturopathic Oncology Consultant, Raghavan Naturopathy Centre",
         "Patanjali Wellness, Haridwar, Uttarakhand",
         "Nirvana Naturopathy, Igatpuri, Nashik, Maharashtra",
         "Goval Ayurveda, Udupi, Karnataka"
@@ -191,7 +190,7 @@
       "facts": [
         {
           "label": "Designation",
-          "value": "Chief Medical Officer and Naturopathic Oncology Consultant"
+          "value": "Naturopathic Oncology Consultant"
         },
         {
           "label": "Education",
@@ -477,14 +476,6 @@
               "text": "His undergraduate education provided a foundation in human anatomy, physiology, pathology, biochemistry, clinical naturopathy, therapeutic nutrition, natural medicines and lifestyle medicine."
             },
             {
-              "type": "subheading",
-              "text": "MD in Acupuncture"
-            },
-            {
-              "type": "text",
-              "text": "His postgraduate qualification in acupuncture complements his clinical interests in oncology, pain management, neurological health and functional improvement."
-            },
-            {
               "type": "text",
               "text": "His understanding of Traditional Chinese Medicine and acupuncture enables him to consider appropriately selected therapeutic interventions for certain cancer-related symptoms, musculoskeletal discomfort and neurological health challenges."
             },
@@ -513,10 +504,6 @@
         {
           "heading": "Advanced Acupuncture in Cancer-Related Healthcare",
           "blocks": [
-            {
-              "type": "text",
-              "text": "Dr. Abhilash Kumar's qualification in acupuncture complements his principal clinical focus in naturopathic oncology."
-            },
             {
               "type": "text",
               "text": "Scientific research has investigated acupuncture for selected symptoms experienced by cancer patients, including certain forms of pain, treatment-related nausea and musculoskeletal discomfort."
@@ -565,11 +552,11 @@
           ]
         },
         {
-          "heading": "Chief Medical Officer at Raghavan Naturopathy Centre",
+          "heading": "Role at Raghavan Naturopathy Centre",
           "blocks": [
             {
               "type": "text",
-              "text": "As Chief Medical Officer, Dr. Abhilash Kumar contributes to the clinical leadership, patient management and research-oriented healthcare vision of Raghavan Naturopathy."
+              "text": "As a Naturopathic Oncology Consultant, Dr. Abhilash Kumar contributes to the patient management and research-oriented healthcare vision of Raghavan Naturopathy."
             },
             {
               "type": "text",
@@ -577,7 +564,7 @@
             },
             {
               "type": "text",
-              "text": "His leadership priorities include:"
+              "text": "His professional priorities include:"
             },
             {
               "type": "list",
@@ -731,9 +718,7 @@
                 "Particular research interests in breast cancer biology and cancer metabolism",
                 "Professional mentorship under an experienced naturopathic oncology practitioner",
                 "Knowledge of medicinal plants, phytochemistry and natural therapeutics",
-                "Multidisciplinary qualifications in naturopathy and acupuncture",
                 "Clinical exposure involving more than 7,000 patients",
-                "Chief Medical Officer at Raghavan Naturopathy Centre",
                 "Personalised nutritional and metabolic healthcare",
                 "Commitment to scientific research, ethical healthcare and patient well-being"
               ]
@@ -744,7 +729,7 @@
       "faq": [
         {
           "question": "Who is Dr. Abhilash Kumar?",
-          "answer": "Dr. Abhilash Kumar is a naturopathic physician, Naturopathic Oncology Consultant and Chief Medical Officer at Raghavan Naturopathy Centre. His primary professional interests include cancer biology, breast cancer, metabolic health and herbal therapeutics."
+          "answer": "Dr. Abhilash Kumar is a naturopathic physician and Naturopathic Oncology Consultant at Raghavan Naturopathy Centre. His primary professional interests include cancer biology, breast cancer, metabolic health and herbal therapeutics."
         },
         {
           "question": "What is Dr. Abhilash Kumar's experience in oncology?",
@@ -756,7 +741,7 @@
         },
         {
           "question": "What are Dr. Abhilash Kumar's qualifications?",
-          "answer": "He holds a BNYS degree, an MD in Acupuncture and a Fellowship in Ozone Therapy, complemented by clinical experience and professional mentorship in naturopathic oncology."
+          "answer": "He holds a BNYS degree and a Fellowship in Ozone Therapy, complemented by clinical experience and professional mentorship in naturopathic oncology."
         },
         {
           "question": "Does he have experience with neurological disorders?",
@@ -764,7 +749,7 @@
         },
         {
           "question": "Where can I consult Dr. Abhilash Kumar?",
-          "answer": "Dr. Abhilash Kumar currently practises at Raghavan Naturopathy Centre as Chief Medical Officer and Naturopathic Oncology Consultant."
+          "answer": "Dr. Abhilash Kumar currently practises at Raghavan Naturopathy Centre as a Naturopathic Oncology Consultant."
         }
       ],
       "cta": {
